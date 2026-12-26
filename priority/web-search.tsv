@@ -1,0 +1,211 @@
+group	seq	channel	query
+d1	1	search_query	"binary expansions of powers of 3" digit patterns absence "binary" Erdős
+d1	2	search_query	"binary expansion of powers of three" blocks missing digits consecutive ones 111
+d2	1	search_query	"205" "3^m" 二进制 111 乘以 3 正整数 连续三个 1
+d2	2	search_query	"205" 二进制 "11001101" 形式语言 自动机 "3" 清华 111
+d2	3	search_query	"205" "3^n" "三个连续" 二进制 111
+d3	1	search_query	"205" "consecutive ones" "powers of three" binary expansion
+d3	2	search_query	"205*3^" binary 111 missing digits vice versa Erdos 3 OEIS
+d3	3	search_query	"205" "powers of 3" binary expansion no substring 111 1845 site:github.com OR site:aixiv.online OR site:arxiv.org
+d4	1	search_query	'powers of two' 'ternary digit' 2026 quantitative bound counting missing digits Han Yu Fourier decay 2026 exceptions Erdős
+d4	2	search_query	missing ternary digits exceptional exponents balanced ternary weight Audric Ullberg 2026 site:aixiv.online
+d5	1	literature_search_query	powers of 2 ternary digits missing 2 Erdős problem exceptional ternary digit Fourier exponent Lagarias powers
+d5	2	literature_search_query	ternary expansions of 2^n Han Yu count
+d6	1	search_query	'vice versa Erdős' powers of 3  binary consecutive ones 3^n 11 mathoverflow
+d6	2	search_query	consecutive ones 'powers of 3' 'binary' site:oeis.org OR site:mathoverflow.net OR site:math.stackexchange.com
+d7	1	search_query	Erdos 408 ternary digits 2^n exceptional new upper bound 2026 aft count powers congruence experiments aixiv Ullberg
+d7	2	search_query	2026 Erdős ternary digits problem arxiv recent upper bounds proof December powers of 2
+d8	1	literature_search_query	"binary" "powers of three" digits sum digit changes lower bound sequences patterns powers of three 2026 digit expansion blocks
+d8	2	literature_search_query	blocks digits powers of two forbidden strings carry bounds Erdős almost all subspace theorem digits
+d9	1	search_query	"powers of three" "binary" "consecutive" powers of 3 no 111 consecutive ones binary representation Erdős 2026
+d9	2	search_query	"binary expansions" "powers of 3" "111" 2026 block site:aixiv.online
+d10	1	search_query	"205" "111" "3^m" binary site:aixiv.online OR site:mathoverflow.net OR site:arxiv.org
+d10	2	search_query	"205" "no 111" binary powers of 3 blocks powers 1845
+d10	3	search_query	"205·3" "二进制" 111 三次幂 禁串 语言成员问题 site:github.com OR site:zhihu.com
+d11	1	search_query	"6427984995536" "111" OR "6002868422175862" OR "234590296727016"
+d11	2	search_query	"205" "18014398509481984" binary power of 3 exponent digits subsequence "111" 2^54
+d11	3	search_query	"0.829597" 111 powers ternary binary "0.799997" digit expansions
+d12	1	search_query	"powers of two" "Thaler" missing digit preprint thaler 3-adic multipliers counting exceptional bound 2026
+d12	2	search_query	"ternary" "missing" exponents Erdős 406 site:aixiv.online/problems/ 2026 consecutive
+a1	1	literature_search_query	"powers of 3" "consecutive" avoidance binary digits powers counting Fourier powers of two 2026 erdos digits
+a1	2	literature_search_query	binary expansion powers of 3 consecutive zeros exceptional exponential sequences digit 111
+a2	1	literature_search_query	Erdős ternary digits problem non-overlapping blocks powers of two arithmetic progressions exceptional indices 2026
+a2	2	literature_search_query	ternary expansion powers 2 Cantor multiplicative intersections Lagarias Abram self similarities arithmetic progressions 3-adic
+a3	1	search_query	"powers" digit changes result consecutive powers of three Fuchs bound lower non zero digits exponential sequence Bugeaud digit complexity 2026
+a3	2	search_query	"digit changes" binary "Fuchs" aixiv almost quadratic ternary sparse digits powers 3 2026
+a4	1	literature_search_query	"205" "digits" exponent powers of three binary "111" 11001101
+a4	2	literature_search_query	ternary integer multiples with no 3 consecutive ones powers of three binary expansion powers pattern missing words
+b1	1	search_query	binary expansion fixed multiplier powers of 3 sum of digits lower bound Senge Straus Stewart Bugeaud Kaneko 3^n sparse powers Dimitrov Howe fixed coefficients
+b1	2	search_query	"powers of 3" number ones "binary expansion" small digits lower bound sunit 2026
+b2	1	search_query	"nonzero digits" "S-units" linear recurrence sequence subword complexity Bugeaud Kaneko greatest prime factor digits gaps power bases 3^n recurrence blocks
+b2	2	search_query	"longest" block subword expansion powers of three binary linear recurrence Sanna Bazzanella repetitions effective exponents
+b3	1	literature_search_query	sparse powers additive algorithm lower bound 3^n as sum few powers 2 Dmitrov Howe p-adic method binary weight 3^n low ternary number of ones
+b3	2	literature_search_query	number of digits of powers of 3 recent results "3^n" binary "Bennett" powers of 2
+b4	1	search_query	"Erdos" exceptional exponents ternary digits restricted arithmetic progressions powers binary Hamming weight runs digital representation short blocks automata aixiv site:aixiv.online
+b4	2	search_query	"Uniform blocks of exponents forcing" three powers of two 2026 arithmetic progression
+b5	1	search_query	"arithmetic progressions" exceptional exponents missing ternary digits powers of two three gap growth rate #406 2026 digits
+b5	2	search_query	site:aixiv.online "powers of two" digits "arithmetic progression" exponents differences sparse weight sumset cubes
+b6	1	literature_search_query	"Powers of three"  "repeated" consecutive "binary" longest run subspace theorem binary words 3^n p-adic digits Bugeaud
+b6	2	literature_search_query	"Powers of 3" distinct blocks low order digits linear forms recurrence subword complexity subspace theorem
+b7	1	search_query	"powers of 3" binary "111" site:oeis.org substring consecutive 3 ones
+b7	2	search_query	site:oeis.org "binary" "three consecutive 1" multiples 3^k smallest no 111 205
+b7	3	search_query	"11001101" "3^m" automata languages 111 exponents binary Tsinghua
+b8	1	literature_search_query	binary digits of exponential sequences sum of digits of powers of 3 powers of two a power saving exponents missing digits general base 2026 papers
+b8	2	literature_search_query	binary digits powers of 3 Konyagin Gelfond counting restricted digits exceptional powers digital sequences 2026 3-adic
+c1	1	search_query	"binary digits" powers 3 distribution sequences lower bound occurrences "Fuchs" binary digits powers of integers 2002 digits binary powers 3 Fuchs nonzero
+c1	2	search_query	blocks of digits powers of 3 binary digit changes almost all powers exponent sequences Fuchs 2026 aixiv arxiv
+c2	1	search_query	"odd part" "binomial coefficients" Pascal row modulo powers of two distribution fixed row Barat Grabner residues
+c2	2	search_query	"distribution of binomial coefficients" modulo prime powers one row odd part Kummer Granville odd residues
+c3	1	literature_search_query	residues binomial coefficients fixed row modulo prime powers odd part binomial coefficients distribution Kummer Pascal triangle uniform row
+c4	1	search_query	Cohn polynomials digits 0 1 cyclotomic factors digit polynomial prime number irreducibility Mahler measure arxiv binomial roots unity
+c4	2	search_query	binary digit polynomials integers factors bound on number irreducible factors digits coefficients value at 2 number prime factors
+c5	1	search_query	"integer powers" regular inductive invariants automata positive integers orbit multiplier separator regular sets power base conversion digits
+c5	2	search_query	regular inductive invariants orbit multiplicative powers radix automata overapproximation reachability representation
+c6	1	literature_search_query	visibly pushdown languages separability regular language context free invariant multiplication powers integers digits Cobham sparse language gap theorem
+c6	2	literature_search_query	formal languages context-free sparse powers of 2 base integers growth bounded regular arithmetic languages representation Cobham
+c7	1	search_query	"Erdos" powers ternary "regular language" proof finite-state transducer 2 3 reachability automaton invariant digits 3x+1 cauchy
+c7	2	search_query	"powers of two" "inductive invariants" strings base p automatic separators reachability multiplicative
+c8	1	literature_search_query	"inductive invariants" "regular languages" regular model checking separator reachability automata linear dynamical systems
+c8	2	literature_search_query	"semilinear" invariants orbit problem affine linear maps Monniaux reachability
+e1	1	search_query	"powers of 2" "modulo" subset sums fixed binary digits all residue classes odd q nonadjacent positions complete sequences multiples of n without consecutive ones
+e1	2	search_query	representatives modulo odd numbers restricted digits Mersenne powers of two subset sums avoiding consecutive ones binary multiples Zeckendorf
+e2	1	literature_search_query	"complete" "subset sums" powers of 2 restricted digits binary odd residue classes addition additive bases multiples digits Erdős Newman Gelfond number with restricted digits uniform modulo small
+e2	2	literature_search_query	"multiples" "restricted digits" log n digits every residue integer missing digits short multiples p-adic Marsaglia
+e3	1	search_query	"p-adic valuations" "sparse sums" "powers of two" distinct valuations non-Archimedean exponential sums polylogarithmic few values Bugeaud
+e3	2	search_query	"p-adic" additive complexity distinct valuations valuations roots Tau conjecture Rojas Koiran conjecture counterexample
+e4	1	literature_search_query	"p-orderings" "Bhargava" polynomial separability subsets p-adic optimal degree residue degree polynomial functions modulo prime powers fixed divisor
+e4	2	literature_search_query	"p-adic" indicator polynomial functions degree approximation congruences prime powers residue degree Wilson Weisman
+e5	1	search_query	"Arithmetic tensor geometry" "two-error" partition rank geometric rank slice rank OpenAI approximation diagonal tensor Frobenius norm
+e5	2	search_query	"arithmetic tensor geometry" "partition rank" site:github.com OR site:aixiv.online OR site:arxiv.org
+e6	1	literature_search_query	"partition rank" "geometric rank" diagonal tensor Frobenius norm approximation slice rank field extension partition rank characteristic zero
+e6	2	literature_search_query	Schmidt rank partition rank geometric rank small approximation Frobenius diagonal tensors arithmetic error rank
+e7	1	literature_search_query	"p-adic" "valuation" Koiran Portier Rojas additive complexity roots distinct valuations 2026 counterexample polynomial valuations
+e7	2	literature_search_query	discrete valuations p-adic polynomials additive complexity bounds conjecture Shub Smale
+e8	1	search_query	"subsets" "powers of 2" "multiples" no adjacent ones restricted digits modulus binary sums distinct all residues modulo n log log
+e8	2	search_query	"missing digits" distribution in arithmetic progressions automatic sequences joint residue modulo q Gelfond bias
+f1	1	search_query	"multiples" "missing digits" Erdős numbers small binary digits logarithmic length multiple odd integer | solution 2026 Powers base avoiding digits
+f1	2	search_query	"least multiple" integers missing digits logarithm number 0 and 1 restricted digits bound modulo a large number
+f2	1	search_query	"On Arithmetic Properties of Integers with Missing Digits" distribution residue classes Dartyge Mauduit Erdős uniform exponential sum logarithm digit set
+f2	2	search_query	integers with missing digits arithmetic progressions arbitrary modulus lower bound digit restricted gcd log log Gelfond Erdős Mauduit
+f3	1	search_query	"Arithmetic Tensor Geometry Done Right" partition rank "two-error" geometric rank modulus rank tensor geometric comparison 2026
+f3	2	search_query	"partition rank" "arithmetic tensor geometry" "two-error" restriction denominator Frobenius
+f4	1	search_query	p-adic projections dimension rational independent directions zero overlaps entropy p-adic self-similar sets Furstenberg slicing Corso Shmerkin Alvarado
+f4	2	search_query	"p-adic" analog projections "self-similar" dimension Marstrand almost linear projections p-adics additive energy 2026
+f5	1	search_query	"binary expansion" "powers of 3" "205" 3^n 111 consecutive no chinese OEIS 2026 site:github.com
+f5	2	search_query	"powers of 3" no "111" digits consecutive pattern powers of three site:mathoverflow.net OR site:oeis.org OR site:math.stackexchange.com
+f6	1	search_query	"205" 111 3^m "binary" open problem powers-three site:erdosproblems.com OR site:hexagonmath.org OR site:aixiv.online
+f6	2	search_query	"11001101" "3^m" 111 形式语言 site:github.com OR site:cs.tsinghua.edu.cn OR site:zhihu.com
+f7	1	literature_search_query	"valuation" "additive complexity" counterexample Rojas "distinct" p-adic tau roots exponential number valuations Koir​​an 2026
+f7	2	literature_search_query	"p-adic" sparse sum valuations powers "number of distinct valuations" polylogarithm valuation 2^n prime divisibility sparse sums valuations
+f8	1	literature_search_query	"Young" inequality binary sets additive energy discrete cubes 0,1 subsets near equality Bez Lev Raz
+f8	2	literature_search_query	Fourier estimates additive energy subsets missing digits powers digital Konyagin missing digit set cube hypercontractive
+t1	1	search_query	"additive complexity" "distinct valuations" exponential Rojas counterexample Newton polygons p-adic roots  s
+t1	2	search_query	"p-adic" "distinct absolute values" "additive complexity" Rojas root counting counterexample erratum 2003
+t2	1	search_query	"p-adic" "Newton polygons" "additive complexity" exponential number of edges Koiran Rojas root counting counterexamples polynomial
+t2	2	search_query	"real tau" "p-adic" Rojas theorem false exponential counterexample values valuations p-adic tau conjecture Newton polygons arithmetic circuits
+t3	1	literature_search_query	"additive complexity" "p-adic" "Newton polygon" exponential arithmetic circuits distinct root valuations tau tropical vertices 2026 Koiran Rojas spikes
+t4	1	search_query	"Rojas" "ultrametric" "tau conjecture" erratum correction withdrawn absolute roots additive complexity distinct valuations J. Maurice Rojas counterexample
+t4	2	search_query	"tropical" Rojas "Example 1.16" roots valuations Koiran Shub Smale exponential bound p-adic
+p1	1	search_query	"p-free parts" "binomial coefficients" row fixed distribution uniform Pascal odd residues rows one row 2026
+p1	2	search_query	"distribution of binomial coefficients" row uniform odd parts "Pascal" iterated digit distribution modulo prime powers rows Stolarsky
+p2	1	search_query	"binomial coefficients" "odd part" "uniformly distributed" modulo near-uniformity "Pascal" row fixed 2026 prime powers valuations
+p2	2	search_query	site:arxiv.org "p-free" binomial coefficients residues in rows of Pascal triangle modulus prime power equidistribution
+p3	1	search_query	"arithmetic tensor geometry" "partition rank" OpenAI joint capacity threshold "two-error" simultaneous adelic comparison rank lower bound exact diagonal
+p3	2	search_query	site:github.com/openai/math "Simultaneous adelic comparison" Arithmetic tensor geometry rank denominator comparison diagonal spectral Frobenius
+p4	1	search_query	"Short rational" "two-error" diagonal tensors modular denominator geometric rank Frobenius arithmetic tensor geometry approximation partition rank slice rank site:aixiv.online OR site:hexagonmath.org OR site:arxiv.org
+p4	2	search_query	"arithmetic tensor geometry" "partition rank" diagonal tensor wire complexity adelic precision 2026
+u1	1	search_query	"additive complexity" "p-adic" "absolute values" Rojas upper bound Np(s) counterexample arithmetic circuit valuation of roots distinct lower bound arxiv p-adic 2024 2026
+u1	2	search_query	"additive complexity" "p-adic" "roots" counterexample Lipshitz Rojas Newton polygons tau "valuations" exponential distinct site:arxiv.org OR site:mathoverflow.net OR site:github.com
+u2	1	search_query	"A Direct Ultrametric Approach to Additive Complexity" "error" Rojas erratum Shub-Smale val paper lower bound exponential 2^s valuations
+u2	2	search_query	"ultrametric" "additive complexity" p-adic tropical roots Newton polygon additive complexity counterexamples root valuations site:aixiv.online OR site:hexagonmath.org OR site:mathoverflow.net
+u3	1	search_query	"additive complexity" "Newton polygons" edges repeated squaring exponent number of edges combinatorial tropical tau conjecture monotone circuits exponential number monomials
+u3	2	search_query	"tropical" "τ-conjecture" tropical circuits counterexample real roots arithmetic circuit exponential breakpoints rational functions Newton polygon values p-adic Zagier
+u4	1	search_query	"tropical rational functions" exponential number breakpoints univariate circuit tropical τ conjecture Grigoriev Podolskii ReLU p-adic valuation Newton polygon 2^n arxiv
+u4	2	search_query	"tropical circuit" exponentially many tropical roots univariate rational function tropical tau conjecture
+u5	1	literature_search_query	p-adic approach Shub-Smale tau conjecture arithmetic circuit valuations tropical circuit exponential univariate roots distinct slopes Newton polygon 2^n tent map
+u5	2	literature_search_query	"tropical" "additive complexity" p-adic roots Newton polynomial complexity valuations gromov tau construction
+u6	1	search_query	new counterexamples "p-adic" precision Koiran roots 2^n additive complexity 3-adic all roots short circuit "Rojas" valuations 2026 conjecture site:aixiv.online OR site:arxiv.org OR site:hexagonmath.org
+u6	2	search_query	"Koiran" "Newton" exponential lower bound number of edges additive complexity Rojas Smale Factoring circuits valuations Newton polygon arithmetic roots 2013 polynomial
+u7	1	literature_search_query	"recurrent" "tropical polynomials" circuits exponential number real roots univariate tropical rational roots Koiran Grigoriev Shub Smale breakpoints tent map formula lower bound Newton polygon complexity
+u8	1	search_query	"distinct valuations" p-adic "additive" complexity polynomial arithmetic circuits 2026 Rojas erratum valuations Z roots tau 2003 "2^" graph heat maps
+u8	2	search_query	site:math.tamu.edu "additive complexity" ultrametric Rojas 2003 preprint correction withdrawal error Newton
+x1	1	search_query	"205" "3^m" "111" 二进制 禁串 11001101 3的幂
+x1	2	search_query	"205" "3^m" "111" "binary expansion" 2^54 consecutive ones 9^m
+x1	3	search_query	"205" "3^n" "three consecutive ones" in binary 11001101 1845
+x2	1	search_query	"0.829597" binary expansion progressions powers exceptional exponents
+x2	2	search_query	"0.799997" "binary digits" missing patterns exponential powers
+x2	3	search_query	"0.7572" "binary digits" "powers of three" 111 triple
+x3	1	search_query	"205" "435" powers of three "111" exponent odd part 584 binary 535
+x3	2	search_query	"three consecutive ones" "power of 3" Hamming signed binary weight exponents 205 OEIS
+x3	3	search_query	"205" "111" 连续三个1 二进制 乘以3 正整数次幂 语言形式
+x4	1	search_query	"p-adic" distinct valuations "additive complexity" roots Rojas error counterexample exponential
+x4	2	search_query	"tropical" “additive complexity” Rojas p-adic roots distinct norms valuations counterexample
+x5	1	search_query	"binary" powers 3^m odd part "2^42" 205 111 no consecutive ones
+x5	2	search_query	"1.154018" powers binary digits 81 no three consecutive ones 88 11-bit blocks
+x5	3	search_query	"2^54" "consecutive ones" powers of three 111 ternary digits 205
+x6	1	literature_search_query	"powers of three" "consecutive ones" binary 205 111 11001101
+x6	2	literature_search_query	binary digit 111 205 pattern odd part exponents restrictions powers of three binary expansions
+x7	1	literature_search_query	p-adic root valuations additive complexity number counterexamples Rojas arithmetic circuits
+x7	2	literature_search_query	tropical polynomials number of roots circuits p-adic valuations simple roots
+x8	1	search_query	"205" "3^m" 连续三个1 二进制 111 知乎 搜索 3^k 自动机 形式语言
+x8	2	search_query	"11001101" binary powers times three "111" regular language automata multiplication by three
+y1	1	search_query	"binary" "powers of three" "affine" simultaneous digits multiplicative translates Cantor set restrictions exceptional powers of 2 3
+y1	2	search_query	"restricted digits" "powers" exceptional exponents sumset affine progressions Dilates simultaneous occurrences powers of two binary
+y2	1	search_query	"binary digits" "powers of three" digit changes "occurrences" 111 near quadratic Fuchs 2026 patterns
+y2	2	search_query	"digits of powers" 2026 "digit changes" generalization Fuchs site:aixiv.online OR site:arxiv.org OR site:erdosproblems.com
+y3	1	search_query	"sparse sums" powers of two number of distinct p-adic valuations polylogarithmic 3
+y3	2	search_query	binary to ternary conversion digit changes Hamming distance sparse "Hamming weight" powers two three trits
+y4	1	search_query	"Mersenne" integers "nonadjacent" subset sums powers of two residue classes modulo multiples restricted digits Cantor covering
+y4	2	search_query	"powers of two" "Mersenne" "subset sums" all residues restricted digits geometric sequences modulo complete set
+y5	1	search_query	"visibly pushdown" invariant multiplication "inductive invariants" reachability integer automata regular language
+y5	2	search_query	"linear context-free" "multiplication" "inductive invariant" binary language powers of 3 regular reachability 2026
+y6	1	search_query	ternary digits of powers "2026" "power saving" upper bound Erdős exceptional powers multiplicative "arithmetic progression"
+y6	2	search_query	site:zenodo.org/records/ "A power saving in the count of exceptions" Erdős powers
+y7	1	search_query	arithmetic progressions with restricted digits longest digit fractal jelinek progression powers 2
+y7	2	search_query	"On β-adic expansions of powers" omitting digits estimates S units algebraic integers
+y8	1	literature_search_query	binary pattern 111 powers exponential sequence 3^n subword complexity digit changes sums blocks fixed coefficient logarithm effective upper bound repetitive
+y8	2	literature_search_query	restricted digit exponential sequences simultaneously affine forms ternary digit multiplicative powers Furstenberg
+y9	1	literature_search_query	regular separability context-free invariants powers binary digits linear context-free languages exponential sets multiplication
+y9	2	literature_search_query	subsets with restricted digits multiples nonadjacent powers of two residue condition Mersenne numbers
+y10	1	search_query	"additive energy" binary cube sharp upper bound sumsets Young inequality Hamming cube Pálvölgyi digit 111
+y10	2	search_query	"geometric rank" "partition rank" diagonal tensor restrictions approximate Frobenius matrix multiplication 2026
+y11	1	search_query	"power saving" "binary expansion" powers 3 "digit" 205 arithmetic progression forbidden blocks no three consecutive ones exponents upper bound
+y11	2	search_query	"digit changes" Fuchs sum of digits powers of three powers of two interval lower bound 2026 pattern frequencies
+y12	1	search_query	"arithmetic tensor geometry" "two-error" 2026 conductor diagonal denominator arbitrary moduli exact partition tensor cost
+y12	2	search_query	"p-adic" Wronskian roots Newton polygon depth arithmetic circuit p-adic straight line program root counting general upper bound
+w1	1	search_query	"subword" "complexity" "powers of 3" binary linear bound 2026 "repetition" Bugeaud p-adic logarithms
+w1	2	search_query	"binary digit polynomial" irreducibility Cohn powers prime factors 0 1 factorization Schur Murty 2
+w2	1	search_query	"binomial coefficients" "p-free" row distribution modulo prime powers 2026 each row digit sum conditional valuation
+w2	2	search_query	distribution of unit part binomial n choose k modulo 2^m fixed row binomial coefficients modulo powers fixed row valuations results
+w3	1	search_query	"automatic sequence" polynomial phases Fourier uniformity automatic sets Gowers norms Konieczny powers missing digits subshift
+w3	2	search_query	"arithmetic progressions" avoiding powers geometric progression restricted digits language p-adic power sparse exponent upper bound 111
+w4	1	search_query	"multiplication" balanced partitions communication complexity lower bounds integer multiplication OBDD branching programs middle bits
+w4	2	search_query	"approximate" "partition rank" robust diagonal partition rank tensor diagonal geometric rank flattening lower bounds 2026
+w5	1	search_query	"binary" forbidden substring "111" arithmetic progressions exponent 3^k 9^n sparse exponent algorithm
+w5	2	search_query	"205" "3^m" "111" 指数 三连一 205 研究 二进制 形式语言 计算 11001101 site:github.com OR site:gitee.com OR site:zhihu.com
+w6	1	literature_search_query	"binary digits" "powers of three" distribution normality nonzero changes sums intervals 2026 "Fuchs" lower bound
+w6	2	literature_search_query	"digit changes" "powers of 3" lower bound log digit changes exponents 2026 sum across powers
+w7	1	literature_search_query	p-adic roots Wronskian linear combinations valuations factors S units restricted digits p-orderings interpolation polynomial functions minimum degree
+w7	2	literature_search_query	"powers of two" distribution modulo restricted digits arithmetic progression complete subset sums Mersenne products non-adjacent expansions modulus
+w8	1	search_query	"linear context free" sparse languages bounded language growth rates polynomial or exponential growth Ginsburg Szilard
+w8	2	search_query	"visibly pushdown languages" exponential growth counting context free language growth gap theorem regular separation automatons
+w9	1	search_query	"additive energy" "discrete cube" sharp higher additive energies binary sets arithmetic combinatorics theorem
+w9	2	search_query	"multiplicative" "tilings" Kari Culik Sturmian binary ×2 ×3 Siefken minimal subsystem
+w10	1	search_query	"additive complexity" "Rojas" counterexample p-adic "valuations" fewnomial additive straight-line programs distinct nonzero roots p adic convex hull Newton polygons
+w10	2	search_query	“tropical” p-adic Tau conjecture refutation Rojas proof flaw 2003 arithmetic circuits p-adic root conjecture known counterexamples valuation count
+w11	1	search_query	"three consecutive" ones "3^n" binary expansion power of 3 Melfi counterexample 25 number digits OEIS Gelfond
+w11	2	search_query	"205" "11001101" binary no three consecutive ones powers ×3 111 exponents theoretical computer science stack exchange
+w12	1	search_query	invariant sets positive integers multiplication by odd number preserving avoiding three ones "regular languages" number representations Cobham finite state invariant reachability restricted digits products
+w12	2	search_query	sums of two powers binary expansion p-adic valuation digit sparse exponential polynomials solvers number distinct valuations polylogarithmic many 3-adic sums P-orderings polynomials root distributions
+zq1	1	search_query	"Entropy peaks in ternary carry graphs" Cantor site:zenodo.org OR site:arxiv.org
+zq1	2	search_query	"Fibonacci bound for simultaneous exceptions" power 2 erdos ternary 2107.12475
+zq2	1	search_query	"Spatial Equidistribution of Binomial Coefficients Modulo Prime Powers" theorem distribution
+zq2	2	search_query	"binomial coefficients" "p-free" distribution modulo prime power row uniform digit fixed sequence Pascal triangle statistics
+zq3	1	search_query	"P-orderings of finite subsets of Dedekind domains" characterization tree degree p-adic interpolation
+zq3	2	search_query	"Strength and partition rank under limits and field extensions" theorem
+zq4	1	search_query	"Geometric Rank of Tensors and Subrank of Matrix Multiplication" arXiv
+zq4	2	search_query	"P-orderings" "Bhargava" factorial ideals non archimedean polynomial functions evaluation on subsets finite
+zq5	1	search_query	"Smooth numbers with few nonzero binary digits" upper bound theorem 205 general exponent effective prime factors powers 40
+zq5	2	search_query	"On the number of binary digits in a multiple of three" theorem minimal binary 1s Hamming weight Gilbert
+zq6	1	search_query	"Perfect powers with few binary digits" "related Diophantine problems" exponent number bits powers of 3 Bugeaud 205
+zq6	2	search_query	"The joint distribution of the binary digits of integer multiples" powers of two carries number 111

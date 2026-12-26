@@ -1,0 +1,158 @@
+identifier	topic	engine	rank	matched_text
+https://doi.org/10.3109/00365549309008483	D01	crossref	6	205
+https://doi.org/10.2422/2036-2145.201110_006	D02	crossref	2	binary digits
+https://doi.org/10.5802/aif.2774	D02	crossref	3	binary digits
+https://doi.org/10.1017/s0305004112000345	D02	crossref	4	binary digits
+https://doi.org/10.1136/bmj.r2252	D02	crossref	9	Powers of three
+https://doi.org/10.1515/integers-2012-0033	D02	crossref	12	Ternary
+https://doi.org/10.1093/oso/9780199693795.003.0008	D02	crossref	15	Binary Digits
+https://doi.org/10.1090/s0002-9939-1969-0244149-8	D02	crossref	16	binary digits
+https://doi.org/10.1136/bmj.r2357	D02	crossref	17	powers of three
+https://doi.org/10.1080/1023619021000042199	D02	crossref	18	Binary Digits
+https://doi.org/10.4324/9780203055830-28	D03	crossref	1	205
+https://doi.org/10.1524/9783050053493.155	D03	crossref	6	111
+https://doi.org/10.2307/2589573	D03	crossref	8	Binary Expansions
+https://doi.org/10.1103/physrevb.55.r13440	D03	crossref	13	111
+https://doi.org/10.1080/00029890.1995.12004595	D03	crossref	17	Binary Expansion
+https://doi.org/10.1080/0020739840150402	D03	crossref	19	Binary expansion
+https://doi.org/10.32614/cran.package.bet	D03	crossref	20	Binary Expansion
+https://doi.org/10.1112/jlms/jdn080	D06	openalex	1	Ternary
+https://doi.org/10.5281/zenodo.25413962	D06	openalex	4	binary expansion
+https://doi.org/10.5281/zenodo.20720203	D06	openalex	5	binary expansions
+https://doi.org/10.48550/arxiv.1908.02250	D06	openalex	11	binary digit
+https://doi.org/10.5281/zenodo.25216054	D06	openalex	19	Digit changes
+https://doi.org/10.1007/s00025-024-02156-w	D06	crossref	2	Powers of Three
+https://doi.org/10.1007/s40840-020-00990-z	D06	crossref	7	Powers of Three
+https://doi.org/10.1080/00150517.1970.12431057	D06	crossref	10	Powers of Three
+https://doi.org/10.5281/zenodo.25258967	D07	openalex	1	Ternary
+https://doi.org/10.48550/arxiv.2610.03789	D07	openalex	3	Ternary
+https://doi.org/10.48550/arxiv.2202.13256	D07	openalex	4	ternary
+https://doi.org/10.5281/zenodo.25431263	D07	openalex	8	ternary
+https://doi.org/10.5281/zenodo.24787345	D07	openalex	17	automatic sets
+https://doi.org/10.48550/arxiv.2511.03861	D08	openalex	2	Ternary
+https://doi.org/10.1216/rmj.2025.55.45	D08	openalex	3	POWERS OF 3
+https://doi.org/10.48550/arxiv.2501.00850	D08	openalex	4	ternary
+https://doi.org/10.2478/udt-2022-0006	D08	openalex	13	Nonzero Digits
+https://doi.org/10.2422/2036-2145.202105_069	D08	openalex	14	binary digits
+https://doi.org/10.1016/j.tcs.2022.10.018	D08	openalex	16	binary digits
+https://doi.org/10.1007/978-3-319-55357-3_4	D08	crossref	14	Nonzero Digits
+https://doi.org/10.4153/s0008439523000504	D08	crossref	18	Smooth numbers
+https://doi.org/10.3840/002707	D09	crossref	1	Ternary
+https://doi.org/10.3840/08002707	D09	crossref	2	Ternary
+https://doi.org/10.1109/icassp49357.2023.10094626	D09	crossref	3	Ternary
+https://doi.org/10.1109/icm.2013.6735002	D09	crossref	4	ternary
+https://doi.org/10.1017/s0004972700026861	D09	crossref	5	ternary
+https://doi.org/10.1111/j.1467-842x.1986.tb00605.x	D09	crossref	6	TERNARY
+https://doi.org/10.1017/s1446788700035710	D09	crossref	7	ternary
+https://doi.org/10.1109/fpt.2009.5377659	D09	crossref	8	ternary
+https://doi.org/10.1016/s0166-218x(03)00276-2	D09	crossref	9	ternary
+https://doi.org/10.5013/ijssst.a.17.46.03	D09	crossref	10	Ternary
+https://doi.org/10.37236/1657	D09	crossref	11	Ternary
+https://doi.org/10.1109/icecs202256217.2022.9971115	D09	crossref	12	Ternary
+https://doi.org/10.1007/s11265-010-0559-5	D09	crossref	13	Ternary
+https://doi.org/10.1016/s0001-8708(82)80007-8	D09	crossref	14	ternary
+https://doi.org/10.1109/niles.2019.8909346	D09	crossref	15	Ternary
+https://doi.org/10.1016/j.neunet.2021.10.018	D09	crossref	16	ternary
+https://doi.org/10.1109/acssc.2013.6810470	D09	crossref	17	ternary
+https://doi.org/10.1007/bfb0088912	D09	crossref	18	ternary
+https://doi.org/10.1016/0378-3758(93)90082-h	D09	crossref	19	ternary
+https://doi.org/10.1007/bf01848006	D09	crossref	20	ternary
+https://doi.org/10.4064/aa-43-4-391-415	D11	crossref	2	binary digits
+https://doi.org/10.5281/zenodo.25407830	D12	openalex	9	Arithmetic Tensor Geometry
+https://doi.org/10.5281/zenodo.25152052	D12	openalex	19	Sparse Polynomials
+https://doi.org/10.17323/1609-4514-2021-21-1-31-42	S01	openalex	1	Smooth Numbers
+https://doi.org/10.48550/arxiv.2612.17578	S01	openalex	9	restricted digit
+https://doi.org/10.60063/gsu.fmi.113.31-46	S01	crossref	1	smooth numbers
+https://doi.org/10.1017/s0305004117000640	S01	crossref	2	smooth numbers
+https://doi.org/10.1007/s40993-026-00727-0	S01	crossref	5	smooth numbers
+https://doi.org/10.5281/zenodo.25152062	S02	openalex	12	Arithmetic Circuits
+https://doi.org/10.1007/1-4020-0613-6_1533	S03	crossref	8	binary digit
+https://doi.org/10.1007/1-4020-0613-6_1535	S03	crossref	15	binary digit
+https://doi.org/10.1007/1-4020-0613-6_1536	S03	crossref	16	binary digit
+https://doi.org/10.1002/0471028959.sof021	S03	crossref	17	Binary Digit
+https://doi.org/10.5281/zenodo.25309331	S04	openalex	4	Digit Changes
+https://doi.org/10.5281/zenodo.24895355	S07	openalex	9	ternary
+https://doi.org/10.1155/2013/751358	S08	crossref	2	Binomial Coefficients Modulo
+https://doi.org/10.1515/udt-2016-0017	S08	crossref	3	Binomial Coefficients Modulo
+https://doi.org/10.1515/9783110809794.199	S08	crossref	4	binomial coefficients modulo
+https://doi.org/10.1080/00150517.1998.12428939	S08	crossref	5	Binomial Coefficients Modulo
+https://doi.org/10.1016/0022-314x(92)90078-4	S08	crossref	6	binomial coefficients modulo
+https://doi.org/10.1080/0025570x.2020.1708692	S08	crossref	7	Binomial Coefficients Modulo
+https://doi.org/10.2307/2304500	S08	crossref	9	Binomial Coefficients Modulo
+https://doi.org/10.1016/j.jsc.2025.102545	S08	crossref	11	binomial coefficients modulo
+https://doi.org/10.1007/s101140100144	S08	crossref	12	Binomial Coefficients and Their Products Modulo
+https://doi.org/10.1007/s00026-018-0400-6	S08	crossref	13	Binomial Coefficients Modulo
+https://doi.org/10.17223/19988621/84/2	S08	crossref	14	binomial coefficients modulo
+https://doi.org/10.1016/j.jnt.2016.04.005	S08	crossref	16	binomial coefficients modulo
+https://doi.org/10.1080/00150517.1989.12429549	S08	crossref	19	Binomial Coefficients Modulo
+https://doi.org/10.1007/s006050070001	S08	crossref	20	Binomial Coefficients Modulo
+https://doi.org/10.5486/pmd.2019.8295	S11	crossref	7	missing digits
+https://doi.org/10.2307/3610970	S11	crossref	18	Missing digits
+https://doi.org/10.1090/mbk/154/40	S11	crossref	19	missing digits
+https://doi.org/10.48550/arxiv.2611.35742	C01	openalex	2	Ternary
+https://doi.org/10.5281/zenodo.24130044	C01	openalex	3	ternary
+https://doi.org/10.5281/zenodo.24703843	C01	openalex	4	ternary
+https://doi.org/10.5281/zenodo.24609634	C01	openalex	7	Ternary
+https://doi.org/10.5281/zenodo.24063836	C02	openalex	9	ternary
+https://doi.org/10.48550/arxiv.2608.17892	C03	openalex	2	missing digits
+https://doi.org/10.1007/978-3-031-52163-8_4	C03	crossref	10	Missing Digits
+https://doi.org/10.7146/math.scand.a-11021	C03	crossref	11	Missing Digits
+https://doi.org/10.1017/s030500412610231x	C03	crossref	14	Missing digits
+https://doi.org/10.1090/tran/6903	C04	openalex	4	binary digits
+https://doi.org/10.1007/s00222-019-00865-6	C04	openalex	6	restricted digits
+https://doi.org/10.1007/978-3-031-05331-3_14	C04	openalex	10	Ternary
+https://doi.org/10.1093/imrn/rnab002	C04	openalex	11	Restricted Digits
+https://doi.org/10.1142/s0219199721501017	C04	openalex	12	ternary
+https://doi.org/10.1023/a:1015256809636	C04	crossref	1	missing digits
+https://doi.org/10.1006/jnth.1998.2229	C04	crossref	2	Missing Digits
+https://doi.org/10.1080/00029890.2020.1682888	C04	crossref	3	Restricted Digits
+https://doi.org/10.1016/s0012-365x(98)00331-8	C04	crossref	6	missing digits
+https://doi.org/10.1007/s11139-021-00444-5	C04	crossref	15	missing digits
+https://doi.org/10.2140/ant.2021.15.1283	C05	crossref	1	restricted digits
+https://doi.org/10.1112/plms.12307	C12	openalex	1	missing digits
+https://doi.org/10.1093/imrn/rnae294	C12	openalex	6	Restricted Digits
+https://doi.org/10.48550/arxiv.2309.00130	C12	openalex	7	Missing digits
+https://doi.org/10.48550/arxiv.2609.25367	C12	openalex	8	restricted digits
+https://doi.org/10.48550/arxiv.2612.23688	C12	openalex	10	restricted digits
+https://doi.org/10.5281/zenodo.25121787	C12	openalex	14	missing digits
+https://doi.org/10.1112/jlms.12837	C12	openalex	17	missing digit
+https://doi.org/10.1007/s10474-024-01490-3	C12	crossref	6	restricted digits
+https://doi.org/10.1112/s0010437x24007723	C12	crossref	11	restricted digits
+https://doi.org/10.1090/bull/1811	C12	crossref	13	Missing digits
+https://doi.org/10.1016/s1357-4310(99)01612-3	C12	crossref	14	missing digits
+https://doi.org/10.1007/s00605-002-0008-z	C12	crossref	16	Missing Digits
+https://doi.org/10.5005/jp-journals-10026-1114	C12	crossref	20	Missing Digits
+https://doi.org/10.1145/2185632.2185640	L01	crossref	4	inductive invariants
+https://doi.org/10.1017/jsl.2023.55	L02	openalex	7	AUTOMATIC SETS
+https://doi.org/10.1007/s12044-019-0468-x	L03	crossref	14	ternary
+https://doi.org/10.48550/arxiv.2611.20329	L05	openalex	17	Ternary
+https://doi.org/10.1016/j.jsc.2011.09.007	L10	openalex	1	sparse polynomials
+https://doi.org/10.48550/arxiv.math/0304100	L10	openalex	3	Additive Complexity
+https://openalex.org/W3128256028	L10	openalex	14	Automatic Sets
+https://doi.org/10.1007/3-540-45455-1_39	L10	crossref	1	Additive Complexity
+https://doi.org/10.1145/1837934.1837997	L10	crossref	4	sparse polynomials
+https://doi.org/10.1145/800205.806333	L10	crossref	5	sparse polynomials
+https://doi.org/10.1145/3087604.3087652	L10	crossref	6	Sparse Polynomials
+https://doi.org/10.1016/0304-3975(80)90068-7	L10	crossref	7	additive complexity
+https://doi.org/10.1007/s00209-017-1860-9	L10	crossref	13	sparse polynomials
+https://doi.org/10.1112/s1461157016000334	L10	crossref	14	sparse polynomials
+https://doi.org/10.1137/0214014	L10	crossref	15	Additive Complexity
+https://doi.org/10.1016/0020-0190(75)90012-5	L10	crossref	16	additive complexity
+https://doi.org/10.1515/crll.1997.490.101	L11	crossref	1	P-orderings
+https://doi.org/10.1007/s10801-008-0157-9	L11	crossref	2	P-orderings
+https://doi.org/10.4230/lipics.ccc.2020.35	T01	openalex	2	Geometric Rank
+https://doi.org/10.5281/zenodo.25449561	T01	openalex	3	Geometric Rank
+https://doi.org/10.1007/s11083-024-09685-7	T01	openalex	6	Partition Rank
+https://doi.org/10.5281/zenodo.24637786	T01	openalex	12	Geometric Rank
+https://doi.org/10.1007/s40879-023-00615-2	T01	openalex	15	Geometric rank
+https://doi.org/10.1112/blms.70484	T01	crossref	1	partition rank
+https://doi.org/10.5281/zenodo.25506660	T03	openalex	3	Arithmetic Tensor Geometry
+https://doi.org/10.48550/arxiv.2612.21913	T03	openalex	5	Arithmetic Tensor Geometry
+https://doi.org/10.5281/zenodo.25527979	T03	openalex	6	Arithmetic tensor geometry
+https://doi.org/10.13140/rg.2.2.25592.69125	T03	openalex	7	arithmetic tensor geometry
+https://doi.org/10.13140/rg.2.2.22827.07206	T03	openalex	9	Arithmetic Tensor Geometry
+https://doi.org/10.5281/zenodo.25508154	T03	openalex	12	Arithmetic Tensor Geometry
+https://doi.org/10.48550/arxiv.2612.39031	T03	openalex	15	Arithmetic Tensor Geometry
+https://doi.org/10.2140/ant.2022.16.1141	T09	openalex	18	geometric rank
+https://doi.org/10.1007/s00039-019-00505-4	T10	crossref	8	partition rank
+https://doi.org/10.3840/07000209	T12	crossref	15	Digit Patterns

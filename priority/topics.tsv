@@ -1,0 +1,61 @@
+id	query
+D01	205 3^m binary expansion three consecutive ones 111
+D02	11001101 205 powers three binary digits forbidden word
+D03	205 times powers of 3 binary expansion missing 111
+D04	1845 powers of nine avoiding consecutive ones in binary
+D05	205 乘三的幂 二进制 连续三个 1 禁串 111
+D06	powers of three binary expansion three consecutive ones
+D07	ternary expansions powers two Erdős exceptional exponents verification
+D08	nonzero binary digits powers three sum of powers of two
+D09	balanced ternary weight exceptional exponents Erdős ternary digit
+D10	sparse perfect powers few binary digits exponential Diophantine equations
+D11	low Hamming weight multiples powers three binary digits
+D12	3-adic valuations sparse sums powers of two digit changes
+S01	digital representation smooth numbers S units sum digits recurrence
+S02	subword complexity binary expansion powers three periodicity repeated blocks
+S03	pattern occurrences powers three binary digits digit changes Fuchs
+S04	lacunary sequences binary digits prescribed blocks powers
+S05	distribution leading trailing digits powers rotations discrepancy
+S06	runs digits linear recurrence greatest prime factor subspace theorem
+S07	factors polynomials binary digits irreducibility Cohn prime
+S08	binomial coefficients fixed row odd part distribution modulo powers two
+S09	p-adic valuation binomial coefficients automatic sequences carries Pascal
+S10	subspace theorem interval Evertse Ferretti S-unit equations
+S11	linear recurrence powers missing digits factorial digit sum base
+S12	automatic sequences regular language powers of two Cobham powers of three
+C01	ternary expansions of powers of two Lagarias Narkiewicz
+C02	intersections multiplicative translates 3-adic Cantor set
+C03	Fourier decay missing digits p-adic powers exponential sums
+C04	integers missing digits arithmetic progressions Gelfond distribution residue classes
+C05	large sieve multiplicative characters restricted digits additive energy Cantor
+C06	p-adic projections slicing self similar measures dimension algebraic directions
+C07	Furstenberg slicing intersections invariant sets powers 2 3 Shmerkin Yu
+C08	sumsets Cantor sets intersections translations dimensions subshifts
+C09	discrete Fourier transform powers digit sets exponential sequences correlations
+C10	missing digits powers exceptional exponents arithmetic progressions Hilbert cubes
+C11	entropy sum-product independent sources p-adic projections
+C12	squares restricted digits missing digits in base two
+L01	regular separability inductive invariants linear dynamical systems orbits
+L02	automatic sets powers multiplication base cobham regular language invariant
+L03	context free language pure powers exponential growth density sparse integers
+L04	visibly pushdown language regular separability powers integer reachability
+L05	linear context free language multiplicative invariant forbidden binary digits
+L06	Parikh automata regular transducers reachability affine recurrence
+L07	subset sums powers two residues modulo odd integer restricted digits
+L08	completeness sequence residues powers two Mersenne numbers binary sums
+L09	multiples with restricted digits powers of two non adjacent ones
+L10	p-adic roots sparse polynomials additive complexity distinct valuations
+L11	p-orderings polynomial functions subsets Dedekind rings p-adic interpolation
+L12	polynomial automata recognizable series matrix semigroups joint spectral radius
+T01	partition rank geometric rank diagonal tensor slice rank field extensions
+T02	approximate tensor rank slice rank partition rank Frobenius norm
+T03	arithmetic tensor geometry adelic comparison two errors
+T04	asymptotic spectrum of tensors graph tensors entanglement distillation
+T05	Wronskian additive complexity p-adic tau conjecture valuations polynomials
+T06	integer-valued polynomials congruences prime powers degrees characteristic function
+T07	communication complexity variable partition integer multiplication branching programs
+T08	multilinear exponential sums inverse theorem Weyl polynomial phase
+T09	slice rank tensor power asymptotic geometric invariant theory
+T10	Schmidt rank singular loci geometric rank analytic rank algebraic variety
+T11	linear forms logarithms prime factors smooth numbers truncated Vojta
+T12	weighted automata integer sequence parity digit transducer rescaling

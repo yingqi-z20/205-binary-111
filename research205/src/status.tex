@@ -1,0 +1,49 @@
+\phantomsection
+\addcontentsline{toc}{section}{阶段结论与复核说明}
+\markboth{阶段结论与复核说明}{}
+\label{sec:status}
+\noindent{\Large\bfseries\color{ink}阶段结论与复核说明}\par
+\medskip
+\noindent\textbf{原题剩下什么。}
+给定一个正偶数 $m$，把 $X_m$ 的位数记作 $n$。问题等价于下列集合为空。
+\[
+ \{\,2^{n-1}\le y<2^n:\ y\in\cS_n,\quad
+               205\mid y,\quad 3^m\mid y\,\}.
+\]
+因为其中的数是 $X_m$ 的正整数倍，位数限制只允许一倍。
+以下三种损失各自都足以使目前的推导停在必要条件上。
+\begin{enumerate}
+\item \textbf{精度。}
+第 \ref{sec:optimal} 节保证同位数、同低三位且被 $205$ 整除的合法数
+覆盖模 $3^L$ 的所有类，其中 $L$ 可取到 $n/\log n$ 量级。
+完整的 $m$ 与 $n$ 同阶。第 \ref{sec:allpowers} 节允许在张量坐标上使用
+完整的模数，却没有把同样的整除性加到所构造的整数上。
+\item \textbf{尺度。}
+长块的高度结论允许 $o(n)$ 的偏差。
+固定矩阵和固定段数的主项比较也保留这样的误差。
+三位禁字只占常数个位，不能用这些主项直接辨认。
+\item \textbf{量词。}
+第 \ref{sec:uniform} 节估计每个等差数列里最多可能有多少个反例。
+即使估计对公差一致，它也没有逐个排除。第 \ref{sec:binmulti} 节的进位约束
+适用于逐个充分大的偶数指数，但目前只得到信息量的下界。
+\end{enumerate}
+
+\noindent\textbf{怎样复核。}
+随附的 \texttt{checks/} 目录存放程序、证书输入与稀疏树逐层输出。
+在源码包根目录中，使用下列命令。后两种大型计算可分别选择。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+运行入口 & 核对内容\\
+\midrule
+\texttt{python3 verify.py} & 三状态矩阵、覆盖常数、各专题有限算例、稀疏树浅层与深层见证路径。\\
+\texttt{python3 verify.py --only --moments} & 五份有理权重表、区间四角不等式与指数余量。\\
+\texttt{python3 verify.py --only --seven} & 七项联合进位图的可达性、回返状态以及谱半径的严格上下界。\\
+\texttt{python3 verify.py --only --trees} & 从头复算有符号七层、普通八层的全部节点，与存档逐项比对。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent 数值证书只负责正文中对应的有限断言。树之所以能处理任意大的位号，
+还必须使用引理 \ref{lem:signedlimit} 及其后的剪枝证明。
+浅层测试和见证路径核对不能代替完整树的遍历。
+一般性证明没有经过机器形式化核验。

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11001101 是否属于 L · 研究手册</title>
+<style>
+:root{--text:#202b30;--quiet:#58666b;--line:#dce2df;--accent:#08685d;--pale:#e2f1ec;--back:#fcfbf7;--head:60px;--side:294px}
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--back);font-size:16px}
+a{color:var(--accent);text-decoration-thickness:1px;text-decoration-color:#93c4b9;text-underline-offset:4px}a:hover{color:#08443d;text-decoration-color:currentColor}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:17px;padding:0 25px;background:#123b38;color:white;height:var(--head)}
+header b{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:2px}header .name{color:#e1f1ea;font-size:15px;letter-spacing:2px}header a{color:#fff;text-decoration:none}header a:hover{color:#fff;text-decoration:underline}
+header small{margin-left:auto;letter-spacing:.6px;color:#b6d3c8}button{color:inherit;border:1px solid #638781;background:transparent;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;padding:6px 11px}button:hover{background:#26544f}
+aside{position:fixed;top:var(--head);bottom:0;width:var(--side);padding:18px 15px 50px 17px;overflow:auto;background:#f2f4ef;border-right:1px solid var(--line);z-index:2}
+input{outline:none;background:#fff;border:1px solid #d2dbd5;border-radius:6px;font:inherit;font-size:14px;width:100%;padding:11px 12px}
+input:focus{box-shadow:0 0 0 2px #55a99c}
+#links{font-size:14px;line-height:1.5;margin-top:14px}
+#links summary{cursor:pointer;color:#3b4e4a;font-weight:600;padding:11px 7px}details{border-bottom:1px solid var(--line);padding:3px 0}details[open]{padding-bottom:9px}#links a{display:block;overflow-wrap:anywhere;text-decoration:none;padding:7px 9px;color:var(--quiet);border-radius:5px;margin:2px 0}#links a:hover{background:#e9ede8;color:var(--accent)}#links a.chosen{background:#d9eae2;color:#005448;font-weight:600}
+main{margin-left:var(--side);padding:42px clamp(30px,5vw,92px) 64px}
+.wrap{max-width:880px;margin:auto;min-width:0}.meta{font-weight:600;color:var(--accent);font-size:13px;letter-spacing:1.5px;padding-bottom:10px}
+article{line-height:1.94;overflow-wrap:anywhere;text-align:left;max-width:100%}article p,article li,article h1,article h2,article h3,article h4{max-width:100%;overflow-x:auto;overflow-y:hidden}h1,h2,h3,h4{line-height:1.48;text-wrap:pretty}
+h1{font-size:clamp(27px,3.1vw,39px);margin:0 0 24px;font-weight:660;letter-spacing:-.6px}h2{font-size:24px;margin:42px 0 16px;border-top:1px solid var(--line);padding-top:25px}h3{font-size:19px;margin-top:27px}h4{font-size:17px}
+p{margin:14px 0}ul,ol{padding-left:1.45em}li{margin:.48em 0}strong{font-weight:650}article>p:first-of-type>strong:first-child{color:#124d44}
+body[data-key="报告"] article>p:first-of-type{padding:17px 21px;background:#eaf2ed;border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+math{font-size:1.055em;line-height:1.35}math[display="inline"]{margin:0 .09em}math[display="block"]{min-width:max-content;margin:auto;padding:4px 2px}
+.eq,.tbl,pre{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+.eq{padding:7px 0;margin:9px 0;vertical-align:middle}.tbl{margin:20px 0}
+table{width:100%;font-size:14.5px;line-height:1.7;border-collapse:collapse}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #d4ded8;word-break:normal}th{color:#20433c;background:#e3ece6}tbody tr:nth-child(2n){background:#f4f6f2}thead{font-weight:660}
+code,pre{font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}code{background:#e7eeea;border-radius:4px;padding:2px 4px}pre{padding:17px;border-radius:7px;background:#f0f3ef;border:1px solid var(--line)}pre code{background:none;padding:0}pre.raw{font-size:13px;line-height:1.6;tab-size:4}
+blockquote{margin:1em 0;padding-left:1.2em;border-left:3px solid #9cb5ac}
+footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+footer a:last-child{margin-left:auto}
+body.closed aside{display:none}body.closed main{margin:0}
+@media(max-width:900px){header{padding:0 14px;gap:13px}.name{display:none}main{margin:0;padding:28px 22px 55px}aside{display:none;box-shadow:5px 8px 25px #132d2722;max-width:95vw}body.open aside{display:block}h2{font-size:21px}article{font-size:15.5px}header b{font-size:17px}th,td{min-width:115px}header small{font-size:11px;letter-spacing:0}}
+@media(max-width:510px){header small{display:none}#print{margin-left:auto}.eq{font-size:.94em}h1{font-size:27px}}
+@media print{header,aside,footer,button,.meta{display:none!important}main{margin:0;padding:0}body{background:white;color:black;font-size:10.5pt}article{line-height:1.62}.wrap{max-width:none}.eq,.tbl,pre{overflow:visible}pre{white-space:pre-wrap}article h1{font-size:20pt}h2{font-size:15pt}h3{font-size:12.5pt}h1,h2,h3{break-after:avoid}tr,.eq{break-inside:avoid}th,td{font-size:9pt;padding:4pt}a{color:inherit;text-decoration:none}@page{margin:18mm}}
+</style></head>
+<body>
+<header><button id="menu" aria-controls="side">目录</button><a href="#报告"><b>11001101</b></a><span class="name">语言成员问题　研究手册</span><small>2026.12.20　已暂停</small><button id="print">打印本篇</button></header>
+<aside id="side"><input type="search" id="find" placeholder="搜索专题、文件名" aria-label="搜索专题或文件名"><nav id="links"></nav></aside>
+<main><div class="wrap"><div class="meta" id="meta"></div><article id="article"></article><footer id="foot"></footer></div></main>
+<noscript>阅读版需要启用 JavaScript。也可以直接打开同目录下的报告.md。</noscript>
+<script type="application/json" id="bundle">%%BOOK%%</script>
+<script>
+'use strict';
+const [groups,titles,chapters,files]=JSON.parse(document.getElementById('bundle').textContent);
+const $=id=>document.getElementById(id), byId=Object.keys(titles), media=matchMedia('(max-width:900px)');
+let selected='',previous='',activeGroup='阅读指南';
+const cats={...groups,'源代码、证书与日志':Object.keys(files).map(x=>'@'+x)};
+function link(key,text){
+ const a=document.createElement('a'); a.textContent=text;a.href='#'+key;
+ if(key===selected){a.className='chosen';a.setAttribute('aria-current','page')}
+ return a
+}
+function sidebar(){
+ const filter=$('find').value.trim().toLowerCase(), nav=$('links'); nav.replaceChildren();
+ for(const [cat,keys] of Object.entries(cats)){
+  const relevant=keys.filter(k=>(cat+' '+k+' '+(titles[k]||'')).toLowerCase().includes(filter));
+  if(!relevant.length)continue;
+  const section=document.createElement('details');section.open=!!filter||cat===activeGroup||cat==='阅读指南';
+  const summary=document.createElement('summary');summary.textContent=cat+' ('+relevant.length+')';section.append(summary);
+  for(const key of relevant)section.append(link(key,titles[key]||key.slice(1)));
+  nav.append(section)
+ }
+ if(!nav.childElementCount)nav.textContent='没有匹配的专题或文件名。'
+}
+function toggle(){
+ const mobile=media.matches;document.body.classList.toggle(mobile?'open':'closed');
+ $('menu').setAttribute('aria-expanded',mobile?document.body.classList.contains('open'):!document.body.classList.contains('closed'))
+}
+function go(){
+ let hash;
+ try{hash=decodeURIComponent(location.hash.slice(1))}catch{hash='报告'}
+ const raw=hash.startsWith('@');let [key,anchor]=raw?[hash,'']:hash.split('/');
+ if(!(raw?Object.hasOwn(files,key.slice(1)):Object.hasOwn(chapters,key)))key='报告';
+ previous=selected;selected=key;
+ const name=titles[key]||key.slice(1);
+ activeGroup=Object.keys(cats).find(cat=>cats[cat].includes(key));
+ document.title=name+' · 11001101';
+ document.body.dataset.key=key;
+ document.body.classList.remove('open');$('menu').setAttribute('aria-expanded',!media.matches&&!document.body.classList.contains('closed'));
+ $('meta').textContent=activeGroup+(byId.indexOf(key)>=4?'　 /　 专题 '+String(byId.indexOf(key)-3).padStart(2,'0'):'');
+ const a=$('article');
+ if(key.startsWith('@')){
+  const h=document.createElement('h1'),p=document.createElement('pre');h.textContent=name;p.className='raw';p.textContent=files[name];a.replaceChildren(h,p)
+ }else a.innerHTML=chapters[key];
+ $('find').value='';sidebar();
+ const foot=$('foot');foot.replaceChildren();
+ const n=byId.indexOf(key);
+ if(n>0)foot.append(link(byId[n-1],'← 上一篇'));
+ if(n<0&&previous)foot.append(link(previous,'← 返回前一页'));
+ foot.append(link('报告','阶段报告'),link('目录','全部目录'));
+ if(n>=0&&n+1<byId.length)foot.append(link(byId[n+1],'下一篇 →'));
+ const current=$('links').querySelector('.chosen');
+ if(current)current.scrollIntoView({block:'nearest'});
+ if(anchor&&$(anchor))$(anchor).scrollIntoView();else window.scrollTo(0,0);
+}
+$('menu').onclick=toggle;$('print').onclick=()=>window.print();
+$('find').oninput=sidebar;$('links').addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('open');$('find').blur()}});
+media.addEventListener('change',()=>{document.body.classList.remove('open','closed');$('menu').setAttribute('aria-expanded',!media.matches)});
+history.scrollRestoration='manual';window.addEventListener('hashchange',go);go();
+</script></body></html>

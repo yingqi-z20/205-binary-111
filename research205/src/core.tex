@@ -1,0 +1,358 @@
+\input{preamble}
+\hypersetup{pdftitle={算术张量几何与 205 乘三的幂：三进分离的精确代价}}
+\fancyhead[L]{\small\color{graytext}三进分离的精确代价}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{问题与结果}{core-open}
+\noindent{\color{teal}\bfseries 研究短稿\quad 2026 年 12 月}\par
+\vspace{14pt}
+\noindent{\color{ink}\fontsize{23}{30}\selectfont\bfseries
+$205\cdot3^m$ 的二进制表示中是否必有 $111$？}\par
+\vspace{7pt}
+\noindent{\large\color{graytext}算术张量几何、三进分离与根的重数}\par
+\vspace{9pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{7pt}
+\noindent\textbf{原命题仍未解决。}
+令 $X=205\cdot3^m$，$n=\lfloor\log_2 X\rfloor+1$。称不含 $111$ 的二进制串合法。
+奇数 $m$ 时 $X\equiv7\bmod 8$。以下只讨论正偶数 $m$，此时 $X\equiv5\bmod8$。
+没有使用关于 $m\le2^{40}$ 的计算陈述。
+
+\medskip
+\noindent\textbf{从一种可能的证明开始。}
+设 $\mathcal A$ 是全部 $n$ 位合法整数 $y$ 中满足
+$y\equiv X\bmod(8\cdot205)$ 的那些。
+若能把 $X$ 映到一个代价高的张量，而把每个 $y\in\mathcal A$
+映到代价严格较低的张量，那么 $X\notin\mathcal A$，命题就成立。
+两侧都允许逐坐标加上任意 $3^m$ 的整数倍。
+这种尝试可以直接利用 $X$ 的整除性。
+
+本文用 OpenAI 的 \emph{Arithmetic tensor geometry}（ATG）\cite{ATG}
+给出该方法的一个必要条件。对给定的多项式特征取任意实线性读出，
+若取得第 \ref{sec:core-atg} 节明确规定的代价差，
+同一批特征就必须允许一个有理线性组合 $F$，使
+\[
+                  F(X)\equiv1\pmod{3^m},\qquad
+                  F(\mathcal A)\equiv0\pmod{3^m}.
+\]
+反之有这样的 $F$ 时，已经可以直接取一个标量乘目标张量。
+
+\medskip
+\noindent\textbf{可独立使用的数论结果。}
+第 \ref{sec:core-cover} 节用三状态链证明，对任意固定 $0<c<\log_2 7$，
+当 $m$ 充分大时，$\mathcal A$ 覆盖模 $3^L$ 的所有剩余类，其中
+\[
+              L=\left\lfloor\frac{c n}{\log_2 n\,\log_2 3}\right\rfloor .
+\]
+现在设 $F$ 在代数闭包中至多使用 $t$ 种不同的根重数，
+写 $L=qt+r$，$0\le r<t$。
+第 \ref{sec:core-shell} 节的初等插值给出
+\[
+ \boxed{\quad F\ \text{的不同根总数}\ \ge\
+         1+(t-r)(3^q-1)+r(3^{q+1}-1).\quad}
+\]
+对只知道覆盖深度的样本，这个下界精确可达。
+例如只用一个乘积，即便允许每个底层因子取任意高次幂，
+只要总共至多使用 $t$ 种根重数，就不能免去这个代价。
+另一个推论适用于多个多项式轮流排除不同样本，见定理 \ref{thm:shells}。
+
+\medskip
+\noindent\textbf{边界。}
+精确的模比较不包含额外实误差。特征的选择可以依赖真实的 $X$，
+但低代价表示须适用于所有候选。
+若能在使用完整三进条件后只处理很少的候选，或直接利用许多短数位间的联系，
+这些下界不能排除成功的可能性。ATG 仅用于第 \ref{sec:core-atg} 节。
+所有推导均为研究稿，未经同行评议。
+
+\clearpage
+\section{从算术张量几何到一个标量多项式}\label{sec:core-atg}
+
+\subsection{价格和两端条件}
+固定平面上的有限点集 $S$。一个 $a$ 值指标若在非空集合 $I\subseteq S$
+的每个点都取相同的值，用张量
+$D_I(a)=\sum_{j=1}^a\bigotimes_{v\in I}e_j$ 表示。
+其他点补一维因子。记 $\Delta(I)$ 为凸包周长的一半，线段取长度，单点取零。
+一个共享指标乘积 $Y$ 的价格是
+\[
+                    w(Y)=\sum_{D_I(a)\text{ 为因子}}\Delta(I)\log_2 a .
+\]
+如果 $|I|=2$，这个因子就是一条导线。
+“局部变换”是让每个点对它所持的全部指标作任意线性变换。
+
+在实数或复数域上，记 $\mathcal P$ 为 \cite{ATG} 中平面上普通几何谱泛函的上确界，
+用以二为底的对数。下面只用该文的两误差定理和以下上界。
+共享指标乘积局部变换后的 $\mathcal P$ 至多为原价格，
+非零标量不改变谱值，张量积的上界相加，$J$ 项之和的上界为各项上界的最大值
+加 $\Delta(S)\log_2 J$。最后一个性质可由直和后再作局部变换得到。
+零项可以删掉。
+
+\begin{lemma}[奇素数的精确模比较]\label{lem:core-prime}
+设 $B$ 是整数张量，$B\equiv Y\bmod p$，$p$ 是奇素数，则 $\mathcal P(B)\ge w(Y)$。
+\end{lemma}
+\begin{proof}
+先列出所使用的外部输入，避免把模二结论直接换成模三。
+\cite{ATG} 的平面结果和正文 \emph{Modular approximation of shared labels}
+给出如下不等式。若 $Y'=Z+G+E$，$Z$ 的坐标在 $D^{-b}\Z$，
+$G$ 的坐标在 $D^q\Z$，$D$ 是固定偶整数，$b\ge0,q\ge1$ 为整数，
+写
+\[
+        \alpha=\log_2(1+3\|E\|_F/\|Y'\|_F),\quad
+              \beta=b/(b+q),\quad \theta=1-\alpha-\beta .
+\]
+当 $\theta>0$、$Y'=Y^{\otimes d}$ 时，有
+\[
+    \theta(dw(Y)-\mathcal P(Z))\le
+          (\alpha+\beta)C_Y d+\Delta(S)\log_2 3 .
+\]
+这里 $C_Y$ 只须取把单份全部指标送往同一点的代价，
+最后一项以 $\log_2 3$ 上界三项的香农熵。
+
+写 $Y=B+pR$，$R$ 为整数张量。固定 $0<\delta<1/2$，
+在 $Y^{\otimes d}$ 的展开中把含有至少 $\lceil\delta d\rceil$ 个 $pR$ 的项并为 $V$，
+其余并为 $U$。于是 $V\in p^{\lceil\delta d\rceil}\Z^{\rm format}$，
+$U$ 为整数张量且
+\[
+      \mathcal P(U)\le d\left(\mathcal P(B)+\delta C_Y+
+                                \Delta(S)\mathsf h_2(\delta)\right),
+\]
+其中 $\mathsf h_2$ 为二元熵。用了
+$\sum_{j\le\delta d}\binom dj\le 2^{d\mathsf h_2(\delta)}$；
+各非零张量的普通谱值非负，且该格式任意张量的值都至多为送往同一点的代价。
+$U$ 模 $p$ 与 $Y^{\otimes d}$ 相同，故非零。
+
+
+现在固定整数 $A\ge3$，取
+\[
+       D=2p^A,\qquad q=\left\lfloor\frac{\delta d}{A+2}\right\rfloor,\qquad
+       c'=\frac{2^q}{p^{2q}}\operatorname{round}\left(\frac{p^{2q}}{2^q}\right).
+\]
+随 $d\to\infty$ 有 $c'\to1$。在
+\[
+       Y^{\otimes d}=c'U+c'V+(1-c')Y^{\otimes d}
+\]
+中，$c'V$ 的坐标都被 $D^q$ 整除，而 $c'U$ 的坐标属于 $D^{-b}\Z$，
+$b=\lceil2q/A\rceil$。故 $\alpha\to0$，$\beta\to2/(A+2)$。
+将上述 ATG 不等式除以 $d$，依次令 $d\to\infty$、$A\to\infty$，
+得到
+\[
+         w(Y)\le \mathcal P(B)+\delta C_Y+\Delta(S)\mathsf h_2(\delta).
+\]
+最后令 $\delta\downarrow0$ 即得结论。
+\end{proof}
+
+\subsection{线性读出的精确判据}
+
+令 $f_1,\ldots,f_a\in\Q[z]$，写 $\mathbf f(z)=(f_1(z),\ldots,f_a(z))$。
+设 $T$ 为这个向量的任意实线性读出，值为与 $Y$ 同格式的张量。
+给定正整数 $m$。设
+\begin{align}
+   Y&=T(X)+G_*,\qquad T(y)=Z_y+G_y
+                                     &&(y\in\mathcal A),\label{eq:core-bridge}
+\end{align}
+其中 $G_*$ 与全部 $G_y$ 的坐标在 $3^m\Z$。
+每个 $Z_y$ 是至多 $J$ 个共享指标乘积经局部变换后得到的张量之和，
+每一项的原价格至多为 $W$。不要求各点的线性变换有理。
+令 $R$ 为 $\{\mathbf f(y):y\in\mathcal A\}$ 的有理秩。
+
+\begin{theorem}\label{thm:core-scalar}
+若式 \eqref{eq:core-bridge} 成立，且
+\begin{equation}\label{eq:core-gap}
+                       W+\Delta(S)\log_2(J\max(1,R))<w(Y),
+\end{equation}
+则存在有理线性组合 $F=\sum_i c_i f_i$，使
+\[
+                 F(X)\in1+3^m\Z,\qquad F(\mathcal A)\subseteq3^m\Z .
+\]
+反之，若有这样的 $F$，取 $T(z)=F(z)Y$，可使各 $Z_y=0$。
+\end{theorem}
+\begin{proof}
+若 $\mathbf f(X)$ 不在候选的有理张成空间内，取一个在该空间上为零、
+目标处为一的有理线性型即可。否则 $R\ge1$，因为 $T(X)=0$ 不可能。
+选 $R$ 个坐标使投影在该空间上单射，
+再取 $R$ 个候选 $y_j$，使相应的非零行列式的 $3$ 进赋值最小。
+由克拉默法则，在这组基下每个候选的坐标都在
+$\Z_{(3)}=\{a/b:a,b\in\Z,\ 3\nmid b\}$ 中。
+
+写 $\mathbf f(X)=\sum_j b_j\mathbf f(y_j)$。
+若某个 $v_3(b_j)\le -m$，则把第 $j$ 个基坐标除以 $b_j$，
+就在 $X$ 处为一、在所有候选上属于 $3^m\Z_{(3)}$。
+取这些有理值的公共正分母，再乘以它模 $3^m$ 的逆元的整数代表，
+用所得整数作整体缩放，便得到所需的 $F$。
+
+剩下的情形是所有 $b_j\in3^{1-m}\Z_{(3)}$。
+代入 \eqref{eq:core-bridge}，得
+\[
+             Y=\sum_j b_j Z_{y_j}+E,\qquad
+                         E\in3\Z_{(3)}^{\rm format}.
+\]
+将和式乘一个能清除 $E$ 的分母且模三为一的整数，
+得到整数张量 $B$，它模三等于 $Y$。
+引理 \ref{lem:core-prime} 与谱上界给出
+$w(Y)\le\mathcal P(B)\le W+\Delta(S)\log_2(JR)$，
+与严格价格差矛盾。
+\end{proof}
+
+例如可令 $Y$ 为固定共享指标乘积的 $d$ 次张量幂，$w(Y)$ 按 $d$ 成比例增长。
+这样 $J,R$ 都可以是 $2^{o(d)}$，任何固定比例的价格差都会满足
+\eqref{eq:core-gap}。这个判据把具体的张量构造归结为三进分离问题。
+对只有两个点的模型，引理 \ref{lem:core-prime} 还可由矩阵子式约化直接证明。
+
+\clearpage
+\section{合法整数覆盖多少三进剩余类}\label{sec:core-cover}
+
+固定正整数 $m$ 为偶数，$X=205\cdot3^m$。记
+\[
+ \mathcal A=\{2^{n-1}\le y<2^n:\ y\in\Z,\quad
+       y\equiv X\bmod(8\cdot205),\quad (y)_2\text{ 不含 }111\}.
+\]
+本节给出一个不需数值证书的覆盖证明。
+记 $e(u)=\exp(2\pi\mathrm i u)$。
+
+\begin{theorem}\label{thm:core-cover}
+令 $Q\ge3$ 为奇数，$b=\lceil\log_2 Q\rceil$。
+对任意固定 $\delta>0$，当 $b$ 充分大时，长度至少为
+\[
+                (1/\log_2 7+\delta)b\log_2 b
+\]
+的合法二进制串，允许前导零，覆盖模 $Q$ 的全部剩余类。
+因此对任意固定 $0<c<\log_2 7$，
+当 $m$ 充分大时 $\mathcal A$ 覆盖模
+$3^L$ 的全部剩余类，$L=\lfloor c n/(\log_2 n\log_2 3)\rfloor$。
+\end{theorem}
+
+\begin{proof}
+\proofstep{一条随机链。}
+从低位向高位写数。状态 $0,1,2$ 表示末尾连续一的个数。
+如再写一不会违规，就公平选择零或一，否则强制写零。
+其相位转移矩阵和无相位平稳分布分别为
+\[
+       P(u)=\begin{pmatrix}1/2&e(u)/2&0\\1/2&0&e(u)/2\\1&0&0\end{pmatrix},
+       \qquad \pi=(4,2,1)/7 .
+\]
+用最大行绝对和范数，$\|P(u)\|=1$。令 $\Pi=\mathbf1\pi$，
+有 $\|P(0)^r-\Pi\|\le2^{1-r}$，
+因为每一步至少一半概率可统一回零，行分布之间的一范数距离至多减半。
+关键是
+\[
+                 P(1/2)\mathbf1=(0,0,1)^{\mathsf T}.
+\]
+
+取 $k=\lceil(1/\log_2 7+\delta/2)\log_2 b\rceil$，读出 $kb+2$ 位。
+首尾各预留一位仍按同一规则随机生成，内部切成 $k$ 段，每段 $b$ 位。
+对 $1\le h<Q$，写 $u_i=\{2^i h/Q\}=0.d_i d_{i+1}\cdots$（二进小数），
+$i=0,\ldots,kb+1$，$\{\,\cdot\,\}$ 表示小数部分。
+随机整数 $Z$ 的傅里叶系数
+$\widehat\mu(h)=\mathbb E e(hZ/Q)$ 的模至多为按位号递增的矩阵积的范数。
+
+\proofstep{每个变化都带来衰减。}
+只计 $d_i\ne d_{i+1}$ 且两位在同一内部段的变化。
+此时 $1/4\le u_i\le3/4$。在位置 $i-1,i,i+1$ 上，
+从任一初始状态看 $000$ 和 $010$ 两条路径，末态相同，
+权重各至少 $1/8$，相位差为 $2\pi u_i$。
+故这三个矩阵乘积的范数至多为 $1-(2-\sqrt2)/8$。
+从全部变化中能贪心保留至少三分之一，使对应三元组不交。
+若总变化数为 $T$，得到 $|\widehat\mu(h)|\le\exp(-c_0T)$，$c_0>0$。
+
+
+\proofstep{相互远离的组各贡献至多约七分之一。}
+固定充分大的整数 $R$。在每段内，把相邻间距不超过 $4R$ 的变化归入同组，
+取极大组。首、末变化离两端都至少 $3R$ 的组称为内组。
+对每个内组的最后一个变化 $w$，
+其后的至少 $3R$ 位都相同。因此
+$|u_w-1/2|\le2^{-3R}$，而从 $w+1$ 到 $w+R$ 的相位到整数的距离均至多 $2^{-2R}$。
+把第 $w$ 个矩阵换成 $P(1/2)$，其后 $R$ 步换成 $P(0)^R$ 再换成 $\Pi$，
+总误差是 $O(2^{-R})$，由矩阵范数不超过一及相位的利普希茨界可见。
+保留之前 $R$ 个矩阵，它们乘 $P(1/2)\Pi$ 的范数至多为
+$P(0)^R(0,0,1)^{\mathsf T}$ 的最大坐标，即至多 $1/7+O(2^{-R})$。
+这里取绝对值就消掉了此前的相位，无需知道组内有多少次变化。
+各组所用的 $2R+1$ 位段互不相交。
+
+于是若内组总数为 $I$，把此界和前一个界取加权几何平均，可得
+\[
+              |\widehat\mu(h)|\le\alpha^I\exp(-c_1T),
+      \qquad \alpha>1/7,\quad c_1>0,\qquad b\alpha^k=o(1).
+\]
+先选 $\alpha$ 充分接近 $1/7$，再取 $R$ 足够大，
+并给前一个指数衰减界足够小的固定正权重即可。
+
+\proofstep{对频率求和。}
+固定任一段，从该段的 $b$ 个 $d_i$ 能唯一确定 $h$。
+因为模 $Q$ 乘以二是置换，且 $2^{-b}<1/Q$。
+同理该段不可能全零或全一，故有至少一次变化。
+恰有 $t$ 次变化、$j$ 个内组的串至多 $b^j C_R^t$ 个。
+记录起始位、组的划分和每组内的间距，每个间距至多 $4R$。
+各内组还需记录第一个位置，其余组至多两个，可从靠近的一端记录。
+这证明了计数界。
+
+\newpage
+将上式写成 $k$ 段贡献的乘积，应用赫尔德不等式，每个因子的 $k$ 次幂和
+都被同一个式子控制。因此
+\[
+       \sum_{h=1}^{Q-1}|\widehat\mu(h)|
+          \le\sum_{t\ge1}(C_R e^{-c_1 k})^t
+                      \sum_{j=0}^t(b\alpha^k)^j=o(1).
+\]
+傅里叶反演给出每个剩余类的概率为 $(1+o(1))/Q$。
+剩余位补零即可。对本题取 $Q=205\cdot3^L$。
+将最高两位固定为 $10$，最低四位为 $0101$，中间 $n-6$ 位任填合法串。
+中段乘有可逆因子 $16$，所以模 $Q$ 仍能任取。
+由中国剩余定理和 $X\equiv5\bmod8$ 完成证明。
+\end{proof}
+
+\input{split-cost}
+
+\clearpage
+\section{根的重数与三进分离}\label{sec:core-shell}
+以下结果允许任意素数 $p$，$v_p$ 规范化为 $v_p(p)=1$，$v_p(0)=+\infty$。
+将它延拓到代数闭包，记 $|z|_p=p^{-v_p(z)}$。
+\input{shell-body}
+
+\clearpage
+\begingroup\linespread{1.075}\selectfont
+\input{folding}
+\clearpage\endgroup
+\section{回到原命题}\label{sec:core-close}
+
+把前面的结论合并，得到可以直接应用的限制。
+记极限沿着正偶数指数 $m$ 取得，$n$ 为 $X=205\cdot3^m$ 的位数。
+
+\begin{theorem}[完整三进误差下的限制]\label{thm:core-end}
+在第 \ref{sec:core-atg} 节的模型中，若
+\eqref{eq:core-bridge} 和 \eqref{eq:core-gap} 成立，则在给定多项式特征的
+有理张成空间中，必有一个非零多项式 $F$，使得下列条件同时成立。
+\begin{enumerate}
+\item $F(X)\in1+3^m\Z$，$F(\mathcal A)\subseteq 3^m\Z$。
+\item 对任意固定 $c<\log_2 7$，$c>0$，当 $m$ 充分大时，
+取 $L=\lfloor c n/(\log_2 n\log_2 3)\rfloor$，
+则 $\deg F\ge3^L$。
+若 $F$ 有 $t$ 种不同的根重数，写 $L=qt+r$、$0\le r<t$，
+则 $F$ 的不同根总数至少为
+$1+(t-r)(3^q-1)+r(3^{q+1}-1)$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第 1 项是定理 \ref{thm:core-scalar}。
+用定理 \ref{thm:core-cover} 取完整剩余系，
+再对单个多项式 $F$ 应用定理 \ref{thm:shells} 得次数下界，
+对按重数归类的因子应用推论 \ref{cor:shell-multiplicity} 得不同根数下界。
+\end{proof}
+
+例如，取 $c$ 略大于 $2.8$，就有
+$\deg F>2^{2.8 n/\log_2 n}$。因此只要所有特征的次数都不超过
+$n^A$，$A$ 固定，这个张量构造就不可能实现。
+长稿中进一步优化了合法串的取样分布，可把这里的 $2.8$ 提到 $3.15$；
+本短稿的证明不使用这一数值结果。
+
+\medskip
+\noindent\textbf{还有多大的距离？}
+以上覆盖只到 $L\asymp n/\log n$，而完整整除需要 $m\asymp n$。
+若候选还满足 $3^m\mid y$，则因 $205\mid y$、$\gcd(205,3)=1$
+且 $y$ 与 $X$ 同位数，只能有 $y=X$。
+因此不能将覆盖断言延伸到完整精度。
+反过来，对一个已经确认不合法的 $X$，
+高次插值总能把它与有限候选分开。
+这里排除的是让指定特征在全部候选上实现严格价格差的路线。
+一个真正的全指数证明仍须利用这里没有刻画的性质。
+
+\input{core-bib}
+\end{document}

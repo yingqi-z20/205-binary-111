@@ -1,0 +1,61 @@
+\input{preamble}
+\hypersetup{pdftitle={三的幂与合法平方的有理函数矩阵比较},pdfsubject={联合窗口的算术、几何谱与两误差下界}}
+\fancyhead[L]{\small\color{graytext}三的幂与合法平方}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{结果概览}{mat-open}
+\noindent{\color{teal}\bfseries 研究稿\quad 2026 年 12 月}\par
+\vspace{14pt}
+\noindent{\color{ink}\fontsize{22}{30}\selectfont\bfseries
+三的幂与合法平方的有理函数矩阵比较}\par
+\vspace{7pt}
+\noindent{\large\color{graytext}用算术张量几何检验一种证明 $205\cdot3^m$ 必含 $111$ 的方法}\par
+\vspace{9pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{7pt}
+\noindent\textbf{问题仍未解决。}
+称一个二进制串合法，若它不含连续三个 $1$。
+$X_m=205\cdot3^m$ 在奇数指数时模八余七。现在令 $m$ 为正偶数，
+$W_*=3^{m/2}$，$k=\lfloor\log_2 W_*\rfloor$。
+若 $X_m$ 合法，它必须是 $205$ 倍的平方，具有指定的长度，
+并满足全部三进整除条件。能否利用算术张量几何（ATG），
+证明真实底数 $W_*$ 能够完成某些合法平方的底数无法完成的乘法任务？
+
+\medskip
+\noindent\textbf{一种强的检验。}
+取一个独立均匀的整数向量 $u$，同时读取
+\[
+                         u,\qquad M(W)u+C\bmod 2^B ,
+\]
+其中 $B=O(k)$，$M$ 是任意固定有理函数矩阵，分母为二进单位。
+例如可以把乘 $X_m$、乘 $W_*$、乘 $(W_*+2)^{-1}$ 以及这些运算的
+任意固定线性组合放在一起。
+把各行切成固定个数的数位段，分给平面上的各点。
+将所有相容的记录赋值一，其他记录赋值零，得到一个整数张量。
+
+\medskip
+\noindent\textbf{所得限制。}
+对每个充分大的偶数 $m$，我们构造许多奇数 $W$，
+满足 $205W^2$ 全串合法，和 $X_m$ 位数相同，且 $W\equiv W_*\bmod8$。
+对上述全部固定的检验，$W$ 与 $W_*$ 的下列量分别相差 $o(k)$。
+\begin{itemize}
+ \item 各个窗口投影的最小熵、香农熵与支撑大小的对数。
+ \item 按任意点集切分成矩阵后的秩的对数，和每个普通平面几何谱泛函的值。
+ \item 同时容许小分母实误差和任意整数模数下的整除误差时，
+ 指定的全局几何谱值的下确界。模数可取完整的 $3^m$。
+\end{itemize}
+真正的限制在于无法用这些量的\emph{线性主项}把两类数分开。
+这里的二误差约束施加在张量坐标上。
+整数 $205W^2$ 本身只保证较短的三进精度。若强加 $3^m\mid205W^2$，
+同位数已经迫使 $205W^2=X_m$。
+
+\medskip
+\noindent\textbf{证明结构。}
+第 \ref{sec:rational}、\ref{sec:ratST} 节给出行列式公式，用经典子空间定理证明真实底数的联合分布。
+第 \ref{sec:ratsim}、\ref{sec:allpowers} 节用多项式替代并消去进位。
+第 \ref{sec:flat} 至 \ref{sec:multmod} 节由普通几何谱、ATG 的移动与复制构造和
+同时阿代尔比较得到代价公式。
+第 \ref{sec:matrix-end} 节给出完整的量词和结论。
+本文不依赖关于 $m\le2^{40}$ 的计算。文中引述的 OpenAI 预印本作为外部定理，
+本文推导未经同行评议。全文 $\log_2$ 以二为底，$H$ 以比特计。
+

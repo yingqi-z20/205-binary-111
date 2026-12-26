@@ -1,0 +1,156 @@
+
+\section{合法低位判定张量的所有平衡切分}\label{sec:entangle}
+
+这一节处理另一个可以精确定义的证明步骤。
+能否先把所有能通过低位检查的指数写成若干族，
+每一族中两大组输入位可以独立选择？
+下面证明，即使各族按不同方式分组，也至少需要指数多个。
+我们还得到每个平衡展平的最大奇异值上界，允许误差，
+不需要外部预印本。与第 \ref{sec:online} 节相比，
+这里不限定读位的先后次序。
+
+令 $n$ 为指数 $t$ 的位数上界，允许前补零。
+\[
+ Y(t)=205\cdot 9^t,\qquad Z(t)=\frac{Y(t)-5}{8},\qquad
+ \mathcal L_n=\{0\le t<2^n:Y(t)\bmod 2^{n+3}\in\cS_{n+3}\}.
+\]
+记 $F_n={\bf1}_{\mathcal L_n}$，把它视为 $n$ 个二元指标上的零一张量。
+按式 \eqref{eq:order}，$t\mapsto Z(t)\bmod 2^n$ 是保持低位前缀的双射，
+故 $|\mathcal L_n|\asymp \lambda^n$。设输入位分为任意两组 $I,J$，
+两组各至少有 $n/3$ 个位置，称为平衡切分。
+将只在这两组位置上可能非零的两个整数记为 $A,B$，故 $t=A+B$，无进位。
+其余记号中 $H$ 表示以二为底的信息熵，$\mathcal I$ 表示互信息。
+
+\begin{theorem}[熵与互信息不能同时达到各自的极值]\label{thm:entangle}
+存在绝对常数 $c>0$，对一切充分大的 $n$、所有平衡切分和所有
+支撑在 $\mathcal L_n$ 上的概率分布 $\nu$，成立
+\begin{equation}\label{eq:entangle}
+         H_\nu(t)-\mathcal I_\nu(A;B)\le n\log_2\lambda-cn .
+\end{equation}
+等价地，在每个平衡展平中均有
+\begin{equation}\label{eq:entangle-op}
+             \|F_n\|_{\mathrm{op}}\le \lambda^{n/2} 2^{-cn/2}.
+\end{equation}
+\end{theorem}
+
+\subsection{哪里需要使用真实的乘法}
+
+先指出证明中需要的两个事实。
+把 $Z(t)$ 的各位记为 $z_0,z_1,\ldots$，把 $t$ 的各位记为 $t_i$。
+首先，由保前缀的双射，存在函数 $\tau_i$ 使
+\begin{equation}\label{eq:flip}
+                 z_i=t_i\mathbin{\oplus}\tau_i(t_0,\ldots,t_{i-1}),
+\end{equation}
+这里 $\oplus$ 为模二加法。其次，在任意四个交叉组合上有
+\begin{align}
+ &Z(A+B)-Z(A'+B)-Z(A+B')+Z(A'+B')\notag\\
+ &\qquad=\frac{205}{8}(9^A-9^{A'})(9^B-9^{B'}),\label{eq:mixedZ}\\
+ &v_2\big(\text{上式右边}\big)
+                 =3+v_2(A-A')+v_2(B-B')\notag
+\end{align}
+（两差都非零时）。与只用第一条性质相比，第二条阻止了两个输入组分别恢复输出。
+下面先证明一个显式的四阶矩界。
+
+\input{fourth}
+\proofstep{转为最大奇异值。}
+对零一矩阵 $F$，有以下有限恒等式，所有分布支撑在非零位置上：
+\[
+  2\log_2\|F\|_{\rm op}=
+       \max_\nu\{2H_\nu(A,B)-H_\nu(A)-H_\nu(B)\}.
+\]
+事实上算子范数等于取非负单位向量 $u,v$ 时 $u^{\mathsf T}Fv$ 的最大值。
+也可先要求向量各项严格为正，再取上确界。
+$\log_2\sum_{(A,B):F=1}u_A v_B$
+是 $H_\nu(A,B)+\mathbb E_\nu\log_2(u_Av_B)$ 的最大值，
+由相对熵非负立得。交换两次上确界，最优的 $u_A^2,v_B^2$
+是边缘分布，必要时取极限。右端就是
+$H_\nu(t)-\mathcal I_\nu(A;B)$ 的最大值。
+于是 \eqref{eq:entangle} 等价于 \eqref{eq:entangle-op}。
+\end{proof}
+
+证明也适用于固定的奇数起点 $a_0$ 和 $G>1$，$G\equiv1\bmod4$，
+只要 $a_0$ 的最低 $v_2(G-1)$ 位本身合法。
+把 $Z(t)$ 换成扣掉这个固定低端之后除以 $2^{v_2(G-1)}$ 的 $a_0G^t$。
+同一混合差的赋值公式中只需将三换成 $v_2(G-1)$。
+因此上面的 $c$ 可取为绝对常数，只把充分大下限依赖于 $G$。
+
+\subsection{不限定输入次序的判定和近似}
+
+\begin{corollary}[平衡切分下的秩及非负求和]\label{cor:entangle-rank}
+固定 $0\le\epsilon<1$。若
+$\|F_n-Z\|_F\le\epsilon\|F_n\|_F$，$Z$ 可为复张量，则 $Z$ 在
+\emph{每个}平衡切分中的秩均至少为 $\Omega_\epsilon(2^{cn})$。
+如果 $Z$ 是 $K$ 个非负张量之和，各项可按各自的平衡切分分成两个函数的乘积，
+则 $K\gg_\epsilon2^{cn}$。
+\end{corollary}
+\begin{proof}
+令 $P$ 投影到当前展平中 $Z$ 的列空间，
+则 $\|P F_n\|_F^2\ge(1-\epsilon^2)\|F_n\|_F^2$，
+另一方面它不超过 $\operatorname{rank}(Z)\|F_n\|_{\rm op}^2$。
+第二个结论中将各项记为 $Z_j$，有
+\[
+ (1-\epsilon)\|F_n\|_F^2\le\langle F_n,Z\rangle
+ \le\lambda^{n/2}2^{-cn/2}\sum_j\|Z_j\|_F
+ \le\lambda^{n/2}2^{-cn/2}\sqrt K(1+\epsilon)\|F_n\|_F .
+\]
+最后一步用到非负性给出的 $\sum_j\|Z_j\|_F^2\le\|Z\|_F^2$。
+\end{proof}
+
+\noindent\textbf{张量网络。}
+例如，二元输入放在一棵最大度为三的树的叶上，沿边共享指标，
+内部节点作任意复线性收缩。总存在一条边把叶子分成两边各至少三分之一，
+从每处向大于三分之二的分支走，直到没有这样的分支，取最大的分支即可。
+沿该边展平的秩至多为此边维数，故至少有一条边要有指数大的维数。
+这一步不要求收缩系数为正。反之，将切分也随求和项改变时，
+推论第二部分用的非负性是实质条件。
+
+\begin{corollary}[允许错误的矩形覆盖]\label{cor:entangle-cover}
+若若干集合的并 $U$ 中至少有 $\delta|\mathcal L_n|$ 个合法输入，
+且 $|U|\le 2^{c n/2}|\mathcal L_n|$，其中 $\delta>0$ 固定，
+各集合均为某一平衡切分的笛卡儿积，切分可变，
+则集合数至少是 $\Omega_\delta(2^{c n/4})$。
+\end{corollary}
+\begin{proof}
+对每个这样的矩形 $R$，以两侧指示向量测试算子范数，得到
+\[
+          |R\cap\mathcal L_n|\le \lambda^{n/2}2^{-cn/2}\sqrt{|R|}.
+\]
+由 $|R|\le |U|$ 并求和即得。
+\end{proof}
+
+\begin{corollary}[可分解的布尔电路]\label{cor:entangle-dnnf}
+允许文字 $t_i$ 或其否定、常数、或门、与门，
+并要求每个与门的各个输入子电路涉及的变量集两两不交。
+这就是可分解否定范式电路（DNNF）。若输出的接受集合满足
+推论 \ref{cor:entangle-cover} 的两个大小条件，
+则电路规模至少为 $2^{\Omega(n)}$。
+这里允许重复使用同一个子电路，规模计门数与连线数之和。
+\end{corollary}
+\begin{proof}
+先把门拆成二入门。对或门各个孩子补上缺少的变量，
+用与上 $t_i\lor\neg t_i$ 的方法补齐，使它们的语法变量集合相同。
+在根也补齐全部变量。保持可分解性质，规模增加至多一个 $O(n)$ 因子。
+
+对任一接受输入，在或门选一个为真的孩子，在与门保留两个，
+把得到的见证展开为树。从根沿或门的所选孩子、与门中变量较多的孩子下降，
+首次降到变量个数至多 $2n/3$ 的节点时，必然至少有 $n/3$ 个变量。
+按其对应的原电路门 $g$ 分类。凡见证中出现 $g$ 的输入形成一个矩形。
+一侧是使 $g$ 为真的本组输入，另一侧是能形成一个到 $g$ 的见证上下文的补组输入。
+沿途所有与门的其他孩子均与 $g$ 的变量不交，所以任意这样的两侧可以拼接，
+即使 $g$ 有多个使用位置也一样。令 $g$ 遍历平衡的门得到整个接受集的覆盖，
+矩形数不超过补齐后的门数。使用推论 \ref{cor:entangle-cover} 即得。
+\end{proof}
+
+例如，即便允许猜测中间状态、任意预先选定输入位的读取顺序，
+每个输入位读取一次的分层判定仍需要指数多状态。
+对应的接受输入按读到一半的状态分为矩形即可。
+同样的论证也禁止固定大小的上下文无关文法精确生成所有长度下的这些低位候选。
+对二叉推导树取一个长度介于 $n/3$ 与 $2n/3$ 的子串，
+按其区间和根符号分类，子树与上下文独立拼接，
+所以至多需要文法符号数乘 $n^2$ 个矩形。
+
+\noindent\textbf{这一结论和主问题的区别。}
+$\mathcal L_n$ 有指数多个元素，每个元素都能再延长为合法的二进前缀。
+但指数的续位由此被重新选择，原来那个正整数未必仍然通过。
+上述下界限制如何表示这整棵前缀树。
+它不排除某个算法直接利用指数的高位已经全零，只检查其中极少数分支。

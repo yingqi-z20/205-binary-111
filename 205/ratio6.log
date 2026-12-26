@@ -1,0 +1,6 @@
+weight=2 nodes=1024 largest-offset=60 full=0
+weight=3 nodes=47096 largest-offset=118 full=0
+weight=4 nodes=2067108 largest-offset=200 full=741
+weight=5 nodes=91475732 largest-offset=295 full=331016
+weight=6 nodes=2046817450 largest-offset=351 full=31476067
+v=1..512 seconds=300.953

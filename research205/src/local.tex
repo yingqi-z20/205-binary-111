@@ -1,0 +1,270 @@
+\section{加入奇模数和局部赋值以后}\label{sec:local}
+能否给两端的检查加上一些局部条件，保证通过的只有真正合法的 $X_m$？
+这里给出一类检查的严格局限。与第 \ref{sec:atg} 节不同，本节的目标是
+\emph{匹配观测值}，不要求所使用的判据本身是多项式。
+
+\subsection{任意奇模数下的合法串}
+\begin{lemma}[余数均匀性]\label{lem:odd}
+当 $l\to\infty$ 时，对任何满足
+$\log_2 q\le l/(100\log_2 l)$ 的奇数 $q\ge1$ 及任何剩余类 $b$，一致地有
+\[
+ \#\{a\in\cS_l:a\equiv b\bmod q\}=(1+o(1))\frac{\#\cS_l}{q}.
+\]
+\end{lemma}
+\begin{proof}
+$q=1$ 显然。对 $q>1$，用第 \ref{sec:add} 节的 $M$。
+取 $M(1)$ 的正右特征向量 $w=(1,\lambda-1,1/\lambda)^{\mathsf T}$，
+用向量范数 $\|x\|_w=\max_i|x_i|/w_i$ 及其诱导矩阵范数。
+当 $|z|=1$ 时 $\|M(z)\|_w=\lambda$。
+考虑有序矩阵积
+$\prod_{j=0}^{l-1}M(e(2^ju/q))$，其中 $1\le u<q$。
+若 $1\le j\le l-2$ 且 $\{2^ju/q\}\in[1/4,3/4]$，
+则以 $j$ 为中心的三个矩阵乘积的范数至多为
+$\lambda^3-(2-\sqrt2)$。这是因为从任何初态到状态 $0$ 都有
+$000,010$ 两条路径，其权重和的模至多为 $\sqrt2$，其余路径用三角不等式，
+再用 $w_0=1\ge w_i$。
+
+记符合条件的 $j$ 的个数为 $D(u)$。选同一个模三类，得到至少 $D(u)/3$
+个不重叠的三位块。于是
+\[
+ \left|\sum_{a\in\cS_l}e(au/q)\right|\ll\lambda^l r^{D(u)},\qquad
+ r=\big(1-(2-\sqrt2)/\lambda^3\big)^{1/3}<0.97 .
+\]
+这里 $D(u)$ 正是 $u/q$ 二进制小数中从第 $2$ 位到第 $l$ 位之间的相邻变化数。
+
+令 $L=\lceil\log_2 q\rceil$，从第 $2$ 位起划分为
+$B=\lfloor(l-1)/L\rfloor$ 个完整的 $L$ 位块，忽略尾段及块间变化。
+每个块的起点对应于 $u$ 乘以某个二的幂再模 $q$，这是非零剩余类的置换。
+因 $q<2^L$，一个块的值随 $u$ 两两不同，且全零和全一均不出现。
+若 $D_i(u)$ 为第 $i$ 块内的变化数，用赫尔德不等式得
+\[
+ \sum_{u=1}^{q-1}r^{D(u)}
+ \le\prod_{i=1}^B\left(\sum_{u=1}^{q-1}r^{B D_i(u)}\right)^{1/B}
+ \le 2\big((1+r^B)^{L-1}-1\big)=o(1).
+\]
+最后用到恰有 $j$ 次变化的 $L$ 位串只有 $2\binom{L-1}j$ 个，
+以及对充分大的 $l$ 有 $B\ge90\log_2 l$，故 $Lr^B\to0$。
+对模 $q$ 的加性特征反演，并用 $\#\cS_l\asymp\lambda^l$ 即得结论。
+\end{proof}
+
+\subsection{有很多实际不合法的指数可以匹配}
+下文取 $N\le t<2N$，$L=\log_2 N$，$K=\lfloor1.362L\rfloor$，
+$h=\lfloor0.018L\rfloor$。写 $E_N$ 为通过式 \eqref{eq:joint} 两端窗口的 $t$，
+$B_N\subseteq E_N$ 为把低位检查从 $K$ 延长到 $K+3$ 位后失败的 $t$。
+
+\begin{theorem}[同长度、同两端、同余]\label{thm:fake}
+有
+\[
+ \#B_N=(1-(\lambda/2)^3+o(1))Np_Kp'_h\asymp N^\gamma .
+\]
+对每个 $t\in E_N$，令 $x=X_{2t}$，$n=n_{2t}$，$l=n-K-h-3$。
+对任意奇数 $q$ 满足 $\log_2 q\le l/(100\log_2 l)$，都有
+$(1+o(1))\#\cS_l/q=2^{sn-o(n)}$ 个不同的合法整数 $y$，同时满足
+\begin{enumerate}
+ \item 与 $x$ 同为 $n$ 位，且最高 $h+1$ 位、最低 $K$ 位逐位相同。
+ \item 在两个窗口靠内的一侧各再填一个零。
+ \item $y\equiv x\pmod q$。
+\end{enumerate}
+特别地对 $t\in B_N$ 这些整数全都与 $x$ 不同。即使允许根据 $t$ 任取这样的奇模数，
+也无法据上述两端及余数断言该组数据不可能来自合法串。
+\end{theorem}
+\begin{proof}
+式 \eqref{eq:joint} 的证明中所有指数余量都严格为正，所以 $K+3$ 也适用。
+由三状态计数递推的主特征根或佩龙定理，$p_{K+3}/p_K\to(\lambda/2)^3$。
+两计数相减即得第一式。固定所说的两端和分隔零，余下的 $l$ 位只需自身合法。
+它们对整数的贡献是其串值乘 $2^{K+1}$，该因子模 $q$ 可逆。
+引理 \ref{lem:odd} 给出余下断言。
+\end{proof}
+
+例如可同时要求整除 $205$ 及 $3^{\lfloor cN/\log_2 N\rfloor}$，其中 $c>0$ 为小常数。
+仍有本质区别。完整的 $3$ 进精度在这里是 $2t$，
+而且在同位数条件下，正整数只要是 $205\cdot3^{2t}$ 的倍数就必等于它。
+因此不能把定理 \ref{thm:fake} 外推到完整精度。
+
+
+\subsection{精确匹配多项式赋值}
+令 $v_p$ 取 $v_p(p)=1$，约定 $v_p(0)=+\infty$。
+以下多项式列表可以随 $N$ 改变，但必须先确定，再在区间中选择 $t$。
+特别地，允许 $t$ 本身作为多项式变量。
+
+\begin{theorem}[赋值的同时匹配]\label{thm:local}
+固定有限素数集 $\mathcal P$，并取一列整数 $1\le D=D(N)=o(L)$。
+给每个 $N$ 预先选至多 $H=H(N)$ 个非零整数多项式 $f(T,Y)$，满足
+\[
+ \log_2(2+H)=o(L/D),\quad
+ (1+\deg_T f)(1+\deg_Y f)\le D,\quad
+ \max|\text{系数}|\le2^{\sqrt N}.
+\]
+存在只依赖 $\mathcal P$ 的 $c>0$，令 $k=\lfloor cN/L\rfloor$。
+在 $B_N$ 中除去 $o(N^\gamma)$ 个 $t$ 后，
+对每个剩下的 $t$，可取 $2^{sn-o(n)}$ 个定理 \ref{thm:fake} 中的 $y$，
+同时对所有 $f$ 满足以下结论，其中 $x=X_{2t}$。
+\begin{enumerate}
+ \item 对 $p\in(\mathcal P\cup\{2\})\setminus\{3\}$ 有 $v_p(f(t,y))=v_p(f(t,x))$。
+ \item 有 $3^k\mid y$ 且 $205\mid y$。
+ 若 $f=Y^e g$ 且 $g(T,0)\ne0$，则
+ $v_3(g(t,y))=v_3(g(t,x))<k$。
+ 因此 $v_3(f)$ 截断到 $k$ 后相同，扣去 $e$ 倍自变量赋值后也相同。
+ \item $f(t,x)\ne0$ 且
+ $f(t,y)/f(t,x)=1+O(DN^{-0.018})$。
+\end{enumerate}
+此外，对第一项单独而言，可以允许任意 $\mathbb Q_p$ 系数，且无高度限制。
+\end{theorem}
+
+\begin{lemma}[通过者在二进剩余类中的分布]\label{lem:conditional}
+记 $\Pr_N$ 为在 $E_N$ 中均匀取 $t$ 的概率。对 $0\le r\le0.08L$ 和任意整数 $u$，
+\[
+ \Pr_N(t\equiv u\bmod 2^r)\ll\lambda^{-r}+N^{-0.00008}.
+\]
+\end{lemma}
+\begin{proof}
+在第 \ref{sec:joint} 节的证明中额外乘上
+$2^{-r}\sum_{d=0}^{2^r-1}e(d(t-u)/2^r)$。对每一项，频率改为
+$\beta=a\theta+d/2^r$，式 \eqref{eq:large} 和 $j\ge0.08L$ 的估计本来就对任意平移成立。
+在 $j<0.08L$ 且 $a\ne0$ 时，把两个二进分母通分至
+$2^{\max(j,r)}$ 即可沿用原下界。当 $a=0$，若 $\xi+d/2^r$ 非整数，
+其到整数的距离至少为 $2^{-0.08L}$，所有这些小分母项的总贡献足够小。
+唯一要保留的是 $a=0$ 时 $\xi=-d/2^r$ 的主项。
+对 $d$ 平均后，这一项是 $g_K$ 的周期中满足 $t\equiv u\bmod2^r$ 的通过者
+占周期中全体通过者的比例，乘上首位逼近函数的均值。
+由式 \eqref{eq:order}，该剩余类固定了最低 $r+3$ 位，
+故此比例 $\ll\lambda^{K-r-3}/\lambda^{K-3}$。
+仅用上逼近 $P_+$ 即可，且 $\widehat P_+(0)\ll p'_h$。
+原证明的非主项除以 $p'_h$ 后为
+$O(N^{-0.01020+0.00902+0.009(1-s)})=O(N^{-0.00008})$，
+对 $d$ 取平均也不增加误差。最后用式 \eqref{eq:joint} 归一化。
+\end{proof}
+
+我们给出所需的一元 $p$ 进解析估计，包含次数增长时的常数控制。
+\begin{lemma}[最低赋值系数]\label{lem:analytic}
+固定 $p\ne3$，若 $p=2$ 取 $d=1$，否则取 $d=p-1$。
+设 $f\in\Z_p[T,Y]$ 至少一个系数为单位，
+$b=\deg_T f$，$a=\deg_Y f$，$D'=(a+1)(b+1)$。
+在任一 $0\le t_0<d$ 上展开
+\[
+ F(u)=f(t_0+du,205\cdot9^{t_0}(9^d)^u)=\sum_{\ell\ge0}F_\ell u^\ell .
+\]
+则级数在 $\Z_p$ 上收敛，$g=\min_\ell v_p(F_\ell)\le C_pD'$，
+且达到最小值的最后下标 $J<2D'$。
+\end{lemma}
+\begin{proof}
+置 $\omega=\log_p^{\rm an}(9^d)$，这里指 $p$ 进对数级数，
+$w=v_p(\omega)=v_p(9^d-1)$，$p=2$ 时 $w=3$，其余 $w\ge1$。
+对数首项严格支配后项，且 $w>1/(p-1)$ 保证指数级数收敛，
+故 $(9^d)^u=\exp(\omega u)$，在整数处与通常的幂一致。
+写
+\[
+ F(u)=\sum_{i=0}^a\sum_{j=0}^b c_{ij}u^j\exp(i\omega u).
+\]
+这里的 $i$ 为整数下标。因 $d$ 是单位，变量 $T=t_0+du$ 的变换可逆，
+故某个 $c_{ij}$ 满足 $v_p(c_{ij})\le a v_p(205)$。
+
+令 $A_\ell$ 为 $F(z/\omega)$ 的形式级数在零点的第 $\ell$ 阶导数。
+它被常系数算子 $\prod_{i=0}^a(\partial_z-i)^{b+1}$ 湮灭，
+故 $A_\ell$ 满足首一、整数系数、阶 $D'$ 的递推。
+对 $A=\min_{\ell<D'}v_p(A_\ell)$，所有导数的赋值均至少为 $A$。
+若 $P(T)=\sum d_\ell T^\ell$，则
+\[
+ \sum_\ell d_\ell A_\ell=\sum_{i,j}c_{ij}\omega^{-j}P^{(j)}(i).
+\]
+为只取出一个 $(i,j)$，置 $R_i(T)=\prod_{\nu\ne i,\,0\le\nu\le a}
+ ((T-\nu)/(i-\nu))^{b+1}$。取 $P$ 为
+$(T-i)^jR_i(T)/j!$ 乘以 $R_i(T)^{-1}$ 在 $T=i$ 展开的前 $b-j+1$ 项。
+则 $\deg P<D'$，在各节点的 $0$ 到 $b$ 阶导数中只有指定的一个为一，其余均为零。
+因 $(1+z)^{-b-1}$ 的系数为整数，$P$ 的系数分母中 $p$ 的指数至多
+\[
+ v_p(j!)+(b+1)v_p(i!(a-i)!)+(b-j)\lfloor\log_p\max(1,a)\rfloor\le3D'.
+\]
+取上述赋值小的 $c_{ij}$，得到 $A\le (3+v_p(205))D'$，也排除了 $A=+\infty$。
+
+最后 $F_\ell=\omega^\ell A_\ell/\ell!$，故
+$g\le A+(D'-1)w$，且
+$v_p(F_\ell)\ge A+\ell(w-1/(p-1))$。
+因为 $w-1/(p-1)\ge w/2$，当 $\ell\ge2D'$ 时后一界严格大于 $g$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:local} 的证明]
+先取 $q=205\prod_{p\in(\mathcal P\cup\{3\})\setminus\{2\}}p^k$，
+令 $c$ 足够小以适用定理 \ref{thm:fake}。以下对不同的 $f$ 和素数可分别估计坏集合，
+最后取并。对 $p\ne3$，先乘标量把 $f$ 规范为引理 \ref{lem:analytic} 中的形式。
+两个代入值之间赋值相同这一结论不受该操作影响。
+
+\proofstep{差商。}
+对任意 $J+1$ 个不同的 $u_i\in\Z_p$，有
+\[
+ v_p\left(\sum_{i=0}^J\frac{F(u_i)}{\prod_{j\ne i}(u_i-u_j)}\right)=g.
+\]
+事实上单项式 $u^\ell$ 的此差商在 $\ell<J$ 时为零，$\ell=J$ 时为一，
+更高次时为整系数完全齐次对称多项式。可对生成函数
+$1/(1-uz)$ 作差商得到 $z^J/\prod_i(1-u_i z)$ 直接核对。
+由 $J$ 的定义和级数收敛性即得结论。特别地，如果所有 $v_p(F(u_i))\ge k'$，则
+\begin{equation}\label{eq:pot}
+ k'\le g+\max_i\sum_{j\ne i}v_p(u_i-u_j).
+\end{equation}
+对奇数 $p\ne3$，取 $k'=k$。区间中对应于同一 $t_0$ 的不同整数 $u$
+满足 $v_p(u_i-u_j)=O(\log N)$。式 \eqref{eq:pot} 右端为 $O_p(D\log N)=o(k)$，
+故每一类中至多 $J$ 个例外。其余 $t$ 满足 $v_p(f(t,x))<k$，
+由 $y\equiv x\bmod p^k$ 即得所需等式。
+
+\proofstep{二进情形。}
+取 $k'=K$，令 $A_0$ 是在 $E_N$ 中满足 $v_2(f(t,x))\ge K$ 的集合，
+$\eta=\Pr_N(A_0)$。若 $\eta<N^{-0.00004}$，已有足够的界。否则，
+$J=0$ 不可能，由 $K>g$ 及差商式可知。
+从 $A_0$ 中取 $J+1$ 个不同的 $t_i$ 使 $\prod_{i<j}|t_i-t_j|_2$ 最大，
+其中 $|z|_2=2^{-v_2(z)}$。这样的点足够多，因为 $\#E_N\asymp N^\gamma$。
+对每个 $i$，若用 $A_0$ 中任何其他点 $u$ 替换 $t_i$，
+则 $\sum_{j\ne i}v_2(t_i-t_j)\le\sum_{j\ne i}v_2(u-t_j)$。
+
+在 $A_0$ 中均匀取 $u$。令 $r_0=\lfloor0.08L\rfloor$。
+由引理 \ref{lem:conditional}，以 $1-o(1)$ 的概率，
+对所有 $j\ne i$ 都有 $v_2(u-t_j)<r_0$，因为
+$J(\lambda^{-r_0}+N^{-0.00008})/\eta=o(1)$。
+另一方面每一项截断后的期望为
+\[
+ \mathbb E\min(v_2(u-t_j),r_0)
+ \le\sum_{r=1}^{r_0}\min\{1,C(\lambda^{-r}+N^{-0.00008})/\eta\}
+ \ll 1+\log(1/\eta).
+\]
+所以可取一次替换，使右边的未截断总和至多为 $O(J(1+\log(1/\eta)))$。
+对每个 $i$ 都成立，结合式 \eqref{eq:pot} 得
+$K\ll D(1+\log(1/\eta))$。
+综上对某个绝对常数 $c_1>0$，$\eta\ll N^{-0.00004}+2^{-c_1L/D}$。
+乘 $H$ 后仍为 $o(1)$。其余 $t$ 用 $y\equiv x\bmod 2^K$ 即可。
+以上对 $p\ne3$ 的论证确实没有使用系数高度。
+
+\proofstep{三进和实数情形。}
+去掉使 $f(t,Y)$ 的首项系数或最低非零次系数为零的 $t$，
+总共至多 $2HD$ 个。其余 $t$ 的各项系数绝对值至多
+$2^{\sqrt N+O(DL)}$。因此最低非零次系数 $g(t,0)$ 的三进赋值小于 $k$。
+两个自变量均被 $3^k$ 整除，立得第二项。又 $x,y\ge 2^{n-1}$，
+$n\asymp N$，在实数处两次代入的低次项相对于首项均为 $2^{-\Omega(N)}$。
+由 $|y/x-1|\le 2^{-h}$ 得第三项。所有丢弃的 $t$ 共为 $o(N^\gamma)$，
+从 $E_N$ 限制到 $B_N$ 后结论仍成立。
+\end{proof}
+
+
+\subsection{这些赋值能够控制 ATG 中哪些量}
+OpenAI 的 \emph{Simultaneous adelic comparison and arithmetic tensor geometry}
+\cite{SAC} 给出了一批局部增量公式。下面只用其中两个带明确输入假设的公式。
+\begin{itemize}
+ \item 在该文的 \emph{Polynomial window increments} 定理中，变量是同一扇区中独立、
+ 新引入的环变量，初始读取高度为零，多项式支撑固定且有限。
+ 若非恒定项系数的最小重标度赋值为 $\beta$，窗口 $F$ 的增量就是
+ $\int(F(\xi)-\beta/r)_+\,d\omega\,dr/r$。故逐项保持这些赋值就保持增量。
+ \item 在 \emph{Joint capacity of linear readings} 命题的等号条件下，
+ 使用足够大的相互独立的新剩余域标签，增量由加上坐标行后的行列式最大值给出。
+ 当各个相关子式的赋值不变、窗口和初始高度不变时，增量也不变。
+ 若不满足等号条件，同一观察只能保证该命题给出的上界不变。
+\end{itemize}
+因此，若在固定的 $p\ne3$ 处，第一种公式中的系数，或第二种公式所需的子式，
+由定理 \ref{thm:local} 允许的预定多项式在 $(t,X_{2t})$ 处取值给出，
+则换成相应的 $(t,y)$ 后，沿任一满足原文极限假设的序列，
+这些增量公式的结果完全一样。恒为零的子式可直接略去。
+在 $p=3$ 处，若被比较的每个非零多项式满足 $f(T,0)\ne0$，结论也一样。
+这里比较的是公式右边的数值，没有把新的 $y$ 当作轨道点。
+
+上述限制留出了实质性的自由度。例如单独读取 $v_3(Y)$ 立即涉及本节没有保持的量。
+让系数按已经选出的 $t$ 任意变化，取 $Y-X_{2t}$ 也能区分。
+更重要的是，已知数位之间的依赖关系并不满足上述独立输入假设。
+所以从这些公式无法推出一般的 ATG 不可能性结论。
+

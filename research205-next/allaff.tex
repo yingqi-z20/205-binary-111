@@ -1,0 +1,792 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={任意无穷多个仿射指数的首尾计数},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 无穷多个仿射指数}
+\fancyhead[R]{\small\color{muted}代数方向和两阶展开}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\Zt}{\mathbb Z_2}
+\newcommand{\Qt}{\mathbb Q_2}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\hes}{\operatorname{ht}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\ct}{\operatorname{occ}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\va}{\boldsymbol a}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\ub}{\overline{\dim}_{\rm B}}
+
+\newcommand{\A}{\mathbb Z_{(2)}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\loc}{\mathbb F}
+\newcommand{\vecu}{\boldsymbol u}
+\newcommand{\WW}{\boldsymbol W}
+\newcommand{\II}{\mathcal I}
+\newcommand{\GG}{\mathcal G}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}任意无穷多个仿射指数的首尾计数}\par
+\vspace{4pt}
+{\large\color{pine}两端可以单独使用，允许斜率重复和任意平移}
+\end{center}
+
+令 $X_m=205\cdot3^m$，
+$E=\{m\in\Z_{\ge1}:X_m\text{ 的二进制表示中没有 }111\}$。
+使用 $\log=\log_2$，$\ln$ 表示自然对数。首、尾位数不足时均在远离所取端点的方向补零，
+出现次数允许重叠。本篇用到前面四份文稿的结论，文末列出对应源文件。
+
+\section{主结论}
+
+\begin{theorem}[任意多个固定的仿射指数]\label{th:integers}
+令 $(a_i,b_i)$ 是任意一列互不相同的整数对，$b_i\ne0$，$i\ge1$。
+给定 $\eps>0$，有正整数 $J,C$ 和 $\eta>0$，使任意 $N\ge2$ 项整数等差数列 $I$
+（公差 $\Delta\ne0$）上都有
+\begin{equation}\label{eq:main}
+     \#\{t\in I:\ a_i+b_i t\in E\quad(1\le i\le J)\}
+        \le C N^\eps .
+\end{equation}
+还可把每个条件换成 $m_i=a_i+b_i t>0$，且 $X_{m_i}$ 在
+\[
+   \text{最低 }\ \lceil C(\log N+v_2(\Delta))\rceil\ \text{位}
+\]
+内至多有 $\eta\log N$ 次 $111$。若已知 $|\Delta|\le N^A$，$A$ 固定，
+则也可只检查\textbf{最高} $\lceil C\log N\rceil$ 位，允许同样数目的出现。
+后一版本的常数还可依赖 $A$。所有常数可依赖给定的两列数。
+\end{theorem}
+
+固定序列的任一无限子列都可单独使用此定理。例如
+\[
+    b_i=2^{2^i}+2^{i!}+1,\qquad a_i=-\lfloor b_i/7\rfloor
+\]
+（删去可能的重复项），不必限制斜率的素因子。
+更简单的例子是 $b_i=3^i,\ a_i=-i$。在实数相位 $x=1$，函数
+$3^{-i}x^{3^i}$ 的一阶导数全部为 $1$，只用这些导数得到的是重复的一个条件。
+本文证明在这类点附近仍有一致的界。
+
+\step{与单个指数的区别}
+$J$ 是在指定 $\eps$ 和整个序列后选取的。没有证明可以取 $J=1$，
+也没有证明一个属于 $E$ 的整数可以产生这里所需的多个指数。
+这给出多重仿射条件的限制，原命题仍然需要另外的论证。
+
+\section{带任意平移的幂函数}
+
+在 $\loc=\R$ 时取参数域 $D=[1,2]$，在 $\loc=\Qt$ 时取 $D=\Zt^\times$。
+分别取实绝对值或二进绝对值。称实数网格
+$[j2^{-n},(j+1)2^{-n})$ 或二进剩余类模 $2^n$ 为 $n$ 层单元。
+实数域读小数点后 $L$ 位，按向下取整约定。二进域读位号 $0,\ldots,L-1$，
+允许数有负位号的部分。用 $\ct_L(y)$ 表示所读的 $L$ 位中 $111$ 的出现次数。
+
+\begin{theorem}[局部计数]\label{th:model}
+取有理素数的有限集 $P$，取任意非零有理 $c_i$，其分子、分母只含 $P$ 中的素数。
+令 $b_i$ 为两两不同的非零整数。给定 $0<\eps<1$，
+存在正整数 $J,C$ 和 $\eta>0$，使任意 $s\ge0,n\ge1$、任意一个 $s$ 层单元
+及任意平移 $\tau_i\in\loc$ 下，单元中满足
+\begin{equation}\label{eq:check}
+       x\in D,\qquad
+       \ct_{C(s+n)}(c_i x^{b_i}+\tau_i)\le\eta n
+                         \quad(1\le i\le J)
+\end{equation}
+的点所占的 $s+n$ 层单元数至多为 $C\,2^{\eps n}$。
+\end{theorem}
+
+特别地，在任一处，若固定每个平移，要求所有 $i$ 的全部所查位均无 $111$，
+所得集合的 Assouad 维数为零。即在任一半径 $R$ 的球中，只需
+$O_\eps((R/r)^\eps)$ 个半径 $r$ 的球即可覆盖这些点，$0<r<R\le1$。
+这由定理在相近二进层使用即得。
+
+\step{证明结构}
+先在每个能用切线的点处理统一平移下的计数。剩余点是某个整数次幂为有理 $P$-单位的点，
+将 $2$ 加入 $P$ 后作此约定。在这些点附近，先后将一阶、二阶展开送入
+\cite[命题 5]{roots}。如果仍有正的局部熵，两个系数族都必须有稀疏的二进表示。
+由有限秩乘法群方程，这迫使归一化后的常数项固定，且所有斜率本身稀疏。
+最后选择趋于无穷的最高位移，同时读九个不同阶的窗口并共用少量记录，
+排除这一剩余情形。下面分别证明这些步骤。
+
+\section{远离有理幂的切线}
+
+写 $K_L$ 为长 $L$ 的合法整数集，允许补零，$\cn_L$ 为实圆周上左端点在
+$2^{-L}K_L$、长度 $2^{-L}$ 的闭区间的并。给定方向 $v_i\in\loc$ 及精度 $L$，
+考虑参数 $u\in[0,1)$ 或 $\Zt$，在所有平移 $\theta_i$ 下一致估计通过下列检查
+所占 $L$ 层单元数，
+\begin{equation}\label{eq:line}
+  \begin{cases}
+      \dist_{\bT}(v_i u+\theta_i,\cn_L)\le 4\,2^{-L},&\loc=\R,\\
+      \text{$v_i u+\theta_i$ 的位号 $0$ 到 $L-1$ 组成 $K_L$ 中的字},&\loc=\Qt .
+  \end{cases}
+\end{equation}
+实数版本中常数 $4$ 可以换成任意固定常数。
+
+\begin{lemma}[切线的有限层]\label{lem:ordinary}
+取 $x_*\in D$，设不存在正整数 $B$ 使 $x_*^B$ 是有理 $P$-单位，已设 $2\in P$。
+则对 $v_i=b_i c_i x_*^{b_i-1}$ 及任何 $\delta>0$，存在有限指标集，
+使在这些指标上要求 \eqref{eq:line} 时，对所有充分大的 $L$，
+单元数不超过 $2^{\delta L}$。
+\end{lemma}
+
+\begin{proof}
+若 $x_*$ 超越，取任意九个指标。实数处由 \cite[第 6 节的超越方向引理]{dir}
+即得，允许负幂只需在多项式的分离估计中统一乘以固定幂清分母。
+二进处用 \cite[定理 1]{proj}，因九个方向在 $\Q$ 上线性无关。
+若系数有负赋值，将参数按固定低位分组，提出共同二次幂使方向均为二进整数，
+分组和层数的有界变化不影响结论。
+
+\step{代数情形的高度}
+令 $K$ 为包含 $x_*$ 的正规数域，在指定嵌入下计算幂。取有限处集 $S$ 包含
+无穷处、$P$ 上方的一切处及 $x_*$ 非单位的处，且对共轭不变。
+用乘积公式归一化绝对值和以二为底的对数高度 $\hh$。
+取 $\Q(x_*)$ 的一组有理基 $e_1,\ldots,e_d$，二进处可使各 $e_j$ 均在 $\Zt$。
+写
+\[
+      v_i=2^{k_i} s_i,\qquad s_i=\sum_j r_{i,j}e_j,\qquad
+      r_{i,j}\in\Q,\quad 1/2\le\norm{\rr_i}_\infty\le 1 .
+\]
+这里向量范数总用普通绝对值。置 $H_i=\hh(s_i)$，则
+\begin{equation}\label{eq:height}
+   H_i\gg |b_i|,\qquad
+   \log\prod_{w\in S}|\sigma(s_i)|_w
+            \le \log |b_i|=o(H_i)
+        \quad(\sigma\in\operatorname{Gal}(K/\Q))
+\end{equation}
+对充分大的 $i$ 成立。第二式因为除整数 $b_i$ 外各因子均为 $S$-单位。
+第一式可看向量 $\ell(z)=(\log|z|_w)_{w\in S}$ 在
+$\operatorname{span}_{\R}\{\ell(p):p\in P\}$ 的商空间中的像。
+$\ell(x_*)$ 的像非零。否则在每个 $p\in P$ 上取一个有限处，比较赋值可知
+表示 $\ell(x_*)$ 的各系数都是有理数。清分母后 $x_*^B$ 除以一个有理 $P$-单位
+在每个处绝对值均为一，因而是单位根。最后这一步也可由其所有正幂都是代数整数、
+共轭有界且次数有界直接得到。再取次幂与假设矛盾。
+商空间中 $\ell(s_i)$ 的像为 $(b_i-1)\ell(x_*)$ 的像加上大小
+$O(1+\log|b_i|)$ 的误差，而每个坐标绝对值不超过 $H_i$。证得 \eqref{eq:height}。
+
+
+\step{代数方向的分离}
+下面说明如何使用 \cite[第 3 至 5 节]{dir} 中的熵不等式。
+该文第 3 节对归一化 $S$-单位的分离证明，在 \eqref{eq:height} 下原样给出如下式子。
+有固定的二次幂 $L_0$，对任意固定二次幂 $R$，取充分大的常数 $M$，
+令 $l_i$ 为不超过 $H_i/M$ 的最大二次幂。对于充分大的 $i$，
+\begin{equation}\label{eq:sep}
+   \begin{gathered}
+      \ww\in\Z^d,\quad \norm{\ww}_\infty<2^{l_i},\quad
+                         \rr_i\cdot\ww\ne0\\
+      \Longrightarrow\
+      \dist_{\bT}(2^j\rr_i\cdot\ww,0)>2^{-L_0l_i}
+                           \qquad(0\le j\le R l_i).
+   \end{gathered}
+\end{equation}
+为核实适用性，将基延拓到 $K$，用迹对偶基把 $\rr_i\cdot\ww$ 写成
+$\sum_\sigma z_\sigma$，其中 $z_\sigma=\gamma_\sigma\sigma(s_i)$，
+$\gamma_\sigma$ 是固定代数系数对 $\ww$ 的线性型。
+扩大 $S$ 使这些系数均为 $S$-整数。原证明用到的高度估计仍为
+$\hh(\gamma_\sigma)\le l_i+O(1)$，非零 $z_\sigma$ 的高度至少
+$H_i-l_i-O(1)$，有某个无穷处绝对值至少 $2^{-l_i-O(1)}$。
+后一点来自 $\norm{\rr_i}_\infty\ge1/2$ 和全体嵌入的线性代数，
+在指定处为二进嵌入时也成立。
+唯一改变是原证明中 $\prod_{w\in S}|z_\sigma|_w$ 的上界
+$2^{l_i+O(1)}$ 换成了 $2^{l_i+o(l_i)}$，因 $M$ 已固定。
+所有 $z_\sigma$ 仍为 $S$-整数。该文的三次子空间定理估计分别保留
+$(L_0/[K:\Q]-[K:\Q]-1)l_i$、$(L_0-[K:\Q])l_i$ 和 $2l_i$ 的正余量，
+故这些 $o(l_i)$ 不改变矛盾。基坐标的公共分母仍满足 $\log D_i=O(1+H_i)$。
+
+\step{位块熵估计的输入}
+为便于在二进处用同一估计，记 $N$ 为本段检查位数。
+设 $\zz$ 为具有有限支集的有界实向量随机量，且对所选的每个 $i$ 都有
+\begin{equation}\label{eq:input}
+    \dist_{\bT}(2^{k_i}\rr_i\cdot\zz+\theta_i',\cn_N)\le4\,2^{-N}.
+\end{equation}
+对二次幂 $q$，将 $\zz$ 的小数部分按 $q$ 位一组切分至第 $N$ 位，
+末组不足时补零。置 $P(q)$ 为这些向量块各自的熵之和除以 $N$。
+有 $0\le P(2q)\le P(q)\le d$。由 \cite[式 (13)]{dir}，
+可按任给的 $\delta>0$ 选取 $R,M$ 和另一个固定二次幂 $J_0$，
+有常数 $c,C'>0$，对每个充分大的固定 $i$ 得
+\begin{equation}\label{eq:entropy}
+   c\HH(\rr_i\cdot\fl{2^N\zz})
+      \le (c\delta/2)N + C'N\big(P(l_i)-P(J_0 Rl_i)\big)+O_i(1).
+\end{equation}
+取整逐坐标。这一步无需 $\zz$ 是某个实参数的固定倍数。
+具体地，该文中把 $\zz$ 的 $J_0 R l_i$ 位分为 $J_0$ 块，
+每块再分为 $R$ 个 $l_i$ 位向量 $U$。式 \eqref{eq:sep} 保证各
+$\rr_i\cdot U$ 可从其移位后的 $L_0l_i$ 位读数中复原。
+已知的平移、相邻块、有理分母产生的相位和进位都按该文第 5 节条件化。
+式 (13) 之前的全部推导仅使用 \eqref{eq:input}、分离、分母上界和有界的整数部分。
+该文在式 (13) 之后才用到参数化，以下另证所需的熵下界。
+
+实数处用 $\zz=(e_j u)_j$。对二进处，用实向量
+\[
+      \zz=2^{-N}\WW,\qquad W_j=(e_j u\bmod2^N)\in[0,2^N)\cap\Z .
+\]
+这里从每个通过的 $N$ 层单元取一个代表 $u$。为保证 \eqref{eq:input}，
+对二进处的每个固定方向记
+\[
+  Y_i=\text{$v_i u+\theta_i$ 的位号 $0$ 到 $N-1$ 组成的整数},
+  \qquad  t_i=\text{$\theta_i$ 的同段整数}.
+\]
+将 $Y_i,t_i$ 分别补上各自严格负位号的有限和，记为 $Y_i^+,t_i^+$。
+这些附加部分只取有界多种值，因为 $u\in\Zt$，比较不同 $u$ 时平移相消。
+更准确地，先把 $\theta_i$ 的低于 $\min(0,v_2(v_i))$ 的位清零，
+这不会改变所查数位。于是
+\[
+           Y_i^+-t_i^+-2^{k_i}\rr_i\cdot\WW
+                   \in 2^{N-O_i(1)}\Zt .
+\]
+左边是普通有理数，分母有固定公倍数，且普通绝对值为 $O_i(2^N)$。
+除以 $2^N$ 后故只有 $O_i(1)$ 种可能。按此值及附加部分分组，就有
+\eqref{eq:input}，因为 $2^{-N}Y_i\in\cn_N$。
+对任何预先选定的有限多个方向同时分组，仅损失固定因子。
+
+若通过的单元超过 $2^{\delta N}$，取最大组内的等概率代表。
+实数处，$\rr_i\cdot\fl{2^N\zz}$ 与 $2^Ns_i u$ 相差 $O_i(1)$，
+给定前者至多有 $O_i(1)$ 个代表。二进处，给定 $\rr_i\cdot\WW$ 确定
+$s_i u\bmod2^{N-O_i(1)}$，而 $s_i\ne0$，也只有 $O_i(1)$ 个代表。
+故式 \eqref{eq:entropy} 左端至少是 $c\delta N-O(1)$。
+取多于 $4d C'/(c\delta)$ 个充分大的 $i$，使区间 $[l_i,J_0 R l_i]$ 两两分离，
+这是因 $H_i\to\infty$。固定这些指标后令 $N$ 充分大，
+每个区间中 $P$ 都须下降至少 $c\delta/(4C')$，与总下降量至多 $d$ 矛盾。
+\end{proof}
+
+\section{反设局部计数失败}
+
+若定理 \ref{th:model} 不成立，便有固定 $\eps>0$，沿一列 $n\to\infty$
+在某个 $s$ 层单元中，每个 $s+n$ 层单元至多取一个参数，得到超过
+$2^{\eps n}$ 个点。$s$ 可随 $n$ 任意变化。对每个固定 $i$ 及每个固定 $A>0$，
+全部这些点满足
+\begin{equation}\label{eq:many}
+     \ct_{\lceil A(s+n)\rceil}(c_i x^{b_i}+\tau_i)=o(n).
+\end{equation}
+这是令定理中的 $J,C$ 趋于无穷、$\eta$ 趋于零所得。
+平移可随样本集改变，只需对同一集中的各点相同。
+取一个深度为 $\fl{\sqrt n}$ 的单元中最多的点，沿子列使这些点一致趋于 $x_*\in D$。
+只损失 $2^{o(n)}$ 因子。下文始终可以保留至少 $2^{\beta n}$ 个点，
+其中 $\beta>0$ 取充分小的固定常数。
+
+\step{切线可用时}
+若引理 \ref{lem:ordinary} 适用，取 $\delta<\beta/8$ 和该引理的有限指标。
+固定充分大的块长 $L$。已知参数至第 $k$ 层后，令 $x_0$ 为对应单元的标准左端点
+或低位代表，写 $x=x_0+2^{-k}u$（实数处）或 $x=x_0+2^k u$（二进处）。
+在 $c_i x^{b_i}+\tau_i$ 中观察从层 $k$ 起的 $L$ 位。
+对固定 $L$，$k$ 充分大且 $x$ 充分接近 $x_*$ 时，乘以 $2^k$ 或 $2^{-k}$
+之后，变化量可分别以误差 $\le2^{-L}$ 或模 $2^L$ 写成 $v_i u$。
+这由导数连续和二阶余项界得到，负整数幂在单位附近也满足这些界。
+因而若所看各块均合法，参数的下一块至多有 $2^{\delta L}$ 种取值。
+
+从层 $s$ 走到 $s+n$，丢弃固定多个起始层，每次走 $L$ 位。
+由 \eqref{eq:many}，每个参数上至多有 $o(n)$ 个块需放弃该界。
+这些位置的选法至多 $2^{o(n)}$，相应位自由取值也只付出 $2^{o(n)}$，
+因为 $L$ 已固定。故参数个数至多 $2^{\delta n+o(n)}$，矛盾。
+以下只需处理 $x_*^B$ 为有理 $P$-单位的情形，$B\ge1$。
+
+
+\section{靠近特殊点的头两阶}
+
+沿无限子列令 $b_i$ 模 $B$ 同余。可写成
+\[
+            c_i x_*^{b_i}=C_0\, 2^{w_i} r_i,
+\]
+其中 $C_0\in\loc^\times$ 固定，$w_i\in\Z$，$r_i$ 为有理 $P$-单位，
+$v_2(r_i)=0$。下文同一符号 $i$ 仍指原来的指标。
+取 $\sigma=-1$ 表示实数，$\sigma=1$ 表示二进数。对趋近 $x_*$ 的点，
+作局部参数化
+\begin{equation}\label{eq:param}
+        x=x_*\exp(2^{\sigma H}z),\qquad
+        \begin{cases}
+        1\le |z|<2,&\loc=\R,\\
+        z\in\Zt^\times,&\loc=\Qt .
+        \end{cases}
+\end{equation}
+取整数 $H\to\infty$。二进处对 $x/x_*\in1+4\Zt$ 使用通常的收敛对数、指数级数。
+两处从 $x$ 到 $\log_{\rm nat}(x/x_*)$ 在此处小邻域上均双向 Lipschitz，
+二进处由级数第一项严格占优可直接验证。
+
+\step{固定一层距离}
+$H>s+n+O(1)$ 的点只占有界多个最细单元，连同 $x=x_*$ 可舍去。
+在原有的 $s$ 层单元中，$H<s-O(1)$ 的情形至多有有界多种 $H$，
+因为这时到 $x_*$ 的距离比单元直径大，距离之间至多相差固定倍数。
+其余只有 $O(n+1)$ 种。故可把 $H$ 固定在每一批样本上，只损失多项式因子。
+实数处再固定 $z$ 的正负。令
+\[
+             k_0=\max(0,s-H),\qquad L=s+n-H-k_0 .
+\]
+$z$ 位于有界多个 $k_0$ 层单元内，可只保留一个。
+$z$ 的每个 $k_0+L$ 层单元对应 $O(1)$ 个原最细单元，故可只保留一个代表。
+因此 $L\le n$ 且 $L\ge\beta n$，仍有至少 $2^{\beta n}$ 个代表，
+必要时一次性减小 $\beta$。在 $z$ 的固定紧范围内再取深度 $\fl{\sqrt n}$ 的分类，
+可使 $z$ 一致趋于某个 $z_*\ne0$，只损失 $2^{o(n)}$ 因子。
+
+\step{归一化}
+记 $v_i=v_2(b_i)$（本节重新使用 $v_i$），并置
+\[
+   d_i=r_i b_i 2^{-v_i},\qquad e_i=d_i b_i,\qquad
+   A(z)=C_0 z,\qquad B(z)=C_0 z^2/2.
+\]
+有 $d_i,e_i\in\A$，其中 $\A$ 是分母为奇数的有理数环。
+把 $c_i x^{b_i}+\tau_i$ 乘以 $2^{-w_i-v_i}$ 得 $F_i(z)$，
+其检查窗口只作固定平移。展开
+\begin{equation}\label{eq:firsttwo}
+ F_i(z)=\gamma_i+2^{\sigma H}d_i A(z)
+                  +2^{2\sigma H} e_i B(z)+\cdots .
+\end{equation}
+这里 $\gamma_i$ 在每批中与 $z$ 无关，包含任意平移。
+对于 $j=1,2$，从 $F_i$ 中减去第 $1$ 至 $j$ 次项（保留常数项），
+所得余项记为 $R_{i,j}(z)$。在相应的绝对值下，
+\begin{equation}\label{eq:remainder}
+     |R_{i,j}(z)-R_{i,j}(z')|_{\loc}
+          \le C_i\,2^{-(j+1)H}|z-z'|_{\loc}.
+\end{equation}
+这里与后面的 $C_i$ 可以依赖固定的 $i$。实数处由收敛级数求导即得，
+二进处用 $v_2(l!)\le l-1$ 和 $|z^l-(z')^l|_2\le |z-z'|_2$。
+同样的 Lipschitz 界对任意固定 $j$ 成立。
+
+\subsection{奇分母乘数的判据}
+
+下面具体使用 \cite[命题 5]{roots}。令 $\G=\operatorname{Hom}(\A,\bT)$。
+对 $\loc$ 中的 $U$，定义 $\Phi_k(U)\in\G$，其 $q\in\A$ 坐标为
+\[
+     \Phi_k(U)_q=
+      \begin{cases}
+         2^k qU\bmod1,& \loc=\R,\\
+         \langle 2^{-k}qU\rangle_2,& \loc=\Qt.
+      \end{cases}
+\]
+$\langle\cdot\rangle_2$ 是二进展开中负位号部分的有限和模一。
+这是加法同态，$\Phi_{k-\sigma}(U)=2\Phi_k(U)$。
+在两种情形，若 $\Phi_k(U)_1\in(7/8,1)$，则 $U$ 的相应三位是 $111$。
+具体地实数处读小数点后第 $k+1$ 至 $k+3$ 位，
+二进处读位号 $k-1,k-2,k-3$。
+当 $k$ 充分大时这些位都在所查范围的起点之后。
+
+让 $z$ 在上述代表中等概率取值。实数处取 $k=k_0+l$，
+二进处取 $k=k_0+L-l$，$0\le l<L$。
+对 $j=1$ 和 $j=2$ 分别考察
+\begin{equation}\label{eq:positions}
+                 \Phi_{k+jH}(F_i(z))_1 .
+\end{equation}
+每个固定 $i$ 上这些位置只用到 $O(s+n)+O_i(1)$ 位，
+最小位置也因 $H\to\infty$ 最终在所查范围内。
+由 \eqref{eq:many}，平均时刻处于 $(7/8,1)$ 的概率趋于零。
+
+\step{截断余项}
+取 $z^{[a]}$ 为 $a$ 层单元的标准代表，
+$a=\max(0,k-\fl{H/2})$。把 \eqref{eq:positions} 中余项的贡献替换为
+\[
+          \omega_{i,l}=\Phi_{k+jH}\big(R_{i,j}(z^{[a]})\big)_1 .
+\]
+用同一公式在所有整数 $l$ 上定义双向序列。若 $a=0$ 则近似点的绝对值仍有界。
+由 \eqref{eq:remainder}，实数处误差为 $O_i(2^{k-H-a})=o(1)$，
+二进处差的赋值至少 $H+a-k-O_i(1)\to\infty$，故圆周读数最终完全相同。
+因此替换后的读数在平均时刻的任一弱极限均对 $(7/8,1)$ 赋零质量。
+
+令 $k_{\rm start}$ 为 $l=0$ 时的 $k$。替换后的读数在两种阶数下都是
+\[
+              (2^l X)_{p_i}+(2^l Y)_{q_i}+\omega_{i,l}
+\]
+且各量如下，
+\[
+\begin{array}{c|c|c|c|c}
+  j& X&Y&p_i&q_i\\ \hline
+  1 & 0&\Phi_{k_{\rm start}}(A(z))&0&d_i\\
+  2 & \Phi_{k_{\rm start}+H}(A(z))&\Phi_{k_{\rm start}}(B(z))&d_i&e_i
+\end{array}
+\]
+相应地，$Y_1$ 的连续 $m$ 位每次都来自 $A(z)$ 或 $B(z)$ 的一个连续块。
+
+\subsection{条件熵的核对}
+
+记 $Q_{[l,l+m)}$ 为 $Y_1$ 从时刻 $l$ 起的 $m$ 位。
+后面固定 $m$ 和任意有限个 $\omega$ 坐标的指标集 $D'$，令
+$\omega_{D'+l}$ 表示把其中时间都加 $l$。
+对 $0\le l\le L-m$，参数对应的 $m$ 位块从层
+$u=k$（实数处）或 $u=k-m$（二进处）起。
+因为 $H\to\infty$，每个固定时间偏移量的截断层
+$\max(0,k+O_{D'}(1)-\fl{H/2})$ 最终都不大于 $u$。
+所以 $\omega_{D'+l}$ 在给定 $z^{[u]}$ 后已知。
+
+在 $z_*$ 的小邻域，$A,B$ 均双向 Lipschitz，常数固定。
+对 $B$，用 $z^2-(z')^2=(z+z')(z-z')$ 及 $2z_*\ne0$ 即可。
+因此在知道 $z^{[u]}$ 及 $Q_{[l,l+m)}$ 后，
+$z^{[u+m]}$ 至多有固定常数种选择。具体地，$A(z)$ 或 $B(z)$
+至第 $u$ 层只有有界种选择，给定所读的 $m$ 位就知道第 $u+m$ 层，
+再用逆向 Lipschitz 界。于是
+\[
+   \HH(Q_{[l,l+m)}\mid\omega_{D'+l})
+       \ge \HH(z^{[u+m]}\mid z^{[u]})-O(1).
+\]
+$u$ 正好遍历 $k_0,\ldots,k_0+L-m$。按链式法则求和，
+除两端至多 $2m$ 位外每位均计入 $m$ 次。由于
+$\HH(z^{[k_0+L]}\mid z^{[k_0]})\ge\beta n\ge\beta L$，得到
+\[
+ \liminf\frac1L\sum_{l=0}^{L-1}
+          \HH(Q_{[l,l+m)}\mid\omega_{D'+l})\ge \beta m-O(1),
+\]
+常数不依赖 $m,D'$。至此 \cite[命题 5]{roots} 的所有条件都已核实。
+
+\step{两次应用}
+称一族 $\A$ 中的数稀疏，是指有共同的固定奇正分母，清分母后每个数都是
+有界多项带符号二次幂的和。第一次应用给出 $\{d_i\}$ 稀疏。
+第二次应用时 $p_i=d_i$ 已满足稀疏假设，故 $\{e_i\}$ 也稀疏。
+这里并未假设 $X,Y$ 独立，也没有用到 $A(z)$ 与 $B(z)$ 在远隔的窗口内各自均匀。
+
+
+\section{稀疏斜率与移动的最高项}
+
+两个稀疏族满足恒等式
+\[
+                 2^{v_i}d_i^2=r_i e_i .
+\]
+等式左边及 $e_i$ 都能写成固定有限系数乘二次幂的有界项和。
+我们断言 $r_i$ 只有有限种取值。
+将等式两边的项放在一起，分解成无真消去子和的零和组。
+由于总和的任一边不为零，必有一组同时含两边的项。
+固定这样的组别和其中各系数，只有有限种选法。
+由 Evertse、Schlickewei 和 Schmidt 的有限秩乘法群方程定理 \cite[定理 1.1]{ess}，
+组内任意两项的比值只有有限种。事实上用一项去除，其余项移到另一边，
+未知量在由 $P$ 中素数及 $-1$ 生成的群的有限次直积中，
+而无真消去子和正是非退化条件。两项的组也可直接相除。
+取来自不同边的两项，得到 $r_i$ 乘某个二的整数次幂只有有限种值。
+因 $v_2(r_i)=0$，断言成立。
+
+取无限子列使 $r_i=r$ 固定。于是 $b_i=2^{v_i}d_i/r$ 可以写成
+\begin{equation}\label{eq:sparse}
+    b_i=\sum_{\nu=1}^d a_\nu 2^{u_{\nu,i}},\qquad
+    0\le u_{1,i}<\cdots<u_{d,i}=:V_i,\qquad a_\nu\in\Q^\times .
+\end{equation}
+这里已经取子列，固定项数、符号和系数，把位置差有界的项合并，
+并删去和为零的项。因此每个相邻位置差均趋于无穷，
+而 $V_i\to\infty$ 由 $b_i$ 互异得到。此处的 $a_\nu$ 仅为展开系数。
+
+从最初的检查量 $c_i x^{b_i}+\tau_i$ 出发，乘以 $2^{-w_i}$ 并把平移重新记为 $\gamma_i$，现在要检查的数为
+\begin{equation}\label{eq:full}
+   G_i(z)=\gamma_i+C_1 \exp(2^{\sigma H} b_i z),\qquad C_1=C_0 r .
+\end{equation}
+第 $j$ 次项用 \eqref{eq:sparse} 展开，其每个有序下标串
+$\nu=(\nu_1,\ldots,\nu_j)\in\{1,\ldots,d\}^j$ 给出一项
+\[
+       2^{\sigma jH+U_{\nu,i}} Z_\nu(z),\qquad
+       U_{\nu,i}=\sum_{a=1}^j u_{\nu_a,i},\qquad
+       Z_\nu(z)= C_1\bigg(\prod_{a=1}^j a_{\nu_a}\bigg)\frac{z^j}{j!}.
+\]
+纯最高项 $\nu=(d,\ldots,d)$ 的 $U_{\nu,i}=jV_i$，
+将其函数记为 $Z_j^+(z)=C_1 a_d^j z^j/j!$，并写
+\[
+             D_j=(Z_j^+)'(z_*)=C_1 a_d^j z_*^{j-1}/(j-1)! .
+\]
+
+\subsection{选出九个可用的阶数}
+
+给定任意小的 $\delta>0$，可取九个连续正整数 $j$ 组成 $\II$，
+以及各自的固定整数 $g_j$，使方向
+\[
+           W_j=2^{-\sigma g_j} D_j,\quad j\in\II
+\]
+在 \eqref{eq:line} 中对某个充分大的固定长度 $p$，
+任意平移下一共只容许 $2^{\delta p}$ 个 $p$ 层单元。
+$p$ 可在阶数选定后取任意大的合适倍数，实数处下文单独解释这一点。
+
+\step{二进情形}
+取 $g_j=v_2(D_j)$，并令首个下标 $J$ 沿普通正整数列在二进意义下
+趋于一个在 $\Q(a_d,z_*)$ 上超越的二进整数 $w$。对 $0\le l\le8$，
+\[
+      W_{J+l}/W_J\ \longrightarrow\
+      2^{m_l}\frac{(a_d z_*)^l}{\prod_{t=0}^{l-1}(w+t)}
+\]
+其中 $m_l$ 是固定整数，因为相应非零因子的赋值最终固定。
+九个极限值在 $\Q$ 上线性无关，把它们看成 $w$ 的有理函数，
+在无穷远处的首项次数分别为 $-l$。
+由 \cite[定理 1]{proj} 对极限方向选择一个有限层，再取足够靠后的普通 $J$
+使方向比在该层完全相同。共同奇单位不影响单元计数。
+在得到的固定方向上逐块使用同一界，由仿射性，任何倍数也可使用。
+
+\step{实数情形}
+令 $J\to\infty$，取 $g_J$ 使 $1\le|2^{g_J}D_J|<2$，
+$g_{J+l}=g_J+l\fl{\log J}$。则
+\[
+       \frac{W_{J+l}}{W_J}
+        =\frac{(a_d z_*\, 2^{\fl{\log J}})^l}
+                        {\prod_{t=0}^{l-1}(J+t)} .
+\]
+可使 $a_d z_*\,2^{\fl{\log J}}/J$ 趋于某个超越实数 $w$，
+因为 $2^{\fl{\log J}}/J$ 在 $[1/2,1]$ 中的极限点是整个区间。
+再取子列使 $W_J$ 趋于绝对值在 $[1,2]$ 的 $W$。
+极限方向为 $W(1,w,\ldots,w^8)$。用 \cite[第 6 节]{dir} 的超越方向引理，
+共同因子 $W$ 可用参数伸缩及有界多个单位区间来处理。
+先用误差常数 $6$ 和指数 $\delta/2$ 选一层 $p_0$，
+再使实际方向与极限在每个坐标上相差不超过 $2^{-p_0}$，
+得到误差常数 $4$ 的界。此后可用 $p_0$ 的任意倍数。
+事实上若长 $mp_0$ 的输出在某个合法前缀区间的 $4\,2^{-mp_0}$ 邻域内，
+则对各个子块乘相应二次幂、按圆周取模，距该子块的闭区间至多 $4\,2^{-p_0}$。
+参数按已知前缀重标后，各块仍有相同方向、任意平移。
+于是逐块相乘即可。
+
+\subsection{从哪一位读取纯最高项}
+
+令 $p$ 是上述长度，稍后还可增大。欲从层 $k$ 起恢复 $z$ 的 $p$ 位，
+给定 $z_0=z^{[k]}$，写 $z=z_0+2^{\sigma k}t$，
+其中 $t\in[0,1)$ 或 $t\in\Zt$。在 $G_i$ 中对阶数 $j\in\II$ 取起始层
+\begin{equation}\label{eq:start}
+          K_{i,j}=k+jH+\sigma j V_i+g_j .
+\end{equation}
+这里实数起始层为 $K$ 指小数点后第 $K+1$ 位开始的 $p$ 位，
+二进起始层为 $K$ 指位号 $K$ 起的 $p$ 位。
+将 $G_i$ 乘以 $2^{-\sigma K_{i,j}}$ 后，
+第 $j$ 阶纯最高项相对于 $z_0$ 的变化恰有下述精度，
+\begin{equation}\label{eq:chart}
+        W_j t+\text{误差},\qquad
+        \begin{cases}
+          \text{实误差绝对值}\le 2^{-p},\\
+          \text{二进误差属于 }2^p\Zt .
+        \end{cases}
+\end{equation}
+对固定 $p$、$j$，只要 $k$ 充分大，所有 $z$ 充分接近 $z_*$ 即可。
+由 Taylor 展开或多项式的差商连续性可得。
+次数严格大于 $j$ 的总余项可用其在 $z_0$ 处的值代替，
+实误差至多 $2^{-p}$ 或二进误差在 $2^p\Zt$ 中，
+因为 \eqref{eq:remainder} 给出的放大后误差至多
+$O_{i,j}(2^{-H})$。这里最后只用有限多个预先选定的 $i$，
+可以先选这些指标再令样本趋于极限。
+
+\step{其余各项}
+若 $1\le l\le j$，$|\nu|=l$，除去 $l=j$ 时的纯最高项，
+所需的 $Z_\nu(z)$ 读数起始层是
+\begin{equation}\label{eq:addr}
+        k+(j-l)H+\sigma(jV_i-U_{\nu,i})+g_j .
+\end{equation}
+常数项和平移已知。每个标签 $(j,\nu)$ 均有
+$jV_i-U_{\nu,i}\to+\infty$。当 $l<j$ 时此差至少是 $(j-l)V_i$，
+当 $l=j$ 时至少有一个位置不是最高位置，适用相邻位置差趋于无穷。
+故可在选定 $\II$ 后取一条无限子列，使对每个标签上述差均严格递增。
+对于相同 $k$，不同指标所需的全部带标签读数彼此不交。
+
+令 $M$ 为九个观察中 \eqref{eq:addr} 的标签总数，取 $M\ge1$ 作为上界。
+实数处记录每个标签的 $2p$ 位，即所需层的圆周小数精确到 $2^{-2p}$。
+取 $p$ 使 $M2^{-2p}\le2^{-p}$，总误差连同 \eqref{eq:chart} 和高阶余项
+至多 $3\,2^{-p}$。二进处记录 $p$ 位即可。
+在相加时，未给出的较低位向该块产生的进位对每个观察至多有 $M+2$ 种。
+这是把已知各项、纯最高项和高阶项合为一项，再加至多 $M$ 个读数，
+每个数在严格负位号上的有限和都在 $[0,1)$ 中。
+可以先猜进位，再使用 \eqref{eq:line}，这也允许纯最高项带有非零负位号部分。
+综上，若九个观察均合法，在已知较低阶和非最高项记录后，
+下一块的选择数在两种情形都不超过
+\begin{equation}\label{eq:choices}
+               (M+2)^9\, 2^{\delta p}\le 2^{2\delta p},
+\end{equation}
+最后一步在固定 $\II$ 后取充分大的 $p$ 即可。
+
+
+\section{稀疏记录与局部计数的结束}
+
+将 $k_0$ 到 $k_0+L$ 的层分成连续的 $p$ 位块，丢弃固定多个靠近起点的层，
+使每个起始层 $k$ 达到上一节的门槛。末尾不满 $p$ 的部分也先放宽。
+其中 $p$ 已固定。选取前述子列中的 $T$ 个指标，$T$ 也是与样本无关的常数，
+稍后说明选择的先后关系。
+
+一个记录地址由标签 $(j,\nu)$ 和 \eqref{eq:addr} 中的整数起始层共同确定。
+固定标签后，$(j-l)H+g_j$ 对所有这些地址相同。其余部分在 $k$ 上跨度不超过 $L$，
+在 $i$ 上跨度是依赖所选 $T$ 个指标的常数。
+故 $n$ 足够大时，全部带标签地址数至多为 $2Mn$，
+前面的系数与 $T$ 无关。若实数起始层为负，读数照样按乘相应二次幂后的小数部分定义。
+不同地址读到重叠的位也可以分别记录。
+
+每个地址独立地以概率 $\rho$ 选中。对固定 $k$，某个 $i$ 的所需记录全部选中的概率
+至少为 $\rho^M$，不同 $i$ 的这些事件独立。因此
+\[
+ \Exp\big(2p\cdot\#\{\text{选中地址}\}+
+           p\cdot\#\{k:\text{没有完整记录}\}\big)
+       \le 4p M\rho\, n + (1-\rho^M)^T n .
+\]
+先取 $\rho$ 充分小，再取 $T$ 充分大，使右边不超过 $\delta n$，
+最后让样本足够靠后。固定一个满足此界的选择，并对有完整记录的 $k$
+预先指定一个可用的 $i(k)$。所有地址和选择只依赖批次及已固定的数值，
+不依赖实际的 $z$。
+
+为每个 $z$ 写出选中地址的全部读数，无完整记录的参数块直接写出。
+对其余块，如所用的九个观察中有任一块不合法，亦直接写出该块。
+固定 $i,j$ 时观察起始层 \eqref{eq:start} 每次增加 $p$，因而这些观察互不重叠。
+又因 $i,j$ 已在固定有限集中，所查位置从正层开始且最大为 $O(s+n)+O(1)$，
+由 \eqref{eq:many}，每个 $z$ 在所有这些观察中不合法的块总共只有 $o(n)$ 个。
+标明相应参数块的位置及直写这些块只需 $o(n)$ 位。
+余下的参数块在已恢复的前缀和记录下由式 \eqref{eq:choices} 计数。
+故全部可选参数数目的对数至多是
+\[
+                 \delta n+2\delta L+o(n)\le 3\delta n+o(n).
+\]
+选取 $\delta<\beta/8$ 得到矛盾。定理 \ref{th:model} 证毕。\hfill$\square$
+
+\section{回到指数的最高位与最低位}
+
+\begin{proof}[定理 \ref{th:integers} 的证明]
+先假设有无穷多种斜率，取斜率互异的子列，最后用原序列中所取指标的最大值作为 $J$。
+先看最低位。将 $t$ 按奇偶分成 $t=2u+r$，$r=0,1$。
+在各个非空部分中 $u$ 组成等差数列，公差 $\Delta'$ 的二进赋值不大于
+$v_2(\Delta)$。记 $s=3+v_2(\Delta')$，
+$n=\lceil\log N\rceil$。对不同 $u,u'$ 有
+\[
+           v_2(9^u-9^{u'})=3+v_2(u-u').
+\]
+此式从 $9\equiv1\bmod8$ 出发，取奇数次幂不改变差的赋值，
+逐次平方每次增加一，负次幂按二进单位解释。
+故 $x=9^u$ 同在一个 $s$ 层单元内，在 $s+n$ 层两两不同。
+对正指数 $m_i$，有
+\[
+          X_{m_i}=205\cdot3^{a_i+b_i r}x^{b_i}.
+\]
+用定理 \ref{th:model} 的二进情形，$P=\{2,3,5,41\}$，平移全为零。
+两个奇偶类的常数取共同界即可。若数列仅一项，直接吸收到常数中。
+
+再看最高位。令 $\xi=\log_2 3$，$x=2^{\{t\xi\}}\in[1,2)$，则
+\[
+     X_{m_i}=2^{b_i\fl{t\xi}}\,205\cdot3^{a_i}x^{b_i}.
+\]
+由 Rhin 的线性对数下界 \cite[命题 31]{rhin}，
+$\|q\xi\|_{\bT}\gg |q|^{-7.616}$ 对非零整数 $q$ 成立。
+因此当 $|\Delta|\le N^A$ 时，
+$n=\lceil 8(A+1)\log N\rceil$ 足以在第 $n$ 层把所有参数 $x$ 分开，
+对有限多个小 $N$ 可调常数。用实数情形的定理 \ref{th:model}，取
+$s=0$ 和其中的指数参数小于 $\eps/(9(A+1))$。
+对所选有限多个 $i$，数 $205\cdot3^{a_i}x^{b_i}$ 的二进最高位位置有固定上下界。
+其小数点后的 $C n$ 位所包含的一切 $111$，均可从 $X_{m_i}$ 的前
+$C n+O_i(1)$ 位读到，移位不产生额外的 $1$。
+因此只要扩大检查长度的常数并按需缩小 $\eta$，便得到最高位的版本。
+
+\step{只出现有限多种斜率}
+取一个出现无穷多次的固定斜率 $b$。相应的 $a_i$ 互异，$\{3^{a_i}\}$ 不稀疏。
+若 $a_i$ 无下界，既约分母无界即可。若有下界，假设有固定稀疏表示，
+从等式 $3^{a_i}=\sum_j c_j2^{u_{j,i}}$ 删去右边的零子和，
+除以左边并应用 \cite[定理 1.1]{ess}，由任一项的三进赋值即知
+$a_i$ 只有有限种，矛盾。
+
+沿用上述参数 $x$，在二进处取 $y=205\cdot3^{br}x^b$，实数处取 $y=205x^b$，
+待查量为 $3^{a_i}y$，实数处仍允许固定长度的前端调整。
+在二进处 $x\in1+8\Zt$，有
+$v_2(x^b-(x')^b)=v_2(x-x')+v_2(b)$，实数处由导数上下界，
+两处的 $x\mapsto y$ 在所用域上均双向 Lipschitz。
+所以一个 $s$ 层参数单元映到有界多个 $s$ 层单元，
+每个 $s+n$ 层像单元只涉及有界多个相应的参数单元。
+写 $y=y_0+2^{\sigma s}u$，其中 $y_0$ 是所在单元的标准代表。
+只查从第 $s$ 层起的 $n$ 位，对 $u$ 使用 \cite[定理 1]{roots}，
+其系数为 $p_i=0,q_i=3^{a_i}$，平移为 $2^{-\sigma s}3^{a_i}y_0$。
+这给出相同的计数界，因而也完成了有限多种斜率的情形。
+\end{proof}
+
+\step{常数的次序}
+定理先固定无限序列，再给定目标指数 $\eps$，然后选取有限多个条件。
+计数在公差、起点和数列长度上一致，所取有限条件及常数可极大。
+此处没有给出实用的 $J$ 或单指数排除界。证明对两端分别成立，
+无需假设实数相位和二进相位相互独立。
+
+
+\section{不必要求所有条件同时成立}
+
+\begin{corollary}[有限加权检查]
+在定理 \ref{th:integers} 的假设下，另给 $0<\gamma<1$。
+可在有限多个指标上取预定的正有理权重，总和为一，
+使通过的指标权重之和至少为 $\gamma$ 的 $t\in I$ 仍只有
+$O_{\eps,\gamma}(N^\eps)$ 个，常数可依赖序列。
+任一端的放宽检查也分别成立，长度和次数的常数允许重新选取。
+\end{corollary}
+\begin{proof}
+固定一个版本。称指标集可排除，若要求其中全部条件同时通过时，
+能以某些固定常数得到所述上界。令 $\mathcal H$ 为所有不含可排除有限子集的指标集。
+它是 $\{0,1\}^{\mathbb N}$ 的闭子集，由定理对任意无限子列的结论，
+其中每个集合均有限。
+
+存在有限支撑概率 $\pi$ 使 $\sup_{H\in\mathcal H}\pi(H)<\gamma$。
+否则对每个 $j$，在前 $j$ 个指标与 $\mathcal H$ 在这些指标上的有限种取值之间，
+用有限矩阵博弈的极小极大定理，得到 $\mathcal H$ 上的概率，
+使前 $j$ 个指标的每一个属于随机 $H$ 的概率至少为 $\gamma$。
+在紧空间上取弱收敛子列，因各坐标为连续函数，极限中每个指标的概率都至少为 $\gamma$。
+但 $H$ 总是有限，故第 $i$ 个指标属于 $H$ 的概率由有界收敛趋于零，矛盾。
+严格不等式允许把有限支撑上的权重近似为有理数。
+
+因此每个权重至少为 $\gamma$ 的通过模式都含有一个可排除的有限子集。
+可能的模式只有有限种，取检查长度的最大值、次数比例的最小值，再求并即可。
+\end{proof}
+
+这里的权重只由要检验的仿射函数列和预定目标决定，与实际数列 $I$ 和通过模式无关。
+将有理权重通分也可理解为有限张检查表，其中允许重复列出某些条件。
+
+\renewcommand{\refname}{引用与配套文稿}
+\begin{thebibliography}{9}
+\bibitem{dir} 《多组指数的前导位与代数方向的截集》，\texttt{directions.tex}。
+第 3 至 5 节使用数域子空间定理，第 6 节使用 Corso 和 Shmerkin 的投影结论。
+\bibitem{proj} 《二进整数中的投影、独立方向与截集》，\texttt{project.tex}。
+\bibitem{roots} 《有理乘数的二进稀疏性与相对熵》，\texttt{roots.tex}。
+\bibitem{scale} 《同一奇数部分的反例与移动的二进窗口》，\texttt{scale.tex}。
+本文最后的稀疏记录法由该文扩展而来。
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\href{https://arxiv.org/pdf/math/0409604}{Linear equations in variables which lie in a multiplicative group},
+Annals of Mathematics 155 (2002), 807--836.
+\bibitem{rhin} J. Siefken,
+\href{https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf}{A minimal subsystem of the Kari--Culik tilings},
+Proposition 31, 引用 G. Rhin 的结果。
+\end{thebibliography}
+\end{document}
+

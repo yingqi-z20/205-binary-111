@@ -1,0 +1,442 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={二进制禁串与线性上下文无关归纳不变量},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法轨道与形式语言}
+\fancyhead[R]{\small\color{muted}线性上下文无关归纳不变量}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}二进制禁串与线性上下文无关归纳不变量}\par
+\vspace{4pt}
+{\large\color{pine}从两端异步读入整个整数仍然不够}
+\end{center}
+\smallskip
+称非负整数或二进制字\emph{合法}，如果二进制中不含 $111$。令 $\legal$ 为合法整数集。
+我们要判断 $205\cdot 3^m$ 在 $m\ge1$ 时能否合法。本文解决一类证明方法的能力边界。
+它既适用于从 $615$ 起逐次乘 $3$，也适用于先用模 $8$ 排除奇数指数，再从 $1845$ 起逐次乘 $9$。
+
+\section{结论与适用范围}
+一个文法是\emph{线性的}，指每条产生式右端至多有一个非终结符。称整数集合 $D$ 为线性上下文无关的，
+如果其标准二进制表示构成这样的文法所生成的语言。可以有歧义，文法大小任意。
+例如，文法可从两端配对生成回文，或在读入一端的某类位时要求另一端相应推进。
+全部正则语言均在此类中。
+
+\begin{theorem}[完整判别]\label{th:main}
+给定整数 $a\ge1$ 和奇数 $g>1$，置
+\[
+ v=v_2(a),\qquad h=v_2(g^2-1),\qquad b=v+h .
+\]
+下列两件事等价。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item 存在线性上下文无关的 $D$，使 $a\in D$、$gD\subseteq D$ 且 $D\cap\legal=\varnothing$。
+ \item $a\bmod 2^b$ 和 $ag\bmod 2^b$ 的二进制中都含 $111$。
+\end{enumerate}
+若 \textup{(ii)} 失败，设 $D$ 是任意包含 $ag^j$（所有 $j\ge0$）的线性上下文无关集合。
+则有一个下密度为正的正整数集 $T$，使每个固定 $t\in T$ 都满足
+\begin{equation}\label{eq:count}
+ \frac{\lambda^n}{n+1}\ll_{D,a,g,t}
+ \#\{1\le x<2^n:x\in D,\ g^t x\in\legal\}
+ \ll_{g,t}\lambda^n
+ \quad(n\longrightarrow\infty),
+ \qquad \lambda^3=\lambda^2+\lambda+1,\quad \lambda>1 .
+\end{equation}
+此处的数量结论不要求 $gD\subseteq D$。
+\end{theorem}
+
+\begin{corollary}[本题]\label{cor:205}
+不存在上述类型的归纳不变量来证明 $205\cdot3^m$ 在全部正整数指数上都含 $111$。
+从任意更晚的一项起步，或将偶数指数单独处理，结论不变。
+\end{corollary}
+\begin{proof}
+$g=3$ 时 $b=3$，每两个相邻指数有一个偶数指数，其乘积模 $8$ 为 $5=(101)_2$。
+$g=9$ 时 $b=4$，偶数指数的乘积模 $16$ 为 $5$ 或 $13=(1101)_2$，两者都合法。
+\end{proof}
+
+\step{如何理解这个结论。}
+若按有限个阶段轮流使用此类集合，各步都乘相同的 $g$，则可取有限并。
+式 \eqref{eq:count} 中的 $x$ 可能全在原轨道之外。因此它不判定原命题的真假。
+对允许右端同时出现两个非终结符的一般上下文无关文法，下面的路径证明没有直接覆盖。
+
+\section{从轨道取得任意长的首尾}
+对有限字 $u$，记 $[u]$ 为它从高到低读出的值，允许前导零，$|u|$ 为长度，$\rev u$ 为反转。
+约定 $[\varnothing]=0$ 表示空字的值。
+$\bbin(x)$ 表示正整数的标准二进制字。说 $D$ 在低 $b$ 位为 $\sigma$ 的类中\emph{首尾稠密}，指
+对任何以 $1$ 开头的高位字 $P$ 和任何长度至少为 $b$、值模 $2^b$ 等于 $\sigma$ 的低位字 $S$，
+$D$ 中有任意长的字以 $P$ 开头且以 $S$ 结尾。
+
+若定理的条件 (ii) 成立，所有模 $2^b$ 等于 $a$ 或 $ag$ 的正整数就给出正则不变量。
+以下设 (ii) 失败，固定其中一个合法余数 $\sigma$，取 $\epsilon\in\{0,1\}$ 使
+$ag^\epsilon\equiv\sigma\pmod{2^b}$。有
+\begin{equation}\label{eq:order}
+ v_2(g^{2u}-1)=h+v_2(u)\qquad(u\ge1).
+\end{equation}
+事实上 $g^2\equiv1\pmod8$，取奇次幂不改变差 $1$ 的二进赋值，每平方一次则赋值增加一。
+于是 $ag^{\epsilon+2j}$ 模 $2^k$（$k\ge b$）恰遍历全部 $2^{k-b}$ 个模 $2^b$ 等于 $\sigma$ 的类。
+指定低位后，$j$ 仍可沿一条无限等差数列取值。由于 $\log_2 g$ 无理，这条等差数列上
+$\log_2(ag^{\epsilon+2j})$ 的小数部分稠密，可指定任意高位前缀。
+故只须使用 $D$ 在该类中的首尾稠密性。下文把 $D$ 先与此模类相交。
+
+\subsection{两端读入的图}
+用一个有限有向图表示线性文法。每条边读一个高位（记作 H 边）或一个低位（记作 L 边）。
+从初点到终点的路径若依次读出高位串 $U$、低位串 $V$，它生成的字就是 $U\rev V$。
+这是因为 $A\to pBq$ 可拆成依次读 $p$ 的高位边和读 $\rev q$ 的低位边，
+最终的纯终结字可用高位边读完。无输出的边可用空步闭包消去。反向构造只需对每条边写一条线性产生式。
+
+这个模型对与正则语言取交封闭。给定从高位读的确定自动机，在图的顶点同时记录
+剩余中段的起始和结束自动机状态。读高位时前向更新起始状态，读低位时猜测结束状态的一个前驱，
+中段变空时两状态必须相等。这样就能实现上一段的取交。
+以下总删去从初点不可达或无法走到终点的顶点。
+
+\step{无限串的用法。}
+给定无穷高位串 $H$ 和无穷低位串 $L$，前者以 $1$ 起头，后者从最低位起的前 $b$ 位对应 $\sigma$。
+则有一条从初点出发的无穷路径，它在两侧读到的所有位分别与 $H,L$ 相符。
+对任意 $N$ 先选长度至少 $2N$ 的相符首尾字，取接受路径的前 $N$ 步，再用有限分支树的无穷路径原理。
+这里未保证两侧都读无限多位，后面将分别处理可能只读一侧的情形。
+
+\section{可替换一个指定字的长除法}
+本节给出独立的有限幺半群证明。其出发点是旧稿《算术张量几何与二进制禁串》
+第 44 节的正则语言长除法。下面只需不同长度的路径，不需要矩阵张成估计。
+
+设 $\phi:\{0,1\}^*\to M$ 是有限幺半群同态，取非空字 $w$ 使 $|M\phi(w)|$ 最小。
+可在左侧加长 $w$，因而也可要求 $l=|w|\ge b$。令 $B=2^l$、$W=[w]$。
+在 $F=M\phi(w)$ 上，右乘任何 $\phi(uw)$ 都是置换。
+这是因为像为 $M\phi(wuw)\subseteq F$，而最小性迫使两边大小相同。记这个置换为 $T_{uw}$，
+依次作用的置换按从左到右相乘。
+
+\begin{lemma}[替换引理]\label{lem:splice}
+对依赖 $\phi,w$ 的一切充分大的正奇数 $R$，设 $S$ 是任意低位字，$s=|S|$，
+$\rho\in\mathbb R$ 且 $R\rho\in\Z$。假设
+\begin{align}
+ &R[wS]\bmod 2^{l+s}\ \text{合法},\label{eq:low}\\
+ &0<\rho+W/B<2^d/R<\rho+(W+1)/B
+     \quad\text{对某个整数 }d\ge1\text{ 成立} .\label{eq:high}
+\end{align}
+则有任意长的字 $V$，满足 $\phi(V)=\phi(w)$，且
+\begin{equation}\label{eq:residual}
+ R\big(\rho\,2^{|V|+s}+[VS]\big)
+ \quad\text{是合法正整数，最高的 }1\text{ 在位号 }d+|V|+s .
+\end{equation}
+最低位编号为 $0$。更精确地，每个充分大的 $N$ 都可取到 $\gg_R\lambda^N$ 个不同的这种字，
+其长度在 $N+2l$ 到 $N+2l+C_{R,\phi,w}$ 之间。
+\end{lemma}
+
+\begin{proof}
+对被除数字 $Y$ 作长除法，若初余数 $r$、末余数 $r'$，商字 $U$（补零至同长），则
+\begin{equation}\label{eq:div}
+ 2^{|Y|}r+[Y]=R[U]+r',\qquad 0\le r,r'<R .
+\end{equation}
+任意两个余数间，每个充分大的长度 $N$ 都有 $\gg_R\lambda^N$ 条被除数字合法且首尾为零的连接。
+事实上，选偶数 $p\ge2$ 使 $2^p\equiv1\pmod R$，在末尾固定长度的一段里从
+$p,2p,\ldots,(R-1)p$ 这些位号中取适当多个 $1$，其余置零，便能校正任意余数。
+前面可自由放置一个首尾为零的合法字。长 $n$ 合法字的计数从 $n=3$ 起满足
+$f_n=f_{n-1}+f_{n-2}+f_{n-3}$，按开头 $0,10,110$ 分类即可。
+由归纳有 $f_n\asymp\lambda^n$。
+
+\step{余数上的置换。}
+置
+\[
+ E=\{0\le r<R:e_r=(RW+r)\bmod B\text{ 合法}\},\qquad
+ s_r=\fl{(RW+r)/B}.
+\]
+$R>B$ 时 $E$ 非空。
+在 $E$ 的两个点之间，取首位为零且合法的被除数字，要求商字以 $w$ 结尾，
+把所得路径标上相应的置换。称之为允许路径。任意两点间存在这种路径，
+只需先用前述连接到达 $s_r$，再读补至 $l$ 位的 $e_r$ 即可到达指定的 $r$。
+允许路径可拼接，其标号相乘。
+
+固定 $r_0\in E$，令 $G_r$ 为从 $r_0$ 到 $r$ 的所有允许路径标号的集合。
+$G_{r_0}$ 为有限群，因为非空的有限置换半群必包含单位元和每个元素的逆。
+任意两点间均有路径，右乘相应置换是单射，故所有 $G_r$ 等势。
+若从同一点有两条同商字的允许路径到达 $r,r'$，就有 $G_r=G_{r'}$，
+因为两者都包含同一个等势子集。
+
+相同 $s_r$ 的点显然能这样相连。可能的 $s_r$ 原来是连续整数，除了第一组，
+每组都有一个 $e_r=0$ 的点，故保留的非空组仍连续。对相邻两组 $s,s+1$，
+在前一组任取 $r$，在后一组取 $e_{r'}=0$ 的 $r'$。
+选 $\xi\in\{0,1\}$ 使 $R\xi+s$ 为偶数。从 $(R\xi+s)/2$ 开始，分别读
+$0\,\bbin_l(e_r)$ 和 $1\,0^l$，其中 $\bbin_l$ 表示补零至 $l$ 位。
+由 \eqref{eq:div}，商字均为 $\xi w$，末余数分别为 $r,r'$。
+在两段前面加上同一条从 $r_0$ 出发的首尾为零的连接即可。
+于是所有 $G_r$ 等于同一个群 $G$。
+
+\step{群中包含全部需要的标号。}
+对所有以 $w$ 结尾的字，其置换只有有限多种。为每种选一个代表字 $u$，设最长长度为 $L$。
+当 $R>B2^L$ 时，区间
+\[
+ [R[u]/2^{|u|},\ R([u]+1)/2^{|u|})
+\]
+包含某个模 $B$ 等于 $-RW$ 的余数 $r\in E$。从它开始读 $|u|$ 个零，商字就是 $u$，
+末余数也在 $E$。因 $G_r=G$，必有 $T_u\in G$。
+因此任一这样的置换及其逆，都能在任意所选基点 $r_0$ 实现为允许回路标号。
+回路的长度可统一取有界，只需对有限多种基点和置换各选一条。
+
+\step{首尾的拼接。}
+取 $r_*=2^{d+l}-R(B\rho+W)$。由 \eqref{eq:high} 和 $R\rho\in\Z$，
+$r_*$ 为 $[0,R)$ 中的整数，且 $e_{r_*}=0$。令 $Y_f$ 为 \eqref{eq:low} 中的合法字，补至 $l+s$ 位，
+$r_f=\fl{R[wS]/2^{l+s}}$。从 $r_f$ 读 $Y_f$ 的商是 $wS$，末余数为零。
+从 $r_*$ 到 $r_f$ 选任一条长度 $N$ 的首尾为零的合法连接，商为 $U$。
+在它前面插入以 $r_*$ 为基点的允许回路，商字 $A$ 满足 $T_A=T_{Uw}^{-1}$。
+于是
+\[
+ V=wAUw,\qquad \phi(V)=\phi(w),
+\]
+因为 $\phi(w)\in F$。由 \eqref{eq:div}，式 \eqref{eq:residual} 的二进制正是
+$1\,0^{d+l}$、回路的被除数字、连接的被除数字和 $Y_f$ 依次拼接。
+其中回路和连接以零起头，连接还以零结尾，所以合法。
+取一条对正比例的连接都适用的共同回路。在固定初末余数和长度下，不同连接的商字不同。
+这也证明了数量断言。
+\end{proof}
+
+\section{一侧能独自读任意字的情形}\label{sec:one}
+固定只用高位边的子图，或只用低位边的子图。暂不限制路径的起终点。
+若其中某个子图能读出所有有限字，则可直接完成证明。
+
+具体地，用二元关系记录子路径的所有可能端点，按最终二进制字从高到低的次序输入。
+对高位边，这是通常的路径关系。对低位边，把路径倒过来并反转边的方向即可。
+关系按复合组成有限幺半群，给出引理 \ref{lem:splice} 中的 $\phi$。
+选取该引理中的 $w$，因假设它可沿子图读出，将这条子路径向两端补成一条接受路径，
+生成某个 $PwS$。于是凡满足 $\phi(V)=\phi(w)$ 的字 $V$，均有 $PVS\in D$，
+前后文 $P,S$ 不变。
+
+因 $l\ge b$ 且 $[wS]\equiv\sigma\pmod{2^b}$，式 \eqref{eq:order} 保证
+有一整条偶数等差数列上的 $t$ 满足
+$g^t[wS]\equiv\sigma\pmod{2^{l+|S|}}$。取 $R=g^t$ 和 $\rho=[P]$。
+$PwS$ 是标准表示，故 $\rho+W/B>0$。条件 \eqref{eq:high} 对
+$\log_2 R\bmod1$ 指定了一个非空开弧，沿该数列有正下密度的 $t$ 满足它。
+这里和下文只需无理旋转对开弧的命中间隔有界，这由稠密性和圆的紧致性即得。
+对充分大的这样的 $t$ 可用引理 \ref{lem:splice}，并得到式 \eqref{eq:count} 的下界，
+甚至可删去分母 $n+1$。上界总由合法字个数给出。
+
+以下可假设存在两个非空字 $B_H,B_L$，分别无法由任何纯高位路径、纯低位路径读出。
+$B_L$ 按从低到高的次序书写。
+
+\section{两侧都要推进时，先决定乘数的实数条件}
+取一个 $0<\delta<1$，分母为 $g$ 的幂，使它的二进制小数以 $B_H$ 开头。
+这是可能的，因为这样的分数稠密。分母为奇数，故小数部分从头纯循环。
+记其周期长为 $p$，删去前 $i$ 位后的尾数为 $\delta_i=\{2^i\delta\}$，
+下标按模 $p$ 理解。若从相位 $i$ 读了 $j$ 个周期串中的高位，所读字为 $U$，则
+\begin{equation}\label{eq:phase}
+ [U]+\delta_{i+j}=2^j\delta_i .
+\end{equation}
+
+\subsection{在周期高位的约束下替换低位}
+把图的顶点增加一个相位 $i\in\Z/p\Z$。低位边照常走，相位不变。
+高位边必须恰好读出该相位下一位，再把相位加一。
+对字 $V$，记录所有起终顶点对，使增广图中存在路径在低位读出 $\rev V$，
+其间所走的高位边数任意。这定义了一个有限关系幺半群同态 $\phi$，按从高到低的方向读 $V$。
+具体说，把图反向，高位边当空步，记空步闭包为 $J$，低位单字母边关系为 $E_c$。
+取 $\phi(c)=J E_c J$，$\phi(\varnothing)=J$，在这些关系生成的幺半群内 $J$ 为单位元。
+记录的端点次序相应反转。选取引理 \ref{lem:splice} 的最小像字 $w$，仍写 $l=|w|, B=2^l, W=[w]$。
+
+要点是，若一段路径在周期约束下低位读出 $\rev w$，则可改成读 $\rev V$，
+只要 $\phi(V)=\phi(w)$。新路径高位所读的长度可能改变，然而开始和结束的相位都不变。
+
+\subsection{有限个顶点集合的共同开弧}
+对于增广顶点 $z=(q,i)$，记 $\mathcal C(q)$ 为从原图顶点 $q$ 到终点的路径所生成的字集。
+此后高位不再受周期限制。对 $C\in\mathcal C(q)$，令
+\[
+ \rho(z,C)=[C]-2^{|C|}\delta_i.
+\]
+在圆 $\T$ 上，对 $\rho=\rho(z,C)\ge1$ 取开弧
+\[
+ I(z,C)=\left\{-\log_2 u\bmod1:
+       \rho+W/B<u<\rho+(W+1)/B\right\}.
+\]
+对任一增广顶点子集 $A$，令 $I(A)$ 为所有 $z\in A$ 及相应 $C$ 给出的这些开弧的并。
+以下只需考虑满足下式的 $A$。
+\begin{equation}\label{eq:dense}
+ \text{每个圆上的开弧内，都有 }-\log_2\rho(z,C)\bmod1
+ \text{ 落入，且这样的 }\rho(z,C)\text{ 可任意大。}
+\end{equation}
+对每个这样的 $A$，$I(A)$ 稠密。事实上，可先在指定的开弧内部取闭子弧，再令 $\rho$
+足够大，因 $0\le W/B<(W+1)/B\le1$，相应的 $I(z,C)$ 也落在原开弧中。
+
+顶点子集只有有限多个。因此对所有符合 \eqref{eq:dense} 的 $A$，
+这些稠密开集 $I(A)$ 的交含有一个非空开弧 $I_*$。若此时尚未确认有这样的 $A$，
+空族的交按整个圆处理即可。
+下文选取一切充分大的偶数 $t$，使
+\begin{equation}\label{eq:select}
+ R=g^t,\qquad \log_2 R\bmod1\in I_* .
+\end{equation}
+它们有正下密度。无论随后出现的是哪个满足 \eqref{eq:dense} 的 $A$，
+都能从中选 $z,C$ 使条件 \eqref{eq:high} 成立。
+这里 $R\rho(z,C)$ 为整数，因为 $R$ 已能消去所有 $\delta_i$ 的分母。
+
+\section{构造首尾并完成拼接}
+固定如 \eqref{eq:select} 选出的 $R$。我们将证明比存在单个 $x$ 更强的结论。
+\begin{lemma}[乘积的首尾可独立指定]\label{lem:prod}
+在两种单侧路径都缺字的情形下，任意给定合法的高位字 $P_0$（首位为 $1$）
+和合法的低位字 $S_0$（长度至少 $b$，值模 $2^b$ 为 $\sigma$），都存在任意大的 $x\in D$，
+使 $Rx$ 合法并以 $P_0$ 开头，以 $S_0$ 结尾。
+\end{lemma}
+
+\begin{proof}
+\step{构造高位无穷串。}
+取合法正整数 $Y_H$，使它以 $P_0$ 开头，且 $Y_H\equiv R\delta\pmod R$。
+用引理 \ref{lem:splice} 开头的稀疏位校正，在 $P_0$ 后留零并补足低位即可。
+可使 $a_H=Y_H/R-\delta$ 为正整数。
+高位无穷串 $H$ 取 $\bbin(a_H)$ 后接 $\delta$ 的纯循环小数。
+在循环部分已读 $j$ 位时，若总高位字为 $P$，则
+\begin{equation}\label{eq:anchor}
+ R([P]+\delta_j)=Y_H2^j.
+\end{equation}
+
+\step{构造低位无穷串。}
+先选分母为 $g$ 的幂的分数 $0<e<1$，使 $-e$ 从最低位起读的二进展开以
+$B_L\rev w$ 起头。这里二进展开按模 $2^k$ 定义，分母为奇数时可以逐位确定。
+若需指定 $k$ 位，固定 $g^u>2^k$ 作分母，分子只需落入一个模 $2^k$ 的类即可。
+$e$ 仅依赖图和 $g$，故在选取 \eqref{eq:select} 的充分大 $t$ 时可同时要求 $Re\in\Z$。
+
+这个展开纯循环。令 $e=f/d_0$，取 $p_0\ge k$ 使 $d_0\mid 2^{p_0}-1$，
+则 $-e$ 是长度 $p_0$、值为 $e(2^{p_0}-1)$ 的字从低位起反复出现的结果。
+故 $B_L$ 与 $\rev w$ 都会以有界间隔出现。
+
+取 $s_0$ 充分大，选一个以 $S_0$ 结尾的合法整数 $Y_L$ 满足
+\[
+ Y_L\equiv -Re\,2^{s_0}\pmod R,\qquad 0<Y_L<R(1-e)2^{s_0}.
+\]
+因为 $2$ 在模 $R$ 下可逆，可在 $S_0$ 左侧隔一个零，仍用稀疏位校正。
+对所有目标余数，所需位数有共同上界，故可满足右侧的大小限制。
+于是 $a_L=Y_L/R+e2^{s_0}$ 是 $[0,2^{s_0})$ 中的整数。
+用 $a_L$ 补成的 $s_0$ 位从低到高读，再接 $-e$ 的纯循环展开，得到无穷低位串 $L$。
+对所有 $s\ge1$，若 $S$ 是它最先读出的 $s$ 位还原成从高到低的字，则
+\begin{equation}\label{eq:lowstream}
+ R[S]\equiv Y_L\pmod {2^s}.
+\end{equation}
+因 $t$ 为偶数且 $v_2(\sigma)=v$，$R\sigma\equiv\sigma\pmod{2^b}$，
+故 $L$ 起始 $b$ 位恰给出所需的类。
+
+\step{在两边都已经进入周期后选一段路径。}
+要求先读完 $\bbin(a_H)$ 再读至少 $j_0=\lceil\log_2 R\rceil+3$ 个周期高位。
+任取与 $L$ 和这一段高位相符的无穷路径。由于 $L$ 中有界间隔出现 $B_L$，
+连续走低位边的步数有共同上界，所以上述高位必被读完，届时低位的已读数也有共同上界。
+在此上界和 $s_0,|S_0|$ 之后，固定 $L$ 中一处 $\rev w$，记其前面的低位数为 $s$，
+这 $s$ 位还原为字 $S$。由于 $H$ 的周期部分有界间隔出现 $B_H$，
+继续沿高位串 $H$ 前进时，纯高位的连续步数也有共同上界。
+
+因此可以先固定一个足够大的 $p$ 的倍数 $J_0$，令高位指定到
+$\bbin(a_H)$ 后第 $J_0$ 个周期位为止。对其后的\emph{任何}高位延拓，
+每条与此高位串和 $L$ 相符的无穷路径，都会在第 $J_0$ 个周期位读完之前读完指定的
+$\rev w$。具体说，若周期区内纯高位连续步数至多为 $K$，
+可令 $J_0>j_0+(K+1)(s+l+1)$。
+将读完这 $\rev w$ 的最后一位时所有可能出现的增广顶点组成集合 $A$，
+相位由那时已读的周期高位数确定。
+
+\step{验证 $A$ 一定满足 \eqref{eq:dense}。}
+任取实数 $\delta<z_0<1$，在第 $J_0$ 个周期位后改读 $z_0$ 的二进小数位。
+首尾稠密性给出相符的无穷路径，因 $L$ 上有 $B_L$，它必读到任意多的高位。
+设记录下来的顶点为 $z=(q,i)$，记录之后距第 $J_0$ 个周期位读完还差 $r$ 个高位。
+从 $q$ 继续，直至读完这 $r$ 位和 $z_0$ 的前 $m$ 位，再沿任一有限路径走到终点，
+所得中段字记作 $C$。若 $k=|C|$，则 $k\ge r+m$，并由 \eqref{eq:phase} 得
+\begin{equation}\label{eq:departure}
+ \rho(z,C)=2^{k-r}(z_0-\delta+\eta_m),\qquad |\eta_m|\le 2^{-m}.
+\end{equation}
+这里用了 $J_0\equiv0\pmod p$。在原图中后来读的低位和最后任选的终止路径，
+都只能影响 $C$ 最高 $r+m$ 位以外的部分。
+因此当 $m$ 增加时，$\rho(z,C)$ 趋于正无穷，且其负对数模 $1$ 趋于
+$-\log_2(z_0-\delta)\bmod1$。让 $z_0-\delta$ 走遍 $(0,1-\delta)$ 可取遍圆上的方向，
+故 \eqref{eq:dense} 成立。
+
+\step{固定一条到达合适顶点的路径。}
+由 \eqref{eq:select} 和 $I_*$ 的构造，存在 $z=(q,i)\in A$ 及 $C\in\mathcal C(q)$，
+使 $\rho=[C]-2^k\delta_i\ge1$ 满足 \eqref{eq:high}，这里重新记 $k=|C|$。
+固定一条实现 $z$ 的初始路径，取其中从开始读指定的 $\rev w$ 到读完它的这一段，
+改用引理 \ref{lem:splice} 生成的 $\rev V$。
+该引理的低位条件来自 \eqref{eq:lowstream} 在 $s+l$ 处的同余。
+替代路径存在，因为 $\phi(V)=\phi(w)$，且增广端点完全相同。
+其后改走生成 $C$ 的终止路径。若新路径到达 $z$ 时共读了 $j$ 个周期高位，
+则 $j\equiv i\pmod p$ 且 $j\ge j_0$，因为替换之前已走过 $j_0$ 个周期位。
+记此时的整个高位字为 $P$。按两端路径的拼接规则，所得 $x$ 的二进制字为
+\[
+ \underbrace{P}_{\text{保留周期相位}}\quad
+ \underbrace{C}_{\text{原图终止路径}}\quad
+ \underbrace{V}_{\text{替换字}}\quad
+ \underbrace{S}_{\text{保留低位}} .
+\]
+因此 $x\in D$。令 $n'=|V|+s$。式 \eqref{eq:anchor} 给出精确的整数分解
+\begin{equation}\label{eq:finish}
+ Rx=Y_H2^{j+k+n'}+
+       \underbrace{R\big(([C]-2^k\delta_i)2^{n'}+[VS]\big)}_{\text{引理 \ref{lem:splice} 的合法正整数}}.
+\end{equation}
+因 $\rho+1\le2^k$，式 \eqref{eq:high} 给出 $d<k+\log_2 R$。
+第二项最高的 $1$ 位于 $d+n'$，故两项之间至少隔一个零，没有相互进位或跨界的 $111$。
+第一项保证了 $P_0$，由 $s\ge|S_0|$ 和 \eqref{eq:lowstream} 得到 $S_0$。
+$V$ 可任意长，证明完毕。
+\end{proof}
+
+\section{由首尾自由度得到数量下界}
+\begin{proof}[定理 \ref{th:main} 的余下部分]
+仍固定 \eqref{eq:select} 中的 $R$。记
+\[
+ \mathcal Y_R=\{\bbin(Rx):x\in D,\ Rx\in\legal\}.
+\]
+这是线性上下文无关语言。为看清这一点，给定 $y$ 自高到低作除以 $R$ 的长除法，
+以余数和一个是否已出现商的首位 $1$ 的标志为有限状态，
+去掉商的前导零，最后要求余数为零。把每条读入的边附上起止状态与输出的商位，
+每步输出零个或一个字母。可用第 2 节的两端状态法核对这一有限状态运算，
+同时验证 $y$ 是合法的标准二进制字。
+输出为空的边只更新状态，输出一位的边同时走 $D$ 的相应边。
+具体地，给 $D$ 的图在每个顶点都加上两侧可读的空输出自环，用来消费这些无商位的输入，
+并用起止状态保证去掉的恰为前导零。这样每条新边都消费 $y$ 的一位。
+删去不可用顶点，令 $c_R$ 为从任一剩余顶点到终点的最短长度的最大值。
+
+取 $m\ge b+1$。长 $m$ 的合法高位字（首位为 $1$）有 $\gg\lambda^m$ 个，
+长 $m$ 的合法低位字（最低 $b$ 位为 $\sigma$）有 $\gg_b\lambda^m$ 个，
+在指定部分与自由部分之间留一个零即可。
+由引理 \ref{lem:prod}，每一对都由 $\mathcal Y_R$ 中某个长度至少 $2m$ 的字实现。
+在对应路径的前 $m$ 步停止，然后沿一条最短路径结束，得到一个长介于 $m$ 和 $m+c_R$ 之间的字 $y'$。
+
+若前 $m$ 步中恰有 $u$ 步在高位，固定 $y'$ 便已固定了原高位字的前 $u$ 位与低位字的后 $m-u$ 位。
+故每个 $(y',u)$ 至多对应
+$O(\lambda^{m-u}\lambda^u)=O(\lambda^m)$ 对首尾。
+遍历 $0\le u\le m$，得到的不同 $y'$ 至少有 $\gg_{b,R}\lambda^m/(m+1)$ 个。
+取 $m=n-c_R$，每个 $y'$ 除以 $R$ 给出一个不同的 $x<2^n$。
+这就得到 \eqref{eq:count}，进而排除了与 $\legal$ 不交的乘法封闭集合。
+\end{proof}
+
+\step{证明中量词的次序。}
+先确定图和高位周期，再确定低位替换的有限幺半群及 $w$。
+由有限多个顶点子集得到共同开弧，随后才选 $R$。
+给定任意长的目标首尾后，才构造两条无穷串、选取路径和顶点集合 $A$。
+式 \eqref{eq:departure} 保证这个后来出现的 $A$ 已在先前考虑的范围内。
+这个次序避免了用依赖 $R$ 的顶点事后再挑选 $R$。
+
+\step{与原问题的距离。}
+原轨道在 $2^n$ 以下只有 $O(n)$ 项。式 \eqref{eq:count} 允许我们在任意上述候选语言中
+找到大量会在同一后续步数变成合法数的额外整数。排除这些额外整数需要超出这类归纳不变量的信息。
+\end{document}

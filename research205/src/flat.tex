@@ -1,0 +1,368 @@
+\section{任意固定平面布局上的乘法代价}\label{sec:flat}
+
+三个点时有式 \eqref{eq:triangle-int} 的双向坐标表示。
+点数更多时仍可以计算几何谱值的主项。
+这里用到 \cite{EG} 中几何谱值的凸性以及复制一个共同标号的命题，
+还要用一种相邻副本取差的办法。下界也会给出
+第 \ref{sec:multmod} 节允许整除误差的版本。
+
+固定平面上 $k$ 个不同的点 $x_i$。每个点放一个有限整数向量集 $B_i$，
+令 $E\ne\varnothing$ 是它们的直积的子集，$T_E$ 为其零一示性张量。
+记
+\[
+ h(A)=\log_2|\operatorname{pr}_A E|,\quad
+ h=h([k]),\qquad
+ s(A)=h(A)+h(A^c)-h .
+\]
+空投影只有一个值。对单位向量 $u=(\cos\theta,\sin\theta)$，
+沿投影由大到小排列成 $i_1,\dots,i_k$，记 $A_j=\{i_1,\ldots,i_j\}$，
+$A_0=\varnothing$。平局方向的选择不影响积分。定义
+\begin{align}
+ \Psi(E;x)
+   &=\frac12\int_0^{2\pi}
+          \sum_{j=1}^k (x_{i_j}\cdot u)
+             \big(h(A_j)-h(A_{j-1})\big)\,d\theta \label{eq:flat-psi}\\
+   &=\frac12\int_0^\pi
+          \sum_{j=1}^{k-1} (x_{i_j}-x_{i_{j+1}})\cdot u
+                    \ s(A_j)\,d\theta .\label{eq:flat-crofton}
+\end{align}
+第二式是把相反方向相加后分部求和。
+以同一归一化，平面有限点集 $P$ 的凸包半周长为
+$\Delta(P)=\frac12\int_0^{2\pi}\max_{v\in P}v\cdot u\,d\theta$。
+
+\begin{definition}[可放大的整数集合]\label{def:expand}
+设 $K\ge2$。对每个正整数 $j$，要求有集合 $E^{[j]}$
+包含 $E$ 中 $j$ 个元素所有可能的逐坐标和，且
+\begin{equation}\label{eq:flat-growth}
+           T_{E^{[j]}}\sqsubseteq_{K(j+1)^K}T_E .
+\end{equation}
+这里的部分置换求和关系按第 \ref{sec:triangle} 节定义，
+现在点数可以为 $k$。取 $E^{[1]}=E$，并要求
+\begin{equation}\label{eq:flat-diff}
+ (E^{[j+1]}-E^{[j]})\cap\prod_i B_i\ \subseteq\ E.
+\end{equation}
+因此相邻两份的差一旦回到指定坐标范围内，就自动满足原关系。
+\end{definition}
+
+例如任意加性子群 $\Lambda\subset\Z^d$ 与以零为中心的有限整数箱 $Q$ 的交
+$E=\Lambda\cap Q$ 都满足此条件，$K$ 只依赖 $d$。
+取 $E^{[j]}=\Lambda\cap jQ$，把放大箱切成 $O_d((j+1)^d)$ 个小箱，
+在每个与 $\Lambda$ 相交的小箱内选一个解作基点，
+使小箱减去基点后处于 $Q$ 内。所得张量都是原张量的局部坐标限制。
+任意分派整坐标给各点都可行。
+
+\begin{theorem}[由各投影大小确定几何谱主项]\label{thm:flat}
+若满足定义 \ref{def:expand}，则在有理、实或复数域上，
+对平面的每一个普通几何谱泛函 $\mathcal H$ 有
+\begin{equation}\label{eq:flat-value}
+ \Psi(E;x)-O(1)
+        \le\mathcal H(T_E;x)\le
+ \Psi(E;x)+O\big(\sqrt{(h+1)\log(2+h)}\big).
+\end{equation}
+常数只依赖 $K$ 及所给点集。下界只需要 $|E+E|\ll|E|$。
+\end{theorem}
+
+\subsection{投影的条件取值数和几何谱}
+由式 \eqref{eq:flat-growth} 得 $|E+E|\le C_K|E|$。
+只要有这一条，任何 $A\subseteq [k]$ 和 $i\notin A$ 都有
+\begin{equation}\label{eq:flat-conditional}
+ \max_z\#\{w_i:w\in E,\ w_A=z\}
+           \le C_K\, 2^{h(A\cup\{i\})-h(A)} .
+\end{equation}
+事实上 $F=\operatorname{pr}_{A\cup\{i\}}E$ 有 $|F+F|\le C'_K |F|$。
+对每个 $F+F$ 中的元素取两原像之和。
+在 $E$ 中固定一个投到同一点的最大纤维 $U$，则
+\[
+      |F+F|\,|U|\le |E+E+E|\ll_K |E|,
+                       \qquad |U|\ge |E|/|F|.
+\]
+若只假设二重和集小，三重和集的上界可由下段的初等论证得到。
+在 $F$ 中把 $i$ 的一个最大条件集依次加到投影到 $A$ 的每个值的任一代表上，
+结果互不相交，全在 $F+F$ 内，即证式 \eqref{eq:flat-conditional}。
+
+为完整起见，若 $|E+E|\le C|E|$，选非空 $V\subset E$ 使
+$\kappa=|V+E|/|V|$ 最小。对有限非空 $W$ 有
+$|V+E+W|\le\kappa|V+W|$。依次加入 $w\in W$，
+若 $V+w$ 中已经出现的部分为 $V'+w$，
+则 $(V'+w)+E$ 也已出现，所以新增加的点数至多为
+$\kappa|V|-|V'+E|\le\kappa(|V|-|V'|)$。
+从 $W=E$ 起迭代两次，得 $|E+E+E|\le|V+E+E+E|\le C^3|E|$。
+
+几何部分使用如下三条性质。
+\begin{enumerate}
+\item 价格对全部位置联合凸，对共同平移不变。
+前者见 \cite{EG} 的联合凸性及 \cite{SAC} 中的相应引理。
+后者也可由平移时凸且有上界推出，因总可把所有指标送到某一个点计算。
+\item 在各点的原指标旁加上一个本点指标的确定函数，
+且保留原指标，是局部线性映射。一个 $q$ 值指标若已在 $B$ 各处一致可读，
+则向 $y$ 追加该指标的代价至多为
+\begin{equation}\label{eq:flat-copy}
+     \big(\Delta(B\cup\{y\})-\Delta(B)\big)\log_2 q .
+\end{equation}
+这是 \cite{EG} 中的 \emph{Copying a common label}。
+特别地，在凸包内可免费复制。只要求在当前张量的支撑上读数一致。
+\item 在保持 $w\in E$ 只求和一次的条件下，
+把 $w_i$ 的指标同时放在所有 $x_i+v$ 处，$v\in P$。
+记此张量为 $T(P)$，它的指标是 $(i,v)$。则
+\begin{equation}\label{eq:flat-copy-up}
+             \mathcal H(T(P))\le\mathcal H(T_E)+h\Delta(P).
+\end{equation}
+事实上将各坐标放在 $x_i+t v$，价格是 $t$ 的凸函数 $f(t)$。
+有 $f(0)=\mathcal H(T_E)$。将 $x_i$ 全改为零，
+得到 $|E|$ 阶共享指标在 $tP$ 的价格 $t h\Delta(P)$（$t>0$）。
+将它们移回只须有界于 $|P|\sum_i\|x_i\|\log_2|\operatorname{pr}_i E|$
+的额外代价，与 $t$ 无关。于是
+$f(1)-f(0)\le\limsup_{t\to\infty} f(t)/t=h\Delta(P)$。
+这一论证不要求预先选定齐次的谱泛函。
+\end{enumerate}
+
+\subsection{拉开一条线段，并取相邻副本之差}
+
+\begin{lemma}[线段的反向估计]\label{lem:flat-line}
+在定义 \ref{def:expand} 下，对任一平面向量 $v$ 和任意整数 $l\ge2$ 有
+\begin{equation}\label{eq:flat-line}
+ \mathcal H(T(\{0,v\}))
+ \ge \mathcal H(T_E)+h\|v\|
+   -O_{K,k}\big((D+\|v\|)(\log(2l)+h/l)\big),
+\end{equation}
+其中 $D$ 是位置集合直径。已将每个 $w_i$ 放在有界多个不同位置时也成立，
+这时每个已有位置各添一份平移，$k$ 在常数中换成全部指标份数。
+\end{lemma}
+\begin{proof}
+取 $l$ 个双份记录，第 $j$ 个的两端分别在
+$x_i+jv$ 与 $x_i+(j+1)v$，$0\le j<l$。
+在该记录上取 $w^{(j)}\in E^{[j+1]}$，两端读到同一组坐标。
+由式 \eqref{eq:flat-growth}，每份所需代价至多为
+\[
+            \mathcal H(T(\{0,v\}))+O_K((D+\|v\|)\log(2l)).
+\]
+这是因为每项中的局部部分置换在两端同时执行时，
+每个源坐标只有一个可能的输出，仍然得到正确的双份记录。
+求和用覆盖全部位置的共享指标，点集位于半径 $D+\|v\|$ 的圆盘内。
+
+在所有内部交点分别输出相邻记录的坐标差
+$z^{(j)}_i=w^{(j)}_i-w^{(j-1)}_i$，并限制在 $B_i$ 内。
+由式 \eqref{eq:flat-diff}，内部 $z^{(j)}$ 确实属于 $E$。反向任取
+$w^{(0)},z^{(1)},\ldots,z^{(l-1)}\in E$，逐项累加给出唯一可行记录，
+恰因 $E^{[j+1]}$ 包含这些和。
+
+把最左端的所有指标移到某一点 $o$，最右端的移到 $o+lv$，
+其中 $o$ 取原位置之一。代价至多为 $O_{K,k}(D(h+\log(2l)))$，
+因为各个 $E^{[j]}$ 的支撑大小至多为 $K(j+1)^K2^h$。
+两端仍携带 $w^{(0)},w^{(l-1)}$，满足
+\[
+              w^{(l-1)}=w^{(0)}+\sum_{j=1}^{l-1}z^{(j)} .
+\]
+
+\proofstep{消去两个端点之间的偏移。}
+取整系数线性型 $\psi$，在有限集 $E$ 上单射，例如用足够大的位权。
+记 $m_0=|E|$，$c_r=2^r$，$0\le r<m_0$。
+矩阵 $V=(c_r^{\psi(w)})_{r,w\in E}$ 是横标取 $2^{\psi(w)}$
+的可逆范德蒙德矩阵。就在右端将 $w^{(l-1)}$ 映为
+$\sum_r c_r^{\psi(w^{(l-1)})}e_r$。
+在左端对 $w^{(0)}$ 使用矩阵 $(V^{\mathsf t})^{-1}$。
+对 $w^{(0)}$ 求和使两端输出同一标号 $r$，
+仅多出系数
+\[
+          \prod_{j=1}^{l-1}\prod_i c_r^{\psi_i(z_i^{(j)})},
+                       \qquad \psi(w)=\sum_i\psi_i(w_i).
+\]
+用式 \eqref{eq:flat-copy} 将这个 $r$ 复制到各内部位置。
+这些位置都在长 $l\|v\|$ 的线段加半径 $D$ 圆盘内，
+所以凸包半周长的\emph{总}增量至多 $\pi D$。
+花费至多 $\pi Dh$，即可逐点除去上述额外系数，
+再去掉内部的 $r$ 标号。若同一坐标原有多份记录，
+仅指定一份除去相应系数。
+
+结果是 $l-1$ 个独立的 $T_E$，各自平移到内部位置，
+另有一条长 $l\|v\|$、维数 $2^h$ 的独立导线。
+所以
+\[
+ (l-1)\mathcal H(T_E)+l\|v\|h
+ \le l\mathcal H(T(\{0,v\}))
+                +O_{K,k}\big((D+\|v\|)(l\log(2l)+h)\big).
+\]
+利用 $\mathcal H(T_E)\ll_k Dh$ 并除以 $l$，即得式 \eqref{eq:flat-line}。
+\end{proof}
+
+\subsection{用多边形的各个顶点分别处理各个方向}
+取所有垂直于 $x_i-x_j$ 的过原点直线，再加入两条坐标轴，
+去掉重复。给每条直线取一个单位法向量 $n_j$。
+置
+\[
+ P=\sum_j[-n_j,n_j],\qquad
+ v(u)=\sum_j\operatorname{sgn}(n_j\cdot u)n_j,\qquad
+ \Omega_v=\{u:v(u)=v\}.
+\]
+这里区间按明可夫斯基和相加。$P$ 是含单位圆盘的中心对称多边形。
+忽略有限个边界方向，每个 $\Omega_v$ 是 $v$ 唯一取得最大投影的开弧，
+在其上点的次序固定。下文把多边形作指标位置集合时只取其顶点。
+记 $m_P(u)=\max_{v\in P}v\cdot u$。
+将式 \eqref{eq:flat-line} 依次用在生成 $LP$ 的各线段上，
+平移不影响价格。取 $l=\lceil h+2\rceil$，$L\ge1$，得到
+\begin{equation}\label{eq:flat-box}
+ \mathcal H(T(LP))
+   \ge \mathcal H(T_E)+Lh\Delta(P)-O(L\log(2+h)).
+\end{equation}
+这里线段长度和恰为 $L\Delta(P)$，由支撑函数相加后积分可见。
+所有部分和位置数只依赖点集。
+所得全部端点和可能包括非顶点，用式 \eqref{eq:flat-copy}
+可由顶点免费补入，也可在本点删掉，价格相同。
+
+\proofstep{两个几何估计。}
+取固定常数 $b>2+\max_i\|x_i\|$，$L>2b$，记 $K_L=(L-b)P$。
+每个 $LP+x_i$ 都含有 $K_L$，因为 $m_P(u)\ge1$。
+若 $x_i$ 在 $\Omega_v$ 上先于 $x_j$，则
+\begin{equation}\label{eq:flat-near}
+ \operatorname{dist}\big(Lv+x_j,\operatorname{conv}(K_L\cup\{Lv+x_i\})\big)
+                      =O(1/L).
+\end{equation}
+事实上，在 $\Omega_v$ 外，$m_P(u)-v\cdot u$ 至少为
+到该闭弧角距离的一个正常数倍。它在弧的两侧由相邻顶点给出
+线性量级的下界，远离时用紧致性。若此角距超过 $C/L$，
+仅 $K_L$ 的支撑函数就已超过 $Lv+x_j$ 的投影。
+在闭弧内可用 $Lv+x_i$ 本身，在余下部分两点的投影差至多为 $O(1/L)$。
+由闭凸集的支撑函数判别即得式 \eqref{eq:flat-near}。
+故有 $K_L$ 和 $Lv+x_i$ 上的一致读数时，可在 $Lv+x_j$ 补一份，
+每比特代价 $O(1/L)$，只须先在最近点免费复制再用导线移动。
+
+其次，
+\begin{align}
+ \Delta(K_L\cup\{Lv+x_i\})-\Delta(K_L)
+      &=\frac12\int_{\Omega_v} (b m_P(u)+x_i\cdot u)\,d\theta
+                                               +O(1/L),\label{eq:flat-out}\\
+ \Delta(K_L\cup\{Lv+x_i,(L+1)v\})
+     -\Delta(K_L\cup\{Lv+x_i\})
+      &=\frac12\int_{\Omega_v}(v-x_i)\cdot u\,d\theta
+                                               +O(1/L).\label{eq:flat-ret}
+\end{align}
+第二式要令 $P$ 先乘一个充分大的固定常数，
+使 $m_P(u)>\max_i\|x_i\|$。以下均使用这一放大后的 $P$，
+各线段也同倍放大。两式在弧内比较两次支撑函数即得，
+弧外只有两个 $O(1/L)$ 长的小区间有贡献，被积函数一致有界。
+
+\begin{proof}[定理 \ref{thm:flat} 的证明]
+对每个 $v$，按照 $\Omega_v$ 上的顺序，给每个新坐标 $w_{i_j}$
+指定一个以先前坐标为条件的编号。在每组已知值内分别编号，
+用式 \eqref{eq:flat-conditional}，所需字母表的对数至多为
+\[
+               t_j(v)=h(A_j)-h(A_{j-1})+C ,
+\]
+其中 $C$ 只依赖倍增常数。各点取值的总信息可以由
+这一方向的全部编号按顺序恢复。
+
+\proofstep{从一个完整共享指标生成平移后的记录。}
+在 $K_L$ 的每个顶点放完整的 $w\in E$，代价 $(L-b)\Delta(P)h$。
+对每个 $v$，按序把第 $j$ 个条件编号从 $K_L$ 复制到 $Lv+x_{i_j}$。
+编号已在 $K_L$ 各顶点可读，这一步的代价由
+式 \eqref{eq:flat-copy}、\eqref{eq:flat-out} 控制。
+将此前已解出的每一个坐标从 $K_L$ 及相应的 $Lv+x_{i_\nu}$，
+$\nu<j$，送一份到新点。式 \eqref{eq:flat-near} 保证这些额外费用合计
+$O(h/L)$。这样在新点就能解出 $w_{i_j}$。删去不再需要的指标，
+最后得到 $T(LP)$。
+每个方向的 $h(A_j)-h(A_{j-1})$ 相加等于 $h$，
+故式 \eqref{eq:flat-out} 中 $b m_P(u)$ 的积分贡献为 $b\Delta(P)h$，
+另一项的积分为 $\Psi(E;x)$。得到
+\[
+   \mathcal H(T(LP))\le L\Delta(P)h+\Psi(E;x)+O(1+h/L).
+\]
+与式 \eqref{eq:flat-box} 合并，
+取 $L$ 为固定大常数加 $\sqrt{(h+1)/\log(2+h)}$ 即得上界。
+
+\proofstep{从平移后的记录恢复完整共享指标。}
+现在从 $T(LP)$ 出发。每个 $w_i$ 在 $LP+x_i$ 的所有顶点已可读，
+因此可以免费给 $K_L$ 各顶点一份完整记录。
+对每个 $v$ 和第 $j$ 个位置，仍用式 \eqref{eq:flat-near}
+把其所需的先前坐标送到 $Lv+x_{i_j}$。
+于是相应的条件编号在 $K_L$ 各顶点及 $Lv+x_{i_j}$ 都可读。
+由式 \eqref{eq:flat-ret}，把它复制到 $(L+1)v$。
+该处收齐全部条件编号，可以恢复整个 $w$。各 $v$ 分开进行，
+总增量至多为
+\[
+          \Delta(P)h-\Psi(E;x)+O(1+h/L).
+\]
+此时得到 $(L+1)P$ 上的完整共享指标，代价 $(L+1)\Delta(P)h$。
+代入式 \eqref{eq:flat-copy-up} 的上界，消去公共项后让 $L\to\infty$，
+即得 $\mathcal H(T_E)\ge\Psi(E;x)-O(1)$。
+这一步没有用到式 \eqref{eq:flat-diff} 或式 \eqref{eq:flat-box}。
+\end{proof}
+
+\input{group}
+\subsection{回到整数乘法}
+\begin{theorem}[乘法几何谱的积分公式]\label{thm:multflat}
+把输入、输出共至多 $d$ 个连续段放在固定平面点集上。
+对任意整数乘数 $X$ 和常数 $C$，
+用 $r_X(A)$ 记 $\mathcal T_X$ 在切分 $A$ 的精确矩阵秩。
+则对任何上述域及平面几何谱泛函，一致有
+\begin{equation}\label{eq:multflat}
+ \mathcal H(\mathcal T_X)=
+   \frac12\int_0^\pi\sum_{j<k}
+   (x_{i_j}-x_{i_{j+1}})\cdot u\,\log_2 r_X(A_j)\,d\theta
+                     + O_x(d).
+\end{equation}
+段数 $d$ 也可以变化。特别地，$d=o(a)$ 时误差为 $o(a)$。
+\end{theorem}
+\begin{proof}
+令 $E$ 为乘法支撑，取各 $B_i$ 为该点所有原段的取值箱。
+按输入 $u\in\Z/2^a\Z$ 的最小非负代表编号，
+$y(u)=(Xu+C)\bmod2^b$。故 $h=a$。
+任一字符 $e(tu/2^a)$ 都可按各点输入位的贡献分开相乘。
+
+给两次输入 $u,u'$，令 $z=(u'-u)\bmod2^a$，
+记 $z=u'-u+\epsilon 2^a$，$\epsilon\in\{0,1\}$。
+则
+\[
+            y(z)=y(u')-y(u)+C+\epsilon\,2^a X\pmod{2^b}.
+\]
+为在各点执行减法，给定所有输入段间的借位以及最终借位 $\epsilon$，
+再给定输出段间的进位。后者把 $y(u')-y(u)$
+与固定的 $(C+\epsilon\,2^a X)\bmod 2^b$ 一起计算，
+进位只在 $\{-1,0,1\}$ 中变化。每段在自己的点上核对所给的
+入、出进位并输出对应数字，核对失败就输出零向量。
+对合法的两次记录，仅有一张进位表核对成功，
+故引理 \ref{lem:flat-group} 中可以取 $R\le 2^{O(d)}$。
+
+为用条件投影界，只须 $|E+E|\le 2^{O(d)}|E|$。
+事实上将各段箱放大为两倍并取常数 $2C$，就包含 $E+E$。
+照引理 \ref{lem:movebox} 的移箱论证，输入每段只需常数种平移，
+输出加上一个由输入平移及常数确定的固定数后逐段进位。
+所有进位的绝对值也有绝对常数界，因为进位每一步至多变为原绝对值的一半加常数。
+所以分支数为 $2^{O(d)}$，每支注入 $E$。
+由式 \eqref{eq:flat-conditional} 及其证明可取 $b_0=O(d)$，
+故 $\mathcal H(\mathcal T_X)=\Psi(E;x)+O_x(d)$。
+
+最后核对 $s(A)=\log_2 r_X(A)+O(d)$。
+将两侧各自的段合为一个点，用两点相同标签的矩形分解。
+令 $f_A,f_{A^c}$ 分别为各侧在对称箱中本侧线性型为零的取值数。
+每个标签的一侧原像数至多为 $f_A$ 或 $f_{A^c}$，因为可以减去任一个原像。
+反过来，每个实际出现的标签选一个解，
+两侧分别加上相应的所有零原像。得到的解各不相同，
+且都在两倍对称箱内，常数仍为 $C$。故由移箱计数
+\[
+  2^a\le r_X(A)f_A f_{A^c}\le 2^{a+O(d)}.
+\]
+另一方面 $2^a/f_{A^c}\le 2^{h(A)}\le r_X(A)f_A$，
+交换两侧同理。取对数相加即得所需关系。
+\end{proof}
+
+\begin{corollary}[合法与非法乘数的全部固定布局]\label{cor:multflat}
+在定理 \ref{thm:multfake} 的同一批 $X_{2t}$ 与 $Y$ 上，
+给任意固定个数的平面位置、固定的段数上界和 $a,b\le An$，
+两个乘法张量对所有几何谱泛函的值都等于
+\[
+ \mathcal W_n=\frac12\int_0^\pi\sum_{j<k}
+   (x_{i_j}-x_{i_{j+1}})\cdot u\,R_\times(A_j)\,d\theta
+\]
+加 $o(n)$。这里 $R_\times(A)$ 按第 \ref{sec:multiplier} 节定义，
+把点集 $A$ 上全部输入、输出位归为一侧。估计对段端点的选择一致，
+且可允许每个张量使用不同的整常数 $C$。
+\end{corollary}
+\begin{proof}
+将两个乘法张量的式 \eqref{eq:mult-rank} 代入式 \eqref{eq:multflat} 即可。
+\end{proof}
+
+因此，若一个论证只取这些几何谱值，允许每个值有 $o(n)$ 的不确定性，
+就不能单凭线性主项的严格缺口区分这两批乘数。
+这里比较的是几何谱泛函，并未断言所有多点张量都能按这个代价用导线生成。
+三个点时另有定理 \ref{thm:triangle} 的构造性上界。
+

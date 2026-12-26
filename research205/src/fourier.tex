@@ -1,0 +1,269 @@
+\section{真实轨道的计数定理}\label{sec:count}
+
+本节给出独立于 ATG 的定理。方法与研究 $2^j$ 的三进制缺位问题的工作相关，
+尤其是分开高低位、转向乘法特征和控制首位旋转的思路 \cite{Yu,Ullberg}。
+本节对二进制禁串建立所需估计，关键是用三个状态的矩阵控制加性傅里叶和，
+再对乘法特征先按限制分组求四次矩。以下写 $e(t)=\exp(2\pi\mathrm i t)$，
+$\|t\|_{\mathbb T}$ 为到最近整数的距离。隐含常数都与区间起点无关。
+
+令 $I$ 为任意 $N$ 个连续正整数 $t$，考察 $m=2t$。设 $K\ge3$，
+$g_K(t)$ 为 $205\cdot 9^t$ 的最低 $K$ 位合法的指示函数。其周期可取 $2^{K-3}$，
+周期均值为
+\[
+ p_K=\frac{\#\{a\in\cS_K:a\equiv5\pmod8\}}{2^{K-3}}
+ \asymp 2^{-(1-s)K}.
+\]
+设 $h\ge1$。从最高位的 $1$ 开始共看 $h+1$ 位，位数不足时在右边补零。
+这相当于要求 $\{\log_2 205+t\log_2 9\}$ 落在集合 $J_h$ 中，其中
+\[
+ J_h=\bigcup_{\substack{0\le a<2^h\\ 2^h+a\in\cS_{h+1}}}
+ \left[\log_2(1+2^{-h}a),\ \log_2(1+2^{-h}(a+1))\right).
+\]
+记 $p'_h=|J_h|\asymp 2^{-(1-s)h}$。相邻区间允许接在一起。
+
+\begin{theorem}[两端同时通过的数量]\label{thm:count}
+令 $N\to\infty$，以下渐近式对 $I$ 一致成立。
+只看低位，取 $K=\lfloor(11/8)\log_2 N\rfloor$，有
+\begin{equation}
+ \sum_{t\in I}g_K(t)=(1+o(1))Np_K. \label{eq:low}
+\end{equation}
+同时看两端，取 $K=\lfloor1.362\log_2 N\rfloor$，$h=\lfloor0.018\log_2 N\rfloor$，有
+\begin{equation}
+ \sum_{t\in I}g_K(t)1_{J_h}(\{\log_2 205+t\log_2 9\})
+ =(1+o(1))Np_Kp'_h. \label{eq:joint}
+\end{equation}
+因此，在任意 $N$ 个连续正整数 $m$ 中，实际反例数为
+\begin{equation}
+ O(N^\gamma),\qquad
+ \gamma=1-\frac{69}{50}(1-s)=0.83322\ldots<\frac56.
+ \label{eq:gamma}
+\end{equation}
+对于这两个特定窗口，通过窗口的指数个数也有同阶下界。
+\end{theorem}
+
+注意最后一个下界只涉及窗口。两端之间还有几乎整个二进制串。
+定理 \ref{thm:count} 只能控制这组必要条件的筛选能力。
+
+\subsection{三状态矩阵的加性估计}\label{sec:add}
+从低位向高位读，状态为刚读过的连续 $1$ 的个数 $0,1,2$。
+给当前的 $1$ 赋权 $z$，转移矩阵为
+\[
+ M(z)=\begin{pmatrix}1&z&0\\1&0&z\\1&0&0\end{pmatrix},\qquad
+ F_k(t)=M(e(t/2^k))M(e(t/2^{k-1}))\cdots M(e(t/2)).
+\]
+$F_0$ 为单位矩阵。每个矩阵元等于某一初末状态间的合法串对
+$e(bt/2^k)$ 的和，$b$ 为串值。
+
+\begin{lemma}[加性平均]\label{lem:add}
+令 $\alpha=0.3324$。任意 $0\le t<1$ 和 $\mathbf u\in\C^3$ 都满足
+\begin{equation}
+ 2^{-k}\sum_{a=0}^{2^k-1}\|F_k(t+a)\mathbf u\|_2
+ \ll 2^{\alpha k}\|\mathbf u\|_2 .
+ \label{eq:add}
+\end{equation}
+\end{lemma}
+\begin{proof}
+说明有限证书及如何复核。把 $[0,1)$ 等分为 $n_0=1024$ 个左闭右开小区间，
+编号从 $0$ 开始。给第 $i$ 个区间配正定厄米矩阵 $Q_i$ 和 $0<p_i<1$。
+记 $a_i=\lfloor i/2\rfloor$，$b_i=\lfloor(i+n_0)/2\rfloor$。
+对区间内任意 $t$，$z=\exp(\pi\mathrm i t)$，证书给出
+\begin{equation}
+ \frac{M(z)^*Q_{a_i}M(z)}{p_i}
+ +\frac{M(-z)^*Q_{b_i}M(-z)}{1-p_i}
+ \preceq \frac{317}{50} Q_i . \label{eq:matrix}
+\end{equation}
+用 $\|\mathbf u\|_{Q_i}^2=\mathbf u^*Q_i\mathbf u$。
+加权柯西不等式表明，沿 $t\mapsto t/2,(t+1)/2$ 两个分支，
+左乘相应 $M$ 后，新范数的平均不超过 $\sqrt{317/50}/2$ 倍旧范数。
+迭代 $k$ 步，得到的正好是式 \eqref{eq:add} 的 $2^k$ 项。
+有限个正定范数彼此等价，而
+$\sqrt{317/50}/2<2^{0.3324}$，得证。
+
+\proofstep{证书细节。}
+文件 \texttt{hermitian.txt} 的每一行依次给出 $p_i$、三个对角元和位置
+$(1,2),(1,3),(2,3)$ 处的实部、虚部，统一乘 $10^6$ 后存为整数。
+验证器 \texttt{verify\_certificate.py} 对每个 $i$ 取
+$u=(355/113)(i+1/2)/1024$，用 $\exp(\mathrm i u)$ 的 $22$ 次泰勒多项式，
+把两坐标舍入至 $10^{-8}$，以此为中心取半边长 $1/640$ 的正方形。
+整段圆弧在其内，因为每坐标的误差至多
+\[
+ \frac{355/113}{2048}+10^{-6}+\frac{(355/113)^{23}}{23!}+10^{-8}<\frac1{640}.
+\]
+其中 $0<355/113-\pi<10^{-6}$ 在脚本内由马钦公式和反正切交错级数复核。
+对任意固定向量，式 \eqref{eq:matrix} 左边的二次型是 $\Re z,\Im z$
+的凸函数，故检查正方形四个顶点即足够。
+脚本清分母后用顺序主子式验证正定性，全部是整数或有理数运算。
+数值搜索程序 \texttt{make\_certificate.py} 只负责寻找这组常数，
+它的收敛性和浮点精度均不作证明依据。
+\end{proof}
+
+\subsection{从加性和转到乘法特征}
+模 $2^k$ 的单位群记为 $G_k$。讨论的集合 $A$ 由合法的 $k$ 位奇数串组成，
+允许固定最低若干位（至多三位）、指定自动机初态和限制终态。
+下文拆分时也允许取这些集合的有界个不交并。所有截断后的补法数均为
+$O(\lambda^{\text{剩余位数}})$。设
+\[
+ U_A(\chi)=\sum_{a\in A}\chi(a),\qquad
+ \delta=s/2-1/4,\qquad D_4=(5s-3-2\alpha)/2 .
+\]
+这里本原表示特征不通过更低的模数分解，特征在偶数处延拓为零。
+
+\begin{lemma}[点估计与四次矩]\label{lem:fourth}
+一致地有
+\begin{align}
+ 2^{-ks}|U_A(\chi)|&\ll 2^{-k\delta}
+   &&(\chi\text{ 模 }2^k\text{ 本原}), \label{eq:point}\\
+ \sum_{\chi\bmod 2^k}^{*}|2^{-ks}U_A(\chi)|^4&\ll 2^{-kD_4}.
+ \label{eq:four}
+\end{align}
+星号表示只取本原特征。若模 $2^k$ 的特征实际导子为 $2^j$，
+同样的两条估计成立，左边仍按 $2^{-ks}$ 归一，右边的 $k$ 改成 $j$，
+第二式只对该导子的特征求和。
+\end{lemma}
+\begin{proof}
+先说明最后一句。只读低 $j$ 位后，按末状态分组。每个状态有统一的高位补法数，
+至多 $O(2^{(k-j)s})$。所以导子降低时只需把原结论用于低 $j$ 位。
+$j<3$ 用平凡界。下文可以先证明本原点估计，立即得到所有导子的点估计，
+再开始证明四次矩。
+
+写 $r=\lfloor k/2\rfloor$，$u=k-r$，$Q=2^r$。小 $k$ 可放入常数中，假设 $r\ge3$。
+把串值写成 $a+2^u b$，下半部为 $a$。
+按中间状态分组，以下固定一个状态。下半部属于集合 $C$，
+而上半部的加性和记为 $B(z)=\sum_b e(bz/Q)$，为 $F_r(z)$ 的有界个矩阵元之和。
+因 $2u\ge k$，映射 $w\mapsto1+2^u w\bmod 2^k$ 将加法变为乘法。
+本原 $\chi$ 在此子群上的限制是 $e(cw/Q)$，其中 $c$ 为奇数。
+所以本组的和为
+\begin{equation}
+ U(\chi)=\sum_{a\in C}\chi(a) B(c/a), \label{eq:split}
+\end{equation}
+其中商在模 $Q$ 的单位群中取。$a\bmod Q$ 的重数至多为二，
+而 $\sum_{z\bmod Q}|B(z)|^2\ll Q^{1+s}$ 由加性正交性得到。
+故 $|U(\chi)|\ll Q^{1/2+s}$，即 \eqref{eq:point}。
+
+\proofstep{平均处理绝对值。}
+设 $G=G_r$，其上范数用均匀概率。记 $g(z)=|B(z)|$，
+$M(c)=\sum_{a\in C}g(c/a)$。证明
+\begin{equation}
+ \sum_{c\in G}M(c)^2\ll Q^{1+2s+2\alpha}. \label{eq:avg}
+\end{equation}
+令 $E_jg$ 为给定 $z\bmod 2^j$ 时的条件平均，$1\le j\le r$。
+固定低 $j$ 位 $z_0$ 后，$F_r(z)$ 右端的 $j$ 个矩阵是 $F_j(z_0)$，
+其余部分按式 \eqref{eq:add} 平均，起点为 $t=z_0/2^j$。
+再对 $z_0$ 作加性正交求和，得
+\[
+ \|E_jg\|_2\ll (Q/2^j)^\alpha\, 2^{js/2}.
+\]
+只对奇数平均至多损失常数。令
+$\widehat\mu(\chi)=Q^{-s}\sum_{a\in C}\overline{\chi(a)}$。
+当 $u=r+1$ 时先把下半部的最高位分开，或直接使用降导子的点估计。
+因此对于导子 $2^j$ 的 $\chi$，$|\widehat\mu(\chi)|\ll2^{-j\delta}$。
+在乘法群上 $Q^{-s}M$ 是该测度与 $g$ 的卷积。
+导子整除 $2^j$ 的特征张成 $E_j$ 的像。乘法帕塞瓦尔等式给出
+\[
+ Q^{-2s}\|M\|_2^2
+ \ll Q^{2\alpha}\left(1+\sum_{j=1}^r2^{j(s-2\alpha-2\delta)}\right)
+ \ll Q^{2\alpha},
+\]
+因为 $s-2\alpha-2\delta=1/2-2\alpha<0$。这证明了 \eqref{eq:avg}。
+
+\proofstep{再对同一限制的所有延拓平均。}
+固定 $c$，所有对应的特征是某一特征乘上模 $2^u$ 的全部特征。
+这是因为上述子群正是模 $2^k$ 到模 $2^u$ 的约化核，
+每个子群特征都能延拓（本例也可直接用 $-1,5$ 作为生成元）。
+式 \eqref{eq:split} 中的 $a$ 模 $2^u$ 两两不同，故
+\[
+ \sum_{\chi\text{ 对应 }c}|U(\chi)|^2
+ =\varphi(2^u)\sum_{a\in C}|B(c/a)|^2\ll Q^{2+s}.
+\]
+同组的每一项都满足 $|U(\chi)|\le M(c)$。乘上 $M(c)^2$，
+再对 $c$ 用 \eqref{eq:avg}，可得未归一的四次矩 $\ll Q^{3+3s+2\alpha}$。
+除以 $2^{4ks}\asymp Q^{8s}$ 即为 \eqref{eq:four}。
+中间状态只有三个，合并时只损失常数。
+\end{proof}
+
+\subsection{短区间的特征与频率平均}
+
+\begin{lemma}[区间四次矩]\label{lem:interval}
+设 $P=2^j$，$j\ge2$，$I'$ 为任意 $H\ge1$ 个连续整数。
+对任意 $\epsilon>0$ 有
+\begin{equation}
+ \sum_{\chi\bmod P}^{*}\left|\sum_{h\in I'}\chi(h)\right|^4
+ \ll_\epsilon P^{1+\epsilon}H^2.
+ \label{eq:ivfour}
+\end{equation}
+\end{lemma}
+\begin{proof}
+可先删掉整周期。若 $H\le\sqrt P$，写 $I'=w+[1,H]$，$0\le w<P$。
+用所有特征的正交性，只须计数
+$(w+a)(w+b)\equiv(w+c)(w+d)\pmod P$，因子均奇。
+固定 $\Delta=a+b-c-d$ 和 $a$，则 $z=ab-cd\equiv-w\Delta\pmod P$
+且 $|z|\le H^2$，只有 $O(1)$ 种。又
+$(a-c)(a-d)=a\Delta-z$。若非零，约数界给出 $O_\epsilon(P^\epsilon)$ 种可能，
+而 $b$ 随之确定。若为零，由因子可逆，只产生总共 $O(H^2)$ 个对角解。
+再乘 $\varphi(P)$ 即可。这里用的 $\tau(n)\ll_\epsilon n^\epsilon$
+可由逐素数比较 $k+1$ 与 $p^{\epsilon k}$ 得到，只有有限个小素数需要常数。
+
+若 $\sqrt P<H\le P$，对本原特征作加性傅里叶展开。
+在单位频率上，变换值为同一高斯和乘 $\overline{\chi}(y)$，
+偶频率为零（用 $1+P/2$ 乘换元），高斯和的模由帕塞瓦尔等式为 $\sqrt P$。
+把正负频率分别按 $Y\le |y|<2Y$ 分组，每项的系数绝对值
+$\ll P^{-1/2}\min(H,P/Y)$。对 $1\le y\le2Y$ 上模不超过一的权重，
+特征和在全部特征上的四次矩至多
+$O_\epsilon(P^{1+\epsilon}Y^2(1+Y^2/P))$。证明时
+固定前两个因子的乘积，另一个乘积有 $O(1+Y^2/P)$ 种可能，再用约数界。
+故每组在本原特征上的四范数至多
+\[
+ \ll_\epsilon P^{-1/2}\min(H,P/Y)
+ \big(P^{1+\epsilon}Y^2(1+Y^2/P)\big)^{1/4}
+ \ll_\epsilon P^{1/4+\epsilon}H^{1/2}.
+\]
+在 $P/H$ 和 $\sqrt P$ 处分开即可核对最后一步。
+用四范数三角不等式求和，将对数损失吸收到任意小的 $\epsilon$ 中。
+\end{proof}
+
+设 $g_K(t)=\sum_{\xi}\widehat g_K(\xi)e(t\xi)$，
+$\xi$ 取模一、分母整除 $2^{K-3}$ 的频率，系数用周期平均归一。
+置
+\[
+ \theta_0=(s-\alpha)/2,\qquad
+ \kappa=(2s-1+D_4)/8 .
+\]
+\begin{lemma}[低位条件的频率平均]\label{lem:spectral}
+对 $1\le j\le K-3$、任意长 $H$ 的整数区间 $I'$，有
+\begin{align}
+ |\widehat g_K(l/2^j)|/p_K&\ll 2^{-j\delta}\qquad (l\text{ 奇}),\label{eq:gpoint}\\
+ \sum_{\substack{l\in I'\\ l\text{ 奇}}}
+ |\widehat g_K(l/2^j)|/p_K
+ &\ll_\epsilon H2^{-j\theta_0}+H^{1/2}2^{-j(\kappa-\epsilon)} .
+ \label{eq:gavg}
+\end{align}
+\end{lemma}
+\begin{proof}
+取模 $2^{j+3}$ 的特征 $\chi_l$ 满足 $\chi_l(9)=e(-l/2^j)$。
+因 $9$ 生成模八余一的单位子群，可延拓到全体单位。奇 $l$ 给出本原特征。
+用 $205\cdot9^t$ 的剩余类作变量，因子 $\chi_l(205)$ 不影响绝对值。
+较高的位按末状态补齐，故只需估计引理 \ref{lem:fourth} 在
+$k=j+3$ 时的归一和。点估计立得 \eqref{eq:gpoint}。
+
+按式 \eqref{eq:split} 拆分，沿用 $Q=2^r,\ u=k-r$。
+此时 $c\equiv c_0l\pmod Q$，$c_0$ 为固定奇数。
+事实上 $1+2^u$ 在模 $2^k$ 下的阶为 $2^r$，
+所以它在 $9$ 生成的子群中的指数是 $2^{u-3}$ 乘一个奇数。
+小 $j$ 可直接放入常数。需估计的是
+\[
+ Q^{-2s}\sum_{\substack{l\in I'\\ l\text{ 奇}}}\sum_{a\in C} g(c_0l/a)
+\]
+的常数倍，$g=|B|$。在 $G_r$ 上展开 $g$，平凡特征贡献
+$\ll H Q^{-s+\alpha}$，因为 $\|g\|_1\ll Q^\alpha$。
+对导子 $P=2^v>1$ 的特征，用指数 $2,4,4$ 的赫尔德不等式。
+由 $\|g\|_2\ll Q^{s/2}$、引理 \ref{lem:fourth} 的降导子版
+和引理 \ref{lem:interval}，贡献至多
+\[
+ \ll_\epsilon Q^{-2s} Q^{s/2}
+ \big(Q^{4s} P^{-D_4}\big)^{1/4}
+ \big(P^{1+\epsilon}H^2\big)^{1/4}.
+\]
+不存在导子为 $2$ 的非平凡特征，这里只需 $v\ge2$。
+由于 $D_4<1$，对 $P\le Q$ 求和是几何级数，由 $Q\asymp2^{j/2}$ 即得 \eqref{eq:gavg}。
+\end{proof}
+

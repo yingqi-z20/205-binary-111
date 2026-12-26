@@ -1,0 +1,347 @@
+\section{重叠投影与任意公差的统一上界}\label{sec:uniform}
+
+\begin{theorem}[等比数列的统一上界]\label{thm:uniform}
+设 $A,g\in\Z_2^\times$，$g\equiv1\bmod4$ 且 $g\ne1$，
+$w=v_2(g-1)$，$L_0=\log_2 N$。对 $0\le i<N$ 考察 $A g^i$ 的二进数字。
+把数字无限补齐，整数为正时就是向高端补零。
+\begin{enumerate}
+\item 若 $w\le0.23 L_0$，取 $K=\lfloor1.41 L_0\rfloor+O(1)$。
+只要求区间 $[w,w+K)$ 中的串合法，满足者恰有
+\begin{equation}\label{eq:uniform}
+ N\frac{\#\cS_K}{2^K}\big(1+O(N^{-0.00003})\big)
+\end{equation}
+个。也可以指定读入前的状态为 $0,1,2$ 中任意一个，
+此时把 $\#\cS_K$ 改为从该状态出发的合法补法数。
+\item 不限制 $w$ 时，全部数字都合法的下标数一致地为
+$O(N^{1-1.41(1-s)})$。
+\end{enumerate}
+因而对任意 $N$ 项正整数等差数列 $I$，公差为正即有
+\[
+ \boxed{\quad\#\{m\in I:X_m\text{ 合法}\}
+          \ll N^{1-1.41(1-s)} \ll N^{0.829597}
+               .\quad}
+\]
+首项和公差可以同时随 $N$ 任意增长。
+\end{theorem}
+
+这里 $A,g$ 也允许随 $N$ 改变。若 $w$ 远大于 $K$，就不能期待第一项仍然成立。
+例如取 $A=1$、$g=1+2^w$，则该窗口恰读出 $i$ 的低 $K$ 位。
+对 $N$ 为二次幂，窗口通过数为 $\asymp N^s$。在这种情形需要移动窗口。
+
+\subsection{把增长的固定低位放进特征和}
+当 $w>0.23 L_0$ 时，推论 \ref{cor:middlew} 的证明照常适用。
+事实上每次分组都把 $g$ 换成 $g^{2^b}$，参数由 $w$ 变成 $w+b$，
+只要用到 $v_2(g^j-1)=w+v_2(j)$ 及二项式展开。
+前式可由奇次幂因式分解后逐次平方得到。因此有效窗口总长至少为
+$(4/3+0.23/3)L_0+O(1)$，足够。
+对于指数等差数列，把偶数指数取出，若有至少两项就得到上述形式，
+$A=205\cdot 3^{m_0}$，$g$ 为 $3$ 的正偶数次幂。
+以下只需证明式 \eqref{eq:uniform}。
+
+所考察的指示函数在 $i$ 上周期为 $2^K$（允许非最小周期），
+因为 $g$ 生成模 $2^{w+K}$ 的 $1+2^w\Z_2$ 子群。零频率给出所写主项。
+取分母恰为 $2^J$ 的非零频率，写作 $h/2^J$，$h$ 为奇数。
+按第 $J$ 个自由位读完时的状态分组，并按补法数估计。
+傅里叶系数与主项均值之比的绝对值受有界项下式的和控制：
+\begin{equation}\label{eq:uniformchar}
+ 2^{-sJ}\left|\sum_{y\in\mathcal Y}\chi^h(y)\right|,
+ \quad \mathcal Y\subset[0,2^{w+J}),\quad y\equiv A\bmod 2^w .
+\end{equation}
+这里自由的 $J$ 位从给定状态出发合法并到达指定状态。
+$\chi$ 是模 $2^{w+J}$ 的本原乘法特征，在 $g$ 处取 $e(-1/2^J)$。
+确实，在 $1+4\Z_2$ 对应的循环群上，$g$ 是生成元的 $2^{w-2}$ 倍奇数次幂，
+故能按此条件取本原特征，再在 $-1$ 上指定值一。
+在小分母 $1\le J\le L_0/2$ 处，平凡系数界结合归一化几何和，
+总贡献 $\ll (1+L_0)^2 N^{-1/2}$。
+对 $L_0/2<J\le L_0$，在 $d=\lceil(J+w)/2\rceil$ 处分开。
+低段有 $O(2^{s(d-w)})$ 个值，高段加性频率由低段的逆元乘以奇数得到，
+重数至多二。用柯西不等式和正交性如式 \eqref{eq:point}，
+式 \eqref{eq:uniformchar} 至多为
+\[
+ O\big(2^{-(s-1/2)d+sw/2}\big)\ll N^{-0.037}.
+\]
+最后一步用了 $J>L_0/2$、$w\le0.23 L_0$。这些层的几何和损失仍为多对数。
+
+对于 $L_0<J\le K$，令
+\[
+ L=J/1.41,\quad k=\lceil(L+w)/2\rceil,\quad
+ r=J+w-2k=0.41 L+O(1),\quad Q=2^k,\ R=2^r,\ W=2^w .
+\]
+于是 $w\le0.325 L$ 且 $2^J/N\ll R$。
+以下证明在任意长 $R$ 的区间 $I'$ 上，
+\begin{equation}\label{eq:uniformshort}
+   \sum_{h\in I',\ h\ {\rm odd}}
+   2^{-sJ}\left|\sum_{y\in\mathcal Y}\chi^h(y)\right|
+        \lesssim 2^{-0.00006 L}.
+\end{equation}
+这里 $\lesssim$ 允许任意 $O_\epsilon(2^{\epsilon L})$ 因子。
+一旦证出，分段估计几何和的论证同式 \eqref{eq:dualshort} 之后，
+$0.00006/1.41>0.00004$，故可得所需的相对误差。
+
+\subsection{变换前的均方及中等长的固定段}
+沿用式 \eqref{eq:qphase} 的切法和记号，但要求 $a\equiv A\bmod W$，
+只在它的高 $k-w$ 位要求合法。相应地，$\mathbb E_*$ 的分母改为 $(Q/W)^sR$。
+仍有
+\begin{equation}\label{eq:uniformsecond}
+                   \mathbb E_* |S_a(h)|^2\lesssim R^s .
+\end{equation}
+下述变动已被定理 \ref{thm:alias} 包含。为在下一节中比较固定段更长时的估计，
+这里也给出直接套用式 \eqref{eq:qsecond} 的证明需要变动的两处。
+\begin{itemize}
+\item $v\ge \lfloor r/2\rfloor$ 时，给定 $l$ 后，
+$a$ 有 $O(2^{s(k-v-w)_+})$ 种。因为在已固定的低位以外，
+直至第 $k-1-v$ 位的自由数字一旦给定，其余只有有界种取法。
+若 $k-v\ge w$，原来的估计不变。否则这一层的贡献
+$\ll (R/2^v)2^{sv}2^{-s(k-w)}\ll R^s$，因为 $s(k-w)>(1-s)r$。
+\item 小 $v$ 时有理重构仍然成立。若 $D(a)\ge D$，按所用分母的二进赋值 $h'$ 分组。
+在 $k-1-2h'-2\log_2 D+O(1)$ 大于等于 $w$ 的范围，
+原来的比例上界 $O(D^{-2s}2^{-sh'})$ 不变，比例以 $(Q/W)^s$ 作分母。
+否则从给定的低 $w$ 位已能确定直至第 $k-1-h'$ 位的所有数字，
+比例至多为 $O(2^{s(h'-(k-w))})$。乘以 $D$，因 $D2^{h'}\ll 2^{r/2}$，
+所得额外贡献 $\ll 2^{r/2-s(k-w)}\ll1$。
+这里使用 $k-w\ge0.3375 L$。对二倍区间和 $h'$ 求和只损失多对数。
+\end{itemize}
+第三步对两个低段的估计不变，故式 \eqref{eq:uniformsecond} 成立。
+
+置 $\xi=1-s$。保留第 \ref{sec:dualphase} 节末的 $d_z,A_z$，
+在两者中均用带固定低段的 $\mathcal A$，令
+\[
+       B_0=Q^\xi W^s,\qquad
+       \mathbf E_z A_z\lesssim B_0^{-1} R^s,\qquad
+       B_0 d_z\ll (Q/R)^\xi .
+\]
+第二式是式 \eqref{eq:uniformsecond}，第三式用 $h$ 不同时
+$a(z,h)\bmod R$ 两两不同，其中低 $w$ 位固定。
+若 $0.082 L\le w\le0.325 L$，由柯西不等式，
+$\mathbb E_* |F(Z) S_a(h)|\lesssim Q^{s/2}(Q/R)^{\xi/2} R^{s/2}$。
+乘以 $Q^{-s}R^{1-s}$ 后，式 \eqref{eq:uniformshort} 左端至多
+\[
+       \lesssim 2^{\,r/2-(s-1/2)k},\qquad
+       (s-1/2)\cdot0.541-0.41/2>0.00011 .
+\]
+以下只处理 $w<0.082 L$。
+
+\subsection{将一段频率权重放到变换前的均方上}
+
+下文仍取 $p=3/2$，再取 $p_0=6/5$。用较细的证书，在式 \eqref{eq:qmoments} 中用
+\[
+ \eta=0.38000,\quad\eta_0=0.348,\qquad H(p)=p\eta,\quad H(p_0)=p_0\eta_0 .
+\]
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+$z$ & $n_0$ & $C_z$ & 相位方框的半边长 & 证书文件\\
+\midrule
+$6/5$ & $32768$ & $5.142$ & $1/20000$ & \texttt{moment65.txt}\\
+$3/2$ & $65536$ & $4.267$ & $1/40000$ & \texttt{moment32fine.txt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+核查同第 \ref{sec:quadratic} 节。令 $u=\lfloor0.031r\rfloor$，
+$U=2^u$，$\mathcal P(z)=G_u(z\bmod U)^{p_0}$，
+$\mathcal Q(z)=G_{k-u}(\lfloor z/U\rfloor)^p$。我们有
+\begin{equation}\label{eq:uniform-weight}
+        \mathbf E_z\mathcal P(z) A_z
+                     \lesssim B_0^{-1}R^s U^{p_0\eta_0}.
+\end{equation}
+事实上，固定 $h$ 时，$a\leftrightarrow z$ 为双射，
+$z\equiv h(C/a)\bmod Q$。式 \eqref{eq:qphase} 中的中段相位
+正是定理 \ref{thm:alias} 中取 $\sigma(a)=C/a\bmod(Q/2)$ 的情形，
+且 $s(k-w)\ge r/2$。对其加权均方使用式 \eqref{eq:alias-weight}。
+权重的零频率 $\lesssim U^{p_0\eta_0}$，其傅里叶系数一范数
+由柯西不等式和帕塞瓦尔等式至多为
+\[
+         \lesssim U^{1/2+H(2p_0)/2},\qquad
+         H(2p_0)=(4s+2.5202)/5.
+\]
+由于
+$0.031(1/2+H(2p_0)/2-p_0\eta_0)<0.02138$，
+非对角项符合所需估计。将 $h$ 限为奇数只会减少原来的非负和。
+故式 \eqref{eq:uniform-weight} 成立。
+
+
+\subsection{两次使用最高的同一段}
+固定奇数 $z\bmod Q$，由 $a(z,h)\equiv A\bmod W$ 得
+$h\equiv C^{-1}zA\bmod W$。保留此限制而舍弃 $a$ 的其余数字限制，记
+\[
+ \Omega'_z=\frac1R\sum_{\substack{h\in I'\\h\equiv C^{-1}zA\bmod W}}
+                |S_{a(z,h)}(h)|^2,\qquad
+ T=R/W,\quad M=2^{\lfloor(\log_2 T)/2\rfloor},\quad P=T/M .
+\]
+这里 $P=M$ 或 $2M$，不是第 \ref{sec:quadratic} 节中的短区间参数。
+用此处的 $M$ 定义第 \ref{sec:dualphase} 节的 $D_z$，
+式 \eqref{eq:dualtail} 仍成立，取 $p=3/2,\ \eta=0.38000$。
+确实该证明只用 $M\le Q^{1/2}$ 和相应的有理重构。
+
+\begin{lemma}[重叠的两次投影]\label{lem:overlap-projection}
+存在非负 $B_z$，使
+\[
+      \mathbf E_z B_z\lesssim1,\qquad
+      \Omega'_z\lesssim R^s W^{-0.22} (D_z B_z)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+高斯和变换完全同引理 \ref{lem:projection} 前的计算，
+只是扩展 $h$ 时写为给定剩余类加上 $W$ 的整数倍，
+再对长度为 $R/W$ 的区间使用非负上界。因此
+\[
+ \Omega'_z\ll\frac1{WR}\sum_{0\le v,v'<R}G_r(v)G_r(v')\,
+     1_{\|W(f_z(v)-f_z(v'))\|_{\mathbb T}\le1/(2T)}.
+\]
+对角线至多为 $\lesssim R^s/W$。不妨 $v>v'$，
+写 $v-v'=E l$，$E$ 为二次幂，$l$ 为正奇数。
+这里和 \eqref{eq:qcollision} 相比，变量范围仍有 $R$，但相位分母变成了 $T$。
+具体地有
+\[
+ \left|l\big(V_z(v+v')+2U_z/Q\big)-(2T/E)d\right|\le 1/E
+ \qquad(d\in\Z).
+\]
+这对 $E>T$ 也有意义，但此时 $2T/E$ 不必为整数。
+
+\proofstep{大 $E$。}
+当 $E\ge T$ 时差为 $T$ 的倍数，令 $v-v'=Tj$，$1\le j<W$。
+直接由 $W(f_z(v)-f_z(v'))$ 的条件得
+$\|(2U_z/Q)j\|_{\mathbb T}\le1/T$，故 $j$ 至多有 $D_z$ 种，
+这里用了 $W\le M$。对任意固定差，两权重的乘积求和至多为
+$\lesssim R^{1+s}$，所以这部分 $\lesssim R^s D_z/W$。
+
+设 $M\le E<T$。此时 $\|\theta_z l\|_{\mathbb T}\le1/E$ 且 $l<R/E\le2WM$，
+故这样的 $l$ 至多有 $O(W D_z)$ 种。
+给定差后，$v\bmod(T/E)$ 只有有界种可能。
+同引理 \ref{lem:projection}，在最高 $\log_2(WE)$ 位上用柯西不等式，
+在其余位用平凡界。除以 $WR$ 并计入差的种数，一层的贡献至多为
+\[
+ \lesssim \frac{W D_z}{WR}(T/E)^{2s}(WE)^{1+s}
+            =R^s D_z(T/E)^{s-1}.
+\]
+若 $E\le P$，有 $T/E\ge M$，且 $M^{-\xi}\lesssim W^{-0.22}$，
+因为 $\xi(0.41-0.082)/2>0.22\cdot0.082$。
+对 $E>P$，上述计数可改进为 $O(D_z(1+R/(EM)))$，
+所以相对 $R^s D_z$ 的因子至多为常数乘
+\[
+       (T/E)^{-\xi}\big(W^{-1}+(T/E)/M\big)
+          \ll W^{-1}+M^{-\xi}.
+\]
+这就处理了全部大 $E$。
+
+\proofstep{小 $E$ 的两个投影。}
+现设 $E<M$，写
+\[
+      v=x+My+Tu,\qquad 0\le x<M,\quad 0\le y<P,\quad 0\le u<W
+\]
+及 $v'$ 的相同分解。简记 $G(x)=G_{\log_2 M}(x)$，
+$G(y),G(u)$ 分别按相应段长理解。
+在本层满足相位限制的数对上作柯西不等式，
+将权重和的平方上界为下列两个数之积：
+\begin{align*}
+ L_{z,E}&=\sum'G(x)^2G(x')^2G(u)G(u'),\\
+ H_{z,E}&=\sum'G(y)^2G(y')^2G(u)G(u').
+\end{align*}
+权重分段均为上界。这里要紧的是，$u,u'$ 这两个最高段在两项中都出现，
+因而每次只需它们的一阶矩。
+
+在 $L_{z,E}$ 中固定 $u,u',x,x'$。
+有 $x\equiv x'\bmod E$，$l$ 的低 $\log_2(M/E)$ 位确定。
+又因最高段已固定，$l$ 的变化区间长度小于 $2T/E$。
+写 $l=l_0+(M/E)i$ 后 $i$ 所在区间长度小于等于 $4M$。
+同式 \eqref{eq:qcollision} 的第三步，对 $M/E$ 取模、再除以 $M/E$，
+得到 $\|\theta_z i+\beta\|_{\mathbb T}\le1/M$，$\beta$ 固定。
+故只有 $O(D_z)$ 个可能的差。每个差又确定 $v\bmod T/E$ 的有界种可能，
+因 $u$ 已固定，补法只有 $O(E)$ 种。由共同低位的四次矩，得
+\[
+       L_{z,E}\lesssim
+          D_z M^{2+2s} E^{2.5202-2s} W^{2+2\alpha_1}.
+\]
+
+在 $H_{z,E}$ 中固定 $u,u',y,y'$，
+于是 $l$ 属于一个长 $O(M/E)$ 的区间，
+$z+Q(v+v')/2$ 属于一个长 $O(QM)$ 的区间。
+如引理 \ref{lem:projection} 中的第二次投影，存在奇数 $a'$ 满足
+\[
+ |a'|\le Q/(2E),\qquad
+       a'\big(z+Q(v+v')/2\big)\equiv Cl\bmod QT/E.
+\]
+在这里 $4T\mid Q$。引理 \ref{lem:hyperbola} 中把 $R$ 换成 $T$ 即得
+$\lesssim Q/E$ 个三元组 $(z,v,v')$，因为 $M\asymp\sqrt T$。
+所以存在 $B_{z,E}\ge0$，$\mathbf E_z B_{z,E}\lesssim1$，满足
+\[
+       H_{z,E}\le B_{z,E} P^{2+2s} E^{-1} W^{2+2\alpha_1}.
+\]
+两式相乘开方并除以 $WR$ 得到
+\[
+    \lesssim R^s W^{2\alpha_1-s}(D_zB_{z,E})^{1/2}
+                          E^{-(1+2s-2.5202)/2}.
+\]
+因 $s-2\alpha_1>0.22$，取 $B_z=1+D_z+\sum_{E<M}B_{z,E}$ 即得引理。
+\end{proof}
+
+
+
+\subsection{控制有固定低段的密度}
+最后证明
+\begin{equation}\label{eq:fixed-density}
+ \mathbf E_z \mathcal P(z)\mathcal Q(z)(B_0d_z)^{3/4}D_z^{1/4}
+                         \lesssim U^{p_0\eta_0}(Q/U)^{p\eta}.
+\end{equation}
+令 $\mathbf E'$ 表示以 $\mathcal P(z)\mathcal Q(z)$ 加权的 $\mathbf E_z$
+再除以右边的幂函数。总质量 $\lesssim1$。
+在式 \eqref{eq:dualtail} 的证明中，把被低位确定的一段在第 $u$ 位处分开，
+因 $1-p_0(s-\eta_0)$ 与 $1-p(s-\eta)$ 均大于 $1/4$，
+有 $\mathbf E' D_z^{1/2}\lesssim1$。
+
+记 $j=k-r$。以模 $Q$ 的非负上界展开 $h$ 的区间，把
+$a=A_0+W a_1$ 代入，$A_0=A\bmod W$。末段有界个状态的影响均可取上界。
+零频率给 $O(1)$，非零频率给
+\[
+ B_0d_z\ll1+U'_z,\qquad
+ U'_z=\sum_{0<|l|<2^j}
+ \frac{G_{k-w}(l C^{-1}z\bmod 2^{k-w})}{2^{s(k-w)}} .
+\]
+这是式 \eqref{eq:qchar} 的加性部分。
+同式 \eqref{eq:dualdensity} 的两段加尾段论证，
+两段各长 $j-v_2(l)$，尾段长 $k-w-2j+v_2(l)$，其最小值至少为
+$0.197 L+O(1)$。前两段的重数估计只要求上面两种 $\tau$ 均大于 $1/4$。
+尾段若与第 $u$ 位的切口相交，则分成两段依次用置换和赫尔德不等式，
+因为乘以奇数时每一段在低位给定后都是置换。用
+\[
+ H(q+1)-s-H(q)<-0.159\qquad(q=p_0,p)
+\]
+即得
+\[
+ \mathbf E' U'_z
+ \lesssim 2^{0.121j-0.159(k-w-2j)}
+ \lesssim 2^{-0.0154L}.
+\]
+这里 $j\le0.131 L+O(1)$。
+在 $B_0d_z$ 大于某一固定常数时，$(B_0d_z)^{3/4}\ll
+ 2^{\xi j/4}(U'_z)^{1/2}$，其余部分直接估计。
+由 $\mathbf E' D_z^{1/2}\lesssim1$，
+柯西不等式及 $\xi\cdot0.131/4<0.0154/2$ 给出 \eqref{eq:fixed-density}。
+
+\begin{proof}[定理 \ref{thm:uniform} 的证明收尾]
+同式 \eqref{eq:dualgo} 的证明，$A_z\le\Omega'_z$。
+注意 $G_k(z)\le\mathcal P(z)^{1/6}(\mathcal P(z)\mathcal Q(z))^{2/3}$，
+因为 $p_0(1/6+2/3)=1$。故
+\begin{align*}
+ \mathbb E_* |F(Z) S_a(h)|
+ &\ll B_0\mathbf E_z G_k(z)d_z^{1/2} A_z^{1/6}(\Omega'_z)^{1/3}\\
+ &\lesssim B_0 R^{s/3} W^{-0.22/3}
+     (\mathbf E_z\mathcal P A_z)^{1/6}(\mathbf E_z B_z)^{1/6}
+     \big(\mathbf E_z\mathcal P\mathcal Q\, d_z^{3/4}D_z^{1/4}\big)^{2/3}\\
+ &\lesssim B_0^{1/3}Q^\eta R^{s/2} W^{-0.22/3} U^{\eta_0-\eta}.
+\end{align*}
+最后一步用式 \eqref{eq:uniform-weight}、引理 \ref{lem:overlap-projection}
+及式 \eqref{eq:fixed-density}。
+故式 \eqref{eq:uniformshort} 左端
+$\lesssim Q^{\eta+\xi/3-s}W^{(s-0.22)/3}R^{1-s/2} U^{\eta_0-\eta}$。
+在 $w=0$ 处以二为底的指数至多 $-0.000062 L+O(1)$，
+因为
+\[
+   \tfrac12(\eta+\xi/3-s)+0.41(1-s/2)+0.031\cdot0.41(\eta_0-\eta)<-0.000062 .
+\]
+每增一个固定位，此指数的线性上界斜率为
+\[
+       (\eta+\xi/3-s)/2+(s-0.22)/3<-0.009.
+\]
+所以满足式 \eqref{eq:uniformshort}。结合本节开头的分层讨论即得结论。
+\end{proof}

@@ -1,0 +1,613 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={二进制禁串与可见下推归纳不变量},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法轨道与形式语言}
+\fancyhead[R]{\small\color{muted}可见下推归纳不变量}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\bp}{\mathsf p}
+\newcommand{\br}{\mathsf r}
+\newcommand{\st}{\mathsf s}
+\newcommand{\hi}{\mathrm H}
+\newcommand{\lo}{\mathrm L}
+\newcommand{\val}[1]{[#1]_2}
+\newcommand{\cut}{\mathrel{\big|}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\headcut}{r_{\rm H}}
+\newcommand{\tailcut}{r_{\rm L}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\card}{\#}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}二进制禁串与可见下推归纳不变量}\par
+\vspace{4pt}
+{\large\color{pine}长除法中的双向连接、有限幺半群和栈高}
+\end{center}
+
+设 $\legal$ 是二进制表示不含子串 $111$ 的非负整数集，称其元素为合法数。
+整数用标准二进制字表示，字块可有前导零。
+本文判断能否用一种带栈的自动机证明整条乘法轨道避开 $\legal$。
+证明不使用大范围枚举，也不使用子空间定理。
+
+\section{主结论}
+这里的可见下推自动机从最高位读向最低位，一个字母 $\bp$ 规定入栈，另一个字母 $\br$
+规定出栈。允许 $\bp=1,\br=0$ 或 $\bp=0,\br=1$。
+入栈时，下一状态及所压符号只依赖当前状态和输入。出栈时还可使用弹出的符号，
+空栈时有单独的转移且栈仍为空。初始栈为空，读完后按有限控制状态接受，
+允许非确定性。若要在终点检验栈空，可在控制状态和所压符号中记录此前是否空栈。
+若只有入栈或只有出栈，余下字母作内部转移，则语言正则，忽略栈即可归入上述模型。
+
+\begin{theorem}[完整判别]\label{th:main}
+给定正整数 $a$ 和奇整数 $g>1$，置
+\[
+ v=v_2(a),\qquad h=v_2(g^2-1),\qquad b=v+h .
+\]
+存在由可见下推自动机识别的正整数集 $D$ 满足
+\[
+              a\in D,\qquad gD\subseteq D,\qquad D\cap\legal=\varnothing
+\]
+的充要条件是 $a\bmod 2^b$ 和 $ag\bmod 2^b$ 均含 $111$。
+
+若此条件失败，$D$ 是任意由上述自动机识别且包含全部 $ag^j$（$j\ge0$）的正整数集，
+则存在下密度为正的正整数集 $\mathcal T$，对每个固定 $t\in\mathcal T$ 有
+\begin{equation}\label{eq:maincount}
+ \#\{x\in D:x<2^n,\ g^t x\in\legal\}
+                 \asymp_{a,g,D,t} \lambda^n,\qquad
+             \lambda^3=\lambda^2+\lambda+1,\quad \lambda>1 .
+\end{equation}
+数量结论不要求 $gD\subseteq D$。
+\end{theorem}
+
+\begin{corollary}
+对 $205\cdot3^m$，无论从 $m=1$ 还是从任意更晚的一项开始，
+都不能以这类不变量证明全部乘积不合法。
+先排除奇数指数，再从任一正偶数指数起逐次乘 $9$，结论相同。
+\end{corollary}
+\begin{proof}
+$g=3$ 时 $b=3$，相邻两个指数中的偶数指数给出的低三位是 $101$。
+$g=9$ 时 $b=4$，偶数指数给出的低四位是 $0101$ 或 $1101$。这些字均合法。
+\end{proof}
+
+可见下推文法能同时核查任意多层的嵌套和并列的匹配。
+结论只涉及规定了每个字母如何改变栈高的模型。一般上下文无关文法仍待处理。
+\eqref{eq:maincount} 所得的 $x$ 不一定是轨道上的项。
+
+\subsection{只用轨道的首尾稠密性}
+若模条件成立，取上述两个模类的并就给出正则不变量。以下设条件失败，
+取 $\sigma=ag^\epsilon\bmod2^b$ 合法，$\epsilon\in\{0,1\}$。
+对 $u\ge1$ 有
+\begin{equation}\label{eq:order}
+                 v_2(g^{2u}-1)=h+v_2(u) .
+\end{equation}
+这是因为 $g^2\equiv1\bmod8$，取奇数次幂保持差一的赋值，平方则增一。
+故对每个 $k\ge b$，$ag^{\epsilon+2j}$ 模 $2^k$ 遍历所有模 $2^b$ 余 $\sigma$ 的类。
+固定一个低端字后，$j$ 仍可沿无限等差数列取值，$\log_2 g$ 无理，故规范化的高端可以任意指定。
+所得性质如下。
+\begin{equation}\label{eq:dense}
+ \begin{gathered}
+   \text{任意首位为一的字 }P\text{ 和任意满足 }|S|\ge b,\quad
+         \val S\equiv\sigma\bmod2^b\text{ 的字 }S,\\
+             \text{都能同时成为 }D\text{ 中任意长的字的前缀和后缀。}
+ \end{gathered}
+\end{equation}
+这里 $\val U$ 为字 $U$ 的整数值。此后只用 \eqref{eq:dense}。
+
+\section{把栈分成两种有限作用}
+
+令 $\Delta(U)=\#_\bp(U)-\#_\br(U)$，定义两个在拼接下封闭的字集
+\[
+ \LL=\{U:\Delta(V)\le0\text{ 对每个后缀 }V\},\qquad
+ \RR=\{U:\Delta(V)\ge0\text{ 对每个前缀 }V\}.
+\]
+$\LL$ 中的字从空栈开始，读完又到空栈，因为最终高度是最大后缀和与零的最大值。
+$\RR$ 中的字不会弹出最初已经在栈中的符号，其有限控制状态的转移与初始栈内容无关。
+任何字 $Z$ 都能分成 $U V$，其中 $U\in\LL,V\in\RR$。在前缀和取得最小值处切开即可。
+
+用转移关系的复合得到有限幺半群同态
+\[
+       \phi_-:\LL\to M_-,\qquad
+       \phi_+:\rev{\RR}\to M_+ .
+\]
+$\rev U$ 表示反转，$\rev{\RR}=\{\rev V:V\in\RR\}$。
+第二个同态把 $\rev V$ 送到 $V$ 的转移关系，乘法次序反过来。
+两个幺半群都只取像，因而同态满射。给定 $U\in\LL,V\in\RR$，
+$UV$ 是否接受只取决于 $\phi_-(U),\phi_+(\rev V)$。
+
+这两个同态的定义域都有同一形式。指定一个字母为有利字母，
+每个后缀中有利字母的个数不少于另一个字母的个数。
+高端从左向右时有利字母是 $\br$，低端从右向左时是 $\bp$。
+在任一有限字的\emph{末尾}补足够多的有利字母，总能使它属于相应的定义域。
+
+\section{长除法与栈高的控制}
+
+令 $R$ 为正奇数，稍后取 $R=g^t$。余数为 $0,\ldots,R-1$。
+长除法的一条路径从 $p$ 到 $q$，被除数字为 $Y$，等长的商字为 $U$，即
+\begin{equation}\label{eq:div}
+                   2^{|Y|}p+\val Y=R\val U+q,\qquad |Y|=|U| .
+\end{equation}
+给定 $p,Y$ 或 $q,Y$ 都能唯一确定其余部分。反向确定时，
+先由 $\val U\equiv(\val Y-q)R^{-1}\pmod{2^{|Y|}}$ 求商字。
+下文用的整段路径都要求 $Y$ 合法且首尾为零，称为可拼接路径。
+有时先指定一段商字或构造若干小段，最后再说明整段可拼接。
+
+\step{普通连接}
+任意两个余数之间，每个充分大的长度都存在可拼接路径。
+取偶数 $d\ge2$ 使 $2^d\equiv1\bmod R$，
+在末尾从位号 $d,2d,\ldots,(R-1)d$ 中取适当多个一，其余留零，即可校正任意余数。
+以下可取共同连接长度 $C_R$，并可把它加长到任意指定的更大长度。
+
+固定 $k=60$，记
+\begin{equation}\label{eq:real}
+        \ell=\lceil\log_2 R\rceil,\qquad c=R/2^\ell,\qquad
+                          1-2^{-k-4}<c<1 .
+\end{equation}
+称余数 $p$ 有低端条件，如果
+\begin{equation}\label{eq:lowstart}
+ p\equiv 0\bmod 2^k\ \text{当 }\br=0,\qquad
+ p\equiv R\bmod 2^k\ \text{当 }\br=1 .
+\end{equation}
+称余数 $q$ 有高端条件，如果
+\begin{equation}\label{eq:highstart}
+      q=d\ \text{当 }\bp=0,\qquad q=R-d\ \text{当 }\bp=1,
+              \qquad 2\le d\le D_0 .
+\end{equation}
+$D_0$ 是任意预先给定的常数，取 $R$ 充分大，可依赖它。
+
+\begin{lemma}[两种单向连接]\label{lem:drift}
+在 \eqref{eq:real} 下有以下结论。
+\begin{enumerate}
+\item 若终余数 $p$ 有低端条件，从任意余数到 $p$ 都有可拼接路径，
+商字属于 $\LL$，且 $\Delta$ 可任意负。每个充分大的长度都可以做到 $\Delta$ 小于给定常数。
+\item 若初余数 $q$ 有高端条件，从 $q$ 到任意余数都有可拼接路径，
+商字属于 $\RR$，且 $\Delta$ 可任意大。每个充分大的长度都可以做到 $\Delta$ 大于给定常数。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{从终点倒推}
+先把最后 $k$ 位被除数字取为全零。由 \eqref{eq:lowstart}，
+最后 $k$ 位商全是 $\br$。
+再逐块向前，每块 $k$ 位，被除数字在位号 $0,3,6,\ldots,57,59$ 取零。
+其余 $39$ 位从低到高依次选，使对应商位均为 $\br$，
+因为乘奇数模二次幂时每个新位有唯一的选择。
+各块合法且首尾为零，每块的出栈字母净多出至少 $18$ 个。
+首个倒读的全 $\br$ 块足以保护随后各块内部的任意波动。
+达到足够大的余量后，在最前面接一条长度在 $C_R$ 到 $C_R+k-1$ 之间的普通连接。
+它不会使任何后缀的和变正，仍可留任意多余量。改变完整块数和连接长度可取遍所有充分大长度。
+
+\step{从起点正推}
+设将要生成的总长度为 $\ell+jk$。
+第一段 $\ell$ 位商为
+\[
+         \left\lfloor(q+y)/c\right\rfloor,\qquad 0\le y<1 ,
+\]
+其中 $y$ 是整段被除数字前 $\ell$ 位所代表的二进小数。
+由 \eqref{eq:highstart}，无论以后如何选择，这一段的前 $\ell-O_{D_0}(1)$ 位都是 $\bp$。
+若 $\bp=0$，这个整数有界。若 $\bp=1$，它比 $2^\ell$ 小一个有界正整数。
+
+已经确定被除数字的前 $ik$ 位，值为 $P$。现在选它的下一块 $Y$，写 $W=\val Y$。
+在第 $\ell+ik$ 位商之后的 $k$ 位，按模 $2^k$ 为
+\[
+  \left\lfloor\frac{2^{ik+k}q+2^k P+W+y'}c\right\rfloor
+      \equiv H+W+e\pmod{2^k},\qquad
+ H=\left\lfloor\frac{2^{ik+k}q+2^k P}c\right\rfloor,\quad
+                 e\in\{0,1,2\}.
+\]
+这里 $0\le y'<1$ 来自尚未决定的至多 $\ell$ 位。误差界由
+$2^k(1/c-1)+1/c<2$ 得到。
+仍把 $Y$ 的位号 $0,3,\ldots,57,59$ 固定为零。
+令 $H+W$ 的第 $1,2$ 位都是零，其余 $37$ 个自由位置都为 $\bp$，
+只需在自由位置逐位选 $W$。因为 $H+W\bmod8$ 为 $0$ 或 $1$，
+加 $e$ 不改变位号 $3$ 和更高的任何已指定位置。
+故这 $k$ 位商中 $\bp$ 净多出至少 $14$ 个。
+
+做完 $j$ 次选择，整段被除数字还有最后 $\ell$ 位未选，将其全置零。
+前 $\ell$ 位商已给出足够的高度保护，后续每块都增加余量，故商字在 $\RR$ 中。
+最后再接一条长度在 $C_R$ 到 $C_R+k-1$ 之间的普通连接，即可到达指定余数，
+并保留任意给定的高度余量。这个构造中被除数字的选择位置和所控制的商位相差 $\ell$ 位。
+\end{proof}
+
+\begin{corollary}[指定中间字]\label{cor:middle}
+对于预先给定的有限个字 $W$，当满足 \eqref{eq:real} 的 $R$ 充分大时，
+从任意余数到任意余数均有可拼接路径，其商字为 $U W V$，$U\in\LL,V\in\RR$。
+\end{corollary}
+\begin{proof}
+令 $l=|W|$。在区间 $[R\val W/2^l,R(\val W+1)/2^l)$ 内取满足
+\eqref{eq:lowstart} 的整数 $p$。若 $\bp=0$，选靠左的一项，若 $\bp=1$ 选靠右的一项，
+与相应端点保持至少 $2$、至多 $2^k+2$ 的距离。
+读 $l$ 个被除数字零，商字为 $W$，余数 $q=2^l p-R\val W$ 满足
+\eqref{eq:highstart}，可取 $D_0=2^l(2^k+2)$。
+两边分别用引理 \ref{lem:drift}。$W$ 为空时也可用相同构造。
+\end{proof}
+
+\section{如何修正两侧的有限作用}
+
+先做与长除法无关的代数准备。令 $\phi:\MM\to M$ 是上文两种满同态中的任意一个。
+对每个 $m\in M$ 可考虑在 $M$ 上右乘 $m$ 的映射。取一个像大小最小的元素，
+再取它的一个幂，使所得元素 $e$ 幂等，像大小仍最小。
+可用非空字 $w\in\MM$ 代表 $e$。事实上如有必要，
+先取原元素与一个非空字的像之积，再取幂。
+
+$G=e M e$ 是以 $e$ 为单位元的有限群。因为右乘 $e m e$ 将 $M e$ 映到自身，
+且像大小不可能减小，所以给出一个置换。取置换的一个正幂为恒等，
+作用在 $e$ 上即可看出 $(e m e)^j=e$。这也给出逆元。
+
+\subsection{把长度的影响单独保留}
+称 $w u w$（$u\in\MM$）为两端带标记的字，像在 $G$ 内。
+它们在拼接下封闭，能给出 $G$ 中所有元素，且每个长度 $n\ge2|w|$ 都有这种字，
+因为可以插入任意多个有利字母。令 $H\subseteq G$ 为下列元素的集合。
+一个 $g_0\in H$ 要求有两端带标记的等长字 $U,V$，使 $\phi(U)=e,\phi(V)=g_0$。
+
+$H$ 是正规子群。拼接两组见证得乘积，有限性给出逆元。
+将任意一组见证同时在两端加上代表 $a,a^{-1}$ 的带标记字，得到 $a g_0 a^{-1}$ 的见证。
+任意两个等长带标记字的像在 $G/H$ 中相同，只需给两字都补同一个代表第一字之逆的带标记字。
+故长度 $n\ge2|w|$ 在商群中有确定的值 $c_n$，它满足 $c_{n+m}=c_nc_m$。
+由 $c_{n+1}c_m=c_n c_{m+1}$ 及各 $c_n$ 两两交换，知 $c_n=\gamma^n$
+对某个 $\gamma\in G/H$ 成立。具体地，相邻之比为常数，代回相加公式即消去常因子。
+因为所有群元素均可用带标记字表示，$\gamma$ 生成商群，且 $\gamma^{2|w|}=1$。
+因而对所有 $U\in\MM$，
+\begin{equation}\label{eq:cyclic}
+                      e\phi(U)e\bmod H=\gamma^{|U|}.
+\end{equation}
+
+\begin{lemma}[回路的作用]\label{lem:group}
+在某个基点上，取一批可拼接的回路，按读取方向记录商字，要求商字属于 $\MM$。
+设这些回路可串接，且有每个充分大的长度。再假设对每个 $g_0\in H$ 有两条回路，
+其商字分别为
+\[
+      P_{g_0} U_{g_0} B_{g_0},\qquad P_{g_0} V_{g_0} B_{g_0},
+\]
+三个部分均属 $\MM$，中间两种字的像分别为 $e,g_0$。
+要求 $\phi(P_{g_0})e$ 与 $g_0$ 无关。记所有回路商字的像所成半群为 $T$。
+则对任意 $m_1,m_2\in M$，
+\begin{equation}\label{eq:group}
+                         e m_1 T m_2 e=G .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+取一条上述第一种回路，像写成 $a e b$，其中 $a,b\in M$。
+令 $J=e b T a e\subseteq G$。因为 $a e b\in T$，$J$ 在乘法下封闭，故为子群。
+用两条回路相除可知 $J$ 包含
+\[
+       (e b\phi(P_{g_0}) e)\,g_0\,(e b\phi(P_{g_0}) e)^{-1}.
+\]
+括号中的元素固定，故 $J$ 含有 $H$ 的一个共轭群，即 $H$。
+另一方面，$a,b$ 是固定字的像。由 \eqref{eq:cyclic} 及回路长度的假设，
+$J$ 在 $G/H$ 上满射。故 $J=G$。在 $e m_1 T m_2 e$ 中只取形如
+$(a e b)t(a e b)$ 的半群元素，已得到
+$(e m_1 a e)G(e b m_2 e)=G$。
+\end{proof}
+
+以后给每个 $g_0\in H$ 预先选好一对等长带标记字 $U,V$，像为 $e,g_0$，
+允许 $g_0=e$ 时两字相同。
+下面分别在两个方向实现引理 \ref{lem:group} 的回路。
+关键是让两种中段共用相同的进位和相同的外部字。
+
+\section{同一进位的两种写法}
+
+对于任意整数 $D$，使用带符号的二进展开
+\[
+            D=N_+(D)-N_-(D)
+\]
+其中 $N_\pm$ 分别收集系数为 $1,-1$ 的二次幂，
+所有非零位合在一起也没有相邻的两个位置。若 $D=0$，两者取零。
+非零时从低到高，偶数取零位，奇数取由模 $4$ 决定的正负号使余数能被 $4$ 整除，
+再除以二继续。由绝对值递减及 $\pm1$ 情形可知它终止，选择唯一。
+因而 $N_\pm(D)\bmod 2^l$ 由 $D\bmod2^{l+1}$ 决定。
+两个数本身均合法，且均为 $O(|D|)$，因为最高项的全部低位绝对值之和至多是最高项的三分之一。
+
+以下还需一个从最高位看的性质。对任意固定整数 $d$ 和任意
+$(1/2,1)$ 内开区间，可取非空开子区间及常数 $\theta$，
+使每个充分大的 $R$ 在 $c=R/2^\ell$ 落入这个子区间时都满足
+\begin{equation}\label{eq:naf}
+             |N_-(Rd)/R-\theta|<1/16 .
+\end{equation}
+当 $d=0$ 显然。否则把最高位优先的贪心算法用于 $dc$。
+若当前余数的绝对值在
+$((2/3)2^i,(4/3)2^i)$，就减去同号的 $2^i$，
+新余数的绝对值小于 $2^i/3$。对二进有理数，这给出上述唯一展开，
+因为不遇到端点，最高位至少隔一位，且每次所选位不低于原有的最小单位。
+在开区间内先选一个使 $dc$ 无理的点。其展开的任意有限个高位都在某个邻域内固定，
+其余项的总绝对值任意小。再用 $c$ 有正下界和连续性，即得 \eqref{eq:naf}。
+
+\subsection{高端回路}
+
+本小节用 $\phi=\phi_-$，$\MM=\LL$，规定基点
+\[
+        \headcut=2^k\quad(\br=0),\qquad
+        \headcut=R-2^k\quad(\br=1).
+\]
+它满足 \eqref{eq:lowstart}。故由引理 \ref{lem:drift}，
+可拼接且商字在 $\LL$ 内的回路有每个充分大的长度。
+
+\begin{lemma}\label{lem:highloops}
+可在 \eqref{eq:real} 的 $c$ 范围内固定一个非空开子区间，
+使其上每个充分大的奇数 $R$ 都满足引理 \ref{lem:group} 的全部要求，
+读取方向是从高到低。
+\end{lemma}
+\begin{proof}
+设
+\[
+  \beta(c)=\begin{cases}1/c-1,&\br=0,\\ 2-1/c,&\br=1.\end{cases}
+\]
+它在允许区间上连续严格单调，取值在 $(0,1)$。
+对一对预选的 $U,V$，令 $l=|U|=|V|$，$d=\val V-\val U$，$N_\pm=N_\pm(Rd)$。
+取固定的大整数 $D>l$，长度 $n=\ell+D-k$。
+从 $\headcut$ 读被除数字 $N_-$ 或 $N_+$，均向左补零至 $n$ 位。
+$D$ 足够大时它们都有前导零，又因 $U,V$ 最后一位相同，$d$ 为偶数，
+故末位也是零。两个末余数相同，且两商之差为 $d$。
+把 $\br^{\ell-k-1}\bp$ 视作共同的最前段，后面还有 $D$ 位。
+对第一条路径，若
+\begin{equation}\label{eq:prescribe}
+ \left\lfloor 2^D\beta(c)+N_-/R\right\rfloor
+              =2^l\val B+\val U,\qquad |B|=D-l ,
+\end{equation}
+两商就依次为
+\[
+          \br^{\ell-k-1}\bp B U,\qquad
+          \br^{\ell-k-1}\bp B V .
+\]
+事实上两种起点的未取整商分别为
+$2^D/c+N_-/R$ 和 $2^n-2^D/c+N_-/R$，
+再用 $N_+-N_-=Rd$ 即得。这里 $D$ 可以随预选字对不同。
+
+说明如何取出\emph{同一个}开区间，且让所有前段
+$P=\br^{\ell-k-1}\bp B$ 属于 $\LL$，$\phi(P)e$ 也相同。
+先在允许的 $\beta$ 范围内固定一个二进区间的前缀 $B_0$，闭区间严格含于该范围。
+将 $B_0$ 加长，先补足 $\br$ 使 $\bp B_0$ 的每个后缀都满足出栈字母不少于入栈字母，
+再补一个代表 $e$ 的字 $w$。仍将所得前缀记作 $B_0$。
+因此 $\bp B_0\in\LL$ 且 $\phi(\bp B_0)e=\phi(\bp B_0)$。
+
+依次处理每个预选字对。当前 $c$ 在一个非空开区间内，$\beta$ 始终以 $B_0$ 开头。
+先缩小该区间使 \eqref{eq:naf} 成立。选一个延伸 $B_0$ 的足够长的前缀，
+使其二进闭区间处于当前 $\beta$ 范围内部。允许继续追加任意位。
+设 $B_0$ 后已写的部分为 $Z$。补若干 $\br$ 使 $Z\in\LL$，
+再补一个像为 $(e\phi(Z)e)^{-1}\in G$ 的带标记字。于是追加部分 $Z'$ 属于 $\LL$ 且
+$e\phi(Z')e=e$。取 $B=B_0Z'$、$D=|B|+l$。
+前缀可事先取得任意长，使 $D$ 达到所需下界，且满足
+\[
+         \left|2^D\beta(c)-
+          \left(2^l\val B+\val U+\tfrac12-\theta\right)\right|<1/8
+\]
+的参数仍在所选开区间中形成非空开子区间。原因是
+$\val B/2^{|B|}$ 距当前 $\beta$ 范围的两端有固定正余量，
+上式要求的移动至多为 $O_{l,\theta}(2^{-D})$。
+用 \eqref{eq:naf} 即得 \eqref{eq:prescribe}。
+此时 $\phi(P)e=\phi(\br^{\ell-k-1}\bp B_0)$，与本次字对无关。
+对有限多对依次缩小区间就实现了全部要求。
+
+从上述共同的末余数接回 $\headcut$，用引理 \ref{lem:drift} 第 1 项选商在 $\LL$ 中的同一条路径。
+这就构成所需的两条回路。
+\end{proof}
+
+\subsection{低端回路}
+
+本小节用 $\phi=\phi_+$，$\MM=\rev{\RR}$。从低到高反读长除法的商，
+回路相乘也按这个方向进行。预选的 $U,V$ 仍按这一读取方向书写。
+\begin{lemma}\label{lem:lowloops}
+可取固定的 $s_*>0$，使对满足 \eqref{eq:real} 和
+$R\equiv1\bmod2^{s_*}$ 的每个充分大的奇数 $R$，
+可选有高端条件的基点 $\tailcut$，使低端反读回路满足引理 \ref{lem:group} 的全部要求。
+\end{lemma}
+\begin{proof}
+先只指定一个二进整数 $z$ 的有限个低位，最终使
+\[
+                         -\tailcut/R\equiv z\bmod 2^{s_*}.
+\]
+从最低位开始，先指定 $z$ 的各位为代表 $e$ 的字 $w$，
+再依次处理各对 $U,V$。令 $l=|U|=|V|$，
+$d=\val{\rev V}-\val{\rev U}$。若当前已指定的低位中，$w$ 之后的字为 $Z$，
+则如前补有利字母 $\bp$，再补一个带标记字，得到 $Z'\in\MM$，
+$e\phi(Z')e=e$。令 $P=wZ'$，$s=|P|$，可使 $s\ge1$。
+此时 $z\bmod 2^s=\val{\rev P}$，$\phi(P)e=e$。
+再指定 $z$ 接下来的 $l$ 位，使
+\begin{equation}\label{eq:spec-low}
+     z+2^s N_-(d)\equiv\val{\rev P}+2^s\val{\rev U}\pmod{2^{s+l}} .
+\end{equation}
+这个同余与已定的低 $s$ 位相容。处理完所有字对后取 $s_*$ 大于已用位数，
+并大于每个 $l+1$。补足 $z$ 的低 $s_*$ 位。
+
+满足 $R\equiv1\bmod2^{s_*}$ 时，选 $\tailcut$ 使
+$-\tailcut/R\equiv z\bmod2^{s_*}$，且 $\tailcut$ 有 \eqref{eq:highstart} 的形式。
+这总能做到，因为可取 $2\le D_0\le 2^{s_*}+2$ 作为所需距离的上限。
+有了这个基点，引理 \ref{lem:drift} 第 2 项已经给出每个充分大的回路长度。
+
+从终余数 $\tailcut$ 开始，反向读长度 $n$ 的两段被除数字，
+按通常次序的值分别为 $2^s N_-(Rd)$ 和 $2^s N_+(Rd)$。
+$n$ 取足够大，保证它们有前导零。两者的末位为零，且合法。
+因为 $N_-(Rd)\equiv N_-(d)\bmod 2^l$，式 \eqref{eq:spec-low}
+及反向长除法的公式给出第一种商的低 $s+l$ 位为 $\rev U\,\rev P$。
+第二种商同理为 $\rev V\,\rev P$。
+两商模 $2^n$ 相差 $2^s d$，低 $s+l$ 位作为普通整数的差已恰为 $2^s d$，
+故其余高位完全相同，且由 \eqref{eq:div} 知两段的初余数相同。
+把商反向写出，就是 $P U Z_1$ 和 $P V Z_1$。
+
+$Z_1$ 本身未必属于 $\MM$。从 $\tailcut$ 正向走到上述共同初余数，
+由引理 \ref{lem:drift} 第 2 项取商字 $C\in\RR$ 且 $\Delta(C)\ge|Z_1|$。
+于是 $C\rev{Z_1}\in\RR$，即 $Z_1\rev C\in\MM$，在反读方向成为共同的末段。
+所构造的回路满足全部要求。
+\end{proof}
+
+\section{两侧拼接，给出完全合法的乘积}
+
+分别记两侧的幂等元为 $e_-,e_+$，标记字为 $w_-,w_+$。
+对每个 $M_-,M_+$ 中的元素选一个定义域内的固定代表，第二个按反向次序。
+下文在推论 \ref{cor:middle} 中只需用到有限个字
+\begin{equation}\label{eq:middlewords}
+         w_-\,U\,V\,\rev{w_+},\qquad
+      U\in\LL,\quad V\in\RR,\quad U,\rev V\text{ 取上述代表}.
+\end{equation}
+故前面所需的全部阈值可以在选 $R$ 以前固定。
+
+\step{选同一个乘数}
+取 $R=g^t$。先令 $t$ 沿一条偶数倍数数列运行，使
+$R\equiv1\bmod 2^{\max(b,s_*)}$，这由 \eqref{eq:order} 可行。
+再要求 $c$ 落在引理 \ref{lem:highloops} 给出的开区间。
+因为 $\log_2 g$ 无理，在上述倍数数列上该要求有正下密度，
+例如用圆周无理旋转稠密及紧性可知访问间隔有界。
+删去有界首段使 $R$ 充分大，所得 $t$ 构成正下密度集 $\mathcal T$。
+以后固定其中任意一个 $t$。两个方向的引理 \ref{lem:group} 均成立。
+
+\step{在两端各作一次切分}
+从余数零读一个合法被除数字 $10^j$，取 $2^j>R$，
+将商的前导零略去。再接一条通到 $\headcut$ 的路径，
+利用引理 \ref{lem:drift} 第 1 项使其商在 $\LL$ 内且 $\Delta$ 足够负，
+从而前面的任意栈高都消去。总商 $P_0\in\LL$，首位为一。
+在高端基点接一条引理 \ref{lem:group} 中的第一种回路，商写作 $A_- E_- B_-$，
+三个部分都在 $\LL$ 内，且 $\phi_-(E_-)=e_-$。
+将高端指定前缀定为 $P=P_0 A_- E_-$。这条回路的最后一段 $B_-$ 留在切口之后。
+
+低端要求终余数为零，取被除数字为在 $\sigma$ 的 $b$ 位表示前加一个零。
+这是合法字，反向计算商字 $S_0$，因 $R\equiv1\bmod 2^b$，它的最低 $b$ 位恰为 $\sigma$。
+从 $\tailcut$ 到这段的初余数，加一条商在 $\RR$ 内且 $\Delta\ge|S_0|$
+的路径，由引理 \ref{lem:drift} 第 2 项可行。把两段合起来，商记作 $S_1\in\RR$。
+在低端基点取一条反读时的第一种回路，反读的商写作 $A_+ E_+ B_+$，
+三个部分都在 $\rev{\RR}$ 内，$\phi_+(E_+)=e_+$。
+将指定后缀 $S$ 定为 $\rev{E_+}\rev{A_+}S_1$。
+于是
+\[
+ P\in\LL,\quad S\in\RR,\qquad
+     \phi_-(P)e_-=\phi_-(P),\quad
+     \phi_+(\rev S)e_+=\phi_+(\rev S).
+\]
+
+\step{从自动机取得中间要求}
+由 \eqref{eq:dense}，有一个被接受的字 $P Z S$。
+在前缀和最小处切开 $Z$，得到一段 $\LL$ 字和一段 $\RR$ 字。
+换成相应的固定代表 $U,V$，则 $P U V S$ 仍被接受。
+事实上 $PU$ 在空栈上完成，$VS$ 的转移只需它开始时的有限控制状态。
+
+由推论 \ref{cor:middle}，从 $\headcut$ 到 $\tailcut$ 有可拼接路径，商为
+\[
+             C_-\,w_-\,U\,V\,\rev{w_+}\,\rev{C_+},
+             \qquad C_-\in\LL,\quad C_+\in\rev{\RR}.
+\]
+现在在两个基点处分别加回路，反复串接也允许。
+设高端回路商为 $L_-$，低端回路的反读商为 $L_+$。
+最终整条长除法的商去掉前导零后，按从高到低的次序是
+\begin{equation}\label{eq:assembled}
+    P\,B_- L_- C_- w_-\,U
+             \ \cut\ V\,\rev{w_+}\,\rev{C_+}\,\rev{L_+}\,\rev{B_+}\,S .
+\end{equation}
+高端用引理 \ref{lem:group} 选择 $L_-$，使
+\[
+              e_-\,\phi_-(B_- L_- C_-)\, e_- = e_- .
+\]
+低端同理选择 $L_+$，使
+$e_+\,\phi_+(B_+ L_+ C_+)\, e_+=e_+$。
+于是竖线左右分别与 $PU,VS$ 的两种有限作用一致。
+整字仍在 $D$ 中。注意切在原回路内部只为说明状态，
+实际拼接长除法时保留了整条原回路，并未拆开其被除数字另行连接。
+
+初末余数均为零，被除数字除首尾特别指定的部分外都由可拼接路径组成，
+故它是合法数。商记作 $x$，就有 $x\in D$ 且 $Rx\in\legal$。
+这已经排除了含轨道且对乘 $g$ 封闭的可见下推归纳不变量。
+
+\section{保持全部合法字的增长率}
+
+还须证明 \eqref{eq:maincount} 的下界。先说明为什么在任一给定的 $\headcut,\tailcut$
+上，两个方向中至少有一个可以加入 $\gg_R\lambda^n$ 条长 $n+O_R(1)$ 的回路，
+且均符合该侧的栈条件。
+
+\step{随机合法被除数字}
+用长度为 $1,2,3$ 的三个字 $0,10,110$，以概率
+$\lambda^{-1},\lambda^{-2},\lambda^{-3}$ 依次独立选择并拼接。
+从每个零开始下一次选择。等价地，在记录当前连续一的数目 $0,1,2$ 的自动机上
+取转移概率
+\[
+     P(i\xrightarrow{a}j)=\frac{v_j}{\lambda v_i},\qquad
+     (v_0,v_1,v_2)=(1,\lambda-1,\lambda^{-1})
+\]
+用于每条允许边。这些概率逐行和为一，且从状态零回到状态零的三个首返字概率正如上述。
+取平稳初始状态，各个指定的长 $n$ 字的概率至多为 $O(\lambda^{-n})$，由乘积相消即得。
+一的平稳比例 $\pi_1$ 满足
+\[
+ 1-\pi_1=\frac1{\lambda^{-1}+2\lambda^{-2}+3\lambda^{-3}}>\frac12 .
+\]
+分母是零的平均首返时间，小于二等价于 $\lambda^{-1}>\lambda^{-3}$。
+
+把长除法余数加入状态，按相同的被除数字推进。
+余数均匀且与当前自动机状态独立是平稳分布，因为读每个固定字母都是余数的置换。
+联合链不可约，从任意状态先以零清除连续一的记录，
+再用普通连接逐一达到所需余数，最后可补零个、一个或两个一达到所需的记录，
+补之前的余数由逆置换选择。
+给定当前被除位 $y\in\{0,1\}$，商位为一的条件概率为
+$(R-1+2y)/(2R)$。因而商中一的平稳比例为
+\[
+                    \frac12+\frac{\pi_1-1/2}R<\frac12 .
+\]
+
+\step{正比例的路径只需有界修正}
+在双向平稳链上，有限不可约马氏链的大数定律正反两向都适用。
+商位中零的个数减去一的个数，在向任一方向延长时几乎必然趋向正无穷。
+因此存在固定 $K_R$，使任意长度 $n$ 下，概率至少 $1/2$ 的路径满足
+其商的每个后缀内，一的个数比零的个数至多多 $K_R$。
+只需在固定终点向过去看，所有逆向部分和的负部有几乎必然有限的上界，再按平稳性平移。
+同样，换成每个前缀也有这样的结论。
+由于单条指定被除数字的概率至多为 $O(\lambda^{-n})$，
+每种要求都至少给出 $\gg\lambda^n$ 个不同的合法被除数字。
+固定始末余数只需取最多的一组，仍有 $\gg_R\lambda^n$ 个。
+
+若 $\br=0$，使用后缀的结论。在这批路径之前从 $\headcut$ 接一条长度 $C_R$ 的普通连接，
+之后用引理 \ref{lem:drift} 第 1 项接回 $\headcut$，
+且后一段的 $\Delta\le-K_R-C_R$。整条回路的商属于 $\LL$。
+若 $\bp=0$，使用前缀的结论。在这批路径之前从 $\tailcut$ 用引理 \ref{lem:drift}
+第 2 项接入，令 $\Delta\ge K_R+C_R$，之后以普通连接回到 $\tailcut$。
+整条商属于 $\RR$。连接均可只取有限组固定路径。中间自由段本身不必以零起止，
+因为两侧连接都以零起止。
+
+\step{插入}
+在 \eqref{eq:assembled} 相应基点处、沿该侧读入方向的可调回路之前加入上述长回路。
+将它的作用并入 $B_-$ 或 $B_+$ 的作用，再按引理 \ref{lem:group} 选择修正回路。
+待修正的作用只有有限多种，故修正长度有共同上界。
+取相同的修正方式以及相同的连接，就保留了固定正比例的不同被除数字。
+最终得到 $\gg_{R,D}\lambda^n$ 个不同的合法数，位长为 $n+O_{R,D}(1)$，
+各自除以 $R$ 就得到不同的 $x$。将 $n$ 减去一个充分大的固定常数，
+便有 \eqref{eq:maincount} 的下界。
+上界由长度至多 $n+\lceil\log_2 R\rceil$ 的合法字总数为 $O_R(\lambda^n)$ 直接得到，
+后者也可按字首 $0,10,110$ 作递推。这完成了定理 \ref{th:main} 的证明。
+\hfill$\square$
+
+\end{document}

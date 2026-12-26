@@ -1,0 +1,10 @@
+Python 3.14.7
+
+== -std=c++17 -O3 seven_graph.cpp -o <TMP>/seven_graph
+
+== <TMP>/seven_graph
+Reachable: 17296569
+Can return to zero: 10521994
+Certified: 1.15401887 < spectral radius < 1.15401901
+
+All requested checks completed.

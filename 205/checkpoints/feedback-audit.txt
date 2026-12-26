@@ -1,0 +1,5 @@
+Cross-checks OK: 74 pairs of accelerated and exact runs 
+Coverage 57 of 2375 rows
+{'seeds': 266077, 'pairs': 87421474972, 'reach': 11707778336, 'words': 84639815531, 'wide': 598017301, 'full': 4629034}
+infinite (1, 19) (311, 1, 515937, 162223, 0, 0)
+finite (3, 19) (384, 3, 91240, 252007, 276, 0)

@@ -1,0 +1,43 @@
+range=[0,8589934592) H=52 total=103295 sum=7101691133889600 elapsed=195.528
+range=[0,17179869184) H=52 total=206128 sum=28301777975212460 elapsed=397.828
+range=[0,25769803776) H=52 total=309935 sum=63962243450789390 elapsed=599.553
+range=[0,34359738368) H=52 total=413397 sum=113723527288892250 elapsed=802.075
+range=[0,42949672960) H=52 total=516825 sum=177699196418675974 elapsed=1003.841
+range=[0,51539607552) H=52 total=619535 sum=255342257833556846 elapsed=1207.207
+range=[0,60129542144) H=52 total=722920 sum=347706336841817252 elapsed=1409.138
+range=[0,68719476736) H=52 total=825930 sum=453888466348531920 elapsed=1613.141
+range=[0,77309411328) H=52 total=929106 sum=574409376747094842 elapsed=1821.996
+range=[0,85899345920) H=52 total=1032199 sum=709023247603624602 elapsed=2028.071
+range=[0,94489280512) H=52 total=1135619 sum=858275211352168154 elapsed=2229.885
+range=[0,103079215104) H=52 total=1239136 sum=1021883530451504622 elapsed=2431.252
+range=[0,111669149696) H=52 total=1342344 sum=1199206433899080368 elapsed=2633.053
+range=[0,120259084288) H=52 total=1445420 sum=1390438000198808774 elapsed=2838.821
+range=[0,128849018880) H=52 total=1547871 sum=1594616786579487234 elapsed=3052.835
+range=[0,134861163255) H=52 total=1620493 sum=1747825684725792730 elapsed=3200.172
+weight=7 classes=1
+weight=9 classes=1
+weight=11 classes=1
+weight=13 classes=1
+weight=16 classes=1
+weight=19 classes=2
+weight=22 classes=1
+weight=24 classes=1
+weight=25 classes=1
+weight=27 classes=2
+weight=33 classes=1
+weight=35 classes=1
+weight=38 classes=3
+weight=39 classes=5
+weight=40 classes=11
+weight=41 classes=33
+weight=42 classes=90
+weight=43 classes=317
+weight=44 classes=720
+weight=45 classes=2168
+weight=46 classes=5330
+weight=47 classes=13390
+weight=48 classes=32813
+weight=49 classes=78211
+weight=50 classes=181233
+weight=51 classes=409637
+weight=52 classes=896518

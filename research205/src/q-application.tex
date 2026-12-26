@@ -1,0 +1,133 @@
+\subsection{从带权平均到二次和的混合矩}
+
+首先，因 $|F(z)|\ll G_k(z)$，将 $a,h$ 的和按 $Z(a,h)=z$ 分类，
+再用 $\Phi$ 上界区间条件，立刻有
+\[
+ \mathbb E_* |F(Z)|^p
+ \ll\frac1Q\sum_{z\ {\text{奇}}}G_k(z)^p\widehat\mu_z(1).
+\]
+这与引理 \ref{lem:qweighted} 给出 \eqref{eq:qraw}。
+
+\begin{proof}[式 \eqref{eq:qmix} 的证明]
+在中段再切一次。设 $D=R/M$，所以 $D=M$ 或 $2M$。
+写 $b=b_0+D b_1$，$0\le b_0<D$。
+按接缝状态分组，以下在一组中将 $b_0$ 的集合记为 $\mathcal B_0$。
+对 $b_1$ 的二次项因 $b_1^2\equiv b_1\bmod2$ 可并到一次项中。
+交叉项的系数为 $hV_a/M$，而
+$h V_a\equiv-z/a\bmod M$。因此本组对 $|S_a(h)|$ 的贡献至多为常数倍的
+\begin{equation}\label{eq:slope}
+ \sum_{b_0\in\mathcal B_0}G_{m'}(t_{a,h}-z b_0/a\bmod M),
+\end{equation}
+其中 $t_{a,h}$ 是整数，任意实平移的小数部分已由 $G_{m'}$ 中的上确界吸收。
+
+记 $G=G_{m'}$，在模 $M$ 的加法群上用均值归一化的傅里叶变换 $\widehat G$。
+令
+\[
+ B(i)=\sum_{b_0\in\mathcal B_0}e(i b_0/M),\qquad
+ V_z(i)=\int |B(iz/a)|\,d\mu_z(a).
+\]
+展开 \eqref{eq:slope} 的 $G$ 后先取绝对值，任意平移不再影响上界。
+因此
+\begin{equation}\label{eq:slopecost}
+ \mathbb E_* |F(Z)|^p|S_a(h)|
+ \ll\frac1Q\sum_{z\ {\text{奇}}}G_k(z)^p
+              \sum_{i\bmod M}|\widehat G(i)|V_z(i)
+\end{equation}
+对各接缝状态之和成立。下面证内和
+$\ll\mathfrak L M^{1/2+s/2+\alpha_1}\mathcal H(z)$，
+这就由引理 \ref{lem:qweighted} 和 $M\asymp R^{1/2}$ 得到结论。
+
+\proofstep{必须单独处理偶频率。}
+将 $i$ 按加性导子 $X=2^x\mid M$ 分类，即 $i=(M/X)u$，$u$ 为模 $X$ 的单位。
+$X=1$ 时按 $i=0$ 理解。
+按 $i$ 对应的傅里叶变换作帕塞瓦尔等式，
+所有 $M/X$ 倍数上的二范数等于给定自变量模 $X$ 时的条件平均的二范数。
+故由在 $x$ 位处分段和 \eqref{eq:qmoments} 得
+\begin{equation}\label{eq:Geven}
+ \left(\sum_{i:\,(M/X)\mid i}|\widehat G(i)|^2\right)^{1/2}
+ \ll\mathfrak L (M/X)^{\alpha_1}X^{s/2}.
+\end{equation}
+若只用未分段的二次矩，接近零的高赋值频率会带来额外损失。
+
+\proofstep{固定加性导子后用乘法卷积。}
+模 $X$ 的单位群上取均匀概率。函数 $g_X(u)=|B((M/X)u)|$ 满足，
+对每个 $0\le t\le x$，
+\[
+ \|\mathbf E(g_X\mid u\bmod 2^t)\|_2
+ \ll\mathfrak L (M/X)^s X^{\alpha_1}2^{\nu t}.
+\]
+事实上 $b_0$ 的最高 $r-m'-x$ 位只影响补法，贡献 $O((M/X)^s)$，
+这里包含 $D/M\le2$ 的常数。剩下的 $G_x$ 先对高 $x-t$ 位作一阶平均，
+再对低 $t$ 位用二阶平均即可。只取奇数至多损失常数。
+
+将 $\mu_z$ 投影到这个单位群，$V_z((M/X)u)$ 是该测度同 $g_X$ 的乘法卷积
+再作单位平移。按乘法特征的导子作正交分解，
+导子整除 $2^t$ 的子空间对应于上面的条件平均。
+在导子恰为 $2^t$ 的每一层，卷积算子范数不超过该层最大特征系数，
+代入 $\mathcal H(z)$ 的定义得到
+\[
+ \left(\sum_{u\bmod X,\ u\ {\text{单位}}}
+   |V_z((M/X)u)|^2\right)^{1/2}
+ \ll \mathfrak L X^{1/2}(M/X)^s X^{\alpha_1}\mathcal H(z).
+\]
+$X=1$ 时直接用 $|B(0)|\ll M^s$。
+同 \eqref{eq:Geven} 用柯西不等式，每层的贡献上界为
+\[
+ \mathfrak L M^{1/2+s/2+\alpha_1}
+        (X/M)^{(1-s)/2}\mathcal H(z).
+\]
+对 $X$ 求和即证 \eqref{eq:qmix}。这也完成了 \eqref{eq:qtarget} 的证明。
+\end{proof}
+
+\subsection{回到有界区间及奇数公差}
+\begin{proof}[定理 \ref{thm:seven} 的证明]
+令 $t=t_0+D_0 i$，$0\le i<N$，其中 $D_0$ 为正奇数。
+按 $i$ 展开 $g_K(t)$，周期 $2^{K-3}$，均值 $p_K$。
+对分母恰为 $2^J$ 的频率 $h/2^J$，$h$ 为奇数，
+其系数除以 $p_K$ 后的绝对值，被有界项
+\[
+ 2^{-sL}\left|\sum_{y\in A_L}\chi^h(y)\right|,\qquad L=J+3,
+\]
+的常数倍的和控制。理由与引理 \ref{lem:spectral} 相同。
+在 $9$ 生成的子群上，将特征在 $9$ 处的取值改为
+$e(-D_0^{-1}/2^J)$ 即可。$D_0$ 为奇数，取逆不改变本原性，
+$t_0$ 和 $205$ 只影响相位。$K-L$ 位的补法按终态分组。
+这里 $\chi$ 可随 $L,D_0$ 任意变化。
+
+对 $J\le\log_2 N$，沿用式 \eqref{eq:gpoint}，
+由归一化的几何和逐层求和，总误差
+$\ll (1+\log N)N^{-\delta}$。
+对 $\log_2 N<J\le K-3$，式 \eqref{eq:qparameters} 保证
+\[
+ 2^J/N\ll 2^{(2/7)J}\ll R .
+\]
+因此对所有 $h$ 用 \eqref{eq:qtarget} 按长度 $R$ 分组。
+到模零点距离小于 $R$ 时，几何和按一估计，距离在
+$[vR,(v+1)R)$ 时上界为 $O(1/v)$。
+总贡献至多为
+\[
+ \mathfrak L\sum_{J>\log_2 N}^{K-3}2^{-0.00021 k}
+ \ll \mathfrak L N^{-0.000075}
+\]
+因为 $k=5\lfloor(J+3)/14\rfloor$，且几何级数可求和。
+故例如可取 $\eta_0=0.00007$。
+
+对任意 $N$ 个连续正整数 $m$，只需保留偶数部分。
+若公差二进赋值至多为固定的 $c$，
+取出偶数部分再除以二后，所得等差数列的公差为 $2^{c'}D_0$，
+$0\le c'\le c$。将它放在一个公差为 $D_0$、
+长度至多 $2^c N$ 的等差数列中即可用上界。
+由 $p_K\asymp2^{-(1-s)K}$ 即得 \eqref{eq:sevenexp}。
+\end{proof}
+
+\begin{remark}[同一方法还能分辨哪些窗口]
+窗口可以指定两端的有限个读入状态。
+若对低端增加一个长度 $u=O(\log\log N)$ 的合法前缀限制，并仍固定最低三位 $101$，
+仍有相对于相应周期均值的 $o(1)$ 误差。确切地说，$J+3\le u$ 时用平凡系数界
+与 $2^u/N$ 的几何和估计，$J+3>u$ 时只需把系数归一化的损失增加至
+$O(2^{su})$。在 \eqref{eq:qchar} 中将切口改为
+$\max(t,u)$，此时尾段长度仍为非负。若 $t\ge u$ 且 $u>t/2$，
+低端在指定 $u$ 位后的补法数至多为 $O(2^{st/2})$，已满足所需的点估计。
+$u\le t/2$ 时原点估计的两半拆分照常适用。
+上面固定的正余量可以吸收这些多对数因子。
+\end{remark}

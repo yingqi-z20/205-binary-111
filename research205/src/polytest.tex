@@ -1,0 +1,222 @@
+\section{高精度的非线性模检验}\label{sec:polytest}
+
+本节允许把整数系数多项式代入任意合法整数，再看除以 $X_m$ 后的小数部分。
+输入为真正的 $X_m$ 时，任何零常数项的多项式给出的读数都是零。
+若测量足够精确，一次项就可能读取个别二进位。
+以下说明当没有一次项时，对高得多的精度仍有大量合法整数能通过。
+即使读数很少，也要同时处理众多整系数组合可能产生的约分。
+
+\begin{theorem}[任意非线性系数]\label{thm:polytest}
+固定 $d\ge2$ 和 $k\ge1$。存在常数 $c,C>0$ 使以下结论对所有充分大的 $m$ 成立。
+记 $n=n_m,\ b=n/\log_2 n$。
+给定任意合法的高低两端，最高位为一，长度之和为 $r\le n/4$。
+可取与真实乘积相同的两端，只要两端自身合法。
+任取奇数 $Q_0\le2^{cb}$，并任取 $k$ 个多项式
+\[
+       P_j(Y)=\sum_{i=2}^d a_{ji}Y^i,\qquad a_{ji}\in\Z .
+\]
+则至少有 $2^{s(n-r)-Cb}$ 个两端如上、长度为 $n$ 的合法正整数 $y$ 满足
+\begin{equation}\label{eq:polytest}
+              y\equiv X_m\bmod Q_0,\qquad
+       \max_j\|P_j(y)/X_m\|_{\mathbb T}<2^{-cb}.
+\end{equation}
+所有系数均可依赖 $m$ 和完整的 $X_m$，不限制大小。
+每个检验也可换成模 $3^{u_j}$，其中 $0\le u_j\le m$，
+只需将多项式乘以 $205\cdot3^{m-u_j}$。
+\end{theorem}
+
+\begin{proof}
+在给定的两端内侧各加一个零，
+取 $y=A+2^w v$，其中 $v$ 均匀分布于 $\cS_\ell$，$\ell=n-r-2$。
+对每个 $\mathbf h\in\Z^k$，写 $P_{\mathbf h}=\sum h_j P_j$。
+记 $3^{u(\mathbf h)}$ 为 $P_{\mathbf h}/X_m$
+各系数最小公分母的三次幂部分，零多项式取 $u=0$。
+简记 $t(\mathbf h)=u(\mathbf h)\log_2 3$。
+由推论 \ref{cor:weyl}，存在 $c_d>0$，
+对每个实数 $\beta$ 和 $0\le t_*\le n/4$ 有
+\begin{equation}\label{eq:weyl-split}
+ \left|\mathbb E_v e\big(P_{\mathbf h}(y)/X_m+\beta y\big)\right|
+       \le2\cdot 2^{-c_d t_*}\qquad(t(\mathbf h)\ge t_*).
+\end{equation}
+事实上非线性系数的最小公分母是奇数，在仿射代入后不变，
+且介于 $2^{t_*}$ 和 $X_m$ 之间，$2^{2\ell}/X_m\ge2^{n/2-4}$。
+
+\proofstep{用有理线性相关性找出分母的间隙。}
+取常数 $D_1> \max(2,12/c_d)$，令
+$\tau_i=10^{-4}D_1^{\,i-k-1}$，$0\le i\le k+1$。
+取 $c>0$ 充分小使 $4k(k+2)c<\tau_0$。
+记 $\delta=2^{-cb}$，$H=\lceil 2^{(k+2)cb}\rceil$，
+$\mathcal H=[-H,H]^k\cap\Z^k$。
+在 $\Q^k$ 内考虑递增的子空间
+\[
+       V_i=\operatorname{span}_{\Q}
+            \{\mathbf h\in\mathcal H:t(\mathbf h)\le\tau_i b\}.
+\]
+必有某个 $i\le k$ 使 $V_i=V_{i+1}$。
+从生成 $V_i$ 的集合中选一组基。对每个 $\mathbf h\in\mathcal H$
+且 $t(\mathbf h)\le\tau_{i+1}b$，由克莱姆法则，
+可将 $\Delta\mathbf h$ 表成所选基向量的整数线性组合，
+其中 $1\le|\Delta|\le k!H^k$。零空间情形直接取 $\Delta=1$。
+由三进赋值的超度量不等式，
+\[
+       t(\mathbf h)\le\tau_i b+v_3(\Delta)\log_2 3
+                      \le \tau_i b+\log_2(k!H^k)\le 2\tau_i b .
+\]
+所以只可能有两类频率，分别满足
+$t(\mathbf h)\le2\tau_i b$ 或 $t(\mathbf h)>\tau_{i+1}b$。
+
+\proofstep{精确处理小分母，其余用反演定理。}
+取奇数
+\[
+         R=205Q_0\,3^{\lfloor 2\tau_i b/\log_2 3\rfloor}
+                      \le 2^{4\tau_i b},\qquad
+         J_0=\mathbf1_{y\equiv X_m\bmod R}.
+\]
+引理 \ref{lem:odd} 保证 $\mathbb E J_0\ge1/(2R)$，
+因为 $4\tau_i b\le\ell/(100\log_2\ell)$。
+对第一类频率，在 $J_0=1$ 时 $e(P_{\mathbf h}(y)/X_m)=1$，
+这是因为公分母整除 $R$，在 $X_m$ 处的读数本来就是整数。
+对第二类频率，将 $J_0$ 展成加性特征，用式 \eqref{eq:weyl-split}，
+得到
+\[
+  \left|\mathbb E J_0\,e(P_{\mathbf h}(y)/X_m)\right|
+              \le 2\cdot 2^{-c_d\tau_{i+1} b}
+              \le 2\cdot 2^{-12\tau_i b}.
+\]
+
+用定理 \ref{thm:bohr} 证明中的 $\Phi$，宽度取这里的 $\delta$。
+单变量第 $h\ne0$ 个系数为
+$\sin^2(\pi h\delta)/(\pi^2 h^2\delta)$，
+故 $\mathcal H$ 外的系数之和为 $O(k/(\delta H))=o(\delta^k)$。
+系数非负，总和为一，因此
+\[
+ \mathbb E J_0\,\Phi\left((P_j(y)/X_m)_{1\le j\le k}\right)
+       \ge (1-o(1))\delta^k\mathbb E J_0-2\cdot 2^{-12\tau_i b}
+       \ge \delta^k/(4R).
+\]
+最后乘以 $\#\cS_\ell$ 即证。
+\end{proof}
+
+\begin{corollary}[没有小分母组合时的线性精度]\label{cor:poly-nondeg}
+固定 $0<\gamma<1/4$。若对某个 $\gamma$ 有
+\[
+      t(\mathbf h)\ge\gamma n
+      \qquad (0<\|\mathbf h\|_\infty\le 2^{\gamma n}),
+\]
+则式 \eqref{eq:polytest} 中的误差可改为 $2^{-c' n}$，
+其中 $c'>0$ 可依赖于 $\gamma,d,k$。
+还可保证至少有 $\gg 2^{s(n-r)-k c'n}/Q_0$ 个合格的 $y$。
+\end{corollary}
+\begin{proof}
+取 $R=Q_0$，将 $\delta,H$ 分别改为 $2^{-c'n},\lceil2^{(k+2)c'n}\rceil$，
+让 $(k+2)c'<\gamma$ 且 $2kc'<c_d\gamma$。
+除零外的全部保留频率都可直接用式 \eqref{eq:weyl-split}，其余不变。
+\end{proof}
+
+例如各测量分别是 $y^2,y^3,\ldots,y^d$ 时，满足此条件，
+因为任一非零组合的三进公分母至多损失 $\gamma n$ 位。
+若只要求式 \eqref{eq:polytest} 的精度而保留任意系数，
+定理 \ref{thm:fake} 中已有无穷多个实际含 $111$ 的指数
+允许同时匹配对数长度的高低两端。
+即使再指定 $3^{\lfloor c' n/\log n\rfloor}\mid y$，其中 $c'$ 足够小，
+仍有 $2^{sn-o(n)}$ 个合法替代数。这个结论没有使替代数本身成为三的幂的固定倍数。
+
+\subsection{让不同次数使用不同的模数}
+
+\begin{theorem}[同时处理逐次增长的模数]\label{thm:power-denom}
+固定 $d\ge2$，写 $X=X_m$。在定理 \ref{thm:polytest} 的两端条件下，
+把 $r\le n/4$ 加强为 $r\le n/(4d)$。
+对某些固定 $c_1,c_2>0$，只要 $Q_0$ 为不超过 $2^{c_1 n/\log_2 n}$ 的奇数，
+至少有
+\[
+                 \gg_d 2^{s(n-r)-(d-1)c_2 n}/Q_0
+\]
+个两端如上、长度为 $n$ 的合法 $y$，同时满足
+\begin{equation}\label{eq:power-denom}
+         y\equiv X\bmod Q_0,\qquad
+       \max_{2\le i\le d}\|y^i/X^{i-1}\|_{\mathbb T}<2^{-c_2 n}.
+\end{equation}
+因此对同一个 $y$，同时对\emph{所有}整数向量 $(a_2,\ldots,a_d)$，
+只要 $\sum |a_i|\le2^{c_2 n/2}$，就有
+\[
+       \left\|\sum_{i=2}^d a_i y^i/X^{i-1}\right\|_{\mathbb T}
+                              \le2^{-c_2 n/2}.
+\]
+还可在其中同时加入 $y^i/X^j$、$1\le j<i$ 的小量检验，
+但这不是将上式某个系数任意放大 $X$ 的幂就能得到的。
+\end{theorem}
+\begin{proof}
+先对最后一句直接证明更强的结论。
+取 $k=d(d-1)/2$，对每个 $2\le i\le d,\,1\le j<i$
+都检验 $y^i/X^j$，宽度取 $2^{-c_3 n}$，其中 $c_3$ 充分小。
+在前述三角函数的展开中，取
+$0<\max_{i,j}|h_{ij}|\le 2^{n/10}$，
+于是
+\[
+                 f(y)=\sum_{i=2}^d\alpha_i y^i,\qquad
+                 \alpha_i=\sum_{j<i} h_{ij}/X^j .
+\]
+有一项 $\alpha_i$ 是非零有理数，其模小于 $2^{-4n/5}$，
+因为多项式中第一个非零的 $X$ 进制项严格压过其余项。
+各既约分母均为奇数，且第 $i$ 个至多为 $X^{i-1}$。
+
+若 $\left|\mathbb E_v e(f(A+2^w v)+\beta v)\right|\ge 2^{-\epsilon n}$
+对充分小的固定 $\epsilon>0$ 成立，由定理 \ref{thm:weyl}
+可取 $1\le q\le 2^{n/10}$，使代入后 $v^i$ 的每个非线性系数 $\gamma_i$
+满足
+\[
+                   \|q\gamma_i\|_{\mathbb T}\le 2^{-i\ell+n/10}.
+\]
+取最大的 $i$ 满足 $q\alpha_i\notin\Z$，前述小量保证它存在。
+则 $q\gamma_i\equiv q2^{wi}\alpha_i\bmod1$。
+由于分母为奇数，到最近整数的距离至少为 $X^{-(i-1)}$，
+这与 $\ell=n-r-2$、$i r\le n/4$ 矛盾。
+故非零保留频率的平均模一致地小于 $2^{-\epsilon n}$，
+也允许附加任意线性相位。
+
+取 $c_3$ 使 $(k+2)c_3<1/10$、$2kc_3<\epsilon$，
+再照推论 \ref{cor:poly-nondeg} 用模 $Q_0$ 的精确检验即可。
+所得数目 $\gg 2^{s(n-r)-k c_3n}/Q_0$。
+只取 $j=i-1$ 时用 $k=d-1$，得到式 \eqref{eq:power-denom} 和相应的计数，
+并可同时取 $c_2=c_3$。对所有整数向量的估计由三角不等式立即得到。
+\end{proof}
+
+\subsection{把一次和非线性检验放在一起}
+
+\begin{corollary}\label{cor:mixed-bohr}
+在定理 \ref{thm:bohr} 或定理 \ref{thm:scaletree} 中，
+可把每个 $a_j y$ 换成
+\[
+                         a_j y+P_j(y),
+\]
+其中 $P_j$ 如定理 \ref{thm:polytest}，次数上界固定，其余系数任意。
+结论包括各自对指数集的大小估计。各常数可随次数上界改变。
+\end{corollary}
+\begin{proof}
+仍用固定的 $\delta$ 和 $\Phi$。写 $Q$ 为 $M$ 的奇数部分，
+取 $\mathcal H$ 为足够大的固定整数方箱，使箱外系数和小于 $\delta^k/16$。
+取 $D_1>12/c_d+2$，$T_i=T_0 D_1^i$，$0\le i\le k+1$，
+其中 $T_0$ 是充分大的常数。用定理 \ref{thm:polytest} 的有理线性相关性论证，
+可在 $i\le k$ 中选到一个，使所有 $\mathbf h\in\mathcal H$
+均满足 $t(\mathbf h)\le2T_i$ 或 $t(\mathbf h)>T_{i+1}$。
+取 $R_i=205Q\,3^{\lfloor2T_i/\log_2 3\rfloor}$。
+
+在前两个定理的证明中，可同时为这份固定有限模数表排除大系数事件。
+具体地将式 \eqref{eq:bohr-large} 中的 $Q$ 分别取为各 $R_i$，
+$\eta$ 取为 $\delta^k/(32\max_i R_i)$。
+对于定理 \ref{thm:bohr}，求相对上密度时对模数再求一次有限和即可。
+对于定理 \ref{thm:scaletree}，实区间标记数只多一个常数因子，
+局部聚集引理也可对每个模数单独使用，按模数个数减小 $\sigma$ 并增大 $B$ 即可。
+亦可在式 \eqref{eq:bohr-pair} 中分别把 $U_0,U'_0$ 乘上各自的固定模数，
+这仍给出表中全部异常的同一个长度 $10P$ 的界。
+
+选定 $i$ 后按这一个模数选取 $K$，设置两端及其内侧的零，
+$J_0=\mathbf1_{y\equiv X\bmod R_i}$，于是 $\mathbb E J_0\ge1/(2R_i)$。
+对第一类 $\mathbf h$，非线性相位在这个同余类上恒为一，
+而一次项由 $K$ 的选法给出实部非负或带权平均的模不超过 $\eta$。
+对第二类，式 \eqref{eq:weyl-split} 给出带权平均的模至多为
+$2\cdot2^{-c_d T_{i+1}}\le\delta^k/(32R_i)$，取 $T_0$ 充分大即可。
+保留零频率，箱外部分只损失 $(\delta^k/16)\mathbb E J_0$，
+其余两类各损失至多 $\delta^k/(32R_i)$。
+故仍有固定正比例的合法填法通过，得到结论。
+\end{proof}

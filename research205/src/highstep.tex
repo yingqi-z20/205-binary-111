@@ -1,0 +1,151 @@
+\section{当公差含有较大的二次幂时}\label{sec:highstep}
+
+\begin{theorem}[三个互不相交的窗口]\label{thm:highstep}
+令 $m_i=m_0+2di$，$0\le i<N$，$m_0,d$ 为正整数，
+$w=3+v_2(d)$，$k=\lfloor(\log_2 N)/2\rfloor$。
+若 $w\ge k$，则三个窗口
+\[
+          [w,w+k),\quad [w+k,w+2k),\quad [2w+k,2w+2k)
+\]
+内各自没有 $111$ 的下标数至多为
+\[
+         O(N^{(3s-1)/2})=O(N^{0.81871964}).
+\]
+高位不够可补零。常数与首项、公差均无关，且把 $205$ 换成任意正奇数仍成立。
+\end{theorem}
+
+这里用的是对\emph{每个}首项、每个满足条件的公差的估计。
+在连续指数中按 $2$ 的幂分组会降低节省的比例，具体损失见本节末。
+本节带限制的一阶矩受同一工作区 \texttt{205/tree.md} 中平方根标记方法启发。
+这里用本笔记式 \eqref{eq:qmoments} 的证书和另一份整数递推验证。
+上界的关键是将第二段作为第三段的自变量，并保留第一段对斜率的限制。
+
+\subsection{任意标记下的树形求和}
+令 $F_b$ 为第 \ref{sec:add} 节的矩阵积。
+固定实数 $0\le t<1$，令整数 $i$ 在 $[0,2^b)$ 中变化。
+从低到高逐位选择 $i$，每走一步，对应的相位变为原来相位的两个平方根之一。
+在每个结点任意将两个子结点标成 $0,1$，允许依赖此前所有选择。
+则有
+\begin{equation}\label{eq:survive}
+ \sum_{i:\,\text{标记串合法}}\|F_b(i+t)\|_{\rm op}
+            \ll 2^{(1+\zeta)b},\qquad \zeta=0.301 .
+\end{equation}
+不限制标记时，右侧可取 $2^{(1+\alpha_1)b}$ 的常数倍。
+特别地，可要求奇数 $c$ 和任意整数 $l$ 给出的 $ci+l\bmod2^b$ 合法，
+因为这个映射保持任意两输入的公共低位数。
+
+\begin{proof}
+取 \eqref{eq:qmoments} 中 $p=1$ 的证书，
+$N_0=8192$，$C=6.312$。相位参数在第 $i$ 区间时，两个子区间的编号为
+$l=\lfloor i/2\rfloor$ 和 $r=\lfloor(i+N_0)/2\rfloor$，
+取证书中的概率 $p_i$、$1-p_i$。
+对固定的初始向量，沿路径依次左乘矩阵。
+由该证书，所有长 $b$ 的路径上末向量的平方范数除以相应路径概率后的和
+至多为初始平方范数乘 $C^b$，两处范数用对应的厄米矩阵。
+对任意路径子集用柯西不等式，得到路径末向量范数和的上界，
+为初始范数乘以 $C^{b/2}$ 及该子集概率的平方根。
+证书中只有有限个正定范数，故改用欧氏范数只产生固定因子。
+
+以下用非负递推给出合法路径概率的一致上界。
+令 $v_0(i,j)=1$，$j=0,1,2$，对所有 $a$ 令 $v_a(i,3)=0$。
+按连续末尾一的个数 $j$ 记录状态，令
+\begin{align*}
+ v_{a+1}(i,j)=\max\big\{
+ &p_i v_a(l,0)+(1-p_i)v_a(r,j+1),\\
+ &p_i v_a(l,j+1)+(1-p_i)v_a(r,0)\big\}.
+\end{align*}
+这恰是余下 $a+1$ 步可以取得的最大存活概率。
+脚本 \texttt{tree\_checks.py} 将 $v_a$ 乘 $10^{8a}$ 后用整数核对
+\[
+             v_{20}\le 0.9612\,v_{19},\qquad
+                    6.312\cdot 0.9612<2^{2.602}.
+\]
+递推保序且正齐次，故存活概率 $\ll0.9612^b$。
+代回并对三列求和即得 \eqref{eq:survive}。不受限时用概率至多一即可。
+\end{proof}
+
+\subsection{两行线性表达式的同时限制}
+\begin{lemma}\label{lem:doubleline}
+置 $M=2^k$。对每个 $a\in\cS_k$，给定整数 $b_a$、实数 $\beta_a$。
+令 $C,U$ 为两个固定奇数，$\theta$ 为固定实数。则
+\begin{align*}
+ \sum_{a\in\cS_k}\sum_{j=0}^{4M-1}
+ &1_{\cS_k}(b_a+Uj\bmod M)\\
+ &\qquad\cdot 1_{\cS_k}(\lfloor\beta_a+(\theta+Ca)j\rfloor\bmod M)
+                       \ll M^{3s-1}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+取固定非负光滑紧支撑函数 $W,V$，分别在 $[0,4]$、$[0,1]$ 上至少为一。
+对 $j$ 用 $W(j/M)$ 扩展到所有整数。
+对带取整的第二个指示函数用以下周期函数在 $x=\beta_a+(\theta+Ca)j$ 处的值上界，
+\[
+ H(x)=\sum_{b\in\cS_k}\sum_{r\in\Z} V(x-b-Mr)
+     =\frac1M\sum_{h\in\Z}\widehat V(h/M)\,B_k(-h)e(hx/M),
+\]
+其中 $B_k$ 是第 \ref{sec:progression} 节的标量和，
+实函数傅里叶变换取核 $e(-xu)$。将 $j$ 按模 $M$ 分组，并把
+$W(j/M)e(h\theta j/M)$ 在每组内相加后作模 $M$ 傅里叶展开。
+频率 $l/M$ 的系数是 $\sum_r\widehat W(l-h\theta+r M)$，
+这由光滑函数的泊松求和公式即得。所有系数的绝对值之和为 $O(1)$，
+对 $h,\theta$ 一致，且系数与行 $a$ 无关。
+所以给定 $h$ 后，关于 $j,a$ 的和的绝对值至多为常数乘
+\[
+    \max_{l\bmod M}\sum_{a\in\cS_k}
+              |B_k(U^{-1}(l+hCa))|.
+\]
+这里用 $b_a+Uj$ 代换，所有与 $j$ 无关的相位都已去掉。
+
+把 $h$ 按模 $M$ 分组，每个类的 $|\widehat V(h/M)|$ 之和有统一上界。
+若 $M\mid h$，贡献为 $O(M^{3s-1})$。
+否则写 $h=(M/P)u$，$P=2^p\le M$，$u$ 为奇数。
+对第一项 $|B_k(-h)|$ 先按最低 $k-p$ 个频率位分段，再用不受限的一阶矩，
+在该导子上的和至多为 $O((M/P)^s P^{1+\alpha_1})$。
+对上面的最大值，频率的最低 $k-p$ 位固定，
+其余 $p$ 位为 $a\bmod P$ 的奇系数仿射变换。
+每个低 $p$ 位至多有 $O((M/P)^s)$ 种合法补法，
+矩阵积中固定的 $k-p$ 位给出另一个 $O((M/P)^s)$，
+对余下的积用式 \eqref{eq:survive}，包括任意初始相位。
+故最大值为 $O((M/P)^{2s}P^{1+\zeta})$。
+放回 $1/M$，这一层的贡献至多为
+\[
+             O\big(M^{3s-1}P^{2+\alpha_1+\zeta-3s}\big).
+\]
+因 $2+\alpha_1+\zeta-3s<-0.007$，对二的幂 $P$ 求和有界。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:highstep} 的证明]
+写 $i=x+Mj$，$0\le x<M$，则 $0\le j<4M$。
+记 $W_0=2^w,\ X_x'=X_{m_x}$，$A=X_x'\bmod W_0$，则 $A$ 固定且为奇数。
+令 $a=\lfloor X_x'/W_0\rfloor\bmod M$，由式 \eqref{eq:order}，
+$x\mapsto a$ 是双射。又 $9^{dM}=1+CW_0 M$，$C$ 为奇数，故
+\[
+ X_{m_{x+Mj}}\equiv X_x'+CW_0 M X_x' j\bmod W_0^2M^2 .
+\]
+因为 $M\mid W_0$，三个窗口的值依次为
+\[
+  a,\qquad b_a+CAj\bmod M,\qquad
+ \left\lfloor\frac{X_x'}{W_0^2 M}
+                 +\left(\frac{CA}{W_0}+Ca\right)j\right\rfloor\bmod M,
+ \qquad b_a=\left\lfloor\frac{X_x'}{W_0M}\right\rfloor\bmod M .
+\]
+对引理 \ref{lem:doubleline} 取 $U=CA$、$\theta=CA/W_0$ 即得结论。
+\end{proof}
+
+\begin{corollary}[中等二进赋值时的分组损失]\label{cor:middlew}
+令 $L=\log_2 N$，$\ell=\min(w,L/2)$，则反例数至多为
+\[
+          O\left(2^{L-(1-s)(4L/3+\ell/3)}\right).
+\]
+\end{corollary}
+\begin{proof}
+当 $w\ge L/2$ 时即上一定理。
+否则置 $b=\lceil(L-2w)/3\rceil$，对 $i\bmod 2^b$ 分组。
+根据最初的 $[w,w+b)$ 位的合法性，只有 $O(2^{sb})$ 个组可能。
+每个组可按长度扩至 $\lceil N/2^b\rceil$，在取整交界有需要时再把 $b$ 增加一。
+新参数为 $w+b\ge(L-b)/2$，从而满足上一定理。
+总数至多为 $O(2^{sb+(3s-1)(L-b)/2})$，化简即得。
+\end{proof}
+在连续区间的偶数下标上，$w=3$，该推论只能给出对应于
+$(4/3)\log_2 N+O(1)$ 位的节省。它没有把第 \ref{sec:dualphase} 节的指数改成
+$0.81872$。

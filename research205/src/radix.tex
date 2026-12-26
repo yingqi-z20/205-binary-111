@@ -1,0 +1,339 @@
+\section{把两误差比较用于三进整除}\label{sec:radix}
+
+原题的完整整除条件在 $3$ 处。式 \eqref{eq:atg} 用二作基数，
+而 \cite{ATG} 正文中的 \emph{Modular approximation of shared labels}
+允许任意固定\emph{偶}基数。以下先推导适合本题的三进渐近版，
+再给出不要求模数是素数幂也不要求分母与模数同底的有限版。
+此处的推广沿用该预印本的平面谱泛函和边界通量引理。
+
+\subsection{从偶基数到 $3^q$ 的短证明}
+
+\begin{theorem}[完整三进误差与小实误差]\label{thm:threeerror}
+在式 \eqref{eq:atg} 中，保留其他假设，改用正整数 $H,q$，
+$q\to\infty$、$\log H=o(q)$，令
+\begin{equation}\label{eq:threegrid}
+ HZ\ \text{为整数张量},\qquad HG\in3^q\Z^{\mathrm{format}}.
+\end{equation}
+则仍有一项的导线代价至少为 $rw(Y)-o(r)$。
+特别地，可取 $q=m$，$G$ 本身逐项被 $3^m$ 整除，
+而 $Z$ 的公分母可为任意 $2^{o(m)}$ 量级的整数。
+\end{theorem}
+\begin{proof}
+任取固定正整数 $A\ge3$，令
+\[
+ D=2\cdot3^A,\quad Q=\lfloor q/(A+2)\rfloor,\quad
+ c=\frac{H2^Q}{3^{2Q}}\operatorname{round}\left(\frac{3^{2Q}}{H2^Q}\right).
+\]
+则 $|1-c|\le H2^Q/(2\cdot3^{2Q})=o(1)$。
+恒等式改成
+\[
+ Y^{\otimes r}=cZ+cG+\big(cL+(1-c)Y^{\otimes r}\big).
+\]
+其中 $cG$ 逐项被 $2^Q3^{q-2Q}$ 整除，因而被 $D^Q$ 整除。
+$cZ$ 的分母整除 $3^{2Q}$，所以可用 $D^{-B}\Z$，
+$B=\lceil2Q/A\rceil$。实误差的相对范数仍趋于零，非零的标量不改变导线表示的代价。
+用所引偶基数定理，参数 $B/(B+Q)$ 趋于 $2/(A+2)$。
+因此最大导线代价除以 $r$ 至少为 $w(Y)-O_Y(1/A)-o(1)$。
+先令 $r$ 趋于无穷，再令 $A$ 任意大即得结果。
+\end{proof}
+
+\subsection{一般整数格的有限不等式}
+
+在本节中，$\mathcal P(U)$ 为 \cite{ATG} 平面上所有兼容普通谱泛函
+在 $U$ 上的值的上确界，对数取二为底。
+设 $Y_0$ 是共享指标的乘积，$w=w(Y_0)$，令
+$K_A=\max(0,\mathcal P(A)-w)$（$K_0=0$）。
+记 $\mathsf h$ 为以二为底的香农熵。
+
+\begin{theorem}[独立选择分母与模数]\label{thm:grid}
+设整数 $M>H\ge1$，实或复张量满足
+\[
+ Y_0=Z+G+L,\quad HZ\text{ 逐项为整数},\qquad HG\in M\Z^{\mathrm{format}}.
+\]
+置
+\[
+ \alpha=\log_2\left(1+3\frac{\|L\|_F}{\|Y_0\|_F}\right),\qquad
+ \beta=\frac{\log_2 H}{\log_2 M},\qquad \theta=1-\alpha-\beta .
+\]
+若 $\theta>0$，则
+\begin{equation}\label{eq:newATG}
+ \theta(w-\mathcal P(Z))\le
+ \alpha K_L+\beta K_G+\Delta(S)\mathsf h(\theta,\alpha,\beta).
+\end{equation}
+特别地，若 $HZ$ 为整数张量、$G$ 本身逐项为 $M_0\ge2$ 的整数倍，
+则可取 $\beta=\log_2 H/(\log_2 H+\log_2 M_0)$，不要求 $H,M_0$ 有共同素因子。
+\end{theorem}
+
+\begin{proof}
+给出对 \cite{ATG} 中 \emph{Modular approximation of shared labels}
+证明的具体修改。使用原文的 \emph{Boundary flux} 引理，
+原证明的格条件只在排除零近似、处理整除误差及切片处使用。
+为使修改可检查，先说明从其余步骤取得的对象和参数。
+若 $Z=0$，在 $Y_0$ 所有值为一的坐标上，$|L|$ 至少为 $\min(1,M/H-1)$。
+但 $\theta>0$ 给出 $\|L\|_F/\|Y_0\|_F<1/3$ 且
+$1+3\|L\|_F/\|Y_0\|_F<2^{1-\beta}\le M/H$，矛盾。
+
+\proofstep{沿用原证明中的无格步骤。}
+若不等式严格失败，取 $\ell>\alpha,u>\beta$ 充分接近原参数且 $\ell+u<1$。
+依照原证明中从 \emph{Testing the summands and their sum} 至
+\emph{Removing terms with too many small errors} 的步骤，
+用固定探测导线、带奇偶和约束的方箱和有符号置换，得到以下数据。
+方箱边长 $R\to\infty$，固定格点维数 $d$，
+每处 $R^3$ 个平行副本，边界尺度 $N=R^{d+2}$，实际使用的张量个数 $s_0=RN$。
+理想边界张量 $B_0$ 的坐标为 $0,\pm1$，
+它在每个方向的输入指标投影上均有唯一补全，
+边界指标总比特数为 $O(N)$。先在 $Y_0=L+(Z+G)$ 中展开，
+丢弃多于 $\ell s_0$ 个 $L$ 的项，所选置换使其总和 $E$ 满足
+$\|E\|_\infty\le2^{-c_0s_0}$，其中 $c_0>0$ 固定。
+这一估计由原证明的二阶矩界
+$2^{O(N)}((1+3\|L\|_F/\|Y_0\|_F)2^{-\ell})^{s_0}$ 得到。
+所有收缩、置换和固定探测张量均为整数。
+把所余 $Z+G$ 也展开，将含有多于 $us_0$ 个 $G$ 的项之和记为 $J$，
+其余项之和记为 $B_1$。于是 $B_0=B_1+J+E$。
+
+\proofstep{唯一需要替换的精度步骤。}
+因 $HL$ 也逐项为整数，若 $v=\lceil u s_0\rceil$，则
+\[
+ H^{s_0}E\text{ 逐项为整数},\qquad
+ H^{s_0}J\in M^v\Z^{\mathrm{format}} .
+\]
+此时 $v\log_2 M-s_0\log_2 H\ge c_1s_0$，其中 $c_1=u\log_2 M-\log_2 H>0$。
+选择一个\emph{固定}偶基数 $D=2MH$，并取充分小的固定 $\delta>0$，
+使 $2\delta\log_2 D<c_1$。令
+\[
+ b_0=\lfloor\delta s_0\rfloor,\qquad
+ a_0=\frac{D^{b_0}H^{s_0}}{M^v}
+ \operatorname{round}\left(\frac{M^v}{D^{b_0}H^{s_0}}\right).
+\]
+则 $a_0\ne0$ 对充分大的 $R$ 成立，
+$|1-a_0|\le2^{-c_1s_0/2}$。改用
+\[
+ B_0=a_0 B_1+a_0 J+\big(a_0 E+(1-a_0)B_0\big).
+\]
+$a_0J$ 逐项为 $D^{b_0}$ 的整数倍。
+括号中的误差最大坐标为 $2^{-\Omega(s_0)}$，
+乘以 $M^v$ 便为整数，因而也可以用 $D^v$ 清分母。
+这正满足原文 \emph{Lower bound at high precision}
+和 \emph{Boundary flux} 的精度要求，因 $s_0/N=R\to\infty$，
+而 $\log_2(2+v)=O(\log N)=o(N)$。
+注意缩放的是已经形成的整张边界张量，故无须在每个副本上累加缩放误差。
+
+\proofstep{谱代价和边界比较。}
+非零整体缩放不影响 $B_1$ 的任何普通谱上界。
+原证明的 \emph{Choosing the correction positions} 和
+\emph{Using the largest allowed fractions} 只用各项的个数与谱上界。
+设保留的某组中三项的比例为 $p_Z,p_L,p_G$，则
+$p_L\le\ell,\ p_G\le u$。相对于加入探测导线的理想值，
+每副本的变化上界为
+\[
+ -p_Z(w-\mathcal P(Z))+p_LK_L+p_GK_G+\Delta(S)\mathsf h(p_Z,p_L,p_G)
+\]
+加上可任意小的探测误差。将三个正项之和除以 $p_Z$ 后，
+它随两个误差比例各自不减。由严格失败和 $\ell,u$ 的选择，
+这一变化上界一致地小于某个负常数。
+依原证明的 \emph{Comparing on fixed terminals}，
+移动到固定网格并合并计数向量只耗去该缺口的一部分，
+因此总谱上界比边界通量低 $\Omega(N)$，与上述通量引理矛盾。
+单点指标仍可如原文 \emph{Singleton supports} 所述，
+选取相对实误差不增的切片，切片不改变两个格条件。
+这完成了对原证明的修改。
+\end{proof}
+
+原文的偶基数结论是 $H=D^B,M=D^{B+Q}$ 的情形。
+取 $H=1,L=0$，也可直接得到对任意模数 $M\ge2$ 的整数模比较。
+因此第 \ref{sec:inverse} 节中有理数模素数的论证，
+在只需平面目标时还有本定理提供的另一种证明。
+
+\begin{corollary}[对两误差多项式构造的直接推论]\label{cor:radix-short}
+在定义 \ref{def:bridge} 中把 $2^q\Z$ 改成 $3^m\Z$，
+把 $Z_y$ 的格改成公分母为 $H_m$ 的有理数，$\log H_m=o(n_m)$。
+若 $\log n_m=o(r_m)$，则定理 \ref{thm:nearlinear} 的次数障碍仍成立。
+固定模数时，在定理 \ref{thm:threshold} 的同一组真例上，
+任何这种构造仍必须最终有 $\deg T_m\ge c n_m$。
+在这同一组真例上，若容许目标处有相对范数不超过 $2^{-n_m}$ 的实误差，
+则 $O(n_m)$ 次已经足够，合法点上甚至可以要求 $Z_y=L_y=0$。
+\end{corollary}
+\begin{proof}
+插值系数的公分母为 $2^B$，所以合并后的近似和误差可取
+$H=H_m2^B$，$M=3^m$，即满足定理 \ref{thm:grid} 的条件。
+实误差相对范数趋零，所用导线项数为 $2^{o(r_m)}$。
+当 $B=o(n_m)$ 用定理 \ref{thm:threeerror} 已足够。
+当 $B\le C'(c n_m+\log n_m)$，有 $\beta=O(c)+o(1)$，
+由 \eqref{eq:newATG} 及 $K_L,K_G=O_Y(r_m)$ 取 $c$ 充分小即可。
+
+反向取 $b=\lceil m\log_2 3\rceil+n_m$，
+用定理 \ref{thm:threshold} 的二项式构造得到整数值多项式 $f$，
+使合法点上 $2^b\mid f(y)$，而 $f(X_m)\equiv1\bmod 2^b$，次数为 $O(b)$。
+这里的“整数值”指在非负整数上取整数值。令
+\[
+ c'=\frac{3^m}{2^b}\operatorname{round}(2^b/3^m),\qquad
+ T_m(z)=c'f(z)Y^{\otimes r_m}.
+\]
+则 $c' 2^b$ 是 $3^m$ 的整数倍，$|1-c'|\le 2^{-n_m}$。
+合法点恰满足所需整除性，目标上只需加入
+$(1-c')Y^{\otimes r_m}$ 和一个整除误差。
+更一般地要相对范数至多 $\varepsilon$，只须用
+$b=\lceil m\log_2 3+\log_2(1/\varepsilon)\rceil$。
+这说明去掉实误差这一条件会显著改变第 \ref{sec:radix} 节后面的次数问题。
+\end{proof}
+
+\subsection{实误差为零时的局部判据}
+
+现在允许在任意特征向量上进行线性读出。例如特征可为若干整数块的全部指定单项式。
+这里的特征向量只指一组取整数值的函数，与矩阵的本征向量无关。
+给定有限候选集 $\mathcal A$、目标 $x$、函数
+$\mathbf b:\mathcal A\cup\{x\}\to\Z^D$，要求 $T(z)=\mathcal L(\mathbf b(z))$，
+$\mathcal L$ 是任意实线性映射。
+定义 \ref{def:bridge} 中取 $L=0$，将所有整除误差改为 $M_0\Z$，
+$M_0\ge2$，不再对 $Z_y$ 作分母假设。所有数据可随实例变动。
+以下 $\Z_{(p)}$ 表示分母与 $p$ 互素的有理数环。
+令
+\[
+ \Lambda_p=\sum_{y\in\mathcal A}\Z_{(p)}\mathbf b(y),\qquad
+ \mathcal R=\dim_{\Q}\operatorname{span}_{\Q}\{\mathbf b(y):y\in\mathcal A\}.
+\]
+
+\begin{theorem}[多变量局部判据]\label{thm:localglobal}
+若存在 $p^q\parallel M_0$ 使
+\begin{equation}\label{eq:module-test}
+ p^{q-1}\mathbf b(x)\in\Lambda_p ,
+\end{equation}
+则任意满足上述两式的表示，若每个 $Z_y$ 至多用 $J$ 项、最大导线代价为 $W$，
+必须满足
+\begin{equation}\label{eq:rankterm}
+ W+\Delta(S)\log_2(\mathcal R J)\ge r w(Y).
+\end{equation}
+若不存在这样的素数，则一个有理标量线性读出 $f$ 已能使
+$f(\mathbf b(x))\equiv1\bmod M_0$，
+$f(\mathbf b(y))\equiv0\bmod M_0$ 对全部候选成立，所有这些值均为整数。
+因此直接取 $T(z)=f(\mathbf b(z))Y^{\otimes r}$ 即可。
+在 $\log(1+\mathcal R)=o(r)$ 的范围，这给出了存在所要求构造的充要判据。
+\end{theorem}
+
+\begin{proof}
+若 $\mathcal R=0$ 且 \eqref{eq:module-test} 成立，则 $\mathbf b(x)=0$，
+目标式已不可能，以下设 $\mathcal R J>0$。
+取 $\mathcal R$ 个线性无关的候选向量，
+在一组固定的独立坐标上使非零行列式的 $p$ 进赋值最小。
+由克拉默法则，任何候选在这组基下的坐标都在 $\Z_{(p)}$ 中，
+所以这些向量已生成 $\Lambda_p$。
+若式 \eqref{eq:module-test} 成立，目标向量可用它们的线性组合表示，
+权重赋值至少为 $1-q$。
+代入目标和候选两式，得到 $Y^{\otimes r}$ 等于相应的 $Z_y$ 组合加上
+坐标在 $p\Z_{(p)}$ 中的误差。取正整数 $c$ 清除误差分母且 $c\equiv1\bmod p$，
+例如先取公分母再乘以它模 $p$ 的逆元。
+则 $c$ 倍的 $Z_y$ 组合为整数张量，模 $p$ 等于 $Y^{\otimes r}$。
+由定理 \ref{thm:grid} 的 $H=1,L=0$ 情形及谱泛函的直和界得到
+\eqref{eq:rankterm}。这里只用了至多 $\mathcal R$ 个候选。
+
+反之，若 $\mathbf b(x)$ 不在有理张成空间中，直接取在该空间上为零、
+在目标处为一的有理线性型。若在有理张成空间中，
+对每个 $p^q\parallel M_0$ 选取上述最小赋值基。
+式 \eqref{eq:module-test} 不成立意味着目标的某个基坐标的赋值至多为 $-q$。
+相应坐标线性型在所有候选上取值于 $\Z_{(p)}$。
+把它除以在目标处的值，再按式 \eqref{eq:adv} 之后的方法清除与 $p$ 互素的分母，
+便得到在模 $p^q$ 下满足要求的有理线性型，各指定取值均为整数。
+最后用中国剩余定理指定整数系数，对这些线性型作线性组合即可。
+\end{proof}
+
+该定理在 $M_0=2^q$ 时包含第 \ref{sec:sep} 节的单变量判据，
+但没有使用二进制树的特殊结构。它不要求分解中的各个局部映射有理。
+
+\subsection{超多项式次数下界，可以让块数增长}
+
+\begin{lemma}[完整剩余系的插值]\label{lem:complete}
+设第 $i$ 个变量的可取值集合含有模 $p^{h_i}$ 的完整剩余系，
+其中 $p$ 为同一素数、$h_i\ge1$。候选集含有这些集合的笛卡儿积。
+取任意有限向下封闭的多重指标集合 $\mathcal I$，
+即 $\alpha\in\mathcal I,\ 0\le\beta_i\le\alpha_i$ 推出 $\beta\in\mathcal I$。
+若每个 $\alpha\in\mathcal I$ 都有 $\alpha_i<p^{h_i}$，
+则对单项式向量 $(z^\alpha)_{\alpha\in\mathcal I}$，
+每个整数目标点的向量都在 $\Lambda_p$ 中，
+并且可只用 $|\mathcal I|$ 个节点。
+\end{lemma}
+\begin{proof}
+在每一维选 $a_{i,j}\equiv j\bmod p^{h_i}$，$0\le j<p^{h_i}$。
+用乘积基
+\[
+ P_\alpha(z)=\prod_i\prod_{0\le j<\alpha_i}
+     \frac{z_i-a_{i,j}}{a_{i,\alpha_i}-a_{i,j}} .
+\]
+每维分母赋值为 $v_p(\alpha_i!)$，
+分子在任何整数处赋值至少如此。
+确实，逐幂 $p^v$ 计数，$v\le h_i$ 时至少有
+$\lfloor\alpha_i/p^v\rfloor$ 个因子被整除，更高次幂不再需要贡献。
+按总次数排序，$P_\alpha$ 在节点 $(a_{i,\beta_i})_i,\ \beta\in\mathcal I$
+上的取值矩阵在 $\Z_{(p)}$ 中为单位三角阵。
+任何整数目标点在此基下的取值向量都可用这些行作 $\Z_{(p)}$ 线性组合。
+由向下封闭性，换回单项式基可保留同一组权重。
+\end{proof}
+
+\begin{theorem}[可直接使用 $3^m$ 时的次数障碍]\label{thm:manyvar}
+设 $X=X_m$，$m$ 是充分大的偶数，$n=n_m$。
+从低到高任意切成长度 $l_1,\ldots,l_d$ 的块，$\min l_i\to\infty$，记目标块值为 $x_i$。
+允许给定每块任意正奇模数 $D_i$，并可依照全部 $x_i\bmod D_i$
+任意选择一个实张量多项式 $T(z_1,\ldots,z_d)$。
+要求目标式在真实块值处成立，候选式在同位数、
+最低三位为 $101$、每块模 $D_i$ 与目标相同的全部合法串上成立。
+两式都允许任意 $3^m$ 的整数倍误差，均无实误差。
+
+沿用式 \eqref{eq:fouriermaximum} 的 $B=0.40246\ldots$，
+给定 $\epsilon>0$，若
+\begin{equation}\label{eq:modmany}
+ D_i\big(1+\deg_{z_i}T\big)
+ \le 2^{(1/B-\epsilon)l_i/\log_2 l_i}\qquad(1\le i\le d),
+\end{equation}
+则有
+\begin{equation}\label{eq:wireblock}
+ W+\Delta(S)\log_2(J|\mathcal I|)\ge r w(Y),
+\end{equation}
+$\mathcal I$ 为所有出现的单项式的向下闭包，$J,W$ 同定理 \ref{thm:localglobal}。
+若 $T=0$ 则目标式直接不可能。
+特别地，若 $r\gg n$、$J=2^{o(r)}$，式 \eqref{eq:modmany} 与固定正代价缺口不相容。
+\end{theorem}
+\begin{proof}
+在每个块中给任意中间合法串留出 $l_i-6$ 位，
+低端留四位，高端留两位。最低块低端固定为 $0101$，其他低端固定为 $0000$。
+最高块高端固定为 $10$，其他高端为 $00$。这也允许只有一块。
+块接缝处有零，独立填中段总是合法。
+
+取最小的 $h_i\ge1$ 使 $3^{h_i}>\deg_{z_i}T$。
+由 \eqref{eq:modmany}，奇数 $D_i3^{h_i}$ 的以二为底的对数至多为
+$(1/B-\epsilon)l_i/\log_2 l_i+O(1)$。
+定理 \ref{thm:mixing} 的逐类相对误差上界说明，
+该块可以取模 $D_i3^{h_i}$ 的每一种剩余类。
+这里中段乘有因子 $16$，与模数互素，固定边界只作平移。
+对于有界模数，可直接用引理 \ref{lem:odd}。
+因此在要求 $z_i\equiv x_i\bmod D_i$ 后，
+新变量 $(z_i-x_i)/D_i$ 仍可取模 $3^{h_i}$ 的完整剩余系，
+包括 $3\mid D_i$ 的情况。目标的新变量均为零。
+逐维仿射代换不会增加单项式的向下闭包。
+用引理 \ref{lem:complete} 与定理 \ref{thm:localglobal} 即得式 \eqref{eq:wireblock}。
+最后，
+$\log_2|\mathcal I|\le\sum_i\log_2(1+\deg_{z_i}T)\ll n/\log_2(\min_i l_i)=o(n)$。
+\end{proof}
+
+\noindent\textbf{三个尺度。}
+下面均假定 $r\gg n$、$J=2^{o(r)}$ 且有固定正的代价缺口。
+\begin{enumerate}
+ \item 只用一个整数变量，固定奇模数。
+ 对每个固定 $\epsilon>0$，次数必须最终超过
+ $2^{(1/B-\epsilon)n/\log_2 n}$。这对每个充分大的偶数 $m$ 成立。
+ \item 不附加同余条件。即使将整数切到每块只有
+ $(C+o(1))\log_2 n\log_2\log_2 n$ 位，
+ 若每变量次数至多为 $n^a$，固定 $a>0$，$C>a B$，仍然不可能。
+ \item 若只要求在定理 \ref{thm:square} 的同位数、同两端的合法 $205W^2$ 上
+ 有廉价表示，允许以 $W$ 为变量，则在该定理给出的真实指数上，
+ 次数也至少为 $2^{\Omega(n^{1/3}/(\log n)^{2/3})}$。
+ 事实上取 $Q=3^h\le2^b$ 尽可能大，定理提供 $W$ 的完整剩余系，
+ 再对目标 $W=3^t$ 用引理 \ref{lem:complete}。
+ 若同时用 $W$ 和 $205W^2$ 两个变量，把后者代入只使总次数至多加倍。
+\end{enumerate}
+
+\noindent\textbf{何处仍可使用额外的算术信息。}
+以上结论允许在目标式中完整使用 $3^m$，甚至允许整除误差的商任意大。
+关键限制在候选式的适用范围。如果它只在满足高精度三进条件的合法串上成立，
+或在很短的数位块上直接计算，所需的完整剩余系可能不存在。
+带实误差的构造也不能直接使用引理 \ref{lem:complete}，
+因为它的权重只在一个素数处受控。
+

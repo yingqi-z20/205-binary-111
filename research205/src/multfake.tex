@@ -1,0 +1,228 @@
+\section{连乘法的窗口分布也能由合法平方数达到}\label{sec:multfake}
+
+式 \eqref{eq:window-capacity} 用了 $X_m$ 的全部三进赋值。
+本节将构造同时满足该式的合法乘数。为了做到逐个模式的相对误差估计，
+还须排除比矩阵秩亏损细得多的现象。证明中把一次乘法的进位表先后错开一行，
+两次都要落在同一个有理列空间内；由此可把进位消掉。
+
+\begin{theorem}[同样的乘法窗口结论]\label{thm:multfake}
+对定理 \ref{thm:square} 选出的同一组 $\gg N^{21/25}$ 个 $N\le t<2N$，
+记 $w=\lfloor (2/25)\log_2 N\rfloor$、$n=n_{2t}=2k+8$。
+对任意奇模数 $Q\le2^{c\sqrt n/(\log_2 n)^4}$ 及任意 $r\bmod Q$，
+可选至少 $2^{c'\sqrt n/(\log_2 n)^3}$ 个正奇数 $W\equiv r\bmod Q$，
+满足以下条件。$c,c'$ 为绝对正常数。
+\begin{enumerate}
+ \item $Y=205W^2$ 有 $n$ 位，合法，最高和最低各 $w$ 位与 $X_{2t}$ 相同。
+ 最长重复块长度为 $O(n/\log n)$，并有
+ $\log_2\operatorname{rad}(Y)\le n/2+O(1)$。
+ \item 对第 \ref{sec:multiplier} 节任意固定的 $A,d,\epsilon$，用 $Y$ 替代乘数 $X$，
+ 定理 \ref{thm:window-capacity}、\ref{thm:window-match}、\ref{thm:mult-rank}
+ 全部成立，估计对所构造的 $Y$ 一致。
+\end{enumerate}
+特别地，可以在 $W$ 上同时指定模 $205$ 的真实剩余类和
+$v_3(W)=\lfloor c''\sqrt n/(\log_2 n)^4\rfloor$，只需 $c''>0$ 足够小。
+\end{theorem}
+
+第 2 项的量词是每组固定参数各有一个充分大阈值，乘数不随这组参数更换。
+真实的 $X_{2t}$ 在第 $w$ 位开始的三位已知有 $111$。
+因此该结论确实比较了一个非法乘数和一批合法乘数。
+
+\subsection{把平方写成短系数的卷积}
+令
+\[
+  D=\lfloor\log_2 n\rfloor,\qquad h=\lfloor n/D^5\rfloor,\qquad
+  \beta=\lfloor k/D\rfloor,\qquad B=2^\beta,\qquad u=k-D\beta .
+\]
+取 $L=\lfloor h/1000\rfloor$。用定理 \ref{thm:entropy} 证明中的位置表，
+取 $2^L\le V<2^{L+1}$，满足
+\begin{itemize}
+ \item $V$ 的一之间相距至少十六，最低一位为一，位号 $1,\ldots,w$ 均为零。
+ \item $205V^2$ 合法。
+ \item 可使 $V$ 模 $Q$ 为任意指定的值，仍有至少 $2^{\Omega(\sqrt L)}$ 种选择。
+\end{itemize}
+这里用的是该构造本身。把那里的最高位号 $k$ 取为 $L$，
+第一行仅取位号零，最后一行仅取位号 $L$。
+第一条内行的位置远大于 $\log n$，不需真实指数与 $L$ 另有联系。
+其余位置、两批同余调整行和自由行按照原证明选取即可，
+因为 $\log_2 Q\ll\sqrt L/\log_2 L$，比例常数可取充分小。
+一的间距还保证 $205V$ 合法。
+
+定义
+\begin{equation}\label{eq:multpoly}
+     U(T)=V+\sum_{i=1}^{D-1}2^{h i(D-i)}T^i+2^u T^D,\qquad
+     W=U(B),\qquad S(T)=205U(T)^2,\qquad Y=S(B).
+\end{equation}
+先由所需 $W\bmod Q$ 倒定 $V\bmod Q$。
+设 $S(T)=\sum_{i=0}^{2D} s_iT^i$，有
+\[
+         \max_i s_i\le 2^{O(hD^2)}=2^{o(\beta)} .
+\]
+同一次数 $i$ 中的无序指标对为 $(j,i-j)$，$j\le i-j$。
+随 $j$ 向中点移动，
+$j(D-j)+(i-j)(D-i+j)$ 严格增加，相邻差至少二。
+故相邻两份的基本移位相差至少 $2h$。
+额外的 $u$、非对角项的因子二以及 $205V^2,205V,205$ 所用位数合起来小于 $h/10$。
+每份合法，彼此由零分隔，不同系数也隔开。
+首尾系数分别为 $205V^2$ 与 $205\cdot2^{2u}$，所以位长和两端都正确。
+根基上界来自 $\operatorname{rad}(Y)\le205W$。
+
+为核对重复块，标记每个 $s_i B^i$ 的最高一位。
+这些位可由其上方至少 $\lfloor\beta/2\rfloor$ 个连续零辨认（在全串外补零）。
+因为每个 $s_i$ 非零而位长 $o(\beta)$，任何其他一都不会通过该检查。
+对于 $2\le i\le2D-2$，最高贡献来自最靠中间的一对，
+故标记位置恰为
+\[
+      b_i=i\beta+h\big(Di-\lceil i^2/2\rceil\big)
+                       +\mathbf1_{\{i\ {\rm odd}\}}+7 .
+\]
+若有长度至少 $20\beta$ 的两个相同块，则在块内能看到至少十个连续标记，
+包括辨认它们所需的零。两个标记序列按同一正指标差 $j$ 对应，
+因为其中任何两个相邻标记间都不能另有标记。
+避开两端至多四个例外下标后，可取 $i,i+2$ 和相应的 $i+j,i+j+2$
+都在上述范围内。但
+\[
+            (b_{i+j+2}-b_{i+2})-(b_{i+j}-b_i)=-2hj\ne0,
+\]
+与两个位移相同矛盾。这给出重复块界。
+
+\subsection{带状矩阵的所有可匹配子式}
+
+对行列以整数编号的卷积矩阵，定义
+\[
+             M_{ij}=s_{i-j},\qquad s_v=0\quad(v\notin[0,2D]).
+\]
+下文只需取至多 $C D$ 行、列，$C$ 为任意固定常数；所有下标的绝对值也为 $O_C(D)$。
+
+\begin{lemma}\label{lem:multminor}
+对充分大的 $n$，若等量的行和列可以按 $0\le i-j\le 2D$ 完全匹配，
+则相应的 $M$ 子式按行列递增排序后为正。
+\end{lemma}
+\begin{proof}
+先看 $U$ 的卷积矩阵 $M'$，其带宽条件为 $0\le i-j\le D$。
+可匹配时顺次配对可行，因任一逆序对都可以交换。
+令 $a_j$ 为 $U$ 的第 $j$ 个系数的二进对数。
+序列 $h j(D-j)$ 的二阶差为 $-2h$，
+改成 $a_j$ 时仅两端各有小于 $h/10$ 的变化，故二阶差至多为 $-h$。
+于是在任一非零行列式项中纠正一个逆序对，
+两个差下标向中间靠拢，$a_j$ 的和至少增加 $h$。
+因此主对角乘积至少是每个其他项的 $2^h$ 倍。
+因 $(\lceil CD\rceil)!<2^h$ 对充分大的 $n$ 成立，
+任一这样的子式为正。不可匹配的子式当然为零。
+
+有 $M=205(M')^2$。设原行列为递增的 $i_l,j_l$，
+顺次配对满足 $0\le i_l-j_l\le2D$。
+取中间下标 $k_l=\max(j_l,i_l-D)$，严格递增且
+$0\le k_l-j_l,i_l-k_l\le D$。
+在柯西--比内公式中该选择的两个子式均为正，
+其他选择的各项均非负。只有有限个中间下标有贡献，故得结论。
+\end{proof}
+
+\subsection{来自两次移位的同一个进位表}
+
+\begin{proof}[定理 \ref{thm:multfake} 第 2 项的证明]
+只要用 $Y$ 代替 $X$ 证明式 \eqref{eq:input-off}，其余论证完全相同。
+沿用第 \ref{sec:multiplier} 节该式证明中的 $\delta,P,L_j,R_j$ 和修改后的输入、输出段。
+假设所有自由输入段都共振。仍然得到一个等式
+\begin{equation}\label{eq:multrelation}
+                   Y K=H,\qquad K=\sum_i h_i2^{P-q_i}\ne0,
+\end{equation}
+其中 $H$ 是该节不带乘数的那些项之和。
+非零性由输出段的分隔保证。
+把 $K,H$ 各自的\emph{每一项}按其符号展开为 $B$ 进制再按次幂相加，
+写成 $K=K_0(B),\,H=H_0(B)$，$K_0,H_0\in\Z[T]$。
+两者的系数绝对值都至多为 $(d+1)B$，次数为 $O_A(D)$。
+
+用 $[j\beta,(j+1)\beta)$ 作第 $j$ 个格子，允许负编号。
+令 $\mathcal J$ 为与下列输出反射区间相交的格子编号：
+\[
+                [P-q_i,P-p_i+\delta n+1)\qquad(i\text{ 取所有输出段}).
+\]
+则 $K_0$ 的系数支撑于 $\mathcal J$。
+令 $\mathcal A$ 为完全落入某个 $[L_j+3\delta n,R_j)$ 内的格子编号。
+由 $H$ 各项的区间上界，$H_0$ 在 $\mathcal A$ 行的系数都为零。
+再记
+\[
+          \mathcal A'=\{i\in\mathcal A:i+1\in\mathcal A\},\qquad
+          \mathcal J'=\mathcal J\cup(\mathcal J-1).
+\]
+
+\proofstep{保证两组列都可匹配。}
+在 $\mathcal A'$ 行上，$\mathcal J'$ 的列可以按 $0\le i-j\le2D$ 全部匹配。
+为核查 Hall 条件，将每个输出段对应的列格子向左再添一个，
+所得各段互不相交，因原间距至少 $10\delta n$ 且 $\beta=o(n)$。
+先任取这些\emph{整段}中的一些，记其下标集为 $E$，
+最小、最大列为 $j_0,j_1$。
+则 $[j_0,j_1+2D]$ 里的 $\mathcal A'$ 行数至少为这几段的列总数。
+确实，以比特计，左边乘 $\beta$ 至少为
+\[
+ |I\cap[\min_{i\in E}p_i-n,\max_{i\in E}q_i)|
+            -3d\delta n-O_d(\beta+D),
+\]
+因为 $2D\beta=n-8-2u$，反射后每个自由输入段至多损失
+$3\delta n$ 加常数个格子。右边乘 $\beta$ 至多为
+$\sum_{i\in E}\ell_i+d\delta n+O_d(\beta)$。
+修改后的式 \eqref{eq:hall-slack} 所留 $\epsilon n/2$ 的余量足够。
+
+对任意列子集，将它的邻点区间 $[j,j+2D]$ 的并分成连续段。
+在每个连续段内，取产生它的所有列所触及的整段列，应用上段估计。
+再将左右端缩到实际上选中的最小、最大列，
+邻点行数的损失不超过两端删去的列数，内部未选列只使要求更弱。
+每个连续段因此都有不少于其列数的邻点。相加即得 Hall 条件。
+故由引理 \ref{lem:multminor}，$M_{\mathcal A',\mathcal J'}$ 列满秩。
+特别地 $P_0=M_{\mathcal A,\mathcal J}$ 列满秩。
+
+\proofstep{把有理列空间的关系提升至两次精确消去。}
+由式 \eqref{eq:multrelation}，
+\[
+                S K_0-H_0=(B-T)C_0,\qquad C_0\in\Z[T].
+\]
+记 $C_0$ 的系数为 $c_i$，范围外为零。因为左边每个系数绝对值至多
+$B\,2^{O_{A,d}(hD^2)}$，由低到高用 $Bc_i-c_{i-1}$ 递推，
+得 $|c_i|\le2^{O_{A,d}(hD^2)}$。
+令 $\mathbf k$ 为 $K_0$ 在 $\mathcal J$ 上的系数向量，并置
+$\mathbf c=(c_i)_{i\in\mathcal A}$，$\mathbf c^-=(c_{i-1})_{i\in\mathcal A}$。
+在 $\mathcal A$ 行上有
+\begin{equation}\label{eq:mult-carry}
+                P_0\mathbf k=B\mathbf c-\mathbf c^- .
+\end{equation}
+取 $P_0$ 的一组独立行，用相应子式和克莱姆法则对每个其余行写出整数关系。
+所得左核基向量 $\mathbf v$ 的系数绝对值至多
+$2^{O_{A,d}(hD^3+D\log D)}$。
+因为 $hD^3=o(\beta)$，对充分大的 $n$ 有
+$|\mathbf v\cdot\mathbf c^-|<B$。
+式 \eqref{eq:mult-carry} 又使这个整数被 $B$ 整除，
+故 $\mathbf v\cdot\mathbf c^-=\mathbf v\cdot\mathbf c=0$。
+所以存在支撑在 $\mathcal J$ 上的有理向量 $\mathbf u,\mathbf v'$，
+使
+\[
+                  P_0\mathbf u=\mathbf c,\qquad
+                  P_0\mathbf v'=\mathbf c^-,\qquad
+                  \mathbf k=B\mathbf u-\mathbf v'.
+\]
+最后一式使用列满秩。
+
+在 $\mathcal A'$ 的每一行 $i$，用第一式的 $i$ 行和第二式的 $i+1$ 行，
+同一个 $c_i$ 给出
+\[
+             \sum_j s_{i-j}u_j=\sum_j s_{i+1-j}v'_j
+                               =\sum_j s_{i-j}v'_{j+1}.
+\]
+将各向量在支撑外补零，差的列下标都在 $\mathcal J'$ 中。
+第二次列满秩给 $u_j=v'_{j+1}$ 对所有整数 $j$ 成立。
+于是
+\[
+                   K=\sum_j(Bu_j-v'_j)B^j=0,
+\]
+与式 \eqref{eq:multrelation} 矛盾。
+这就排除了共振，完成证明。
+\end{proof}
+
+\noindent\textbf{此处排除的构造。}
+如果只比较固定块数的乘法张量在任意切分上的对数秩、对数稳定秩，
+并容许 $o(n)$ 的误差，就无法用这些数值区分上述两批乘数。
+即使再要求有正比例余量时的逐模式指数精度、平方形式、两端和上述同余，
+这些必要条件也能同时实现。
+这一结论不涉及一般多点几何谱泛函的全部信息，
+更没有令两种乘数的乘法张量相等。若把窗口细化到单独给定很多输入位，
+例如指定 $u=1$，那么输出本身就区分了它们。
+

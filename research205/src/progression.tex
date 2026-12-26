@@ -1,0 +1,227 @@
+\section{任意公差的指数等差数列}\label{sec:progression}
+连续区间的结果使用了首位旋转，不能让公差任意变化后还保留同一个旋转估计。
+本节给出另一种一致的结果。为使证明自足，明确写出公差很大时取整的处理。
+把两个随公差移动的窗口转成带公共斜率偏移的计数，这一起点也出现在
+同一工作区既有的等差数列笔记中。下面证明一个对任意逐行平移都成立的双边估计。
+
+\begin{theorem}[两个移动窗口]\label{thm:ap}
+设 $m_i=m_0+2di$，$0\le i<N$，$m_0,d$ 为任意正整数，
+$w=3+v_2(d)$，$k=\lfloor0.67\log_2 N\rfloor$。
+检查 $X_{m_i}$ 的两个位号区间
+$[w,w+k)$ 和 $[2w+k,2w+2k)$，不够长时高位补零。
+两个块各自合法的下标数一致地为
+\[
+ \asymp N^{\gamma_{\rm AP}},\qquad
+ \gamma_{\rm AP}=1-1.34(1-s)=0.83805\ldots .
+\]
+因此任意长 $N$、任意正公差的指数等差数列中，原命题的反例数
+为 $O(N^{\gamma_{\rm AP}})$。下界仅适用于两个窗口，并不包括它们之间或以外的位。
+\end{theorem}
+
+\subsection{统一上界函数的乘法傅里叶估计}
+令 $Q=2^k$，$B_k(h)=\sum_{a\in\cS_k}e(ha/Q)$。
+对 $P=2^p,\ 1\le p\le k$，需控制 $h=(Q/P)u$，$u$ 为奇数时的绝对值。
+以下在奇数单位群上作傅里叶变换，系数取平均，频率空间的范数用计数测度。
+
+\begin{lemma}\label{lem:prodmaj}
+任意固定 $\epsilon>0$，存在非负函数 $g_p$，使
+$|B_k((Q/P)u)|\ll (Q/P)^s g_p(u)$。
+对于导子 $V=2^v$ 的乘法特征，有
+\begin{align}
+ \max_{\operatorname{cond}\chi=V}|\widehat g_p(\chi)|
+ &\ll_\epsilon P^{\alpha+\epsilon}V^{s/2-1/4-\alpha},\label{eq:majl}\\
+ \left(\sum_{\operatorname{cond}\chi=V}|\widehat g_p(\chi)|^2\right)^{1/2}
+ &\ll_\epsilon P^{\alpha+\epsilon} V^{s/2-\alpha}.\label{eq:maj2}
+\end{align}
+平凡特征按 $V=1$ 理解。仍取 $\alpha=0.3324$。
+\end{lemma}
+\begin{proof}
+由式 \eqref{eq:add} 和加性正交，定义
+$G_b(y)=\sup_{0\le x\le1}\|F_b(y+x)\|_{\rm op}$，
+有
+\[
+ \|G_b\|_1\ll (1+b)2^{\alpha b},\qquad
+ \|G_b\|_2\ll (1+b)2^{sb/2},
+\]
+这里在全部 $2^b$ 个整数点上用均匀概率。
+为说明取上确界的代价，对矩阵每个元素按模 $2^b$ 的整数采样作傅里叶插值。
+插值核为归一化的几何和，其模对 $0\le x\le1$ 一致地至多为
+$C/(1+\operatorname{dist}(y,2^b\Z))$，
+其中 $y$ 是两个整数位置的差。此核求和为 $O(1+b)$，由卷积不等式得证。
+
+把 $u$ 的 $p$ 位从低到高分为固定大长度 $b$ 的小块，尾部可以较短。
+对每块取上述 $G$，自变量是该块的整数值，所有因子之积定义为 $g_p(u)$。
+矩阵积中低于该块的位只造成 $[0,1)$ 中的起始平移，故这是
+$\|F_p(u)\|_{\rm op}$ 的上界，余下高 $k-p$ 位按合法补法计数即可。
+将 $b$ 取得充分大，每块的常数和 $1+b$ 的损失可吸收到 $P^\epsilon$。
+因此任一完整块段的平均及二范数分别受
+$2^{(\alpha+\epsilon)l}$、$2^{(s/2+\epsilon)l}$ 的常数倍控制，$l$ 为段长。
+若要从小块内部切开，可逐一固定被切到的至多两个小块的值，
+写成至多 $2^{2b}$ 项，固定数位条件分配到切口两侧。
+每次只损失依赖于 $\epsilon$ 的常数，故下文可以在所需位置分开。
+
+先在给定低 $v$ 位时平均高位，得到至多常数个项，各项的高位因子
+$\ll_\epsilon(P/V)^{\alpha+\epsilon}$。低位部分的二范数
+$\ll_\epsilon V^{s/2+\epsilon}$。由帕塞瓦尔得式 \eqref{eq:maj2}。
+为证式 \eqref{eq:majl}，再把低 $v$ 位拆成近乎等长的两半。
+令 $R=2^{\lfloor v/2\rfloor}$，相应单项可写成
+$A(x)B(y)$，其中奇数 $x<V/R$ 是低半、$0\le y<R$ 是高半。
+如式 \eqref{eq:split}，本原特征在 $x+(V/R)y$ 处等于
+$\chi(x)e(cy/(Rx))$，$c$ 为奇数。对 $y$ 作归一化傅里叶变换，
+对 $x$ 用柯西不等式，因 $c/x\bmod R$ 重数至多二，
+所得平均绝对值上界为
+\[
+ O\big(R^{-1/2}\|A\|_2\|B\|_2\big)
+ \ll_\epsilon V^{s/2-1/4+\epsilon}.
+\]
+小 $v$ 以及平凡特征用常数吸收。乘上高位因子即得结论。
+\end{proof}
+
+\subsection{带任意初相的取整}
+取任意奇数 $C$、实数 $\theta$ 及每个 $a\in\cS_k$ 各自的实数 $\beta_a$。
+记
+\[
+ \mathcal N=\sum_{a\in\cS_k}\sum_{j=0}^{T-1}
+ 1_{\cS_k}\big(\lfloor\beta_a+(Ca+\theta)j\rfloor\bmod Q\big),
+ \qquad T\asymp Q^{33/67}.
+\]
+下面证明一致的
+\begin{equation}\label{eq:ap-n}
+ \mathcal N\asymp T Q^{2s-1}.
+\end{equation}
+按第二个合法集合的加性傅里叶展开，零频率给出
+$T(\#\cS_k)^2/Q$。非零频率写成 $h=(Q/P)u$，
+$P=2^p\le Q$，$1\le u<P$ 为奇数。
+
+\proofstep{取整产生的平移。}
+对任意连续 $L$ 个 $j$，相应振荡和满足
+\begin{align}
+ &\left|\sum_{a\in\cS_k}\sum_j e\big((u/P)\lfloor\beta_a+(Ca+\theta)j\rfloor\big)\right|
+ \notag\\
+ &\qquad\ll \log(2L)\sup_x
+ \sum_{a\in\cS_k}\min\{L,\|uCa/P+x\|_{\mathbb T}^{-1}\} .\label{eq:floor}
+\end{align}
+可先把起点移至零并吸收进各 $\beta_a$。
+在这 $L$ 个点上，可将 $\theta$ 改为分母 $q\le2L$ 的有理数，
+同时调整各 $\beta_a$，而保持所有取整值不变。
+事实上只需保持 $\lfloor j\theta\rfloor$ 与 $\{j\theta\}$ 的相对次序。
+若 $\theta$ 不是分母不超过 $L$ 的有理数，
+在夹住它的相邻的 $L$ 阶法里分数间取中介分数即可。
+次序或整数部分改变都要求经过分母至多 $L$ 的有理数。
+再选择 $\{\beta_a\}$ 使进位阈值落在对应的间隙中。
+若原来恰有相等情形，将相等点放入进位端即可。
+
+设新 $\theta$ 为 $b/q$，在模 $q$ 上展开
+$y\mapsto e(-(u/P)\{\beta_a+y/q\})$。
+总变差有统一上界，故编号 $|l|\le q/2$ 的系数模
+$\ll(1+|l|)^{-1}$，由分部求和立得。
+代入 $y=bj$ 并把取整前的指数因子乘回，
+每项是频率 $uCa/P+x_l$ 的几何和，其中 $x_l$ 与 $a$ 无关。
+系数的模上界对 $a$ 一致，故得式 \eqref{eq:floor}。
+
+\proofstep{小导子区间 $P\le T$。}
+把 $j$ 分为长度至多 $P$ 的连续段。
+在式 \eqref{eq:floor} 中，一个长 $2^b/P$ 的圆周区间所含的 $a$ 的个数
+至多为 $O((Q/P)^s 2^{bs})$，$0\le b\le p$。
+因为 $uC$ 为奇数，在模 $P$ 的长 $2^b$ 的整数段内，
+对应的低 $p$ 位值在模 $2^b$ 下两两不同，合法取值至多 $O(2^{bs})$，
+高位补法数为 $O((Q/P)^s)$。按到 $-x$ 的距离加倍分组，
+每段振荡和至多为 $O(\log(2P)P(Q/P)^s)$，这里用到 $s<1$。
+乘傅里叶系数绝对值并对该导子求和，
+由引理 \ref{lem:prodmaj}，得到相对于 $T Q^{2s-1}$ 的贡献
+\begin{equation}\label{eq:ap-small}
+ \ll_\epsilon\log(2P)P^{1+\alpha+\epsilon-2s}.
+\end{equation}
+由于 $1+\alpha-2s<0$，这对二次幂 $P$ 可求和，且尾和一致趋于零。
+
+\proofstep{大导子区间 $P>T$。}
+用非负费耶尔核
+$K_L(x)=L^{-1}|\sum_{i=0}^{L-1} e(ix)|^2$。
+当 $\|x\|_{\mathbb T}\le1/(2L)$ 时 $K_L(x)\gg L$，
+故 $\min(T,\|x\|_{\mathbb T}^{-1})\ll\sum_{2^b\le T}K_{2^b}(x)$。
+展开并取绝对值，式 \eqref{eq:floor} 的右边至多为
+\[
+ \ll \log^2(2T)\sum_{|j|<T}|B_k((Q/P)uCj)|.
+\]
+将此界乘以 $|B_k((Q/P)u)|/Q$，对模 $P$ 的奇数 $u$ 求和。
+以下暂略对数因子。$j=0$ 项的相对贡献为
+$O_\epsilon(P^{1+\alpha+\epsilon-s}/T)$。由 $1+\alpha-s<33/67$ 可知这已经足够。
+
+非零 $j$ 写成 $j=\pm 2^w j'$，$j'$ 为正奇数，记 $P'=P/2^w$，$T'=T/2^w$。
+因 $P>T$，$P'\ge2$。引理 \ref{lem:prodmaj} 把所需的相对贡献控制为
+\begin{equation}\label{eq:ap-corr}
+ \ll \frac{P}{T P^s P'^s}
+ \sum_{j'\le T',\,j'\text{ 奇}}
+ \mathbb E_{u\in G_p} g_p(u)\,g_{p-w}(\pm Cj'u),
+\end{equation}
+此处 $G_p$ 表示模 $P=2^p$ 的单位群。
+在乘法群上展开，平凡特征贡献
+$\ll_\epsilon P^{1+2\alpha+2\epsilon-2s}2^{-w(1-s+\alpha)}$。
+对导子 $V>1$，$V\le P'$ 的特征，先由式 \eqref{eq:majl}、\eqref{eq:maj2} 插值得
+\[
+ \|\widehat g_p\|_{\ell^{8/3}(\operatorname{cond}=V)}
+ \ll_\epsilon P^{\alpha+\epsilon}V^{s/2-1/16-\alpha}.
+\]
+对第二因子同理。两个系数序列及 $j'$ 区间的特征和用
+$8/3,8/3,4$ 的赫尔德不等式和引理 \ref{lem:interval}。
+对 $V$ 求和取几何级数，式 \eqref{eq:ap-corr} 中非平凡部分至多
+\[
+ \begin{aligned}
+ &\ll_\epsilon
+ \frac{P}{T P^sP'^s}(PP')^{\alpha+\epsilon}(T')^{1/2}
+   (P')^{s+1/8-2\alpha+\epsilon}\\
+ &\ll_\epsilon P^{9/8-s+3\epsilon}\,T^{-1/2}
+                2^{-w(5/8-\alpha)} .
+ \end{aligned}
+\]
+这对 $w$ 可求和。由于 $9/8-s<33/134$，先取 $\epsilon$ 充分小，
+全部大导子即使乘回对数因子也只贡献 $o(TQ^{2s-1})$。
+
+\proofstep{为何还有相同阶下界。}
+小导子可能影响主项，不能直接丢弃。固定充分大的 $P_0=2^{p_0}$，
+保留导子至多 $P_0$ 的全部频率。
+这相当于将第二个合法指示函数替换为给定低 $p_0$ 位后的均值。
+若这 $p_0$ 位合法，均值至少为 $c_0(Q/P_0)^{s-1}$，
+其中 $c_0>0$ 不依赖 $p_0$，由先添一个零再任意合法补齐可知。
+
+对固定 $P_0$，当 $T\to\infty$ 时，至少有固定正比例的 $a$，
+使相应的 $T$ 个取整值模 $P_0$ 每类出现 $(1+o(1))T/P_0$ 次，
+下界所用的正比例与 $p_0$ 无关。严谨地说，沿任意假想的失败子列，
+可先令 $C\bmod P_0$ 与 $\lfloor\theta\rfloor\bmod P_0$ 固定，
+并使 $\{\theta\}$ 收敛。若极限无理，圆周上各个固定非零频率的几何和
+除以 $T$ 后一致趋零，故由外尔判别法成立，对初相一致。
+若合并整数部分后的极限为既约分数 $A/B$，
+选取使 $BCa+A$ 为奇数的 $a$。$B$ 偶时所有 $a$ 都行，
+$B$ 奇时只需固定一种奇偶性，两类在 $\cS_k$ 中都有一致正比例。
+
+对这些 $a$，精确斜率 $Ca+A/B$ 在 $BP_0$ 个连续点中恰好给出
+间距 $1/B$ 的圆周网格（圆周长 $P_0$）。所以任意初相下每个单位区间都含 $B$ 点。
+若实际斜率多出 $e=o(1)$，把 $j$ 划分为长 $BP_0$ 的完整周期。
+在每周期内只要 $\lfloor B(\beta_a+ej)\rfloor$ 不变，
+与固定该周期起点处的漂移量相比，每个点的取整均不变。
+含有变化的周期至多为 $O(1+BT|e|)$ 个，所占比例趋零，
+此估计对 $\beta_a$ 一致。这就证明了所需下界。
+
+于是保留部分至少为常数乘
+\[
+ Q^s T\,\frac{\#\cS_{p_0}}{P_0}\,(Q/P_0)^{s-1}\asymp TQ^{2s-1}.
+\]
+先令 $P_0$ 足够大，使式 \eqref{eq:ap-small} 的尾和小于这个下界的一半，
+再令 $N$ 足够大。零频率与前述绝对上界也给出同阶上界，式 \eqref{eq:ap-n} 得证。
+
+\begin{proof}[定理 \ref{thm:ap} 的证明]
+写 $i=u+Qj$，$0\le u<Q$。由式 \eqref{eq:order}，
+$X_{m_i}\bmod2^w$ 是常数 $A$，第一个窗口的块值 $a$ 只依赖于 $u$，
+且随 $u$ 遍历模 $Q$ 的全部类。令 $9^{dQ}=1+C2^{w+k}$，则 $C$ 为奇数。
+展开至模 $2^{2w+2k}$ 可得
+\[
+ X_{m_{u+Qj}}\equiv X_{m_u}+C 2^{w+k}j X_{m_u}\pmod{2^{2w+2k}}.
+\]
+除以 $2^{2w+k}$，取整后模 $Q$，第二窗口的块值为
+$\lfloor \beta_a+(Ca+\theta)j\rfloor\bmod Q$，
+其中 $\beta_a=X_{m_u}/2^{2w+k}$，$\theta=CA/2^w$。
+每一行的长度介于 $\lfloor N/Q\rfloor$ 和 $\lceil N/Q\rceil$，
+两者都满足式 \eqref{eq:ap-n} 的条件，夹逼即得所求。
+任意指数等差数列中只需保留偶数部分，它若非空也有这样的表示。
+\end{proof}
+

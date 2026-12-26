@@ -1,0 +1,165 @@
+\section{下标的张量与所有直线布局的最优代价}\label{sec:digitprice}
+
+前面已经研究过把指数的每一位看成一个输入，以及把乘法的各个字段分给不同位置。
+还有一个更直接的对象。给定一个 $n$ 位整数 $Y$，
+把它看成一个函数，输入为位号，输出为该位置的数位。令
+\begin{equation}\label{eq:digit-tensor}
+       l=\lceil\log_2 n\rceil,\qquad
+       \mathcal B(Y)_{i_0,\ldots,i_{l-1}}
+              =\left\lfloor Y/2^{\sum_{h=0}^{l-1}2^h i_h}\right\rfloor\bmod 2 ,
+                     \qquad i_h\in\{0,1\}.
+\end{equation}
+高端补零。其范数平方正好是 $Y$ 的二进制重量。
+以下的数位张量专指式 \eqref{eq:digit-tensor}。
+本节先证明一个一般的两误差比较定理，再给出在本题中达到最大代价的合法平方。
+
+将下标的 $l$ 位任意分给直线上的固定 $k$ 个点 $x_1<\cdots<x_k$，
+不要求同一点所获的位置连续。令 $b_j$ 为前 $j$ 个点合计的位数，
+\[
+     \ell_j=x_{j+1}-x_j,\quad
+     d_j=\min(b_j,l-b_j),\quad R_j=2^{d_j},\qquad
+           W_*=\sum_{j=1}^{k-1}\ell_j d_j.
+\]
+任意张量可用相邻点间维数为 $R_j$ 的导线乘积一次精确给出，
+代价 $W_*$。依次对第一点与其余点作矩阵秩分解，
+把第一点的右侧因子当作第二点的新指标，再对第二点作同样操作即可。
+每一步的秩均不超过已读点的原维数乘积，也不超过未读点的原维数乘积。
+这里用到的共享指标、导线、局部变换和价格均按第 \ref{sec:atg} 节定义。
+
+\begin{definition}\label{def:digitfull}
+设整数张量 $B_l$ 的各指标为 $l$ 个比特，非零，$\|B_l\|_F\le 2^{O(l)}$。
+若对每个固定 $\epsilon<1$，在\emph{所有}切分 $A\mid A^c$ 上一致有
+\begin{equation}\label{eq:digitfull}
+   \min_{\|B_l-V\|_F\le\epsilon\|B_l\|_F}\operatorname{rank}_{\C} V_A
+                 \ \ge\ 2^{\min(|A|,l-|A|)-o(l)},
+\end{equation}
+就称这些张量在每个切分上有接近最大的近似秩。
+下标 $A$ 表示该切分的展平。
+\end{definition}
+
+\begin{theorem}[相邻切分的下界可同时使用]\label{thm:digitprice}
+假设式 \eqref{eq:digitfull} 成立。令 $M,H$ 为正整数，且 $M\ge2$，
+\[
+  \log_2 M/l\longrightarrow\infty,\qquad
+       \log_2\big(1+(\log H)/\log M\big)=o(l).
+\]
+设有
+\begin{equation}\label{eq:digiterr}
+   B_l=Z+G+L,\qquad HZ\text{ 整},\quad G\in M\Z^{\rm format},\qquad
+                   \|L\|_F\le\epsilon\|B_l\|_F,\qquad 0\le\epsilon<1
+\end{equation}
+其中 $\epsilon$ 固定。若 $Z$ 是 $2^{o(l)}$ 个经局部线性变换的共享指标乘积之和，
+各项的代价均至多为 $W$，则
+\[
+                               W\ge W_*-o(l).
+\]
+点集固定，下标位的分配可以变化，求和各项可使用不同的共享指标。
+若 $L=0$，则不必限制 $H$。
+\end{theorem}
+
+只看每个切分的秩上界，无法把 $k-1$ 个主项相加，
+因为一项可以在第一个切分上很便宜，另一项可以在最后一个切分上很便宜。
+证明中会处理切分之间的相互影响。其核心是第 \ref{sec:laminar} 节的整数投影，
+但各个切分上的维数可相差任意倍。
+
+\begin{lemma}[删除少量跨切分的项]\label{lem:digitdel}
+取有限个嵌套的切分 $A_j=\{1,\ldots,j\}$。
+若 $E$ 能分成若干项，每项在被指派给的切分上秩为一，
+且指派给切分 $j$ 的项数至多为 $R_j 2^{-\delta l}$，$\delta>0$ 固定，
+则在式 \eqref{eq:digitfull} 下
+\[
+             |\langle E,B_l\rangle|=o(1)\|E\|_F\|B_l\|_F .
+\]
+\end{lemma}
+\begin{proof}
+不妨设 $\|B_l\|_F=1$，只为证明本引理作此归一化。
+由式 \eqref{eq:digitfull}，每个切分上前 $\lfloor R_j 2^{-\delta l}\rfloor$
+个奇异值的平方和都是 $o(1)$，否则在某子列上截断即得固定小于一的相对误差。
+按 $j$ 从小到大处理。在前 $j$ 个点上，投影到被指派的各项左因子张成空间的正交补。
+将之前所作的投影先应用到这些项上，因为先前只涉及更小的前缀，
+所以每一项仍至多给出一个左因子。此次投影消去这些项，
+而在任何更大的前缀切分上仍只作用于一侧。
+每次投影作用在原来的 $B_l$ 上都只改变 $o(1)$ 的范数，
+由三角不等式，全部投影的复合 $P$ 满足
+$PE=0$，$\|PB_l-B_l\|_F=o(1)$。
+于是 $B_l$ 到任意倍数的 $E$ 的距离均至少为 $1-o(1)$，
+即得所需内积估计。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:digitprice} 的证明]
+若结论不成立，沿一子列有 $W\le W_*-\eta l$，$\eta>0$。
+直线上每一共享指标的半周长恰为首末点之差。
+故一项的代价等于各相邻切分的跨越指标位数对 $\ell_j$ 的加权和。
+于是每项至少能被指派给一个切分 $j$，
+使该项在那里秩至多为 $R_j 2^{-2\delta l}$，
+其中可取 $2\delta=\eta/\sum_j\ell_j$。
+按秩展开，$Z$ 所需的秩一项数在各自切分上至多 $R_j2^{-\delta l}$。
+这里只保留 $R_j\ge 2^{\delta l}$ 的切分，其他切分不可能收到非零项。
+
+置 $U=Z+G=B_l-L$，$b=\|B_l\|_F$，
+$\delta_0=1-\epsilon$。以下对 $U/b$ 作临时的实或复正交投影，
+最后仍用原来 $U$ 的算术性质。选择 $0<\eta'<\delta/4$，
+从 $C_*=2^{\eta'l}$ 开始用若干阈值 $C_j=2^j C_*$，
+总个数 $J_*$ 是稍后固定的常数。
+
+\proofstep{同时控制不同的奇异值尺度。}
+每一步在所保留切分中取 $\sqrt{R_j}$ 乘当前最大奇异值最大的那个切分，
+减掉相应的一个奇异向量外积，直到所有这些量至多为 $C_*$。
+如定理 \ref{thm:laminar} 的证明所述，任何一步都不会使其他切分的算子范数增加。
+把第 $a$ 步用到的切分记为 $j_a$，删去的奇异值为 $\sigma_a$，
+$\sum_a\sigma_a^2\le4$。因此
+\[
+ \sum_{h=0}^{J_*-1} C_h^2
+       \sum_{\sqrt{R_{j_a}}\sigma_a>C_h}R_{j_a}^{-1}
+             \le \tfrac43\sum_a\sigma_a^2\le16/3 .
+\]
+对预先给定的充分小的 $\xi>0$，取 $J_*$ 足够大，
+选一个 $C=C_h$，停在该阈值，
+使各切分上的删项数 $E_j$ 满足 $\sum_j E_j/R_j\le\xi/C^2$。
+把删掉的总和乘回 $b$ 记为 $E$，写 $U'=U-E$。
+有 $\|E\|_F\le4b$。由引理 \ref{lem:digitdel}，
+$|\langle E,B_l\rangle|=o(b^2)$，故
+\[
+           \|U'\|_F\ge\delta_0 b/2,\qquad
+           \|U'_j\|_{\rm op}\le C b/\sqrt{R_j}
+\]
+最后一式只需在保留的切分上成立。若没有任何切分被保留，
+则 $Z=0$，此时取 $E=0$ 并在下文取空投影乘积。
+
+\proofstep{先保证整数投影非零，再比较模数。}
+取 $d=2^{2l}$，在每个保留的切分上取
+\[
+      h_j=\frac{4 C^2}{\delta_0^2 R_j},\qquad
+      t_j=\lceil32 h_j d\rceil .
+\]
+因 $R_j\ge2^{\delta l}$，$h_j=o(1)$。
+用引理 \ref{lem:sym} 的投影 $P_{A_j,t_j}$。
+在单位张量 $U'/\|U'\|_F$ 的 $d$ 次幂上，
+任一投影损失的范数平方至多为
+$(2\mathrm e h_j d/t_j)^{t_j}\exp(1/h_j)=o(1)$，
+这里 $d h_j^2\to\infty$。投影两两对易，乘积 $P_*$ 不消去 $U'^{\otimes d}$。
+按 $U'=U-E$ 展开，非零项中至多有
+\[
+       \sum_j(t_j-1)E_j\le128d\,\xi/\delta_0^2
+\]
+个 $E$，因为相同的秩一因子在相应切分出现 $t_j$ 次就被消去。
+取 $\xi$ 使上界不超过 $d/4$。
+将这些 $E$ 改成适当的标准基张量，仍能取到某个非零坐标。
+其余 $D\ge3d/4$ 个位置保持为 $U$。
+
+按引理 \ref{lem:sym} 把 $P_*$ 乘以 $(d!)^{k}$。
+所得的上述非零坐标 $z$ 满足 $|z|\le (d!)^k(2b)^D$。
+按 $U=Z+G$ 展开，能保留下来的项至多含
+\[
+          a_0=\left\lfloor\sum_j(t_j-1)R_j2^{-\delta l}\right\rfloor
+                    \le d\,2^{-\delta l/3}
+\]
+个 $Z$，因为 $C=2^{\eta'l+O(1)}$。
+因此 $H^{a_0}z\in M^{D-a_0}\Z$，从而
+\[
+              D\log M\le a_0\log(HM)+O_k(dl).
+\]
+与假设矛盾。若 $L=0$，$U=B_l$ 已经是整数张量，
+$Z=U-G$ 也是整数张量，可取 $H=1$。证毕。
+\end{proof}
+

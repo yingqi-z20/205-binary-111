@@ -1,0 +1,197 @@
+\section{对角目标的两误差构造等价于随机标量判别}\label{sec:scalar}
+
+本节说明，在包括 ATG 引言中正三角形例子在内的全共享对角模型中，
+允许引入低代价项，能否在存在实误差的情形下显著优于标量判别。
+在下述精确范围内，答案是否定的。这里给出有显式参数的归约，
+不引用 ATG 的两误差不等式。证明另用分拆秩的域扩张定理 \cite{ChenYeNew}，
+给定有理分拆秩分解时也可省去该输入。
+
+\subsection{模型与主要结论}
+固定 $k\ge2$，每个点的维数为 $N$。记 $D_N=\sum_{j=1}^N e_j^{\otimes k}$，
+$\|D_N\|_F=\sqrt N$。给定有限集 $\mathcal A$、目标 $x$ 和任意实向量函数
+$b$，允许维数依赖于实例。例如可取全部次数不超过 $d$ 的单项式。
+令 $T(z)=\mathcal L b(z)$ 为实张量线性读出。
+设整数 $M\ge2,H\ge1$，考虑
+\begin{align}
+ D_N&=T(x)+G_*+L_*,
+ & T(y)&=Z_y+G_y+L_y\quad(y\in\mathcal A),\label{eq:scalar-system}\\
+ G_\bullet&\in M\Z^{N^k},
+ & H Z_y&\in\Z^{N^k},\qquad
+ \|L_\bullet\|_F\le\epsilon\sqrt N .\notag
+\end{align}
+下标 $\bullet$ 包括目标和所有候选。
+对整数张量 $A$，记 $\operatorname{pr}_{\Q}A$ 为将它写成
+\[
+ A(i_1,\ldots,i_k)=\sum_{\ell=1}^R
+    U_\ell((i_j)_{j\in S_\ell})V_\ell((i_j)_{j\notin S_\ell})
+\]
+所需的最小项数，$S_\ell$ 非空且非全体，$U_\ell,V_\ell$ 为有理数数组。
+称之为有理分拆秩。若其中每个切分有一侧为单点，就是切片分解。
+令
+\begin{equation}\label{eq:scalar-parameter}
+ K=HM,\quad d_0=|\mathcal A|,\quad
+ R=\sum_{y\in\mathcal A}\operatorname{pr}_{\Q}(HZ_y),\qquad
+ \zeta=\frac{(1+R\log K)(1+d_0\log K)}{N}.
+\end{equation}
+这里 $\log$ 取自然对数。
+
+标量问题只用下面的模距离，记 $|t|_M=\min_{l\in\Z}|t-Ml|$。
+在所有随机实线性型 $f$ 中，令
+\begin{equation}\label{eq:scalar-random}
+ \sigma^2=\inf_f \max\left\{
+  \mathbb E|f(b(x))-1|_M^2,\ 
+     \max_{y\in\mathcal A}\mathbb E|f(b(y))|_M^2\right\}.
+\end{equation}
+这是同一个 $f$ 的分布对所有输入同时给出的上界。
+若 $\mathcal A$ 为空则忽略相应最大值。允许 $x$ 本身也在候选集中。
+
+\begin{theorem}[随机标量化]\label{thm:scalar}
+\begin{enumerate}
+ \item 存在仅依赖于 $k$ 的常数 $c_k,C_k>0$。
+ 若 \eqref{eq:scalar-system} 成立且 $\zeta\le c_k$，则
+ \[
+  \sigma^2\le(1+C_k\zeta^{1/3})\,\epsilon^2.
+ \]
+ 更强地，存在一个只依赖于整数数组 $HZ_y$ 和 $K$ 的随机整数张量 $V$，
+ 使 $\langle V,D_N\rangle=1$，$\langle V,Z_y\rangle\in M\Z$
+ 对所有候选逐次成立，且对每个实张量 $L$，
+ \begin{equation}\label{eq:scalar-cov}
+   \mathbb E|\langle V,L\rangle|^2
+            \le (1+C_k\zeta^{1/3})\|L\|_F^2/N.
+ \end{equation}
+ \item 反之，对任意 $\delta>0$，取全部 $Z_y=0$，
+ 可使式 \eqref{eq:scalar-system} 成立且
+ $\epsilon^2\le\sigma^2+(d_0+2)/N+\delta$。
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{平面上任意固定点集的推论。}
+给定 $S$，记
+\begin{equation}\label{eq:cutprice}
+ \mathcal T(S)=\min_{x_{ij}\ge0}\left\{\sum_{i<j}|s_i-s_j|x_{ij}:
+ \sum_{i\in A,j\notin A} x_{ij}\ge1
+       \quad(\varnothing\ne A\subsetneq S)\right\},
+\end{equation}
+这里点以编号 $i,j$ 标记，$x_{ji}=x_{ij}$。
+对任意一项导线乘积，若总代价为 $W$，
+至少有一种非平凡二分，其跨越导线的维数对数之和至多为 $W/\mathcal T(S)$，
+否则把各条导线的维数对数按点对合并后除以最小割，就与定义矛盾。
+沿这个二分将张量展平为矩阵，秩至多为 $2^{W/\mathcal T(S)}$。
+在各点分别作线性变换不会增加该秩，所以其复分拆秩也至多为这个数。
+不同的项可以取不同的二分。
+
+若每个 $Z_y$ 是至多 $J$ 个这样的张量之和，则
+\begin{equation}\label{eq:prcheap}
+ \operatorname{pr}_{\Q}(HZ_y)\le C_k J 2^{W/\mathcal T(S)} .
+\end{equation}
+这里用到两步域的转移。给定项数和分拆方式的复分解
+是一个有理系数多项式方程组的解，故在 $\overline{\Q}$ 上也有解。
+再用 \cite{ChenYeNew} 定理 1.5(a)，有理数域无限且完美，
+从代数闭包回到有理数域至多损失依赖于阶数 $k$ 的常数。
+当点数为三时分拆秩就是切片秩，可直接用已发表的
+\cite{ChenYe} 命题 5.4。两点时只需通常的矩阵秩。
+
+平面上总有 $\mathcal T(S)\ge\Delta(S)$。
+确实，对任一方向向量，沿该方向对所有切开 $S$ 的垂线积分，
+每条边的贡献为其投影长度乘 $x_{ij}$，总和至少为 $S$ 的投影宽度。
+再在 $[0,\pi)$ 的方向上积分并除以二，左边变成代价，右边就是凸包半周长。
+这里后一事实可由凸多边形的投影宽度等于各边投影绝对长度和的一半直接得到。
+如果各点都在凸包边界上，沿边界依次连边各给 $1/2$，
+则每个非平凡二分至少跨过两条边，故 $\mathcal T(S)=\Delta(S)$。
+共线时沿整条链各给一即可。特别地单位正三角形上两者都等于 $3/2$。
+
+因此对任意固定的 $S$，若 $N=2^r$，$J,d_0,\log K\le 2^{o(r)}$，
+且 $W\le (1-\eta)\mathcal T(S)r$，其中 $0<\eta<1$ 固定，
+则 $\zeta\le2^{-\eta r+o(r)}$。
+最佳均方误差与随机标量判别的最佳值只差 $o(1)$。
+这里不要求 $\log H=o(\log M)$，可以用任意大于一的整数模数。
+若允许用任意子集共享指标的乘积作代价较低的项，
+把 $\mathcal T(S)$ 换成 $\Delta(S)$ 仍成立。
+只需在上面的积分中把一条边的投影长度换成相应子集的投影宽度，
+便知至少有一个二分的跨越代价对数和不超过 $W/\Delta(S)$。
+
+\subsection{有理分拆秩如何限制模一的对角集中}
+对 $k$ 维数组 $A$，记 $\mathcal D=\{(j,\ldots,j):1\le j\le N\}$ 为对角位置。
+对整数数组 $A$ 定义
+\[
+ D(A)=\sum_{I\in\mathcal D}\|A_I/K\|_{\mathbb T}^2,\qquad
+ E(A)=\sum_{I\notin\mathcal D}\|A_I/K\|_{\mathbb T}^2 .
+\]
+\begin{lemma}[稀疏限制后的对角估计]\label{lem:boxdiag}
+若 $\operatorname{pr}_{\Q}A\le R$，则对每个 $0<q\le1$，
+\begin{equation}\label{eq:boxdiag}
+ qD(A)\ll_k R\log K+q^2 E(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+先证 $q=1$。把数组当作多线性形式，
+$A(X)=\sum_I A_I X_{1,i_1}\cdots X_{k,i_k}$。
+独立取所有变量，值 $0,1,-1$ 的概率分别为 $3/4,1/8,1/8$。
+写 $A_I/K$ 模一的居中代表为 $b_I\in[-1/2,1/2]$。
+令 $F(X)=e(\sum_{I\in\mathcal D} b_I\prod_j X_{j,i_j})$。
+因为 $X$ 全是整数，
+\[
+ \mathbb E\left[F(X)e(-A(X)/K)\right]
+ =\mathbb E\,e\left(-\sum_{I\notin\mathcal D} b_I\prod_j X_{j,i_j}\right)
+ \ge \exp(-C E(A)).
+\]
+为证不等式，先对最后一组变量平均，设其线性系数为 $c_j$。
+每个特征函数 $3/4+\cos(2\pi c_j)/4$ 都至少为 $\exp(-C c_j^2)$。
+对其余变量用延森不等式，且由独立和均值为零，
+$\mathbb E\sum_j c_j^2\le E(A)$。
+
+关键细节是即使分拆分解带有任意大的有理分母，
+仍能将 $e(-A(X)/K)$ 写成若干函数乘积的线性组合，
+系数绝对值之和至多为 $K^R$。
+每项是 $k$ 个模至多为一的函数的乘积，第 $i$ 个函数不依赖于整组 $X_i$。
+
+为此，独立均匀地取模 $K$ 各向量 $Y_i$，令
+\[
+ b_K(A)=\mathbb E_Y e(-A(Y)/K).
+\]
+先对 $Y_k$ 平均，就知道这等于前 $k-1$ 组变量使
+$A(Y_1,\ldots,Y_{k-1},\cdot)$ 各系数模 $K$ 为零的概率。
+我们断言 $b_K(A)\ge K^{-R}$。在每个分拆项中，
+选取不依赖第 $k$ 个变量的那一半，得到至多 $R$ 个有理多线性型。
+逐个选取 $Y_1,\ldots,Y_{k-1}$ 的整数提升。
+轮到 $Y_i$ 时，只要求那些\emph{最大变量编号}恰为 $i$ 的型在有理数上为零。
+若有 $r_i$ 个这样的条件，它们是关于 $Y_i$ 的齐次线性方程。
+解空间与整数格的交是一个秩至少为 $N-r_i$ 的饱和子格，
+其基可以扩充为整格的基，故模 $K$ 后至少有 $K^{N-r_i}$ 个不同的像。
+对每种可选的模 $K$ 取值，固定一个可行的整数提升，再选择下一组。
+于是有至少 $K^{(k-1)N-R}$ 种不同的剩余向量组
+使 $A(Y_1,\ldots,Y_{k-1},\cdot)$ 的系数在有理数上全为零。
+因 $A$ 本身是整数张量，按原来的模 $K$ 剩余类计算仍为零。
+这个论证没有对各有理因子单独取模。
+
+现在平移 $Y$，有 $\mathbb E_Y e(-A(X+Y)/K)=b_K(A)$。
+将 $A(X+Y)$ 展开，除 $A(X)$ 外的每个项都缺少至少一组 $X_i$。
+移项并取复共轭或反转指数符号即可写成
+\[
+ e(-A(X)/K)=\frac1{b_K(A)}\mathbb E_Y
+ e\big((A(X+Y)-A(X))/K\big).
+\]
+对每个固定的 $Y$，把右侧的相位按所缺的某个组号分配，各自合并，
+就得到所需的函数乘积表示。
+
+若 $g_i$ 不依赖 $X_i$ 且 $|g_i|\le1$，逐组应用柯西不等式，
+每次把不依赖当前组的因子去掉，并将当前组复制为两个独立副本，便有
+\[
+ \left|\mathbb E\,F(X)\prod_i g_i(X)\right|^{2^k}
+ \le \prod_{j=1}^N\mathbb E\,
+ e\left(b_{j,\ldots,j}\prod_{i=1}^k
+                 (X_{i,j}-X'_{i,j})\right).
+\]
+各因子为非负实数，固定其余差后对最后一个差平均就可看出。
+差的乘积以只依赖于 $k$ 的正概率取 $\pm1$，
+故每个因子至多为 $\exp(-c_k b_{j,\ldots,j}^2)$。
+于是此前的期望至多为 $K^R\exp(-c'_k D(A))$。
+与下界比较得到 $q=1$ 的结论。
+
+最后，在各个点都限制到同一个随机子集，每个编号以概率 $q$ 独立保留。
+分拆秩不增加。对角坐标的保留概率为 $q$，
+任何非对角坐标至少涉及两个不同编号，保留概率至多为 $q^2$。
+取期望即得 \eqref{eq:boxdiag}。
+\end{proof}
+
+\input{scalar-end}

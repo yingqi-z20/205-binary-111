@@ -1,0 +1,4 @@
+h=30 range=51..75 limit=1073741824 seeds=1128800400 periodic=33864012000 truncated=70877925701
+infinite p=297 v=70 t=851575259 d=8 length=0
+finite p=391 v=74 t=1048747313 d=21 length=192
+full=534461247 seconds=1298.596

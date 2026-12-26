@@ -1,0 +1,106 @@
+\subsection{交换两组输入之后的四阶矩}
+
+\begin{theorem}[任意切分均有效的估计]\label{thm:fourth}
+设 $l=\min(|I|,|J|)\ge32$，$M$ 是 $F_n$ 在这两个组之间的展平。
+置
+\[
+ p=\lambda^{-1},\qquad g=p(1-p),\qquad
+              \rho=2\sqrt g<1,\qquad h=\lfloor l/4\rfloor .
+\]
+则有
+\begin{equation}\label{eq:fourth}
+ \frac{\operatorname{tr}((M M^{\mathsf T})^2)}{|\mathcal L_n|^2}
+ \le \lambda^2\left(\lambda^{1-h}
+               +\big[1-g(1-\rho)\big]^{l/8}\right)^{1/2}.
+\end{equation}
+特别地，比值至多为 $C2^{-c_1 l}$，$c_1>0$ 是可计算的绝对常数。
+\end{theorem}
+
+\begin{proof}
+从低到高读 $z$，初始连续一计数为 $c_0=1$。
+设 $d_0=1,d_1=\lambda-1,d_2=1/\lambda$。
+从状态 $c$ 沿允许的边转到 $c'$ 的概率取 $d_{c'}/(\lambda d_c)$，
+概率和为一，由 $\lambda^3=\lambda^2+\lambda+1$ 可验。
+每一步输出零的概率至少为 $p>1/2$，当前状态为零时恰为 $p$。
+经 \eqref{eq:flip} 还原成输入分布，记为 $\pi$。
+单条合法路径的概率为 $\lambda^{-n}d_{c_n}/d_{c_0}$，其他路径概率为零。
+
+从 $\pi$ 独立抽取 $t=A+B$ 和 $t'=A'+B'$。
+把 $J$ 组的全部位交换，得到 $s=A+B'$ 和 $s'=A'+B$。
+在全部有序对上写
+\[
+ P=\pi(t)\pi(t'),\qquad P'=\pi(s)\pi(s'),\qquad Q=\sqrt{P P'}.
+\]
+令 $D$ 为使下式非零的位号 $0\le i<n$ 的数目：
+\[
+                 z_i(t)-z_i(s)-z_i(s')+z_i(t').
+\]
+这个差是普通整数差，$D$ 在交换前后不变。
+四阶矩正是四条路径同时合法的有序对数，
+由单条路径概率的最大值与最小正值之比至多为 $\lambda$，有
+\begin{equation}\label{eq:affinity}
+        \frac{\operatorname{tr}((MM^{\mathsf T})^2)}
+                   {|\mathcal L_n|^2}\le \lambda^2\sum Q .
+\end{equation}
+
+\proofstep{发生不一致的位会带来损失。}
+固定任意四条均合法的历史。两种次序下同一对新输入位的条件分布
+都是两个伯努利分布的乘积，只是第二种可能交换了顺序。
+按\emph{同一个输入位}配对。若两对的翻转位 $\tau_i$ 各自都一致，
+当前输出混合差为零，两个条件分布的几何平均之和至多为一。
+否则至少一对伯努利分布的较大概率分别给了相反值，且均至少为 $p$。
+这对分布的几何平均之和至多为 $2\sqrt{p(1-p)}=\rho$，
+由 $\sqrt{xy}+\sqrt{(1-x)(1-y)}$ 在 $x\ge p,\ y\le1-p$ 的单调性即得。
+另一对的相应和至多为一。故在当前输出混合差非零时再乘 $\rho^{-1}$，
+这一步的权重和仍至多为一。逐步求和及使用柯西不等式得到
+\begin{equation}\label{eq:tilt}
+    \sum Q\rho^{-D}\le1,\qquad
+    \sum Q\le\left(\sum Q\rho^D\right)^{1/2}
+                 \le \big(\mathbb E_P \rho^D\big)^{1/2}.
+\end{equation}
+最后一步用 $Q\le(P+P')/2$ 和交换对称性。
+估计 $\mathbb E_P$ 时，不再要求 $s,s'$ 仍然合法。
+
+\proofstep{从三个连续的一致位置预测另一条输入。}
+在 $P$ 下，$t,t'$ 的最低 $h$ 位完全相同的概率至多
+$\lambda^{1-h}$，因为每个前缀的概率都至多为此数。
+否则设两数首次不同的位号为 $i<h$，交换两组的名称使 $i\in I$。
+重命名只交换 $s,s'$，不改变 $D$。
+固定整条 $t$ 及 $t'$ 到位号 $i$ 为止的前缀。
+此后 $t'$ 依旧按上述转移逐位产生。
+设 $j\in J$，$j>i$，且 $k=i+j+3<n$。
+我们断言，根据读到 $j-1$ 的 $t'$ 前缀可以预测 $t'_j$，
+且若位号 $k-2,k-1,k$ 上的输出混合差均为零，该预测必然正确。
+
+事实上，记 \eqref{eq:mixedZ} 中的混合差为 $R$。
+$v_2(A-A')=i$，$v_2(B-B')\ge i+1$，允许后者为无穷。
+将 $t'$ 在 $j$ 以上各位任意改变，$R\bmod2^{k+1}$ 不变。
+因为 $9^{A'}$ 或 $9^{B'}$ 相应的变化都被 $2^{j+4}$ 整除，
+再乘另一个差并除以八，至少有 $i+j+4$ 个二因子。
+而翻转 $t'_j$ 只改变 $9^{B'}$，其变化的赋值恰为 $j+3$，
+因此 $R\bmod 2^{k+1}$ 的两个可能值恰相差 $2^k$。
+若所述三位的混合差都为零，则 $R\bmod2^{k+1}$ 必有绝对值
+至多 $2(2^{k-2}-1)<2^{k-1}$ 的代表。
+这个开区间至多容纳两个可能值中的一个。
+取对应的输入位作为预测，均不满足时任意预测，即得断言。
+
+\proofstep{反复预测的概率。}
+从 $J$ 中选 $j\ge i+2$ 且 $j+i+3<n$ 的位号。
+有至少 $l-2i-5$ 个，因 $i<h$ 且 $l\ge32$，这至少为 $3l/8$。
+从小到大贪心选出至少 $l/8$ 个，两两间隔不小于三。
+于是各次预测对应的输出三位互不相交，
+每次错误都至少使 $D$ 增加一。
+给定 $t'$ 读到 $j-2$ 时的历史，$z_{j-1}(t')$ 为零的概率至少是 $p$。
+在它为零的条件下，当前状态为零，
+$t'_j$ 的两个条件概率分别为 $p,1-p$，次序任意。
+所以即使预测使用了 $t'_{j-1}$，出错的条件概率也至少为 $g$。
+逐次用条件期望，$\rho$ 的错误次数次幂的期望至多为
+$[1-g(1-\rho)]^{l/8}$。把最初前缀相同的情形加回，
+再用 \eqref{eq:affinity} 和 \eqref{eq:tilt} 即得定理。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:entangle} 的证明]
+最大奇异值的四次方至多为 \eqref{eq:fourth} 左侧分子。
+若 $l\ge n/3$，由 $|\mathcal L_n|\asymp\lambda^n$ 即得
+\eqref{eq:entangle-op}，取任意充分小的 $c>0$。
+

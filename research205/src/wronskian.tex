@@ -1,0 +1,221 @@
+\section{不同中心的任意次幂，三进斜率与根数}\label{sec:wron}
+
+上一节中，每个单项式只用同一个中心。现在允许同时使用
+$z$、$z-1$、$z+1$ 以及任意预先选好的多项式，
+将它们取任意次幂、相乘，再把这些乘积相加。
+实际要控制的量是底层多项式一共用了多少个不同的根。
+我们先对任意素数 $p$ 证明一个局部定理，下一节用于 $p=3$。
+与实数域上用朗斯基行列式计数的工作 \cite{KPT}、
+关于 $p$ 进赋值的复杂性问题 \cite{KPR} 有关。
+本节中的因子按根数计。一个稀疏多项式本身就可能有极多不同的根，
+所以这里并没有处理任意稀疏因子的情形。
+
+\subsection{任意次幂的乘积之和}
+
+定义一项为一个非零多项式 $U_i\in\Q_p[z]$。
+把全部 $U_i$ 在代数闭包中的不同根取并，记为 $\mathcal Z$，$|\mathcal Z|=d$。
+例如每一项都可用同一组 $P_1,\ldots,P_m$ 的非负次幂的乘积表示，
+这时 $d\le\sum\deg P_i$。各项的次数和系数大小均没有限制。设
+\[
+       F=\sum_{i=1}^t c_i U_i\ne0,\qquad c_i\in\Q_p,\qquad
+       B(a)=1024\,a t^2\big(d+\log_2(2at)\big)\quad(a\ge1).
+\]
+根和圆盘均在代数闭包中考虑，$|p|_p=1/p$。对中心 $b\in\Q_p$，
+以 $z-b$ 为变量，对非零多项式 $G=\sum_j g_j(z-b)^j$ 定义
+\[
+    L_G(s)=\log_p\max_j |g_j|_p p^{js},\qquad
+    N_G(s)=L_G'(s)
+\]
+（在有导数的点）。实数 $s$ 表示半径为 $p^s$。
+这个高斯范数对乘法可乘，故两函数都可按相减延拓到有理函数。
+事实上任取两个多项式，两个最大项中各取下标最大者，
+在乘积的对应下标没有其他同大的贡献，给出可乘性。
+分解为一次因子后即知，$N_G(s)$ 是半径内根数减极点数，计重数，
+且 $L_G$ 斜率的跳跃记录了落在该半径上的净根数。
+左右斜率分别对应开、闭圆盘。
+
+\begin{theorem}[斜率只能靠近原来的斜率]\label{thm:wron}
+在一个开区间 $I$ 内，设以 $b$ 为中心、半径为 $p^s$ 的球面
+对于所有 $s\in I$ 都不含 $\mathcal Z$ 中的点，记 $m_i=N_{U_i}(s)$，
+这些数在区间上不变。
+\begin{enumerate}
+ \item 若 $[s,s+1/a)\subset I$，则 $N_F(s)\le\max_i m_i+B(a)$。
+ 若 $(s-1/a,s]\subset I$，则 $N_F(s)\ge\min_i m_i-B(a)$。
+ \item 若两个区间都在 $I$ 内，则
+ \begin{equation}\label{eq:wron-slope}
+                 \min_i |N_F(s)-m_i|\le B(a).
+ \end{equation}
+\end{enumerate}
+这里先在斜率存在处陈述，能从相邻点取极限时也适用于相应单侧斜率。
+\end{theorem}
+
+\begin{corollary}[无因子根的圆盘]\label{cor:wron-disc}
+若整数 $k$ 和 $b\in\Q_p$ 满足闭圆盘 $|z-b|_p\le p^{-k}$
+不含 $\mathcal Z$ 中的点，则 $F$ 在其中的根数至多为 $B(\max(1,d))$，计重数。
+若连半径严格小于 $p^{1-k}$ 的圆盘都不含这些点，可改用 $B(1)$。
+\end{corollary}
+\begin{proof}
+若 $d=0$ 则为常数。否则 $\mathcal Z$ 在共轭下封闭，
+故 $P=\prod_{\alpha\in\mathcal Z}(z-\alpha)$ 属于 $\Q_p[z]$。
+$L_P$ 每个折点都是两个整数截距、整数斜率的直线的交点的横坐标，
+其分母至多为 $d$。所以从 $-k$ 起向右，至少在长 $1/d$ 的半开区间内
+每项的斜率都是零。定理的上界可用于右斜率，因证明中实际只用
+$(t-1)/(dt)<1/d$ 的长度。后一种情形同理。
+\end{proof}
+
+\subsection{对数导数可能损失多少}
+
+平移后取 $b=0$。写 $\delta=z\,d/dz$。若非零有理函数 $G$ 非常数，令
+\[
+                 E_G(s)=L_G(s)-L_{\delta G}(s).
+\]
+对没有打平的半径（分子分母都只有一个最大项），写 $n=N_G(s)$，则
+\begin{equation}\label{eq:wron-loss}
+   E_G(s)\ge0,\qquad n\ne0\ \Longrightarrow\
+                      E_G(s)\le v_p(n)\le\log_2|n|.
+\end{equation}
+确实，把分母的最大单项式提出，余下的倒数可用几何级数展开。
+由此得到在该高斯范数下收敛的劳伦级数，唯一最大项的指数恰是 $n$。
+应用 $\delta$ 只会把第 $j$ 项乘 $j$，故有上述估计。
+几何级数的截断与求导可交换，因为 $\delta$ 在高斯范数下范数不超过一。
+特别地，$E_G$ 是连续分段线性非负函数。
+后面计算导数时总可避开有限多个折点。
+$n=0$ 时上界没有意义，这是下一步要专门处理的问题。
+
+\subsection{用行列式同时消去各项}
+
+\begin{proof}[定理 \ref{thm:wron} 的证明]
+先证上界。可从给定各项中选一个极小的子族使其张成空间含有 $F$。
+它线性无关，每个系数都非零。按 $m_1\ge m_2\ge\cdots\ge m_t$ 排序，
+仍用 $t$ 表示项数。减小项数和根数只会改善界。$t=1$ 显然。
+对函数列表取行列式
+\[
+ W(V_1,\ldots,V_i)=\det(\delta^{h-1}V_j)_{1\le h,j\le i}.
+\]
+令 $W_0=1$，$W_i=W(U_1,\ldots,U_i)$，
+$J_i=W(U_1,\ldots,U_{i-1},F)$，$R_i=J_i/W_i$。
+这些行列式非零：将独立多项式换基到首个非零项的次数两两不同，
+在行列式的最低次项得到这些次数的范德蒙德行列式。
+$R_1=F/U_1$，$R_t$ 为非零常数。对 $i<t$，
+\begin{equation}\label{eq:wron-syl}
+          \delta R_i=R_{i+1} W_{i+1} W_{i-1}/W_i^2 .
+\end{equation}
+事实上求导时只有最后一行被求导的项可能非零，
+再对 $J_{i+1}$ 的矩阵用最后两行、最后两列的互补子式恒等式，
+得 $(\delta J_i)W_i-J_i\delta W_i=J_{i+1}W_{i-1}$。
+这也可通过先消去左上 $i-1$ 行列而归为二阶行列式验证。
+
+用上述 $P$，有 $\delta U_j/U_j=A_j/P$ 且 $\deg A_j\le d$，
+因为对数导数中的每个根只产生一阶极点，乘以 $z$ 后在无穷处有界。
+归纳得 $\delta^h U_j=U_j P^{-h}A_{j,h}$，$\deg A_{j,h}\le hd$。
+令 $b_i=i(i-1)/2$，则
+\[
+       W_i=\left(\prod_{j\le i}U_j\right)P^{-b_i} D_i,\qquad
+       \deg D_i\le b_i d .
+\]
+在 $I$ 内写
+\[
+ u_i=N_{W_i}-\sum_{j\le i} m_j,\quad
+ q_i=N_{J_i}-\sum_{j\le i}m_j,\qquad u_0=0.
+\]
+有 $|u_i|\le A:=dt^2$。尤其 $q_t=u_t$，$|q_t|\le A$。
+全部 $q_i$ 都是不减的阶梯函数，这是因为 $J_i$ 是多项式。
+在折点取右极限。由式 \eqref{eq:wron-syl}，
+\begin{equation}\label{eq:wron-derive}
+ \begin{split}
+      N_{R_i}&=q_i-u_i,\\
+      E_{R_i}'&=q_i-q_{i+1}+u_i-u_{i-1}+m_i-m_{i+1}
+                                    \qquad(1\le i<t).
+ \end{split}
+\end{equation}
+下式中有两个相消的差。只逐项估计 $u_i$ 会损失一个额外的 $t$。
+
+
+\proofstep{用一个短区间把大斜率推到更后的行。}
+记 $T=B(a)$，$\ell=1/(at)$。
+断言若 $q_j(v)\ge T$，且 $[v,v+\ell]\subset I$，
+则有某个 $i>j$ 满足 $q_i(v+\ell)\ge T$。
+显然 $j<t$。假设不然，则在整个短区间上，
+$i>j$ 的 $q_i$ 均小于 $T$。
+在每点 $s$ 令 $h(s)$ 为从 $j$ 起直到第一次跌破 $T/2$ 之前的最后下标，
+即 $q_j,\ldots,q_{h(s)}\ge T/2$，$q_{h(s)+1}<T/2$。
+因 $q_t\le A<T/2$，该定义可行，且 $j\le h(s)<t$。
+各个 $q_i$ 不减，所以 $h$ 也不减。考虑
+\[
+              E(s)=\sum_{i=j}^{h(s)} E_{R_i}(s).
+\]
+它只能向上跳。各个计入的 $N_{R_i}$ 均为正，
+因此可以同时使用式 \eqref{eq:wron-loss} 的上界。
+在非折点对式 \eqref{eq:wron-derive} 求和，得
+\begin{align*}
+ E'&\ge q_j-T/2-2A\ge q_j/4,\\
+ E&\le \log_2(q_j+A)+(t-1)\log_2(T+A).
+\end{align*}
+第一行用了 $m_j-m_{h+1}\ge0$；第二行仅有第一项还未知上界。
+
+在短区间的后半，已经有
+\[
+        E\ge \ell T/8 \ge 2t\log_2(T+A)+20\log_2(2at).
+\]
+最后一个数值界直接由 $T$ 的定义得到，例如设 $D_*=d+\log_2(2at)$，
+则 $\log_2(T+A)\le16D_*$。于是 $q_j+A\ge2^{E/2}$，有
+$E'\ge2^{E/2}/8$。所以 $2^{-E/2}$ 在连续段的导数至多为 $-(\ln 2)/16$，
+在跳点只会减小。在中点它至多为 $(2at)^{-10}<\ell(\ln2)/32$，
+不可能在余下长 $\ell/2$ 的区间内始终为正，矛盾。
+这就证明了断言。
+
+若在起点 $s$ 有 $N_F(s)\ge m_1+T$，则 $q_1(s)\ge T$。
+应用断言至多 $t-1$ 次，所用总长小于 $1/a$，
+就会得到 $q_t\ge T$，矛盾。这证明上界。
+该证明从起点右斜率直接出发，在终点为开时仍适用。
+
+用 $z\mapsto 1/z$ 反转半径，再乘同一个 $z^M$ 使各项为多项式，得到下界。
+反转后各斜率变为 $M-m_i$。这里可能增加一个零根。
+为避免改变常数，可在前面 $P$ 中始终只放\emph{非零}根：
+零根在 $\delta U_i/U_i$ 中只给一个常数，根数界不受影响。
+
+最后，若在某个正规半径所有 $m_i$ 都与 $N_F$ 相距大于 $T$，
+将各项分为 $m_i<N_F-T$ 与 $m_i>N_F+T$ 两组。
+对非零的两组分和分别用上、下界，得到严格小于和严格大于 $N_F$ 的斜率。
+在附近避开全部折点及两组范数的相等点，
+则和的斜率必等于两者之一，不可能等于 $N_F$。
+若只有一组非零，也立刻矛盾。故式 \eqref{eq:wron-slope} 成立。
+\end{proof}
+
+\subsection{两种全局计数}
+
+以下推论虽非后面判别所必需，也说明大重数根与许多不同根之间的区别。
+记 $B=B(1)$，置
+\[
+    V=3d+(d+1)t(2\lfloor B\rfloor+1).
+\]
+\begin{corollary}\label{cor:wron-root}
+对任意 $b\in\Q_p$，
+$F$ 的代数闭包中的根 $\alpha\ne b$ 所给出的\emph{整数}赋值
+$v_p(\alpha-b)$ 至多有 $V$ 种。
+$F$ 在 $\Q_p$ 中的不同根的总数至多为
+\[
+               d+d\big(1+(p-1)V\big) B(\max(1,d)).
+\]
+\end{corollary}
+\begin{proof}
+至多有 $d$ 个半径对数对应 $\mathcal Z$。与其中任何一个距离至多一的整数
+共至多 $3d$ 个。其余每段由式 \eqref{eq:wron-slope}，
+$F$ 的斜率在至多 $t(2\lfloor B\rfloor+1)$ 个整数中选取。
+斜率不减，故每段的跳跃数也不超过这个数，得第一项。
+
+若 $d=0$ 则显然。对每个 $\beta\in\mathcal Z$，
+选一个 $b_\beta\in\Q_p$ 使 $r_\beta=|\beta-b_\beta|_p$ 最小。
+最小值存在，因为 $\Q_p$ 的闭有界球紧。
+对每个不在 $\mathcal Z$ 中的有理 $p$ 进根 $x$，
+选离它最近的 $\beta$，则 $|x-b_\beta|_p\le |x-\beta|_p$。
+若为严格不等式，则 $|x-\beta|_p=r_\beta$，
+所有 $\gamma\in\mathcal Z$ 均有 $|\gamma-b_\beta|_p\ge r_\beta$。
+故这种 $x$ 全在一个无因子根的闭球内，半径取严格小于 $r_\beta$
+的最大 $p$ 的整数次幂。只在 $r_\beta>0$ 时需要这个球。
+若为等号，$|x-b_\beta|_p$ 由第一项只有至多 $V$ 种可能；
+对每个半径，其有理点球面分成 $p-1$ 个小一位的闭球，
+其中含这类 $x$ 的球都没有因子根。对这些球使用
+推论 \ref{cor:wron-disc}，再加上至多 $d$ 个原因子根即证。
+\end{proof}
+

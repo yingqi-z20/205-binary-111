@@ -1,0 +1,470 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={固定幂次的二进制窗口与上下文无关语言的增长率},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法轨道与形式语言}
+\fancyhead[R]{\small\color{muted}稀疏乘数与语言增长率}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{27}\selectfont\bfseries\color{navy}固定幂次的二进制窗口与上下文无关语言的增长率}\par
+\vspace{4pt}
+{\large\color{pine}少数独立比特经过乘法后可约束多个远隔字块}
+\end{center}
+
+固定奇整数 $g>1$，写 $\gamma=\log_2 g$。最低位编号为 $0$，
+$[s,s+L)$ 表示从第 $s$ 位起的 $L$ 位，按通常次序写出。
+对负整数也按模 $2^j$ 的相容余数定义所有二进位。
+下文只使用经典的多处子空间定理，不使用关于一般周期的强化版本。
+
+\section{三个结论}
+\begin{theorem}[固定每个指数的窗口上界]\label{th:basic}
+固定非零整数 $a$、整数 $p\ge1$ 和 $0<4\varepsilon<\gamma$。
+取 $n=\lfloor\varepsilon m/p\rfloor$，独立等概率选择 $\xi_0,\ldots,\xi_{n-1}\in\{0,1\}$，令
+\[
+ U=\sum_{j=0}^{n-1}\xi_j 2^{pj},\qquad Y=a g^m U.
+\]
+固定正整数 $d$。在位号区间 $[2\varepsilon m,(\gamma-\varepsilon)m]$ 内任取
+$d$ 个两两不交的长 $L$ 窗口。当 $m\to\infty,\ L\to\infty,\ L=o(m)$ 时，
+对任意指定的 $d$ 个窗口值，一致地有
+\begin{equation}\label{eq:basic}
+ \Pr(\text{全部命中})\le 2^{-dL+o(L)} .
+\end{equation}
+等价的定量形式是，对每个 $\delta>0$，存在 $c>0,L_0$，
+使 $L_0\le L\le cm$ 时，概率至多为 $2^{-(d-\delta)L}$。
+\end{theorem}
+这里在 $m$ 上没有取平均。$p$ 可以任意大，且 $p\ge2$ 时乘数 $U$ 自身没有相邻的 $1$。
+上界给的是指数率，未要求每个字都能命中。
+
+\begin{corollary}[对 $205\cdot3^m$ 的稀疏倍数]\label{cor:normal}
+在定理 \ref{th:basic} 中取 $a=205,g=3$。
+给定固定非空二进制字 $w$、$\tau>0$ 和 $\eta>0$。
+除概率 $O(2^{-c_1m})$ 的选择外，在上述位号区间内的每个长度至少 $\eta m$ 的子区间中，
+$w$ 的出现频率与 $2^{-|w|}$ 之差都小于 $\tau$。这里频率按能完整容纳 $w$ 的起点计算，允许重叠。
+常数 $c_1>0$ 可依赖所有固定参数。特别地，取 $w=111$ 即得大量互不重叠的三连一。
+\end{corollary}
+
+\begin{theorem}[一般上下文无关文法的增长率限制]\label{th:cfl}
+设 $D$ 为非空正整数集合，其标准二进制字组成上下文无关语言，且 $gD\subseteq D$。则
+\begin{equation}\label{eq:full}
+ \lim_{N\to\infty}\frac{\log_2\#\{x\in D:x<2^N\}}{N}=1 .
+\end{equation}
+允许任意歧义和任意分支文法。同样的结论适用于下文给出的更一般语法。
+\end{theorem}
+
+定理 \ref{th:cfl} 说明，若试图从 $615$ 起逐次乘 $3$，或从 $1845$ 起逐次乘 $9$，
+并在一般上下文无关语言中始终排除合法数，就必须接受 $2^{N-o(N)}$ 个小于 $2^N$ 的整数。
+这个条件强于正指数增长。它允许密度趋于零，也不排除所有避开 $111$ 的整数恰好都在语言外。
+推论 \ref{cor:normal} 里的乘数 $U=1$ 可能属于例外，故这里没有判定原问题。
+
+\section{孤立指数上的稀疏频率}
+先不引入随机变量。给定正整数 $d$、非零固定整数 $A$，取
+\[
+ 0=u_1<u_2<\cdots<u_d,\qquad u_{i+1}-u_i\ge L,\qquad
+ W(\mathbf h)=A g^m\sum_{i=1}^d h_i 2^{u_i} .
+\]
+规定 $m,L\to\infty$ 且 $L=o(m)$。给定 $\kappa>0$，设整数位号区间 $I$ 满足
+\begin{equation}\label{eq:interior}
+ I\subseteq [u_d+\kappa m,(\gamma-\kappa)m],\qquad |I|\ge\kappa m.
+\end{equation}
+令 $\Delta_I(z)$ 为 $z$ 的二进制中，两位都在 $I$ 内的相邻不同位对数。
+
+\begin{theorem}[稀疏频率定理]\label{th:sparse}
+对每个固定 $C>0$，一致地有
+\begin{equation}\label{eq:sparse}
+ \#\left\{\mathbf h\in\Z^d:\|\mathbf h\|_\infty\le 2^{L-2},\
+               \Delta_I(W(\mathbf h))\le CL\right\}=2^{o(L)}.
+\end{equation}
+尤其在 $d=1$ 时，$|h|\le 2^{L-2}$ 的整数中，只有 $2^{o(L)}$ 个能让
+$h\cdot205\cdot3^m$ 在任何一个指定的正比例长内部区间上只有 $O(L)$ 次相邻位变化。
+\end{theorem}
+
+\subsection{先排除任一正比例长常值段}
+\begin{lemma}\label{lem:noquiet}
+当 $m$ 足够大，对 $\mathbf h\ne0,\ \|\mathbf h\|_\infty\le 2^{L-1}$，
+$W(\mathbf h)$ 在满足 \eqref{eq:interior} 的区间 $I$ 内不可能全为相同位。
+这里 $\kappa$ 可取任意固定正数。
+\end{lemma}
+
+\begin{proof}
+我们使用施利克魏的多处子空间定理，见
+\href{https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf}{Evertse 讲义，定理 11.1.2}。
+在包含实处的有限处集 $S$ 中，每处给出 $r$ 个线性无关的固定有理线性型 $L_{\nu,i}$，$r\ge2$。
+对任意固定 $\tau>0$，满足
+$\prod_{\nu\in S}\prod_{i=1}^r|L_{\nu,i}(\mathbf z)|_\nu
+ \le \|\mathbf z\|_\infty^{-\tau}$
+的非零整数向量落在有限多个真有理线性子空间中。
+有限处取 $|p|_p=p^{-1}$。
+
+反设有无限反例，记 $I=[a,b)$。全零或全一都给出
+\begin{equation}\label{eq:near}
+ W(\mathbf h)=2^b Q+E,\qquad |E|\le 2^a,\qquad Q\in\Z.
+\end{equation}
+取子列使非零坐标集合不变、各 $u_i/m$ 有极限。
+把极限相同的非零项合并，将 $W$ 写成
+\[
+ W=Z_1+\cdots+Z_s,\qquad Z_i=c_i g^m 2^{v_i},
+ \qquad |c_i|\le 2^{o(m)},\quad c_i\in\Z\setminus\{0\}.
+\]
+每组提出最低位移后，其最低一项的系数 $h_i$ 非零且绝对值严格小于 $2^L$，
+其余都含因子 $2^L$，故该组不为零，常数 $A$ 在合并后乘入。
+不同 $v_i$ 按递增次序排列，相邻之差均为正比例量级。于是 $Q\ne0$，
+且由 $v_2(W)\le u_d+o(m)<b$ 得 $E\ne0$。
+
+对 $(Z_1,\ldots,Z_s,2^b Q)$ 取 $S$ 为实处、$2$ 处和 $g$ 的所有素因子处。
+在实处取前 $s$ 个坐标和坐标和减去最后一项，其他处都取坐标。
+前 $s$ 个坐标在各处的绝对值乘积至多 $2^{o(m)}$，
+最后一个线性型的贡献至多 $2^{a-b}$。
+向量大小至多 $2^{O(m)}$，故在无限子列上必有固定非平凡有理关系。
+仅前 $s$ 个坐标不可能有这种关系，每个非空固定组合的最大位移项在实处严格支配其余项。
+故 $2^bQ$ 是这些坐标的固定有理组合，$E$ 也是。
+它若非零，绝对值至少 $2^{\gamma m-o(m)}$，与 \eqref{eq:near} 矛盾。
+\end{proof}
+
+\subsection{用少数短窗口区分全部稀疏频率}
+\begin{proof}[定理 \ref{th:sparse} 的证明]
+任取充分小的固定 $\theta>0$。把 $I$ 等分成 $K$ 段，允许长度相差一，
+其中 $K>C/\theta$ 固定。每个被计向量至少有一段内部只有 $\theta L$ 次或更少变化。
+固定这样一段 $J=[a,b)$，只需估计它对应的集合 $\mathcal H$。各段仍有正比例长度。
+
+\step{在一个共同切口消去取整误差。}
+取 $B=4d+10$，在 $J$ 的中间三分之一均匀选一个整数 $t$。
+对每个 $\mathbf h\in\mathcal H$，$[t-BL,t)$ 的期望变化次数
+为 $O_{d,K,\kappa}(\theta L^2/m)=o(L)$，因为每个变化位置只对应至多 $BL$ 个切口。
+故可固定一个 $t$，使至少一半向量在这 $BL$ 位中只有 $o(L)$ 次变化。
+这样的位串只有
+$2\sum_{j\le o(L)}\binom{BL}{j}=2^{o(L)}$ 种。取其中最大一类 $\mathcal H_0$，
+其大小至少为 $|\mathcal H|\,2^{-o(L)}$。记
+\[
+ Z(\mathbf h)=\fl{W(\mathbf h)/2^t}.
+\]
+对 $\mathbf h,\mathbf h'\in\mathcal H_0$，有
+\begin{equation}\label{eq:round}
+ \left| Z(\mathbf h)-Z(\mathbf h')
+        -2^{-t}W(\mathbf h-\mathbf h')\right|\le2^{-BL},
+\end{equation}
+因为两者在小数点后的前 $BL$ 个二进位相同。
+
+\step{不同点的首次分歧位只能落入至多 $d$ 个短区间。}
+对不同的 $\mathbf h,\mathbf h'\in\mathcal H_0$，两整数 $Z(\mathbf h),Z(\mathbf h')$
+必在最低 $b-t$ 位中有分歧。否则由 \eqref{eq:round}，
+$W(\mathbf h-\mathbf h')$ 在 $[t,b)$ 内全零或全一，与引理 \ref{lem:noquiet} 矛盾。
+考虑所有这样的
+\[
+  j=v_2\big(Z(\mathbf h)-Z(\mathbf h')\big)\in[0,b-t).
+\]
+若有 $d+1$ 个值两两相距至少 $BL$，对应的 $d+1$ 个非零差向量记作 $\mathbf v_i$，
+取整后的差记作 $z_i$。它们有非零整系数关系
+$\sum_i a_i\mathbf v_i=0$，其中
+$|a_i|\le d!\,2^{dL}$。确实，选取一个最小相关子集，对满秩行子式展开即可。
+
+由 \eqref{eq:round}，整数 $\sum_i a_i z_i$ 的绝对值小于一，所以它是零。
+然而在 $a_i\ne0$ 的项中，最小的 $v_2(z_i)$ 与其余相差至少 $BL$，
+而 $v_2(a_i)\le dL+\log_2(d!)<BL$。赋值最小项唯一，和不能为零。
+这就证明了要求的间隔限制。
+
+由小到大贪心，每次从最小未覆盖的 $j$ 起向右取 $BL$ 位并在 $b-t$ 处截断。
+至多 $d$ 个这样的固定窗口就覆盖了全部首次分歧位。
+因此在这些位置读 $Z(\mathbf h)$ 对 $\mathcal H_0$ 是单射。
+这些位来自 $J$，每个词在 $J$ 中总共只有至多 $\theta L$ 次变化，故
+\[
+ |\mathcal H_0|\le 2^d\sum_{j\le\theta L}\binom{dBL}{j}
+ \le 2^{\,dBL H_2(\theta/(dB))+d},
+\]
+其中 $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$。
+先让 $m,L$ 趋于无穷，再让 $\theta$ 趋于零，得到 \eqref{eq:sparse}。
+\end{proof}
+
+\step{允许附加固定项数的移位。}
+下文还要用到一个加强。将 $A$ 换成任一非零整数
+$A_m=\sum_{\nu=1}^s c_\nu 2^{v_\nu}$，
+其中 $s$ 有界，$c_\nu$ 为绝对值至多 $2^{o(m)}$ 的整数，
+$0\le v_\nu\le V_m$。只需把 \eqref{eq:interior} 左端点改成
+$V_m+u_d+\kappa m$。事实上，展开 $W$ 后按归一化位移的极限合并，
+允许丢掉完全消去的组。因 $A_m\ne0$，且
+$\sum h_i2^{u_i}\ne0$ 对引理 \ref{lem:noquiet} 的非零向量总成立，至少还留一组。
+其余论证不变，取整部分只使用了 $\mathbf h$ 的维数和大小。
+
+\section{从稀疏频率到字块分布}
+我们证明定理 \ref{th:basic} 时允许每个开关同时影响几处位置，包括沿相反方向变化的情形。
+固定正整数 $D$ 和 $0<4\varepsilon<\gamma$，设
+\begin{equation}\label{eq:switch}
+ Y=g^m\left(B_m+\sum_{j=0}^{n-1}\xi_j
+          \sum_{\nu=1}^{D}c_\nu 2^{a_\nu+p_\nu j}\right).
+\end{equation}
+这里 $B_m$ 是任意整数，$n\asymp m$，$c_\nu$ 为固定非零整数，$p_\nu$ 为固定非零整数，
+$a_\nu$ 是可以变化的整数。假设所有出现的位移都在 $[0,\varepsilon m]$ 内。
+若干同斜率项可以合并，要求合并后至少有一个非零项。$\xi_j$ 是独立公平比特。
+
+\begin{lemma}[多处同时开关]\label{lem:switch}
+在 \eqref{eq:switch} 的条件下，定理 \ref{th:basic} 的两种概率上界均成立。
+\end{lemma}
+
+\begin{proof}
+取 $d$ 个不交窗口 $[s_i,s_i+L)$，重排使 $s_1$ 最大。记 $u_i=s_1-s_i$ 递增，
+$M=s_1+L$。向量 $(Y/2^{s_i+L}\bmod 1)_{i=1}^d$ 的第 $\mathbf h$ 个傅里叶系数的模为
+\begin{equation}\label{eq:fourier}
+ \prod_{j=0}^{n-1}|\cos(\pi\omega_j)|,\qquad
+ \omega_j=2^{-M} g^m\left(\sum_i h_i2^{u_i}\right)
+                      \sum_\nu c_\nu2^{a_\nu+p_\nu j}.
+\end{equation}
+这是对每个开关单独取期望的结果。
+
+\step{消去不同斜率。}
+考虑 $\|\mathbf h\|_\infty\le2^{L-2}$ 且 \eqref{eq:fourier} 至少为 $2^{-2dL}$ 的频率。
+由 $|\cos(\pi x)|\le\exp(-2\|x\|_{\mathbb T}^2)$，有
+$\sum_j\|\omega_j\|_{\mathbb T}^2=O_d(L)$，
+其中 $\|x\|_{\mathbb T}$ 为到最近整数的距离。
+选取合并后的一种非零斜率，必要时倒序排列 $j$，使之为 $p>0$。
+令 $E$ 为前移算子 $(Ef)_j=f_{j+1}$。对其他每种斜率 $q$ 各作用一次
+\[
+ E-2^q\quad(q>0),\qquad 2^{-q}E-1\quad(q<0).
+\]
+这些是整数系数的固定算子，故到整数距离的平方和仍为 $O(L)$，
+只须在末尾去掉固定的 $r$ 项。所得序列具有形式
+\[
+ 2^{pj-M} W(\mathbf h),\qquad
+ W(\mathbf h)=A_m g^m\sum_i h_i2^{u_i},\qquad
+ A_m=c_*\!\sum_{\nu:p_\nu=p}c_\nu2^{a_\nu}\ne0
+\]
+其中 $c_*$ 为固定非零整数（倒序时各 $a_\nu,p_\nu$ 已相应更新）。
+
+\step{高傅里叶系数只能来自稀疏频率。}
+若 $\|W(\mathbf h)/2^{M-pj}\|_{\mathbb T}<2^{-p-1}$，
+则位号 $M-pj-p-1$ 至 $M-pj-1$ 的 $p+1$ 位相同。
+这些窗口每次平移 $p$ 位，恰能检查它们并集内的全部相邻位对。
+由平方和上界，失败的 $j$ 只有 $O(L)$ 个。
+于是整数 $W(\mathbf h)$ 在该并区间只有 $O(L)$ 次位变化。
+并区间长为 $p(n-r)+1$，上端不超过 $(\gamma-\varepsilon)m$。
+若 $V_m=\max_{\nu:p_\nu=p} a_\nu$，则 $V_m+p(n-1)\le\varepsilon m$。
+由 $s_d\ge2\varepsilon m$ 和 $u_d=s_1-s_d$，
+并区间的下端至少为 $V_m+u_d+\varepsilon m-O_p(1)$。
+故有某个固定 $\kappa>0$ 满足加强后的 \eqref{eq:interior}。
+由定理 \ref{th:sparse} 的加强，这些频率只有 $2^{o(L)}$ 个。
+
+\step{控制任一指定盒子。}
+令 $H=2^{L-2}$。费耶尔核
+$F_H(x)=H^{-1}|\sum_{j=0}^{H-1}\exp(2\pi\mathrm i jx)|^2$
+在 $\|x\|_{\mathbb T}\le 1/(2H)$ 上至少为 $4H/\pi^2$，
+其傅里叶系数模不超一，支撑在 $|h|<H$。
+每个窗口指定一个圆上长 $2^{-L}$ 的区间，在其中心平移此核，
+将 $d$ 个核相乘并取期望，概率上界为
+\[
+ O_d(2^{-dL})\left(2^{o(L)}+(2H)^d2^{-2dL}\right)=2^{-dL+o(L)} .
+\]
+若定量形式对某个 $\delta$ 失败，依次要求 $L\ge j,\ L/m\le1/j$ 就会得到与此矛盾的序列。
+\end{proof}
+
+定理 \ref{th:basic} 是 $D=1$ 的情形。
+为了证明推论 \ref{cor:normal}，先看任一长 $L$ 的均匀二进制字。
+将 $w$ 的起点按模 $|w|$ 分类，每类内的命中指示量独立。
+用二项分布的指数尾界，频率偏离 $2^{-|w|}$ 至少 $\tau/2$ 的字至多有 $2^{(1-\delta_0)L}$ 个，
+其中 $\delta_0>0$ 只依赖 $w,\tau$。
+应用引理 \ref{lem:switch} 的定量形式，取 $d=1,\ \delta=\delta_0/2$，
+选足够小的固定 $c>0$ 并取 $L=\lfloor cm\rfloor$。
+合并所有 $O(m)$ 个起点，任一这样的窗口偏离的概率为 $O(2^{-c_1m})$。
+任一更长的目标区间都可以切成整块和不足一块的余段。
+取 $c$ 使余段占比小于 $\tau/8$，跨界起点和端点损失为 $O_w(1/L)$，
+就得到所要求的上界。互不重叠的 $111$ 可按起点模三取最多的一类。
+
+\section{允许一个非终结符同时生成几段}
+为明确定理 \ref{th:cfl} 的范围，下面使用一类稍广的文法。
+每个非终结符 $A$ 有固定元数 $f_A\ge1$，生成一个有序字元组。
+一条规则使用若干个独立的子节点，输出的各分量由终结字和孩子的各个分量拼接而成。
+每个孩子的每个分量在全部输出中恰出现一次，次序由该规则规定。
+开始符号元数为一，规则和符号只有有限多个，所有推导树有限。
+这是不删除分量的多重上下文无关文法。各元数都是一时就包含任意上下文无关文法。
+以下删去不能出现在完整推导树中的符号和规则。
+
+\subsection{返回同一符号时产生自由开关}
+设 $A$ 的一个返回推导只有一个未填的 $A$ 节点。其输出元组中，各分量变量 $X_i$
+恰好各出现一次，其他部分为确定的二进制字。把每个变量的位置、次序以及间隔终结字的长度称为格式。
+返回推导的长度是它新增的终结位数。长至多 $N$ 的格式总数至多为 $N^{O(1)}$（$N\ge2$）。
+两个格式相同但终结字不同的返回元组，在填入同一组确定的内层字后仍然不同。
+
+\begin{lemma}[增长率与返回推导]\label{lem:loop}
+令 $b(N)$ 是语言中长度小于 $N$ 的不同字数，并设语言非空。
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 若没有同格式且终结字不同的同符号返回元组，则 $b(N)$ 至多按多项式增长。
+\item 极限 $\lim_{N\to\infty}N^{-1}\log_2 b(N)$ 存在。
+\item 若有一对这样的返回元组，则对每个 $n$ 都可以生成 $2^n$ 个不同的等长字。
+对应的整数为
+\begin{equation}\label{eq:seed}
+ B_n+\sum_{j=0}^{n-1}\xi_j\sum_{\nu=1}^{D}c_\nu2^{a_\nu(n)+p_\nu j},\qquad
+ \xi_j\in\{0,1\}.
+\end{equation}
+位长为 $O(n+1)$，各 $p_\nu$ 为非零固定整数，出现的位移都非负且小于字长，
+至少一种斜率合并后非零。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+对 (a) 和 (b)，令 $r$ 为所有符号、所有正长度 $\ell$、所有格式下
+$\ell^{-1}\log_2 M$ 的上确界，$M$ 是这一格式可得的不同返回元组数，只取 $M\ge1$。
+若无正长度返回元组则置 $r=0$。
+固定一种格式，串接 $k$ 次并填入固定内层和外层，得 $M^k$ 个长度 $k\ell+O(1)$ 的不同字。
+事实上，内层各分量长度由格式决定，故可以逐层读出所选的各段终结字。
+由此 $\liminf N^{-1}\log_2 b(N)\ge r$。
+
+反向，对任何给定的可用非终结符子集，按其大小归纳。对每个根符号 $A$，
+在一棵推导树中取一个最深的同名 $A$ 节点。
+根到它给出一个返回元组（允许空返回），它的孩子以下不再使用 $A$。
+返回部分长度为 $\ell$ 时可选的不同结果至多 $(N+1)^{O(1)}2^{r\ell}$。
+下面用一条规则和归纳假设，按各孩子长度求和。
+因为总长度可加、孩子数有界，结果至多 $(N+1)^{O(1)}2^{rN}$。
+这同时给出 (a) 和 (b)。
+
+为证 (c)，只保留返回元组中变量的排列和分组，忘掉终结字，称之为骨架。
+同符号的骨架在代入下形成有限幺半群。任一骨架某个正幂是幂等元，
+因为幂列最终周期，取周期段内周期的倍数即可。
+设给定两个返回元组 $C_0,C_1$，上标表示复合次数。取 $e$ 使
+$T_b=C_0^{e-1}\circ C_b$（$b=0,1$）具有同一幂等骨架。两者仍同格式且内容不同。
+再取 $V_b=T_0\circ T_b$，仍保留这两个性质。
+
+在这个骨架中，令 $\sigma(i)$ 为变量 $X_i$ 所在的输出分量。
+$\sigma^2=\sigma$，故像集 $J$ 中每个 $i$ 所对应的分量恰含一个像集中的变量 $X_i$。
+像集以外的分量不含变量，而且在 $V_0,V_1$ 中相同，因为最外层为同一个 $T_0$。
+先使用一次 $T_0$ 保证这些分量取上述常值，随后任意串接 $n$ 次 $V_b$。
+这样，在像集中每个分量上，每次操作都是
+\[
+ X_i\longmapsto U_{i,b}X_i W_{i,b},
+\]
+其中左右字各自长度不随 $b$ 变化，且至少一处字依赖 $b$。
+最后用固定外层将所有分量拼入一个字。
+按由内及外的次序给开关编号，某一固定左段或右段到最低位的距离是 $j$ 的仿射函数，
+斜率的绝对值就是这段的长度。只留发生变化的非空段，
+取两种字值之差作 $c_\nu$，即得 \eqref{eq:seed}。
+因等长且各段位置不交，任意改变某个开关都会改变整个字，故无法合并为全零。
+\end{proof}
+
+\subsection{带有限个空位的部分推导}
+称把一棵推导树剪去若干互不包含的子树、仅保留它们根符号所得的对象为部分推导。
+每个这样的未填节点算一个空位，其所有分量都作为变量保留。
+若空位数有一个固定上界，输出元组中终结字段的数目也有固定上界，
+因为每个变量恰用一次。若全语言的增长率是 $h$，依引理 \ref{lem:loop} 的证明，
+新增终结字总长为 $\ell$ 时，不同的部分推导输出至多有
+\begin{equation}\label{eq:partial}
+ (\ell+1)^{O(1)}2^{h\ell}\cdot O(1)
+\end{equation}
+种。实际上，可固定根符号、空位符号、格式，给各空位填入对应符号的一组固定终结字，
+再把根的元组代入一个固定外部推导。所得完整字长度为 $\ell+O(1)$，
+由长度位置能还原每个终结段。对格式求和只需多项式因子。
+
+\begin{lemma}[分割推导树]\label{lem:chunk}
+有只依赖文法的常数 $C_0\ge2$，使每个长度 $N$ 的推导和每个正整数 $L$
+都可分割成若干部分推导，每个新增 $\ell\in[L,C_0L]$ 位，外加一个不足 $L$ 位的余部。
+这些新增位互不相交，所有部分连同余部的空位总数等于取出的部分数。
+\end{lemma}
+\begin{proof}
+从下到上处理。一个节点的各孩子余部已有各自小于 $L$ 位，
+再加本规则直接写出的终结字便得到该节点的当前长度。
+若达到 $L$，将当前部分整个取出，并在它原来的位置留下一个新空位，计零位。
+每条规则的孩子数与直接写出的位数都有统一上界，故取出部分长至多 $C_0L$。
+根部最后留下的部分视为余部，即使根被取出也留下一个仅有空位的余部。
+每次新开一个空位，故总数恰如所述。
+\end{proof}
+
+\section{增长率定理的证明}
+\begin{proof}[定理 \ref{th:cfl} 的证明]
+记 $h$ 为引理 \ref{lem:loop} 中的增长率。先说明 $h>0$。
+从任一 $a\in D$ 出发，$\log_2 a+j\log_2g$ 的小数部分稠密，
+故所有以 $1$ 开头的长度 $k$ 的字都能作 $D$ 中某个字的前缀。
+
+给定一个这样的前缀，取能实现它且节点数最少的推导树，标记产生这 $k$ 个终结位的节点。
+树中每个节点产生的各分量，在完整字里都是区间。
+没有标记的整棵子树，按其根符号和每个分量是否为空，必已达到这种类型的最小节点数。
+否则可换成更小的同类型子树，因为所有非空分量都在前缀之后。这些类型只有有限多种。
+
+在连接根和全部标记的最小子树中，分叉和标记节点总共为 $O(k)$。
+考虑这些节点之间以及从根开始的无标记单支链，记录每处的非终结符、各分量贡献给前缀的位号区间
+（可为空）以及该分量在前缀结束后是否还有额外字母。
+沿这条链，节点之下产生的前缀位置集合恒定。该集合在较低节点的各分量间被分组，
+自底向上只会整组合并，不会分裂或改变组内的顺序。分量间的非空分组最多改变
+$\max_A f_A-1$ 次，因为每次真合并都减少组数。分组固定时，分量标号和额外字母标志的
+可能性有统一上界。若记录重复，就能把较高节点的子树替换成较低节点的子树，节点数减少，前缀保持原状，这与最小性矛盾。
+所以单支链长度有固定上界，整棵树只有 $O(k)$ 个节点。
+因每条规则写入有界多个终结位，所需完整字长度为 $O(k)$。
+这给出 $2^{k-1}$ 个不同字，证明 $h>0$。
+
+由引理 \ref{lem:loop} 可取 \eqref{eq:seed} 的一族字。
+反设 $h<1$，记 $\delta=1-h>0$。
+令 $\varepsilon>0$ 足够小，取 $n=\lfloor c m\rfloor$，其中 $c>0$ 固定且足够小，
+使种子字长不超过 $\varepsilon m$。
+对全部开关独立公平取值，把代表的整数乘以 $g^m$。所得 $Y$ 全都属于 $D$，
+且适用引理 \ref{lem:switch}。记总位长为 $N$，则
+\[
+ \gamma m\le N\le(\gamma+\varepsilon)m+1 .
+\]
+保留位号区间 $J=[2\varepsilon m,(\gamma-\varepsilon)m]$，全字在它外面的位数至多 $4\varepsilon m+3$。
+
+取 $L=\lfloor\sqrt m\rfloor$，对任何一个所得字的一棵推导树应用引理 \ref{lem:chunk}。
+取出的部分数至多 $N/L$，所以空位数大于固定常数 $H$ 的部分合计至多
+$C_0 N/(H+1)$ 位。先取 $H$ 使此数不超过 $N/4$，再取 $\varepsilon$ 足够小，
+使 $J$ 外的总位数不超过 $\delta N/16$。
+丢掉不足 $L$ 位的余部后，仍有至少 $N/2$ 位来自空位数不超过 $H$ 的部分。
+其中至少一个部分在 $J$ 外损失至多自身位数的 $\delta/8$。
+
+该部分的新增字位总长 $\ell\in[L,C_0L]$，在整个字中占据至多 $P$ 个不交区间，
+其中 $P$ 只依赖文法和 $H$。取它们与 $J$ 的交，分别由一端切成长
+$L'=\lfloor\delta L/(8P)\rfloor$ 的窗口，丢去各自不足一窗口的余段。
+保留下来的窗口数 $d'$ 有固定上界，而且
+\[
+ d'L'\ge(1-\delta/4)\ell .
+\]
+固定这些区间的位置、方向、分量对应关系和 $\ell$，可能的窗口内容总共至多
+$m^{O(1)}2^{h\ell}$ 种，见 \eqref{eq:partial}。
+位置本身也只有 $m^{O(1)}$ 种安排。因 $d'$ 有界且 $L'=o(m)$ 趋于无穷，
+引理 \ref{lem:switch} 对每一种指定内容的概率上界为 $2^{-d'L'+o(L)}$。
+取并后，出现任何这样的部分推导的概率至多为
+\[
+ m^{O(1)}\max_{L\le\ell\le C_0L} 2^{h\ell-(1-\delta/4)\ell+o(L)}
+ \longrightarrow 0.
+\]
+但每次开关取值都必须有这样一个部分推导，矛盾。这证明了 \eqref{eq:full}。
+\end{proof}
+
+\step{两种不同的局限。}
+《二进制禁串与线性上下文无关归纳不变量》处理线性文法，可完全排除本题中的这类归纳。
+本篇允许分支和多分量，结论是增长率必须达到一。全体含 $111$ 的字本身也有增长率一，
+故仍须另找论证才能对更广的文法完全排除归纳不变量。
+\end{document}

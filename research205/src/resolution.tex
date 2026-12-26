@@ -1,0 +1,217 @@
+\section{在什么块长上根基下界足以起作用}\label{sec:resolution}
+
+对长 $N$ 的串 $Y$ 的一个分法 $\mathcal P$，令
+\[
+ R(Y,\mathcal P)=\log_2\operatorname{rad}
+   \left(\prod_{B\in\mathcal P,\ B\ne0} B\right).
+\]
+这里 $B$ 是整块的非负整数值。零块跳过。设 $c>1$ 固定，块长为
+$(c+o(1))\log_2 N$，误差对各块一致。若 $Y$ 合法，那么
+\begin{equation}\label{eq:resolution}
+ R(Y,\mathcal P)\le N^{cs+o(1)} .
+\end{equation}
+事实上所有不同的合法块加起来也只有 $N^{cs+o(1)}$ 种，
+每种最多贡献 $O(\log N)$。因而对 $1<c<1/s=1.1374\ldots$，
+只要对真实 $X_m$ 能为每个充分大的偶数 $m$ 找到\emph{一个}这种分法，
+使 $R(X_m,\mathcal P)\gg n$，便可得到至多有限个反例。
+还需要有效界才能与题设的计算衔接。
+
+例如，记块数为 $d$，若能将式 \eqref{eq:joint-rad} 加强到
+\begin{equation}\label{eq:dimension-loss}
+ N\le \log_2\operatorname{rad}(Y)+R(Y,\mathcal P)
+                 +C d\log_2 d+o(N)
+\end{equation}
+且 $C<c$，用于 $Y=X_m$ 就够了。因为 $d\log_2 d=(1/c+o(1))N$。
+这里有两个不同的问题。固定维数的式 \eqref{eq:vojta} 未给出这个推论。
+即使只问定性不等式，若忽略乘数 $205$ 固定的条件，还会遇到下述障碍。
+
+\begin{theorem}[同一整数的两种近等长分法]\label{thm:adaptive}
+固定 $1<c<2$、正整数 $A$ 和任意趋于无穷、为 $o(\log n)$ 的 $W=W(n)$。
+设 $\ell=\lfloor c\log_2 n\rfloor$。存在正整数 $t_m$ 满足
+\[
+ t_m\equiv1\pmod{24\cdot205 A},\qquad \log_2 t_m=o(n),
+\]
+使 $Y=t_m X_m$ 的两种分法 $\mathcal P,\mathcal Q$ 都没有零块，
+块数相同，所有块长在 $[\ell-W,\ell+W]$ 内，相应切口的位移至多 $W$，而
+\begin{equation}\label{eq:two-rad}
+ R(Y,\mathcal P)=(1-1/c)n+o(n),\qquad
+ R(Y,\mathcal Q)=o(n).
+\end{equation}
+$\mathcal P$ 从低位开始按 $\ell$ 位切，只在最高的至多 $\ell$ 块中分配余数。
+$\mathcal Q$ 允许看过数字后再选。
+\end{theorem}
+
+因此，在保持 $v_3(Y)=m$、全部固定的同余信息和
+$\log_2\operatorname{rad}(Y)=o(n)$ 的同时，
+对所有这种乘数和分法都成立的式 \eqref{eq:dimension-loss} 必须有 $C\ge2$
+（若只对一个给定的 $c$ 则必须有 $C\ge c$）。
+对固定切法的第一式，损失常数已达 $1$。
+这没有排除真实 $X_m$ 满足所需下界，也没有把 $Y$ 构造成合法串。
+
+\subsection{小乘数产生的两个局部均匀窗口}
+以下只用式 \eqref{eq:ST} 和初等估计。
+先固定 $0<\epsilon<1/10$，令 $a=\lfloor\epsilon n\rfloor$，
+$U=2^a$，$D=24\cdot205 A$，从 $[U,2U)$ 中满足 $t\equiv1\bmod D$
+的整数均匀抽取 $t$，取 $Y=tX_m$。位长 $N$ 只能是 $n+a,n+a+1$。
+
+\begin{lemma}\label{lem:windows}
+在位号区间 $[\lceil\epsilon n/4\rceil,n)$ 内任取一个或两个互不相交的窗口，
+各长至多 $(\log_2 n)^3$。$Y$ 在这些位上的联合分布与独立均匀比特的
+全变差距离小于任意固定负幂 $n^{-B}$（充分大的 $n$，对位置一致）。
+单个窗口的上端还可放宽到 $n+\epsilon n/8$。
+\end{lemma}
+\begin{proof}
+记 $\|\theta\|_{\R/\Z}$ 为到最近整数的距离。先证
+\[
+ \|hX/2^q\|_{\R/\Z}>2^{-\epsilon n/2}
+ \quad(0<|h|\le 2^{n^{4/5}},\quad\epsilon n/4\le q\le n+\epsilon n/8).
+\]
+若否，写 $R=hX-2^q u$，则 $0<|R|\le2^{q-\epsilon n/2}$，
+非零由 $X$ 为奇数和 $v_2(h)<q$ 得出。
+对 $(hX,2^q u)$ 在实处取第一坐标与 $R$，在 $2,3$ 处取坐标型，
+式 \eqref{eq:ST} 左端至多 $205|h|2^{-\epsilon n/2}$。
+向量大小至多 $2^{O(n)}$，沿无限子列两坐标成固定有理比例。
+于是 $R/X$ 分母有界，与非零且趋零矛盾。
+
+若 $q_1<q_2$ 在同一范围内且 $q_2-q_1=b\ge\sqrt n$，
+有相同的下界
+\[
+ \|h_1 X/2^{q_1}+h_2 X/2^{q_2}\|_{\R/\Z}>2^{-\epsilon n/2}
+ \quad(0<\max_i|h_i|\le2^{n^{1/3}}).
+\]
+单个非零项已经处理。否则取向量 $(2^b h_1 X,h_2 X,2^{q_2}u)$，
+实处取前两坐标及前两坐标之和减第三坐标 $R$，另两处仍取坐标型。
+$R\ne0$ 因 $v_2(h_2)<b$。乘积上界为 $205^2|h_1h_2|2^{-\epsilon n/2}$。
+前两坐标的比值绝对值趋于无穷，所以固定线性关系一定涉及第三个坐标。
+再得 $R/X$ 分母有界的矛盾。
+
+窗口 $[q-L,q)$ 的值由 $\{tX/2^q\}$ 所落入的长 $2^{-L}$ 网格确定。
+对相应的一维或二维小数部分分布，将上面频率界分别缩小 $D$ 倍，
+几何级数求和知每个界内非零频率的傅里叶系数均为 $O_D(2^{-\epsilon n/2})$。
+若两个上端相距小于 $\sqrt n$，先合成长度至多 $2\sqrt n$ 的一个窗口。
+为说明误差，把各维频率截断取为上述缩小后的整数界 $H$，
+在圆周上给随机点的各坐标加独立噪声，密度取
+$H^{-1}|\sum_{j=0}^{H-1} e^{2\pi i j x}|^2$。
+由几何级数，距离零超过 $H^{-1/2}$ 的噪声概率为 $O(H^{-1/2})$。
+平滑后的密度与一之差为 $O_D(H^2 2^{-\epsilon n/2})$。
+对矩形各边扩张或收缩 $H^{-1/2}$，可得原分布的矩形误差为
+$O_D(H^{-1/2}+H^2 2^{-\epsilon n/2})$。
+一维合并情形的网格数至多 $2^{2\sqrt n}$，二维至多 $2^{2(\log_2 n)^3}$。
+逐格相加仍比每个负幂小，证毕。
+\end{proof}
+
+
+\subsection{预定切口与可移动切口}
+\begin{proof}[定理 \ref{thm:adaptive} 的证明]
+继续固定 $\epsilon$。令 $\mathcal P$ 从低位起按 $\ell$ 位切，
+将剩下的 $N\bmod\ell$ 位分给最上面的相应个数的块，每块加一位。
+在引理 \ref{lem:windows} 的内部区间中取全部完整的 $\ell$ 位块。
+称这些为内块，共有 $d_0=(1+O(\epsilon))n/\ell+O(1)$ 个，
+其余边缘块总长为 $O(\epsilon n+\ell)$。内块位置与 $N$ 的两个选择无关。
+
+\proofstep{零块。}
+事实上，以趋于一的概率，整个 $Y$ 没有任何长度
+$L=\ell-\lceil W\rceil$ 的全零窗口。内部窗口用引理 \ref{lem:windows} 取并，
+总概率为 $O(n2^{-L})+o(1)=o(1)$。
+上端不超过 $\epsilon n/2$ 的窗口，用 $X$ 是奇数，
+$t$ 模 $2^q$ 在给定低 $v_2(D)$ 位后到均匀分布的距离为 $O_D(2^q/U)$，
+其中 $q$ 为窗口上端。每窗全零概率至多 $O_D(2^{-L}+2^{-\epsilon n/2})$。
+余下的顶部窗口起点 $j$ 可假设 $j\ge n$，因为引理允许上端略超过 $n$。
+对 $j+L\le n+a+1$，要求
+$\lfloor tX/2^j\rfloor\equiv0\bmod 2^L$。
+这是至多 $O(U2^{n-j-L}+1)$ 个长度 $O(2^{j-n})$ 的实区间，
+故概率 $\ll_D 2^{-L}+2^{j-n}/U\ll_D2^{-L}$。
+即使不先固定实际位长，取并仍为 $o(1)$。
+
+\proofstep{所需的素数和。}
+用到三个初等估计
+\[
+ \sum_{p\le x}\ln p=O(x),\qquad
+ \sum_{p\le x}\frac{\ln p}{p}=\ln x+O(1),\qquad
+ \sum_{n^\alpha<p\le n^\beta}\frac1p=\ln(\beta/\alpha)+o(1)
+\]
+（$0<\alpha<\beta$ 固定）。第一式由 $(u,2u]$ 中的素数乘积整除
+$\binom{2u}u\le4^u$，对二次幂区间求和而得。
+对 $\ln(\lfloor x\rfloor!)=x\ln x+O(x)$ 按素数幂计数，
+一阶的取整误差由第一式控制，高阶总贡献不超过
+$x\sum_p\ln(p)/(p(p-1))=O(x)$，得到第二式。分部求和即得第三式。
+
+\proofstep{预定切口。}
+对正内块 $B$，置 $Z(B)=\sum_{p>n,\ p\mid B}\log_2 p$，取 $Z(0)=0$。
+引理 \ref{lem:windows} 与上述素数和给出
+\[
+ \mathbb E Z(B)=\sum_{n<p<2^\ell}\log_2 p
+      \frac{\lfloor(2^\ell-1)/p\rfloor}{2^\ell}+o(1)
+     =(c-1)\log_2 n+O(1).
+\]
+对两个不同的内块，同一引理给出协方差为 $O(n^{-10})$。
+所以内块总和的方差为 $O(n\log n)$，以趋于一的概率总和为
+$(1-1/c)n+O(\epsilon n)+o(n)$。
+重复统计的大素数所损失的期望至多为
+\[
+ O\left(d_0^2\sum_{p>n}(\log_2 p)/p^2\right)+o(1)=o(n),
+\]
+因为可按成对相同素因子求和，在独立模型中单块非零且被 $p$ 整除的概率至多 $1/p$。
+每对的加权函数至多为 $\ell$，所以全变差误差可忽略。
+$p\le n/(\log n)^2$ 的素数不计重数的总贡献为 $o(n)$，
+余下 $p\le n$ 的总贡献期望至多为 $O(d_0\log\log n)=o(n)$。
+加入边缘块，得到第一式，暂留一个 $O(\epsilon n)$ 的误差。
+
+\proofstep{寻找容易分解的块。}
+因 $c<2$，可以固定
+\[
+ c-1<\alpha<\beta<c/2,\qquad
+ \delta=\min(1-\beta,1+\alpha-c)>0 .
+\]
+把能被某个 $n^\alpha<p\le n^\beta$ 整除的正块称作成功。
+若块长至多 $\ell$，成功保证全部素因子至多 $n^{1-\delta}$，
+因为 $p$ 和商都满足这个界。
+
+令 $K=\lfloor\sqrt{W}\rfloor$。先考虑均匀独立位，从低向高逐位读，
+依次试长度 $l=\ell-K,\ldots,\ell$ 的初段整数 $B_l$。
+存在成功的概率为 $1-O(1/K)$。为证这一点，暂时把零也计入，令
+$Z=\sum_{l,p}{\bf1}_{p\mid B_l}$，素数限于上述区间。
+有 $\mathbb E Z\asymp K$。若 $l'\ge l$，则 $B_{l'}=B_l+2^l V$，
+$V$ 与 $B_l$ 独立，均匀取 $0$ 到 $2^{l'-l}-1$。
+对不同素数 $p,q$，给定 $V$ 后由中国剩余定理，
+两次同时整除的概率为 $1/(pq)+O(2^{-l})$。
+所有这类协方差的绝对值之和为
+$O(K^2 n^{2\beta-c+o(1)})=o(1)$。
+对同一素数，则同时整除的概率至多为
+\[
+ (1/p+2^{-l})(1/p+2^{-(l'-l)}).
+\]
+这里用到 $p$ 为奇数。对 $p,l,l'$ 相加得 $O(K)$，
+因为 $\sum_{p>n^\alpha}1/p^2=O(n^{-\alpha})$，
+而位移的几何级数有界。故 $\operatorname{Var} Z=O(K)$。
+切比雪夫不等式给出 $Z=0$ 的概率为 $O(1/K)$，
+初段出现零的概率至多 $2^{K-\ell}$，结论成立。
+
+\proofstep{在整串内放置切口。}
+每连续 $K$ 个内块合为一段，末尾不足 $K$ 个不动。
+每段先按上法依次选 $K-1$ 个块，每次一成功就切，若失败就耗掉 $\ell$ 位。
+最后一块吸收少用的位，长度在 $\ell$ 与 $\ell+K(K-1)$ 之间。
+每个切口的移动不超过 $K(K-1)\le W$，且段的两端保持不变。
+在均匀独立模型下，选完一个块后尚未读过的位仍独立均匀，
+故每段计入最后一块后，未保证成功的块数期望为 $O(1)$。
+一次只需整个长 $K\ell$ 的窗口，由引理 \ref{lem:windows}，
+真实随机乘数的模型也有这个期望上界，无需各段独立。
+于是以趋于一的概率，未保证成功的内块总长为 $o(n)$。
+成功块共有的素因子不计重数总共只贡献 $O(n^{1-\delta})$。
+这证明第二式，暂留 $O(\epsilon n)$ 的边缘误差。
+
+所有条件以趋于一的概率同时成立。先对每个固定 $\epsilon$ 取足够大的 $n$，
+再使 $\epsilon$ 分段充分缓慢地趋于零，即得定理。
+还可同时把 $A$ 沿阶乘序列增加，使每个固定模数的同余最终都保持。
+\end{proof}
+
+\subsection{与长块结论同时成立}
+定理 \ref{thm:adaptive} 中的 $Y$ 仍满足定理 \ref{thm:rep}、
+定理 \ref{thm:cuts} 及定理 \ref{thm:rad}，最后一项沿用其原有的预印本假设。
+确实，重复块证明中的 $205$ 可换成 $205t_m=2^{o(n)}$。
+切口证明中计量长度改用 $N=n+o(n)$。各处单项的估计只会增加 $o(n)$，
+清共同分母时额外乘以 $t_m$ 的固定次幂，各处乘积的对数也只增加 $o(n)$，
+所以仍适用式 \eqref{eq:ST}。定理 \ref{thm:rad} 的证明中，公因子对数至多为
+$\log_2(205t_m)+v_3(B_0)\log_2 3=o(n)$，坐标和引入的额外截断计数也仅为
+$O(\log(205t_m))=o(n)$。因此，所有固定维数的联合根基估计都允许式
+\eqref{eq:two-rad} 的第二种行为。

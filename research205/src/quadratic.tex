@@ -1,0 +1,223 @@
+\section{用二次项把低位窗口推进到五分之七}\label{sec:quadratic}
+
+本节改进定理 \ref{thm:count} 对反例数的上界。这个改进只使用低位，
+不用实对数的无理度估计。它还给出一大类等差数列上的渐近公式。
+核心是保留离散对数展开中的二次项，通过两种不同的平均来控制它。
+这里所用的四次加性矩与小分母的有理重构技巧也见同一工作区的
+\texttt{205/grid.md} 和 \texttt{205/product.md}。下面给出所需证明及单独的证书。
+
+\begin{theorem}[单个低位窗口]\label{thm:seven}
+令 $N\to\infty$，$K=\lfloor(7/5)\log_2 N\rfloor+O(1)$。
+对任意连续 $N$ 个正整数 $t$，一致地有
+\begin{equation}\label{eq:seven}
+ \sum_{t\in I}g_K(t)=(1+o(1))Np_K.
+\end{equation}
+同一渐近式对一切正奇数公差成立，而且有某个绝对常数 $\eta_0>0$，
+可把相对误差取为 $O(N^{-\eta_0})$。因此对任意 $N$ 个连续正整数 $m$，
+实际反例个数为
+\begin{equation}\label{eq:sevenexp}
+ O(N^{\gamma_*}),\qquad
+ \gamma_*=1-\tfrac75(1-s)=0.83080499\ldots<0.83081 .
+\end{equation}
+这一上界也适用于公差二进赋值有界的等差数列，常数可以依赖该上界。
+对所有这些渐近式，不要求指数区间从一开始。
+\end{theorem}
+
+证明给出的是在这样长的窗口中合法串所占的比例。
+特别地，窗口之后还有一个 $111$ 的指数可以与窗口通过者一样多。
+当 $K$ 再增加三位，仍适用同一定理，故在 $K$ 位通过而再读三位失败的数量
+渐近于 $(1-(\lambda/2)^3)Np_K$。
+
+\subsection{要估计的量与参数的选择}
+将导子对应的二进制长度记为 $L$。下面对充分大的 $L$ 规定
+\begin{equation}\label{eq:qparameters}
+ L=14d+e_0,\quad 0\le e_0<14,\qquad
+ k=5d,\qquad r=4d+e_0,\qquad Q=2^k,\quad R=2^r,\quad P=Q/R.
+\end{equation}
+因而 $2^L=Q^2 R$。令 $j=\log_2 P=d-e_0$，$m'=\lfloor r/2\rfloor$，
+$M=2^{m'}$。注意 $r=(4/5)k+O(1)$。
+以下写 $\mathfrak L$ 代表至多 $C(1+L)^C$ 的因子，每次出现可不同。
+以 $\mathbf E$ 表示归一化的均匀平均，除非另有说明。固定常数
+\[
+ p=13/8,\qquad \eta=0.39460,\qquad \alpha_1=0.3293,
+\]\[
+ \nu=s/2-\alpha_1,\qquad \delta=s/2-1/4,\qquad
+ \omega=1/4+s/4+\alpha_1/2.
+\]
+
+记 $\chi$ 是模 $2^L$ 的本原乘法特征，$A_L$ 是合法 $L$ 位奇数串所成的集合。
+允许固定一个有界长度的低端，或指定初态、末态。所有截断和切块时的末态限制
+只产生有界项数。我们要证明，对任意长 $R$ 的整数区间 $I'$，
+\begin{equation}\label{eq:qtarget}
+ \sum_{\substack{h\in I'\\h\text{ 奇}}}
+   2^{-sL}\left|\sum_{y\in A_L}\chi^h(y)\right|
+ \ll \mathfrak L Q^{\eta-s}
+    R^{\,1-s/2+(\omega-s/2)(2/p-1)}
+ \ll \mathfrak L\,2^{-0.00021 k}.
+\end{equation}
+末步的余量由 $s>0.87914$ 和
+\[
+ s-\eta-\tfrac45\big(1-s/2+(\omega-s/2)\tfrac3{13}\big)>0.00021
+\]
+得出。这些参数均可用有理数计算核查。
+
+\proofstep{从本原特征到整数二次式。}
+将 $y$ 从低到高拆成 $a+Qb+QRc$，其中三段的长度为 $k,r,k$。
+按接缝处的状态分组，得到有界个笛卡儿积 $\mathcal A\times\mathcal B\times\mathcal C$，
+每个分量均由合法串组成，且 $a$ 为奇数。
+在模 $Q^2 R$ 的子群上存在奇数 $C$，使
+\[
+ \chi(1+Qz)=e\left(\frac{C}{QR}\left(z-\frac Q2 z^2\right)\right).
+\]
+事实上 $1+Qz\mapsto z-Qz^2/2\bmod QR$ 是群同构。
+把乘法代入后，交叉项相消，余项均有因子 $Q^2$ 或 $Q^3/2$，可被 $QR$ 整除。
+两个自变量的像之差为原差乘一个奇数，故为双射。本原性要求 $C$ 为奇数。
+于是选整数 $U_a\equiv C/a\bmod QR$ 和 $V_a\equiv-C/a^2\bmod 2R$，
+有
+\begin{equation}\label{eq:qphase}
+ \chi^h(y)=\chi^h(a)
+ e\left(\frac hR\left(\frac{U_a}Q b+\frac{V_a}2 b^2\right)\right)
+ e(hU_a c/Q).
+\end{equation}
+这里及下文 $e(x)=\exp(2\pi\mathrm i x)$，模二次幂的除法仅用奇数分母。
+
+定义
+\[
+ Z(a,h)=hU_a\bmod Q,\quad
+ F(z)=\sum_{c\in\mathcal C}e(zc/Q),\qquad
+ S_a(h)=\sum_{b\in\mathcal B}
+ e\left(\frac hR\left(\frac{U_a}Q b+\frac{V_a}2 b^2\right)\right).
+\]
+使用下列正线性平均，它的总质量有绝对上界
+\[
+ \mathbb E_* f=\frac1{Q^sR}\sum_{a\in\mathcal A}
+                 \sum_{\substack{h\in I'\\ h\text{ 奇}}} f(a,h).
+\]
+本节的主要工作是证明
+\begin{align}
+ \mathbb E_* |S_a(h)|^2 &\ll\mathfrak L R^s, \label{eq:qsecond}\\
+ \mathbb E_* |F(Z)|^p &\ll\mathfrak L Q^{p\eta}, \label{eq:qraw}\\
+ \mathbb E_* |F(Z)|^p |S_a(h)| &\ll\mathfrak L Q^{p\eta} R^\omega .
+ \label{eq:qmix}
+\end{align}
+一旦有了这三条，用两次赫尔德不等式即得
+\[
+ \begin{aligned}
+ \mathbb E_* |F(Z) S_a(h)|
+ &\le \big(\mathbb E_* |F(Z)|^p |S_a(h)|^{2-p}\big)^{1/p}
+          \big(\mathbb E_* |S_a(h)|^2\big)^{1-1/p}\\
+ &\ll\mathfrak L Q^\eta R^{\,s/2+(\omega-s/2)(2/p-1)} .
+ \end{aligned}
+\]
+在第一因子中使用 \eqref{eq:qraw}、\eqref{eq:qmix}，
+权重分别为 $p-1,2-p$。由 \eqref{eq:qphase}，将最后一式乘以
+$Q^{-s}R^{1-s}$ 即证 \eqref{eq:qtarget}。
+
+\subsection{两项简单的计数工具}
+下文多次使用同一个实变量事实。如果长 $X$ 的整数区间内，至少有 $D$ 个 $l$
+使 $\{\theta l\}$ 落在模一长度 $\epsilon$ 的某个弧内，
+$X\epsilon\le C_0$，且 $D$ 大于依赖于 $C_0$ 的常数，
+则存在正整数 $q$ 和整数 $b$ 使
+\begin{equation}\label{eq:qline}
+ q\ll X/D,\qquad |q\theta-b|\ll\epsilon/D.
+\end{equation}
+事实上，将这些点提升为平面格点 $(l,l\theta-u)$，$u\in\Z$，所在格的面积为一。
+将矩形长边方向分成有界份，使每个小矩形面积小于一。
+在点最多的一份中任意三点张成的差向量行列式绝对值小于一，故都在一条直线上。
+按第一坐标排列，取一个最短相邻间隔，两坐标差同时满足所需界。
+
+另一个事实是模二次幂下有理数的唯一性。若奇数 $w$ 满足
+\[
+ w\equiv b/q\bmod 2^u,\quad q\ \text{正奇数},\quad
+ q\le X,\quad 0<|b|\le Y ,
+\]
+则知道 $w$ 最低的 $\lceil\log_2(2XY+1)\rceil$ 位，就能确定全部 $u$ 位，
+若前者小于 $u$。因为两个表示的交叉乘积之差不超过 $2XY$。
+若 $w$ 是某个奇数乘变量或变量逆元，模每个二次幂的变换都是双射，
+同样结论适用于变量本身。
+
+\subsection{二次和的均方}\label{sec:qsecond}
+\begin{proof}[式 \eqref{eq:qsecond} 的证明]
+将 $h$ 的求和扩大到所有整数，给长 $R$ 的区间加一个非负上界权重。
+可取常数倍的
+\[
+ \left(\frac{\sin(\pi(h-h_0)/(2R))}{\pi(h-h_0)/(2R)}\right)^2,
+\]
+其中 $h_0$ 是一个中心整数，商在零处按一取。
+它的傅里叶级数是总高度 $O(R)$、支撑在 $\|x\|_{\mathbb T}\le1/(2R)$ 的三角形
+乘一个复相位，直接对三角形求傅里叶系数可得。
+展开平方后，每个 $a$ 的 $h$ 平均至多为常数倍的下列数对个数
+\[
+ b,b'\in\mathcal B,\qquad
+ \left\|\frac{(b-b')}{2R}
+     \left(V_a(b+b')+2U_a/Q\right)\right\|_{\mathbb T}\le1/(2R).
+\]
+对角线有 $O(R^s)$ 对。非对角线上不妨 $b>b'$，写
+$b-b'=2^v l$，其中 $l$ 为正奇数，$0\le v<r$。
+将 $2U_a/Q$ 写成 $H_a+\theta_a$，$H_a$ 为整数，
+$\theta_a=u_a/E,\ E=Q/2,\ u_a=C/a\bmod E$ 为最小非负代表。
+于是对某个整数 $z$ 有
+\begin{equation}\label{eq:qcollision}
+ \big|l(V_a(b+b')+H_a)+\theta_a l-(2R/2^v)z\big|\le2^{-v}.
+\end{equation}
+
+\proofstep{第一步，给定差后的补法数。}
+给定 $a,v,l$ 后，式 \eqref{eq:qcollision} 中
+$l(V_a(b+b')+H_a)-(2R/2^v)z$ 只有至多三种整数值。
+由于 $lV_a$ 为奇数，$b+b'$ 在模 $2R/2^v$ 下只有有界种可能。
+又 $b-b'$ 已定，故 $b\bmod R/2^v$ 只有有界种可能，
+合法的 $b$ 至多有 $O(2^{sv})$ 种。
+
+\proofstep{第二步，大赋值差。}
+若 $v\ge m'$，固定 $l$。
+由 $\|\theta_a l\|_{\mathbb T}\le2^{-v}$，
+奇数 $l u_a\bmod E$ 必在总长度 $O(E/2^v)$ 的两个端区间内。
+固定 $a$ 的低 $k-1-v$ 位，可唯一确定该余数的相应低位，
+因而整段余数仅有有界种可能，$a$ 至多有 $O((Q/2^v)^s)$ 种。
+这里 $r\le k-1$，且 $a\mapsto l C/a$ 是单位群的置换。
+再乘 $l$ 的可能数 $O(R/2^v)$ 与第一步的补法上界，除以 $Q^s$，
+总贡献为 $O(R/2^v)=O(R^{1/2})$。
+
+\proofstep{第三步，小赋值差。}
+对 $v<m'$，先固定 $b,b'$ 各自的低 $m'$ 位。
+由于两者的低 $v$ 位相同，这样的合法对数至多
+\[
+ O(2^{sv}2^{2s(m'-v)})=O(M^{2s}2^{-sv}).
+\]
+此时 $l$ 模 $M/2^v$ 的值已确定，写 $l=l_0+(M/2^v)i$，
+$i$ 只在一个长度 $O(R/M)=O(M)$ 的整数区间中变化。
+将 \eqref{eq:qcollision} 对 $M/2^v$ 取模时，
+前面的整系数项是固定的。除以 $M/2^v$，得到
+\[
+ \|\theta_a i+\xi\|_{\mathbb T}\le 1/M
+\]
+对某个固定的 $\xi$ 成立。这里特意对 $M/2^v$ 取模，
+从而同时消去 $i$ 对整系数项的影响。
+
+记 $D(a)$ 为这样的旋转在任意长度 $O(M)$ 的整数区间、任意长 $2/M$ 的弧上
+的最大命中数，区间长度中的常数固定取为四。
+对充分大的 $D$，由 \eqref{eq:qline}，若 $D(a)\ge D$，
+则有 $q\ll M/D$，$|q u_a-Eb|\ll E/(MD)$。
+写 $q=2^h q'$，$q'$ 为奇数。右侧整数差也可除以 $2^h$，
+得到
+\[
+ u_a\equiv b'/q'\pmod{E/2^h},\qquad
+ q'\ll M/(2^hD),\qquad |b'|\ll E/(2^hMD).
+\]
+$b'\ne0$，因为 $E>q$ 且 $u_a$ 为奇数。
+由有理数的唯一性，给定 $h$ 和 $a$ 的低
+$\log_2 E-2h-2\log_2 D+O(1)$ 位，就能确定 $a\bmod E/2^h$。
+余下最高 $h+1$ 位至多有 $O(2^{s(h+1)})$ 种合法补法。
+所以
+\[
+ \#\{a\in\mathcal A:D(a)\ge D\}
+ \ll Q^s D^{-2s}\sum_{h\ge0}2^{-sh}\ll Q^s D^{-2s}.
+\]
+因为 $2s>1$，有 $Q^{-s}\sum_a D(a)\ll1$。
+将低位对数、平均命中数和第一步补法数相乘，得到
+$O(M^{2s})=O(R^s)$。最后对 $v$ 求和即证。
+\end{proof}
+
+\input{q-weight}
+\input{q-application}
+\input{q-joint}

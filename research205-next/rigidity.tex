@@ -1,0 +1,616 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={保留三的因子的矩阵函数与指数级余量},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 整数矩阵与逐项估计}
+\fancyhead[R]{\small\color{muted}整数矩阵与指数级余量}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\val}[1]{[#1]_2}
+\newcommand{\ord}{\nu_3}
+\newcommand{\G}{\mathcal G}
+\newcommand{\zcard}{\#}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\nearn}{\mathcal R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\lb}{\log_2}
+\newcommand{\EE}{\mathcal E}
+\renewcommand{\refname}{参考文献}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}保留三的因子的矩阵函数与指数级余量}\par
+\vspace{4pt}
+{\large\color{pine}从定性连续到逐项刚性，允许奇异矩阵}
+\end{center}
+
+若 $205\cdot3^m$ 的二进制没有 $111$，就称 $m$ 是反例。
+奇数 $m$ 可立即排除。偶数情形有一条可能的证明路线。
+对含有目标数的某个候选类中每个足够大的 $x$，只要二进制没有 $111$，就给出整数 $f(x)$，使
+\begin{equation}\label{eq:compress}
+       0<|f(x)|<x/205,\qquad \ord(f(x))\ge\ord(x).
+\end{equation}
+这里 $\ord$ 是 $3$ 的重数，$\ord(0)=+\infty$。
+代入 $x=205\cdot9^j$ 就会矛盾。本文研究用固定维整数矩阵逐位计算 $f$ 的代价。
+
+主要结论是一个等价性。在下述范数条件下，允许用任意固定同余条件先行筛选时，
+存在这样的压缩函数，等价于能给候选数的去三因子部分证明\textbf{统一的指数下界}。
+若压缩存在，甚至可以重新选择一个只读取字长的函数。本文没有证明这个下界成立。
+
+\section{精确陈述}
+
+称正整数 $x$ 的标准二进制字中没有 $111$ 时为合法。写
+$n=n(x)=1+\lfloor\lb x\rfloor$，$v=\ord(x)$。对 $w=w_1\cdots w_n=\bbin(x)$，取
+\begin{equation}\label{eq:rep}
+       f(x)=u^{\mathsf T}M_w z,\qquad
+       M_w=M_{w_1}\cdots M_{w_n}.
+\end{equation}
+读入顺序从高位到低位。两个方阵及两个向量的维数固定，元素全为整数。
+允许 $M_0,M_1$ 在模 $3$ 下、甚至在 $\Q$ 上不可逆。
+
+\step{范数条件}
+在线性空间上有一个实范数，使 $M_0/2,M_1/2$ 的算子范数均不超过一。
+进一步要求单位球满足以下两类条件之一。
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 它是多面体。例如两个矩阵每列绝对值之和都不超过二时，可用 $\ell^1$ 范数。
+\item 它严格凸，且有一个实多项式在球内与球面上的零点集恰好是整个球面。
+例如可用椭球或 $\ell^{2s}$ 的单位球，$s$ 为正整数。
+\end{enumerate}
+也允许有限个这样的表示相加。只在复合表示中逐块验证条件即可。
+范数条件蕴含 $f(x)=O(x)$。下文没有假定逆命题。
+
+\step{允许的筛选}
+给定任意固定的正则集合 $D$，即用有限自动机读标准二进制字可识别的正整数集。
+设 $D$ 含有一切充分大的 $205\cdot9^j$。例如可取所有正整数。
+对正整数 $q$ 记
+\[
+  D_q=\{x\in D:x\text{ 为合法奇数，且存在 }j\ge0
+                            \text{ 使 }x\equiv205\cdot9^j\pmod q\}.
+\]
+取 $q=1$ 就没有附加筛选。若 $9D\subseteq D$，在测试合法性之前加入此同余要求仍保持乘九封闭。
+
+\begin{theorem}[压缩的等价代价]\label{th:gap}
+对于同一个 $D$，以下三个命题等价。各自所用的固定模数 $q$ 可以不同。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 存在 $q$ 和满足范数条件的表示 \eqref{eq:rep}，使所有充分大的 $x\in D_q$ 满足 \eqref{eq:compress}。
+\item 存在 $q$ 和 $\epsilon>0$，使所有充分大的 $x\in D_q$ 满足
+\[
+                       x/3^{\ord(x)}\ge x^\epsilon .
+\]
+\item 存在 $q$ 和正整数 $a,b$，$3^a<2^b$，使所有充分大的 $x\in D_q$
+均可用 $f(x)=3^{\lfloor an(x)/b\rfloor}$ 满足 \eqref{eq:compress}。
+\end{enumerate}
+\end{theorem}
+
+主要工作是从 \textup{(i)} 推出 \textup{(ii)}。只用 \eqref{eq:compress} 的数值条件能直接得到的
+是 $x/3^v>205$。证明指数级余量需要利用矩阵结构。
+若不对 $D$ 施加任何封闭性，定理也适用，但可能出现 $D_q$ 有限的平凡情形。
+
+以下一般定理逐个估计输入。设 $\nearn$ 是\emph{任意}正则正整数集，不要求合法或含有给定轨道。
+对 $x\in\nearn$ 作定性假设
+\begin{equation}\label{eq:continuous}
+                \ord(f(x))\to+\infty\qquad\text{当 }\ord(x)\to+\infty .
+\end{equation}
+这指对 $\nearn$ 中的每个这样的序列均成立。
+
+\begin{theorem}[两处定量估计]\label{th:rigid}
+若 \eqref{eq:continuous} 成立，则有以下结论。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 无须任何范数或实数增长限制，存在 $c_0>0$ 和 $C$ 使
+\[
+                     \ord(f(x))\ge c_0 v-C\qquad (x\in\nearn).
+\]
+\item 在范数条件下，存在一个由有限自动机输出的函数 $x\mapsto c(x)$，
+其值域是有限个有理数，以及常数 $C_1,\eta>0$。
+对每个奇数 $x\in\nearn$，$v\ge1$，有
+\begin{equation}\label{eq:real}
+ \left|f(x)-c(x)x\right|
+       \le C_1 x\,2^{-\eta\,v/(1+\log(n/v))^2}.
+\end{equation}
+这里及下文 $\log$ 为自然对数。若另有 $\ord(f(x))\ge v$ 对 $\nearn$ 中一切充分大的
+$x$ 成立，则存在 $\epsilon>0$ 和与 $6$ 互素的正整数 $Q$，对所有充分大的奇数 $x\in\nearn$，
+\begin{equation}\label{eq:exact}
+  3^v\ge x^{1-\epsilon}
+       \quad\Longrightarrow\quad
+  f(x)=c(x)x,\qquad \operatorname{den}(c(x))\mid\gcd(x,Q).
+\end{equation}
+$\operatorname{den}$ 指正的既约分母。
+\end{enumerate}
+\end{theorem}
+
+对 $v$ 与 $n$ 成正比的输入，式 \eqref{eq:real} 的相对误差随字长指数下降。
+当 $3^v$ 又大于这一绝对误差时，整数的整除性才把近似变成等号。
+先证明定理 \ref{th:gap}，随后证明定理 \ref{th:rigid}。
+
+\begin{proof}[定理 \ref{th:gap} 的证明]
+设 \textup{(i)} 使用模数 $q_0$。在定理 \ref{th:rigid} 中取 $\nearn=D_{q_0}$。
+换用 $q=\operatorname{lcm}(q_0,Q)$。对 $x\in D_q$，由 $3\nmid Q$ 可知
+$\gcd(x,Q)=\gcd(205,Q)\le205$。若 \eqref{eq:exact} 的前提成立，
+要么 $f(x)=0$，要么 $|f(x)|\ge x/205$，均矛盾。故 \textup{(ii)} 成立。
+
+若 \textup{(ii)} 成立，在 $(1-\epsilon)/\lb3$ 与 $1/\lb3$ 之间选正有理数 $a/b$，
+就有 \textup{(iii)}。反过来，用 $b$ 个状态记录长度模 $b$，每读一位由状态 $r$
+走到 $r+1\bmod b$，边权
+$w_r=3^{\lfloor a(r+1)/b\rfloor-\lfloor ar/b\rfloor}$。取初态零、终列全一。
+两种输入使用同一矩阵 $M$。因 $\prod w_r=3^a$，可取正权 $h_r$ 满足
+$w_r h_{r+1}=3^{a/b}h_r$，从而 $\max_r |y_r|/h_r$ 给出 $M$ 的算子范数 $3^{a/b}<2$。
+这给出 \textup{(i)}。
+\end{proof}
+
+\section{一段可重复字块就给出三进线性下界}
+
+给识别 $\nearn$ 的确定自动机补全转移。称输入字中的一段非空子字 $U$ 是一个回路，
+若读它前后自动机状态一样。可以在原字的这一处再插入任意份 $U$。
+多个不相交回路可以同时这样操作。以下在有理数域的某个有限扩张中分解所用矩阵，
+并固定一个到 $\overline{\Q}_3$ 的嵌入，赋值归一化为 $\ord(3)=1$。
+
+\step{谱投影}
+写 $B=M_U$。特征值均为代数整数。令 $P_U$ 为投向所有三进单位特征值的广义特征空间、
+沿其余广义特征空间的投影。它与 $B$ 可交换。对有限多个 $U$ 可选共同的偶数 $h$ 使
+\[
+        \ord(\lambda^h-1)\ge1
+        \qquad(\lambda\text{ 为其中任一三进单位特征值}).
+\]
+这是因为在有限三进扩张的整数环模 $3$ 中，单位群有限。于是
+\begin{equation}\label{eq:lim}
+                  P_U=\lim_{r\to\infty}B^{h3^r}\quad\text{在三进意义下}.
+\end{equation}
+在单位块上用约旦展开，正次数的二项式系数趋于零，其余块的幂趋于零。
+故 $P_U$ 的元素在 $\Z_3$ 中。
+矩阵 $B^{ha}P_U$ 对非负整数 $a$ 的取值可按同一约旦公式延拓至 $a\in\Z_3$，
+记为 $J_U(a)$。其中 $(\lambda^h)^a=\exp(a\log(\lambda^h))$，二项式按多项式延拓。
+特别地 $J_U(0)=P_U$，并且逐项有
+\begin{equation}\label{eq:lip}
+          \ord\big(J_U(a)-P_U\big)\ge\ord(a)-O_U(1).
+\end{equation}
+因为每个正次数的二项式多项式含因子 $a$，指数项减一也有此界。
+这里实际只需在 $0$ 的邻域使用。三进对数与指数在 $1+3\Z_3$ 和 $3\Z_3$ 上互逆，
+由幂级数或直接比较第一项可得 $\ord(\log(1+y))=\ord(y)$，$y\in3\Z_3$。
+
+\step{一个回路的算术}
+设回路 $U$ 从已读 $i$ 位后开始，$i\ge1$。记前面 $i$ 位的值为 $p_i$，并写
+\begin{equation}\label{eq:ctr}
+ u_i=\frac{\val U}{2^{|U|}-1},\qquad
+ A_i=(p_i+u_i)2^{n-i},\qquad D_i=2^{h|U|}.
+\end{equation}
+这里 $\val U$ 为按二进制读出的整数。
+在原有 $U$ 之前插入 $ha$ 份 $U$，新数为
+\begin{equation}\label{eq:one}
+                    x_i(a)=x+A_i(D_i^a-1).
+\end{equation}
+这是对重复字块求和。因 $A_i>0$，对有界长回路有
+$\ord(A_i)\le i/\lb3+O(1)$。只要 $v-\ord(A_i)\ge\ord(D_i-1)$，则
+\[
+                a_*=\frac{\log(1-x/A_i)}{\log D_i}\in\Z_3,\qquad
+                \ord(a_*)=v-\ord(A_i)-\ord(D_i-1).
+\]
+取三进趋于 $a_*$、通常意义趋于无穷的非负整数 $a$，式 \eqref{eq:one}
+在三进下趋于零。将表示中新增的 $B^{ha}$ 换成 $J_U(a_*)$，
+由 \eqref{eq:continuous}，整个标量读数为零。根据 \eqref{eq:lip}，
+若改换成 $P_U$，所得标量的重数至少为 $v-i/\lb3-O(1)$。
+
+\step{同时使用许多回路}
+由有限 Ramsey 定理，存在固定 $L$，使每个长 $L$ 的区间内都有一个回路 $U$ 满足
+$M_U\bmod3$ 为幂等矩阵。事实上，给每对切口染色，记录之间的矩阵模 $3$ 和两端的自动机状态。
+取三个两两同色切口，前两段及其拼接的矩阵同余，两端状态相同。
+
+在读完首位之后的前 $\lfloor v/4\rfloor$ 位中，按长 $L$ 的不相交区间选出 $k\gg v$
+个这样的回路，只需考虑 $v$ 足够大。记投影和矩阵为 $P_i,B_i$，
+此处下标仍指各自的起始切口。凡在某个非空子集的这些位置插入 $P_i$，
+总读数的重数均至少为 $v/2$。为证此点，指定其中一个位置求 $a_*$，其余位置同时再插入
+$h3^r$ 份各自的回路，令 $r\to\infty$。后者对数值的三进变换趋于恒等，因为
+$D_i^{3^r}\to1$，而矩阵趋于 $P_i$。故同样先得到零读数，再由 \eqref{eq:lip} 得到所需界。
+
+现在把每个 $B_i$ 展开为 $B_iP_i+B_i(I-P_i)$。带有至少一个 $P_i$ 的项均满足刚证的界，
+这里也可对其余的 $I-P_i$ 再展开。唯一完全不取投影的项中，
+由 \eqref{eq:lim} 及幂等性 $B_i(I-P_i)\equiv0\bmod3$，故重数至少为 $k$。
+这就证明了定理 \ref{th:rigid} 的第一部分。
+
+\section{在实数处选取可严格缩小的回路}
+
+以下假设范数条件。若有多个表示，取其直和并对各分量使用各自的范数，整体用最大值。
+同时加上读数 $x$ 的二维表示
+\[
+       T_b=\begin{pmatrix}2&b\\0&1\end{pmatrix},\qquad
+       \val w=(1,0)T_w(0,1)^{\mathsf T}.
+\]
+$T_b/2$ 对 $\ell^1$ 非扩张。
+暂把直和后的字块矩阵仍记作 $M_U$，$H_U=2^{-|U|}M_U$。
+记 $E_U$ 为 $H_U$ 在复绝对值等于一的特征值上的谱投影。
+因 $H_U$ 的各次幂有界，这些特征值没有非平凡约旦块。
+对每个正整数 $s$，可取趋于无穷的正整数 $l$ 使
+\begin{equation}\label{eq:realproj}
+                 H_U^{sl}\longrightarrow E_U .
+\end{equation}
+事实上在有限个单位圆的乘积中同时取幂回到单位元附近即可。故 $E_U$ 是实矩阵且范数至多一。
+还要用到
+\begin{equation}\label{eq:absorb}
+                    E_UP_U=P_UE_U=E_U .
+\end{equation}
+若 $\lambda$ 为 $M_U$ 的特征值且 $|\lambda|=2^{|U|}$，
+则 $\lambda\overline{\lambda}=2^{2|U|}$。两个因子均为代数整数，在指定的三进嵌入下都为单位。
+
+\begin{lemma}[有界长回路]\label{lem:short}
+有常数 $L$，使任意长 $L$ 的字段中可选非空回路 $U$ 满足
+\begin{equation}\label{eq:short}
+    \rk M_U^2=\rk M_U,\qquad
+    \norm{H_U(I-t_UE_U)}<1\quad\text{对某个 }0<t_U<1 .
+\end{equation}
+可把各个右端范数同时控制在某个 $\rho<1$ 以内。
+\end{lemma}
+
+\begin{proof}
+反设有任意长的坏字段，即里面没有满足 \eqref{eq:short} 的回路，自动机状态沿用原字。
+先挑一些可用的切口来处理严格凸分量，随后在这些切口中再选，处理秩和多面体分量。
+
+\step{严格凸分量}
+在每个这样的分量上，写 $B$ 为单位球，$p$ 为刻画边界的多项式，$\Phi$ 列出从常数项至
+$\deg p$ 的所有单项式。对该分量上的归一化矩阵 $H$ 记
+\[
+ S(H)=\{y\in B:Hy\in\partial B\},\qquad R(H)=\Span\Phi(S(H)).
+\]
+有 $S(XY)\subseteq S(Y)$。若两者对应的 $R$ 等维，则 $R(XY)=R(Y)$。
+因 $p(XYy)$ 是 $\Phi(y)$ 的线性读数，在 $S(XY)$ 上为零，故也在 $S(Y)$ 上为零。
+所以 $S(XY)=S(Y)$。
+
+给非空字 $Z$ 赋整数 $d(Z)$，等于所有严格凸分量上 $\dim R(H_Z)$ 的和，空和取零。
+取最大的 $d$，使存在任意长的坏字段，其中每一非空子字的这个整数都至少是 $d$。
+由最大性，有固定 $l_0$，使这种字段的每个长 $l_0$ 的区间都含有 $d(Z)=d$ 的子字。
+否则便有任意长的坏字段处处至少取 $d+1$。
+由抽屉原理可以找到任意多个互不相交、内容相同的这种 $Z$，保留它们的结束切口。
+
+任意两个保留切口之间的字 $U$ 以 $Z$ 结束，且 $ZU$ 也是原字段的子字。
+因从左添字使各维数不增，又无一总和能低于 $d$，在各严格凸分量上都有
+\[
+                    S(H_Z H_U)=S(H_U)=S(H_Z).
+\]
+因此 $H_U$ 把 $S(H_U)$ 送入自身，任一 $y\in S(H_U)$ 满足 $\norm{H_U^k y}=1$，$k\ge1$。
+由 \eqref{eq:realproj} 得 $\norm{E_U y}=1$，又 $\norm{E_U}\le1$，
+故 $y$ 与 $E_U y$ 的中点也有范数一。由严格凸性 $E_U y=y$。
+
+这给出 $\norm{H_U(I-tE_U)}<1$ 对一切充分小的 $t>0$ 成立。
+事实上在 $B$ 与对偶单位球上取 $(y,\ell)$。若 $\ell H_Uy=1$，必有 $\ell H_UE_Uy=1$。
+在所有这样的点附近有 $\ell H_UE_Uy>1/2$，剩余紧集上 $\ell H_Uy$ 一致小于一。
+两种情形都给出所需严格不等式。
+
+\step{再选切口}
+对保留切口的每一对，记录两端自动机状态、之间矩阵的秩、秩在平方后是否保持，
+以及下述各多面体分量的面映射。由有限 Ramsey 定理可取预先指定的任意多个切口，
+使任意两者的记录相同。因此所有这类区间都是回路。
+
+\step{平方时保持秩}
+设相邻切口间的矩阵为 $B_1,\ldots,B_m$，所有连续乘积秩均为 $r$。
+若 $r=0$ 已成立。否则 $\im(B_i\cdots B_j)=\im B_i$，
+$\ker(B_i\cdots B_j)=\ker B_j$。若每个乘积平方都降秩，
+则当 $i\le j$ 时 $\im B_i$ 与 $\ker B_j$ 有非零交。
+取 $\im B_i$ 的一组基的外积 $z_i$。于是 $\bigwedge^r B_j$ 杀掉一切 $z_i$，$i\le j$，
+却不杀掉 $z_{j+1}$，因为 $B_jB_{j+1}$ 秩为 $r$。
+所以 $z_1,\ldots,z_m$ 线性无关，$m$ 取大于外幂空间维数即矛盾。
+
+\step{多面体分量}
+对每个非扩张矩阵 $H$，记录它把单位球各面的相对内部送入哪个面的相对内部，
+把整个球也视为面。这个映射定义良好，因为任一支撑不等式在该面相对内部一点取等，
+便在整个面上取等。映射随矩阵相乘而复合，故同色三切口给出的映射是幂等的。
+写 $H=H_U,E=E_U$。对单位球任一顶点 $y$ 和归一化面不等式 $\ell\le1$，
+若 $\ell Hy=1$，则 $\ell H^a y=1$ 对每个 $a\ge1$ 成立。
+由 \eqref{eq:realproj} 有 $\ell HEy=1$。于是 $\ell H(I-tE)y=1-t$。
+其余本已严格的不等式在 $t$ 充分小时仍严格。只有有限多对顶点和面需要检查。
+
+对所有分量可同时取充分小的正 $t$。这与坏字段的定义矛盾。
+得到有界长以后，可能用到的字只有有限多个，固定各自的 $t_U$ 再取最大范数即得 $\rho$。
+\end{proof}
+
+\section{两段回路的三进单位部分}
+
+第一部分只需一个回路，让两段独立改变则会强制一个等式。先给出所用的形式引理。
+
+\begin{lemma}\label{lem:formal}
+在特征零域 $K$ 上，$s\ne0,1$。置 $X=\log(1+\tau),Y=\log(1+s\tau)$。
+若有限多个 $(\alpha_i,\beta_i)\in K^2$ 在模 $\Z^2$ 后互异，则
+\[
+             (1+\tau)^{\alpha_i}(1+s\tau)^{\beta_i}X^aY^b,
+             \qquad a,b\ge0
+\]
+在 $K(\tau)$ 上线性无关。
+\end{lemma}
+\begin{proof}
+记前两个因子的乘积为 $g_i$。在非平凡关系 $\sum_i g_i Q_i(\tau,X,Y)=0$ 中，
+先让 $Q_i$ 对 $X,Y$ 的最大总次数最小，再让这个次数上的非零项数最少。
+将第 $i=0$ 组某一最高次项系数归一为一。求导再减去原关系的 $g'_0/g_0$ 倍，
+这一项消失，由最小性所得系数多项式逐个为零。原关系中任一最高次项系数 $a_i(\tau)$ 满足
+\[
+ \frac{a_i'}{a_i}=\frac{\alpha_0-\alpha_i}{1+\tau}
+                   +\frac{s(\beta_0-\beta_i)}{1+s\tau}.
+\]
+比较两个留数知 $i=0$ 且系数为常数。若最高次数为正，记最高次齐次部分为 $H(X,Y)$，
+则新关系中第零组的次高次部分给出
+$\partial_XH/(1+\tau)+s\partial_YH/(1+s\tau)$ 为有理函数系数逐项求导的结果。
+有理函数的导数没有留数，故两个偏导均为零，矛盾。若最高次数是零，原关系只有一项，同样矛盾。
+\end{proof}
+
+固定引理 \ref{lem:short} 的长度界 $L$，并对所有相应的短字统一选择第二节的 $h$。
+使用两个互不相交的短回路，起始切口为 $1\le i<j<n$，沿用 \eqref{eq:ctr} 的记号。
+在两处各加 $ha,hb$ 份回路后的数为
+\begin{equation}\label{eq:two}
+       X(a,b)=A_i D_i^aD_j^b+(A_j-A_i)D_j^b+(x-A_j).
+\end{equation}
+因为第一段插入产生的增量还要受第二段的移位。设
+\begin{equation}\label{eq:pairass}
+       A_i\ne A_j,\qquad C=x-A_j\ne0,\qquad
+       v-\ord(A_j)\ge \ord(D_j-1).
+\end{equation}
+设 $F_{ij}(a,b)$ 是在 $f$ 的表示中将两处新增的矩阵幂改成 $J_i(a),J_j(b)$ 后所得的标量，
+投影不碰原有的各一份回路。
+
+\begin{lemma}[两处投影]\label{lem:two}
+在 \eqref{eq:pairass} 下，有有理数 $c_{ij}$ 满足
+\[
+                   F_{ij}(a,b)=c_{ij}X(a,b)\qquad(a,b\ge0\text{ 为整数}).
+\]
+$|c_{ij}|$ 有统一上界。存在固定正整数 $L_1$，使
+\begin{equation}\label{eq:integral}
+    L_1 c_{ij}x,\quad L_1 c_{ij} A_i,\quad L_1 c_{ij} C\quad\text{均为整数}.
+\end{equation}
+若对 $\nearn$ 中一切充分大输入还有 $\ord(f)\ge\ord(x)$，则 $c_{ij}\in\Z_3$。
+\end{lemma}
+\begin{proof}
+由约旦展开，$F_{ij}$ 为有限和
+\[
+                 \sum_{\lambda,\mu} Q_{\lambda\mu}(a,b)\lambda^a\mu^b ,
+\]
+其中 $\lambda,\mu$ 分别取两处回路矩阵的 $h$ 次幂的三进单位特征值，
+各自的所有复共轭模长至多 $D_i,D_j$。
+令 $s=A_i/A_j$，$R=-C/A_j=1-x/A_j$。
+对充分接近零的三进 $\tau$ 取
+\[
+ a=\frac{\log(1+\tau)}{\log D_i},\qquad
+ b=\frac{\log R-\log(1+s\tau)}{\log D_j}.
+\]
+由 \eqref{eq:pairass} 二者在 $\Z_3$ 中，并使 $X(a,b)=0$。
+以在通常意义下趋于无穷的非负整数对三进逼近 $(a,b)$，原字每次仍在 $\nearn$。
+非单位特征值的贡献趋于零，由 \eqref{eq:continuous} 得 $F_{ij}(a,b)=0$。
+这是 $\tau$ 的幂级数恒等式，因为一个非零收敛级数在足够靠近零的非零点由首个非零项占优。
+
+代入后每项成为一个常数乘
+\[
+ (1+\tau)^{\log\lambda/\log D_i}(1+s\tau)^{-\log\mu/\log D_j}
+   Q_{\lambda\mu}\left(\frac{X}{\log D_i},\frac{\log R-Y}{\log D_j}\right),
+\]
+这里 $X,Y$ 暂按引理 \ref{lem:formal} 表示形式对数。按指数对模 $\Z^2$ 分组。
+在第一坐标上，若两个不同指数相差正整数 $k$，则 $\lambda=D_i^k\lambda'$。
+于是非零代数整数 $\lambda'$ 的所有共轭模长至多为 $D_i^{1-k}$，由范数知 $k=1$，
+每个共轭都在单位圆上。这样的代数整数是单位根，因其各正整数次幂的次数及最小多项式系数均有界。
+又它在三进对数的可逆范围内，故 $\lambda'=1$。第二坐标同理。
+
+由引理 \ref{lem:formal}，每组的有理函数系数多项式单独为零。
+若只有一个坐标有两种选择，相应的两个因子 $1,1+\tau$ 或 $1,R/(1+s\tau)$
+在常数域上线性无关。单项组也无贡献。故只有 $\{1,D_i\}\times\{1,D_j\}$ 这组能有贡献。
+令 $y=1+\tau,z=R/(1+s\tau)$，四个函数 $1,y,z,yz$ 间唯一的关系由
+\[
+                  A_i yz+(A_j-A_i)z+C=0
+\]
+生成，因为 $1,y,z$ 线性无关。逐项比较 $X,Y$ 的系数，再还原可逆仿射代换，
+得到 $F_{ij}(a,b)=Q(a,b) X(a,b)$，其中 $Q$ 为多项式。
+因 $X(a,b)$ 的字长是 $n+h|U_i|a+h|U_j|b$，两个固定投影的实算子范数有界，
+故  $|Q|$ 在非负整点上有统一上界。于是它是常数 $c_{ij}$。
+
+最后这四个特征值都是有理数，其各自的广义特征空间投影也是有理矩阵，
+可用最小多项式的互素分解求得。取二元多项式系数在 $(0,0)$ 的值，
+就是将两个对应的有理投影插到原矩阵积中。于是 $c_{ij} A_i$ 对应 $D_i,D_j$，
+$c_{ij} C$ 对应 $1,1$，$c_{ij} x$ 对应四项之和。
+其余矩阵全为整数，短回路的种类有限，故 $c_{ij}\in\Q$ 且有 \eqref{eq:integral}。
+若还有重数下界，取 $a=b=3^r$，则 $X(a,b)$ 三进趋于 $x$，原读数趋于
+$F_{ij}(0,0)=c_{ij}x$。足够大时新数的重数恰为 $v$，故 $c_{ij}\in\Z_3$。
+\end{proof}
+
+\section{任意多个投影如何给出同一倍数}
+
+现在取奇数 $x$。在字中不相交地选定若干满足 \eqref{eq:short} 的短回路，
+分为靠左和靠右两组。暂设每个跨组的 $(i,j)$ 都满足 \eqref{eq:pairass}。
+选一个足够大的 $s_0$，记 $H=h3^{s_0}$。在各处插入 $H a_k$ 份各自的回路，
+$a_k$ 取任意非负整数。可选 $s_0$ 使得插入后每个跨组的条件 \eqref{eq:pairass} 仍成立，
+且 $v$ 不变。这里给每个加长的回路仍标记原有那一份。
+理由是 $D_k^{3^{s_0}a_k}$ 对所有 $a_k$ 一致三进趋于一，各处的前缀和尾部的移位因子
+由有限次形如 \eqref{eq:one} 的仿射运算给出。只需保持有限个非零量的三进重数。
+$s_0$ 可依赖原字和选定的回路。
+
+\begin{lemma}[一致性]\label{lem:agree}
+所有跨组对的 $c_{ij}$ 都相同，记为 $c$。在其余回路处插入上述任意份数也不改变 $c_{ij}$。
+将 $f-cx$ 用第三节的直和表示。在任意一组同时含左右两边位置的回路处，
+把原矩阵 $M_{U_k}$ 换为 $M_{U_k} E_{U_k}$，所得读数为零。
+\end{lemma}
+\begin{proof}
+先固定 $i,j$，只在其余某个位置 $k$ 改变重复数 $H a$。其余位置可以已有固定的加长。
+用 $c(a)$ 表示新字对应的 $c_{ij}$。若 $k<j$，式 \eqref{eq:two} 中的常数
+$C=x-A_j$ 不变，因为它只涉及切口 $j$ 以后的尾部。
+由 \eqref{eq:integral} 及有界性，$c(a)$ 只取有限多个值。若 $k>j$，
+则 $A_i$ 变成 $A_i 2^{H |U_k|a}$。由 \eqref{eq:integral} 及新字的值始终为奇数，
+$L_1 c(a)$ 没有偶分母，而 $A_i$ 也没有偶分母。于是 $L_1 c(a)A_i$ 仍是整数，
+同样得到有限性。
+
+接着证明这有限值序列在 $a=0$ 起就恒定。$k<j$ 时，用 $c(a)C$ 的有理投影公式，
+得到一个矩阵幂的线性读数除以固定非零常数。$k>j$ 时使用 $c(a)A_i 2^{H |U_k|a}$
+的公式，还需除以 $2^{H |U_k|a}$。两者的变量矩阵都是
+$M_{U_k}^{1+H a}$。根据 \eqref{eq:short} 的秩条件，零特征值的广义块已被原有的一份消去。
+故从 $a=0$ 起就是若干 $p_\gamma(a)\gamma^a$ 之和，底数非零，
+为 $M_{U_k}$ 特征值的 $H$ 次幂，或再除以 $2^{H|U_k|}$。
+若某个底数为单位根，则它是三进单位，由 $h$ 的选法只能等于一。
+
+这样的序列满足首尾系数均非零的常系数递推。有限值保证相邻固定长度的一组值必会重复，
+递推可逆使全序列从第一项起就周期。若周期为 $r$，再施加移位算子多项式 $T^r-1$，
+由不同非零底数的指数多项式线性无关，只余底数一的常数项。
+此处的线性无关也可由普通生成函数在各 $1/\gamma$ 处的极点阶数看出。
+逐个改变位置就得到第一种不变性。
+
+保留 $i,j$ 两处的三进投影，在其余一切选定位置令 $a_k=3^r$，并令 $r\to\infty$。
+由刚证的不变性和 \eqref{eq:lim}，在全部位置插入 $P_{U_k}$ 得到的标量就是 $c_{ij}x$。
+这个标量与指定的跨组对无关，故所有 $c_{ij}$ 相等。
+
+最后指定一个同时含两组位置的子集，在其中取一对 $i,j$。
+在 $f-cx$ 的直和表示中，保留这两处的三进投影，再在子集内所有位置同时插入
+$H a_k$ 份回路。由引理 \ref{lem:two} 的恒等式和不变性，读数为零。
+这里读 $x$ 的两个特征值在三进下均为单位。除以全部加长部分对应的二次幂，
+沿 \eqref{eq:realproj} 的子列在通常绝对值下取极限。由 \eqref{eq:absorb}，
+两处三进投影被实投影吸收，得到所称的零读数。
+\end{proof}
+
+\section{从两端取回路}
+
+还需要保证 $A_i\ne A_j$。若两者相等，一个靠近开头的无限循环小数与一个靠近末尾的循环小数
+恰好相接。此时 $x$ 具有短系数的两项式表示。下面用两项三进对数的估计排除它。
+
+\begin{lemma}[两端的分离]\label{lem:gap}
+有常数 $\delta>0$ 与 $B_0$，仅依赖短回路界和 $h$。
+给定奇数 $x$ 及 $v\ge1$，令
+\[
+              R=\frac{v}{(1+\log(n/v))^2},\qquad l=\lfloor\delta R\rfloor .
+\]
+若 $l\ge B_0$，则任意 $1\le i\le l$ 和 $n-l\le j<n$ 处的两个短回路满足
+\eqref{eq:pairass}。
+\end{lemma}
+\begin{proof}
+先令 $\delta\le1/10$。有 $C=x-A_j\ne0$。
+若为零，$u_j$ 是严格小于一的非负二进有理数，分母又为奇数，只能是零，
+则 $x$ 末位为零。写 $A_i=a\,2^{n-i}$。$a=p_i+u_i$ 与 $C$ 的分母有界，
+分子绝对值均为 $O_L(2^l)$。因此 $\ord(C)\le l/\lb3+O_L(1)$。
+当 $l$ 超过固定常数时，这小于 $v-\ord(D_j-1)$，且 $\ord(A_j)=\ord(C)$。
+
+若 $A_i=A_j$，则
+\[
+             x=a\,2^{n-i}+C,\qquad
+             \ord(a)=\ord(C),\qquad \gamma=-C/a
+\]
+是上述分解及相应的三进单位比值。$\gamma$ 的对数高度即既约分子绝对值与正分母中
+较大者的自然对数，至多为 $O_L(l+1)$。
+
+用 Bugeaud 与 Laurent 的两项三进对数估计 \cite[定理 2.5.5]{bl}。
+为明确参数，这里只需其有理数特例。若 $2$ 和有理三进单位 $\gamma$ 乘法独立，
+$H\ge\max\{\log 3,\operatorname{ht}(\gamma)\}$，$r\ge1$，则
+\begin{equation}\label{eq:bl}
+          \ord(2^r-\gamma)\ll H\bigl(1+\log(2+r/H)\bigr)^2 .
+\end{equation}
+所引定理取 $q=3,D=f=1$，两个指数 $r,1$，两个对数高度参数为 $\log3,H$。
+特别地，其中 $b'=r/H+1/\log3$，所以这个界用的是 $r/H$。
+取 $H$ 为 $l+1$ 的充分大固定倍数。
+若乘法相关，则 $\gamma=\pm2^k$，$|k|\ll_L l+1$。
+此时 $2^{n-i}\ne\gamma$，由 $4^a-1$ 的三进重数 $1+\ord(a)$，$a>0$，
+可得 $\ord(2^{n-i}-\gamma)\ll_L 1+\log n$。两种情形均推出
+\begin{equation}\label{eq:boundl}
+          v\le C_L l\bigl(1+\log(2+n/l)\bigr)^2 .
+\end{equation}
+后一种情形可利用 $\log n=\log l+\log(n/l)$。
+
+令 $s=1+\log(n/v)\ge1$。因 $l\ge1$，有 $\delta v/(2s^2)\le l\le\delta v/s^2$，
+从而 \eqref{eq:boundl} 右侧至多
+$C'_L\delta v(1+\log(1/\delta))^2$。
+取足够小的固定 $\delta$ 就矛盾。最后增大 $B_0$ 以保证上述各个起点。
+\end{proof}
+
+\section{有限自动机读出倍数，完成证明}
+
+取引理 \ref{lem:gap} 的 $l$，可以先假定它超过任意给定常数。
+在读完首位后的前 $l-1$ 位及最后 $l$ 位中，分别从靠外的一端向内划分不相交的长 $L$ 区间。
+每个区间取一个引理 \ref{lem:short} 的回路。两组的数目都至少为 $l/L-O(1)$。
+在每个区间预先固定选取规则，只看这段的字和进入时的自动机状态即可。
+特别地两端各自最外面的那个回路只需查看固定长度的首尾及进入尾段的自动机状态。
+
+\step{倍数的读取}
+用最外面的两个回路 $i,j$ 定义 $c=c_{ij}$。
+因 $i\le L+1$，\eqref{eq:integral} 中 $A_i$ 是固定有限多个正有理数之一乘 $2^{n-i}$。
+又 $x$ 为奇数，$L_1 cx$ 为整数，故 $L_1c$ 没有偶分母。
+由 $L_1c A_i$ 为整数，知 $c$ 的分母整除一个固定正整数 $Q_0$。
+又 $|c|$ 有界，故只有固定的有限多个候选值。
+
+可取一个素数 $p$，使这有限多个值在模 $p$ 后仍互异，所有所用有理投影的分母及
+可能的 $p_i+u_i$ 的分子分母均不被 $p$ 整除，并令 $p\ne2$。
+由引理 \ref{lem:two}，$c A_i$ 可由两处相应于 $D_i,D_j$ 的有理投影算出。
+模 $p$ 的矩阵乘积、固定长度的首尾、长度对 $p-1$ 的余数都可由有限自动机记录。
+尾段可保留最后 $L$ 位延迟处理。故能由 $c A_i$ 除以 $A_i$ 模 $p$ 确定 $c$。
+其余情形若无相应读数，约定输出零。自动机无须判断 $l$ 是否达到起点。
+增大 \eqref{eq:real} 的常数，即覆盖一切 $l$ 太小的输入，因为无论如何自动机只会输出有限多个值。
+
+\step{实误差}
+对直和表示 $f-cx$ 归一化，即每读一个字母将矩阵除以二。
+在左组各位置以 $H_U(I-t_UE_U)$ 替换 $H_U$，记所得读数为 $Z_L$。
+同样定义只换右组的 $Z_R$、两组都换的 $Z_{LR}$。
+由引理 \ref{lem:agree}，同时含有左右两组投影的展开项均为零，因而
+\[
+                 2^{-n}(f(x)-cx)= Z_L+Z_R-Z_{LR}.
+\]
+替换后的每个矩阵范数不超过 $\rho<1$，未替换的均不超过一。
+三个读数的绝对值均为 $O(\rho^{l/L})$，由 $x\ge2^{n-1}$ 即得 \eqref{eq:real}。
+
+\step{整数上的等号}
+若 $3^v\ge x^{1-\epsilon}$ 且 $\epsilon<1/2$，则 $v\gg n$，
+故有与这个 $\epsilon$ 无关的 $\eta_0>0$ 使 $|f(x)-cx|\ll x^{1-\eta_0}$。
+取 $\epsilon<\eta_0$。在精确重数假设下，$Q_0(f(x)-cx)$ 是 $3^v$ 的整数倍，
+绝对值对充分大的 $x$ 严格小于 $3^v$，只能等于零。
+故 $c$ 的既约分母整除 $x$，而 $x$ 为奇数，且由引理 \ref{lem:two} 有 $c\in\Z_3$。
+把 $Q_0$ 中 $2,3$ 的因子去尽，即得 \eqref{eq:exact} 所需的 $Q$。
+定理 \ref{th:rigid} 证毕。\hfill$\square$
+
+\section{解释与边界}
+
+\begin{enumerate}
+\item 仅由定性假设得不出 $f(x)$ 必为 $x$ 的固定倍数。
+例如 $f(x)=3^{\lfloor n(x)/2\rfloor}$ 满足定性假设及范数条件，
+\eqref{eq:real} 中可以取零倍数。它对 $x=3^k$ 不保留全部重数。
+\item 证明中的 $q$ 可以很大。定理 \ref{th:gap} 允许对原模数再取固定倍数，
+未证明原模数不变时也有同一结论。这里也未把带任意整数矩阵、只知道最终读数为 $O(x)$
+的表示归入范数条件。
+\item 对本题取 $D$ 为全体正整数时，\textup{(ii)} 断言固定同余筛选后的合法数
+都要有指数大的去三因子部分。原命题直接禁止的只是某些去三因子部分恰为 $205$ 的数。
+本文揭示这条证明路线需要的额外结论，未排除真正的孤立反例。
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{bl} Y. Bugeaud 与 M. Laurent 的两项 $p$ 进对数定理。
+本文采用
+\href{https://pure.manchester.ac.uk/ws/portalfiles/portal/337485625/FULL_TEXT.PDF\#page=43}
+{Pedro-José Cazorla García, Applications of the Modular Method to Diophantine Equations，曼彻斯特大学博士论文，2024 年，第 2.5.5 定理} 中的陈述，仅使用有理数的情形。
+\end{thebibliography}
+\end{document}

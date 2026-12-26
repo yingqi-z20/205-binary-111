@@ -1,0 +1,75 @@
+\subsection{长稿中可用的加强}\label{sec:boxapply}
+
+\proofstep{次数与精度。}
+定理 \ref{thm:rankuse} 的短证明只需等距的剩余类与一次拉格朗日插值。
+综合定理 \ref{thm:precise}、\ref{thm:filter} 与 \ref{thm:optimal}，
+还可以得到下表中的加强，$b$ 为次数上界。
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+次数的范围 & $T$ 的充分下界 & 替代 $b+1$ 的因子\\
+\midrule
+$b\le 2^{3.15n/\log_2 n}$ & $C(b\log_2(b+2)+\log_2 n)$ & $(nb)^{O(1)}$\\
+$b\le n^A$，固定 $A>0$ & $C_A(b+\log_2 n)$ & $(nb)^{O_A(1)}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+具体地，在两行的次数范围内，对充分大的偶数 $m$，
+精确标量分离都由推论 \ref{cor:optimal} 的完整剩余系与
+定理 \ref{thm:branches} 排除。这里可取 $3.15<c<C_*$，
+所以第一行的取整也有余量。于是定理 \ref{thm:precise} 中选项 2 成立。
+第二行再取 $0<\gamma<\min(1,1/A)$ 使用定理 \ref{thm:filter}。
+用各自的整数关系代替拉格朗日关系，仍有 $M\nmid a_*$，
+公分母仍为 $H$，相对误差至多为 $2^{-T/2}$，代入式 \eqref{eq:full-wire} 即证。
+
+因而在 $\log(nbJ)=o(\log N)$、
+$\log H\le(m+T)N^{o(1)}$ 时可以排除固定正比例的代价缺口。
+这不再限制 $\log M$ 与 $\log N$ 的相对大小，
+也不要求 $T$ 超过 $\log N$ 的常数倍。这里的加强针对全共享对角目标。
+定理 \ref{thm:recycle} 则能处理多种不同共享指标组成的一般目标。
+
+\proofstep{直接操作指数位。}
+记 $F_n$ 为第 \ref{sec:entangle} 节的低位合法性指示张量，
+这里 $n$ 改为指数 $t$ 的位数。
+把这些位任意分给 $k$ 组，每组均至少有 $l\ge32$ 位，$k\ge2$。
+式 \eqref{eq:fourth} 给出所有整组切分上的 $r_I(F_n)\gg2^{c_1 l}$，
+其中 $c_1>0$ 为绝对常数。
+故允许每一项自行选择由这些组形成的任意非平凡切分，
+甚至允许复数正负抵消，定理 \ref{thm:robust} 仍给出
+\[
+       \operatorname{pr}_{\C} Z
+            \gg (1-\epsilon^2)^2 2^{c_1l-k}
+       \quad\text{若}\quad\|F_n-Z\|_F\le\epsilon\|F_n\|_F .
+\]
+此式允许 $k$ 增长。
+对固定的 $k$ 及 $0\le\epsilon\le\epsilon_0<1$，
+若另允许 $F_n-Z=G+L$，取
+$G\in M\Z^{\rm format},\ HZ$ 整、$\|L\|_F\le\epsilon\|F_n\|_F$，
+则对 $M\ge2^n$，推论 \ref{cor:robust} 及域扩张比较给出
+\[
+       \operatorname{pr}_{\C} Z\left(1+\frac{\log H}{\log M}\right)
+                            \gg_{k,\epsilon_0}2^{c_1 l}
+\]
+对充分大的 $n$ 成立，因为 $\|F_n\|_F\le2^{n/2}$。
+例如把 $n$ 位任意近似均分为三组，交替使用三种切分，
+即使有上述两种误差，仍需要指数多个跨切分外积，除非分母的位数已极大。
+这一步固定的是分组。它不能直接把推论 \ref{cor:entangle-rank}
+中任意多个不同的单比特平衡切分的非负条件删掉。
+
+\proofstep{乘法张量的三个位置。}
+在定理 \ref{thm:triangle-int} 的模型中，设输入有 $a$ 位。
+由移箱引理 \ref{lem:movebox} 与式 \eqref{eq:triangle-sizes}，每一切分上
+$\mathcal T_X$ 的展平是按共同标签分组的全一矩形之和，
+其最大矩形面积至多为 $O_d(2^a/r_i)$。
+具体地，单点原像至多为 $O_d(f_i)$，
+另一侧的原像至多为 $O_d(f_j f_l p_{jl})$，用不同解相减即见。
+于是 $r_{\{i\}}(\mathcal T_X)\asymp_d r_i$。
+若 $M\ge2^a$ 且 $a$ 充分大，则由 $\|\mathcal T_X\|_F=2^{a/2}$，
+定理 \ref{thm:threecost} 得
+\[
+ W+\Delta\log\left(J(1+\log H/\log M)\right)
+       \ \ge\ w_3(\mathcal T_X)-O_{d,\epsilon_0}(\Delta).
+\]
+这允许任意固定小于一的相对误差与很大的公分母，
+且没有乘数 $X$ 的算术条件。故在该模型中，
+仅靠真实乘数是三的幂而出现的线性代价差仍需从三个秩本身找出。

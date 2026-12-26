@@ -1,0 +1,10 @@
+depth=1 nodes=1536 largest-offset=60
+depth=2 nodes=35324 largest-offset=118
+depth=3 nodes=771684 largest-offset=190
+depth=4 nodes=15993838 largest-offset=245
+depth=5 nodes=333892500 largest-offset=310
+depth=6 nodes=7049706646 largest-offset=385
+depth=7 nodes=148373598402 largest-offset=462
+depth=8 nodes=3123274033694 largest-offset=538
+depth=9 nodes=32871311108984 largest-offset=601
+excluded-weight=9 group=148 full=131000139362 seconds=44886.577

@@ -1,0 +1,434 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={连续指数中长常值段的容量判据},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法与长字块}
+\fancyhead[R]{\small\color{muted}长常值段的容量判据}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\s}{\sigma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal A}
+\newcommand{\kt}{\kappa}
+\newcommand{\length}{\mathcal L}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\lb}{\log_2}
+\renewcommand{\refname}{参考文献}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}连续指数中长常值段的容量判据}\par
+\vspace{4pt}
+{\large\color{pine}同一批不等式同时控制逐个排除和联合出现}
+\end{center}
+
+令 $\s=\log_2 3$。固定正奇数 $A$，在
+\[
+ A,\ 3A,\ 3^2 A,\ \ldots,\ 3^T A
+\]
+中观察最低 $B$ 位。允许 $A$ 远大于 $2^B$。例如 $A=205\cdot3^m$，
+$m$ 可以任意大。一个很长的常值段可能在下一行仍保留很长的一截。
+将这些重复计算会掩盖下面的线性上界，因此先说明怎样识别一个新段。
+
+\section{从数字到整数逼近}
+
+位号从 $0$ 开始。对 $0\le t\le T$ 和 $2\le q\le B$，令
+\[
+ Z(t,q)=3^t A/2^q,\qquad K(t,q)=\lfloor Z(t,q)+1/2\rfloor,\qquad
+ r(t,q)=-\lb|Z(t,q)-K(t,q)|.
+\]
+由于 $A$ 为奇数，这里没有平局或零误差，且 $1<r(t,q)\le q$。
+若 $r(t,q)>a$，则从位号 $q-1$ 起向低处读的 $a$ 个比特相同。
+正误差对应全零，负误差对应全一。反向也成立，只有恰在端点时需要把 $>$ 换成 $\ge$。
+以下把
+\[
+                     \gcd(K(t,q),6)=1
+\]
+称为\textbf{起点条件}。它有两个作用。
+\begin{itemize}
+\item $K$ 为奇数保证更高一位与这段的第一位不同。若 $2\mid K$，
+则把 $q$ 增加一，整数近似可用 $K/2$，误差减半。
+\item 若 $3\mid K$ 且 $t>0$，则前一行同一位置的整数近似是 $K/3$，
+误差为原来的三分之一。此时本行的长段已由上一行传来。
+\end{itemize}
+起点条件在第一行也照样使用。因此下面的计数不包括从观察区间以前传入的起点。
+
+\begin{theorem}[线性总长上界]\label{th:budget}
+固定 $C,\lambda>0$，$T\le CB$，$B\to\infty$。
+对任意正奇数 $A$，所有满足起点条件且 $r(t,q)\ge\lambda B$ 的位置均有
+\begin{equation}\label{eq:total}
+ \sum_{(t,q)} r(t,q)\le B+o(B).
+\end{equation}
+误差对 $A,T$ 一致。特别地，所计位置至多有 $\lfloor 1/\lambda\rfloor$ 个，
+当 $B$ 充分大时成立。
+\end{theorem}
+
+这里的总长上界与行数 $T+1$ 无关，只要求观察的行数与位数之比有界。
+例如在任意长为 $B$ 的连续指数区间内，最低 $B$ 位中所有满足起点条件、
+长超过 $0.34 B$ 的常值段加起来至多有两处。
+这条结论限制反例可能有的长零段，也适用于含有 $111$ 的乘积。它没有说明必须存在长常值段。
+
+\subsection{哪些配置确实可能出现}
+对互不相同的位置 $(t_i,q_i)$ 和所需精度 $a_i$，令
+\[
+ p_i=\s t_i,\qquad u_i=B-q_i,\qquad h_i=p_i+u_i+a_i .
+\]
+对任意非空指标集 $J$ 记
+\begin{equation}\label{eq:capacity}
+ Q_J=\max_{i\in J}q_i,\qquad
+ L_J=\max_{i\in J} h_i-\min_{i\in J}p_i-\min_{i\in J}u_i,\qquad
+ a(J)=\sum_{i\in J}a_i .
+\end{equation}
+$Q_J$ 是这组观察所涉及的最高截断位置。
+将共同的 $3$ 的幂和 $2$ 的幂除去后，要在实数轴上分辨全部误差，
+至多需要 $L_J+O(1)$ 位精度。
+
+\begin{theorem}[起点的容量与联合分布]\label{th:sharp}
+固定 $d,C,\lambda>0$，$d$ 为整数，令 $T\le CB$。
+给定 $d$ 个不同位置和整数 $a_i\in[\lambda B,B]$。
+\begin{enumerate}
+\item 若有正奇数 $A$ 使所有位置都是起点且 $r(t_i,q_i)\ge a_i$，
+则对每个非空 $J\subseteq\{1,\ldots,d\}$ 有
+\begin{equation}\label{eq:necess}
+                 a(J)\le \min(Q_J,L_J)+o(B).
+\end{equation}
+对单个位置，$L_{\{i\}}=a_i$，第二个上界是恒等式。
+\item 反过来，固定 $\epsilon>0$，若对所有非空 $J$ 均有
+\begin{equation}\label{eq:strict}
+ a(J)+\epsilon B\le Q_J,\qquad
+ a(J)+\epsilon B\le L_J\quad (|J|\ge2),
+\end{equation}
+则在任意连续 $2^{B-2}$ 个正整数 $m$ 中，令 $A=205\cdot9^m$，
+同时满足上述要求的比例为
+\begin{equation}\label{eq:prob}
+ \left(\frac23\right)^d2^{-\sum_i a_i}
+                  \big(1+O(2^{-cB})\big)
+\end{equation}
+其中 $c>0$。若各处还指定误差的正负，每指定一处便把主项再乘 $1/2$。
+若指定 $K\bmod6$ 为 $1$ 或 $5$ 中的一个，同样每处再乘 $1/2$。
+\item 在可行的边界情形，比例总不超过 $2^{-\sum_i a_i+o(B)}$。
+若只假设 \eqref{eq:necess}，则可将所有 $a_i$ 各降低 $o(B)$ 后获得
+$2^{-\sum_i a_i+o(B)}$ 的比例。这里的降低量非负，结论不保证未经调整的边界点可行。
+\end{enumerate}
+\end{theorem}
+
+例如可在同一行放置有小量间隔的若干互不相交的长段，给最低端再留小量余地。
+这时 \eqref{eq:strict} 成立，段长之和可以任意接近 $B$ 的固定比例 $1$。
+故 \eqref{eq:total} 的首项常数不能统一减小。
+另一个例子说明 $Q_J$ 单独不够。两个位置截断处相同，均为 $B$，
+若都要求精度 $a$，则 $L_J=a+|t_2-t_1|\s$，故两行间隔至少为
+$(a-o(B))/\s$。相邻行的长段不能同时作为新起点计算。
+
+\section{三种权与两条子空间链}
+
+下面的线性代数事实负责处理逼近值之间可能的精确关系。
+设有限多个非零向量 $v_i$ 张成有理向量空间 $V$，每个向量有三个实数权
+$p_i,u_i,h_i$，且 $a_i=h_i-p_i-u_i\ge0$。对每个实数 $z$ 令
+\[
+             I(z)=\{i:p_i\le z<h_i-u_i\}.
+\]
+称从原向量中选出的一个基为指标基。
+
+\begin{lemma}[三种权的比较]\label{lem:flags}
+若除了有限个 $z$ 外，$(v_i)_{i\in I(z)}$ 都线性无关，则
+\begin{equation}\label{eq:flagineq}
+ \sum_i a_i\le
+ \max_{\text{指标基 }D}\sum_{i\in D}h_i
+ -\min_{\text{指标基 }D}\sum_{i\in D}u_i
+ -\min_{\text{指标基 }D}\sum_{i\in D}p_i .
+\end{equation}
+右端三次选基可以不同。
+\end{lemma}
+\begin{proof}
+考虑由原向量按 $h$ 降序、按 $u$ 升序生成的两条递增子空间链。
+它们可由同一个基 $e_1,\ldots,e_r$ 同时描述，每个子空间都由其中某些基向量张成。
+事实上，若两链为 $F_i,G_j$，从小到大依次在 $F_i\cap G_j$ 中补足
+$(F_{i-1}\cap G_j)+(F_i\cap G_{j-1})$ 的基。两个加数的交为 $F_{i-1}\cap G_{j-1}$，
+归纳即得。
+
+对每个 $e_j$，记它在两条链中首次出现的权为 $H_j,U_j$。
+由按权贪心选基或直接按各级维数增量计数，
+\[
+ \sum_j H_j=\max_D\sum_{i\in D}h_i,\qquad
+ \sum_j U_j=\min_D\sum_{i\in D}u_i .
+\]
+$v_i$ 的展开只含 $H_j\ge h_i,\ U_j\le u_i$ 的基向量。
+令
+\[
+ P_z=\operatorname{span}\{v_i:p_i\le z\},\qquad
+ R_z=\operatorname{span}\{e_j:H_j-U_j>z\}.
+\]
+每个 $p_i>z$ 的向量属于 $R_z$，故 $P_z+R_z=V$。
+而每个 $i\in I(z)$ 的向量同时在两者内。由假设，几乎处处有
+\[
+ |I(z)|\le\dim(P_z\cap R_z)=\dim P_z-\#\{j:H_j-U_j\le z\}.
+\]
+$\dim P_z$ 正是按 $p$ 升序贪心选择的指标基中权至多 $z$ 的个数。
+在包含所有跳点的有限区间积分，左端为 $\sum_i a_i$，右端是
+$\sum_j(H_j-U_j)-\min_D\sum_{i\in D}p_i$。
+\end{proof}
+
+\section{为什么单个起点配置不能超额}
+
+使用含有限素数处的子空间定理 \cite[定理 2.3]{bilu}。
+只需如下整数向量版本。若 $\zz\in\Z^r\setminus\{0\}$ 高度至多 $2^{O(B)}$，
+在 $\infty,2,3$ 三处分别选固定的 $r$ 个线性无关的有理线性形式，
+在 $\zz$ 上所有相应绝对值的乘积至多 $2^{-cB}$，$c>0$ 固定，
+则当 $B\to\infty$ 时这些向量落在有限多个固定的真有理子空间中。
+一维情形直接用乘积公式即可。
+
+\begin{lemma}[一批整数逼近]\label{lem:batch}
+固定项数 $d$ 和 $C'>0$，设
+\[
+ 0\le t_i,u_i\le C' B,\qquad D_i=3^{t_i}2^{u_i},\qquad p_i=\s t_i,
+ \qquad 0<a_i\le C' B .
+\]
+$(t_i,u_i)$ 是两两不同的整数对。若某个实数 $x$ 满足
+\begin{equation}\label{eq:near}
+          |D_i x-K_i|\le 2^{-a_i},\qquad K_i\in\Z,\quad \gcd(K_i,6)=1,
+\end{equation}
+则
+\begin{equation}\label{eq:batch}
+ \sum_i a_i\le \max_i(p_i+u_i+a_i)-\min_i p_i-\min_i u_i+o(B).
+\end{equation}
+也允许有一个特例 $i=0$，其 $K_0$ 只需为奇数，此时要求 $u_0-u_i\ge\lambda B$
+对其余各项成立，$\lambda>0$ 固定。
+\end{lemma}
+\begin{proof}
+从所有 $t_i,u_i$ 中分别扣去最小值，并对 $x$ 乘回相应公因子。
+再把 $x$ 化到 $[0,6)$，同时从 $K_i$ 中减去 $6D_i$ 的整数倍。
+这不改变整除限制，所有 $K_i$ 非零，$\min_i p_i=\min_i u_i=0$。
+现取 $h_i=p_i+u_i+a_i$，$t_*=\max t_i$，$u_*=\max u_i$，$W=\s t_*+u_*$。
+置
+\[
+         Z_i=3^{t_*-t_i}2^{u_*-u_i}K_i,\qquad
+         |Z_i-3^{t_*}2^{u_*}x|\le 2^{W-h_i}.
+\]
+所有 $|Z_i|\le 7\cdot 2^W$。
+
+若 \eqref{eq:batch} 有正比例的反例，取这样的无穷子列，使
+$p_i/B,u_i/B,h_i/B$ 都有极限，分别记作 $\bar p_i,\bar u_i,\bar h_i$。
+在包含无穷多个 $\boldsymbol Z$ 的有理线性子空间中取维数最小者 $U$，
+保留落在其中的样本。令 $V=U^*$，$v_i$ 为第 $i$ 个原坐标在 $U$ 上的限制。
+它们非零且张成 $V$。在 $U$ 上选取一组原坐标作为整向量的坐标，
+则所有 $v_i$ 都是固定的有理线性形式。
+没有非零固定形式能在进一步的无限子列上消失。
+
+\step{三个处分别选基}
+在实处用最大化 $\sum\bar h_i$ 的指标基 $D_h$。可使它包含某个
+$\bar h_j=\max\bar h_i$ 的下标 $j$，因为所有 $v_i$ 非零。
+保留 $v_j$，其余各项用 $v_i-v_j$，它们仍独立。
+相应数值满足 $|Z_i-Z_j|\le 2^{W-h_i+o(B)}$，另有 $|Z_j|\le7\cdot2^W$。
+在 $2$ 处用最小化 $\sum\bar u_i$ 的指标基 $D_u$，在 $3$ 处用最小化
+$\sum\bar p_i$ 的指标基 $D_p$。由 $Z_i$ 中已知的整数因子，三个处的总乘积至多为
+\[
+ 2^{B(\max\bar h_i-\sum_{i\in D_h}\bar h_i
+                   +\sum_{i\in D_u}\bar u_i+\sum_{i\in D_p}\bar p_i)+o(B)} .
+\]
+若括号为负，子空间定理与 $U$ 的最小性矛盾。故
+\begin{equation}\label{eq:stsum}
+ \sum_{i\in D_h}\bar h_i-\sum_{i\in D_u}\bar u_i-\sum_{i\in D_p}\bar p_i
+                   \le\max_i\bar h_i .
+\end{equation}
+
+\step{证明截面上的独立性}
+令 $z$ 避开各端点。对于 $\bar p_i<z<\bar h_i-\bar u_i$ 的下标，
+$\bar u_i$ 必两两不同。反设其中两项有相同的 $\bar u$。
+由于特例的间隔要求，二者都满足通常的互素条件。
+令 $t'=\max(t_i,t_j)$，$u'=\max(u_i,u_j)$。
+在 \eqref{eq:near} 的两项中，分别把误差乘以 $3^{t'-t_i}2^{u'-u_i}$
+与 $3^{t'-t_j}2^{u'-u_j}$，二者都指数趋于零，因为
+$\s t'/B<z$ 留有固定余量，$u'-u_i,u'-u_j=o(B)$。
+两个所得整数都逼近 $3^{t'}2^{u'}x$，故相等。
+比较 $2$ 和 $3$ 的赋值就得到 $(t_i,u_i)=(t_j,u_j)$，矛盾。
+
+这些项的 $Z_i$ 的 $2$ 进赋值恰为 $u_*-u_i$，彼此相差正比例的 $B$。
+若其 $v_i$ 之间有非零固定有理关系，清分母以后，
+$2$ 进赋值最低的一个非零项无法被其余项抵消。因此它们线性无关。
+应用引理 \ref{lem:flags} 和 \eqref{eq:stsum}，得到
+\[
+       \sum_i(\bar h_i-\bar p_i-\bar u_i)\le\max_i\bar h_i ,
+\]
+这就排除了所取的反例子列。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:sharp} 第 1 项和定理 \ref{th:budget} 的证明]
+对任意 $J$，把引理 \ref{lem:batch} 用于
+$x=A/2^B$、$u_i=B-q_i$，得到 $a(J)\le L_J+o(B)$。
+再加入一项 $t_0=0,u_0=B,K_0=A$，它的误差为零，可取
+$a_0=(\s C+3)B$。因 $q_i\ge a_i\ge\lambda B$，特例间隔满足。
+右端最大值由第 $0$ 项达到，消去 $a_0$ 即得
+$a(J)\le B-\min_{i\in J}u_i+o(B)=Q_J+o(B)$。
+这一论证也允许 $a_i$ 是实数。若定理 \ref{th:budget} 中的位置达到
+$\lfloor1/\lambda\rfloor+1$ 个，先任取这么多个，取 $a_i=r(t_i,q_i)$，
+第二个上界即导致矛盾。位置个数有界后对全部位置再用一次，即得总长界。
+\end{proof}
+
+\section{反向论证与联合频率}
+
+这里的短关系估计与前期笔记中多行乘法的估计相近。
+指数 $t_i$ 可各自随 $B$ 改变，无须是同一个指数的小整数倍。
+取 $D_i=3^{t_i}2^{u_i}$，$u_i=B-q_i$。
+
+\begin{lemma}[不存在短频率关系]\label{lem:dual}
+满足 \eqref{eq:strict} 时，存在 $\delta>0$，使 $B$ 充分大后
+\begin{equation}\label{eq:congr}
+       \sum_i k_i D_i\equiv0\pmod{2^{B-2}},\qquad
+          |k_i|\le2^{a_i+\delta B},\quad k_i\in\Z
+\end{equation}
+只有零解。
+\end{lemma}
+\begin{proof}
+取 $\delta<\epsilon/(4d)$。若有无穷多个反例，取子列使非零项集 $J$ 固定，
+记 $x_i=k_iD_i$。每个 $x_i$ 高度为 $2^{O(B)}$，并且
+\[
+          |x_i|\,|x_i|_2\,|x_i|_3
+                 =|k_i|\,|k_i|_2\,|k_i|_3 .
+\]
+在 $2$ 处把 $u_i$ 最小的一项的坐标形式换成所有项之和，另两处用坐标。
+相应最小下标可沿子列固定。由 \eqref{eq:congr}，总乘积至多为
+\[
+       2^{a(J)+d\delta B-B+2+\min_{i\in J}u_i}
+                  \le 2^{-(\epsilon-d\delta)B+2}.
+\]
+若 $|J|=1$，这已与乘积公式矛盾。否则由子空间定理，
+存在进一步的无限子列，使若干项有固定非零有理关系。
+在所有能在无限子列上出现的固定关系中，取支集最小的一个，记为
+$\sum_{i\in J'} c_i x_i=0$。其每个系数非零，$|J'|\ge2$。
+任意删掉一项，其余项在任何无限子列上都没有固定非平凡关系。
+
+在剩余的 $|J'|-1$ 个坐标上，每个 $x_i$ 都是固定线性形式，
+各处可分别删去一项。实处删去 $h_i$ 最大的下标 $l$，
+在 $2$ 处删去 $u_i$ 最小的下标，在 $3$ 处删去 $p_i$ 最小的下标。
+同样可沿子列固定这些下标。总乘积至多为
+\[
+  2^{\sum_{i\in J'}(a_i+\delta B)-a_l-\delta B-p_l-u_l
+         +\min_{i\in J'}u_i+\min_{i\in J'}p_i}
+       \le 2^{a(J')+d\delta B-L_{J'}} .
+\]
+第一式直接逐处估计，实处保留的系数用大小上界，有限处所有系数的绝对值至多为一。
+由 \eqref{eq:strict}，这又指数趋零。子空间定理给出更小的关系，一维时则用乘积公式。
+矛盾。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:sharp} 第 2 项的证明]
+$A=205\cdot9^m$ 在任意连续 $2^{B-2}$ 个正指数 $m$ 上模 $2^{B+1}$
+遍历所有模 $8$ 余 $5$ 的数，因 $v_2(9^j-1)=3+v_2(j)$。
+同时 $3\mid A$，故模 $6\cdot2^B$ 恰等概率遍历模 $24$ 余 $21$ 的剩余类。
+取圆周向量
+\[
+ \boldsymbol Y=\left(\frac{D_i A}{6\cdot2^B}\bmod1\right)_{i=1}^d .
+\]
+其频率 $k$ 处的傅里叶系数除非满足 \eqref{eq:congr} 中的同余式，否则为零。
+由引理 \ref{lem:dual}，所有满足那里大小界的非零频率都消失。
+
+第 $i$ 项的条件等价于 $Y_i$ 在 $1/6,5/6$ 两点之一的
+$2^{-a_i}/6$ 邻域内。测度为 $(2/3)2^{-a_i}$。指定正负或剩余类分别截去一半。
+下面说明为何对这样的小区间仍有指数小的\emph{相对}误差。
+
+对各个圆周区间，将左右端点分别向外或向内移动
+$\rho_i=2^{-a_i-\delta B/2}$，再同一个支集在
+$[-\rho_i,\rho_i]$ 内的光滑非负概率核卷积，得到上、下界。
+取固定光滑紧支集核的缩放，所得函数第 $k$ 个傅里叶系数对任意固定正整数 $M$ 满足
+\[
+           |\widehat f_i(k)|\ll_M
+                2^{-a_i}(1+\rho_i|k|)^{-M}.
+\]
+其绝对值和为 $O_M(2^{\delta B/2})$，而 $|k|>2^{a_i+\delta B}$ 的尾和
+为 $O_M(2^{-(M-2)\delta B/2})$。取 $M$ 充分大，所有至少有一个坐标超界的
+频率贡献合计为 $O(2^{-\sum a_i-\delta B})$。
+零频率给出区间长度的乘积，只有 $O(2^{-\delta B/2})$ 的相对变化。
+上下夹逼即得 \eqref{eq:prob}。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:sharp} 第 3 项的证明]
+固定 $0<\theta<\lambda/2$。将全部 $a_i$ 各减去 $\lceil\theta B\rceil$，
+则 $Q_J$ 不变，$L_J$ 降低 $\lceil\theta B\rceil$，
+$a(J)$ 降低 $|J|\lceil\theta B\rceil$。
+由 \eqref{eq:necess}，当 $B$ 充分大时满足 \eqref{eq:strict}，可取余量 $\theta B/2$。
+把第 2 项用于放宽的条件，再令 $\theta\downarrow0$，即得原比例的上界。
+对 $\theta$ 取逐步趋于零的对角序列，令每一步的 $B$ 超过该步门槛，
+便得到允许 $o(B)$ 调整时的下界。
+\end{proof}
+
+\section{解释和适用范围}
+
+\step{对普通长字块的推论}
+在严格余量下，若仅指定第 $i$ 行由位号 $q_i-1$ 向下的一段 $a_i$ 位字，
+无需起点条件，则联合概率为 $2^{-\sum_i a_i}(1+O(2^{-cB}))$，
+对所有指定字一致。事实上，对 $Y_i$ 的条件只需改为
+$\{6Y_i\}$ 位于长为 $2^{-a_i}$ 的指定二进区间，其原像由六个等长区间组成。
+傅里叶证明逐字适用。必要性部分要求特殊的整数逼近与互素条件，
+不能把它用于任意一个给定字。
+
+\step{上下界的不同来源}
+上界 \eqref{eq:necess} 排除的是\emph{每个}给定奇数 $A$ 上超额的起点配置。
+仅知道某种字块的联合熵很低，无法排除一次罕见命中。
+证明中按三个不同权选取三组基，再用引理 \ref{lem:flags} 收回了所有起点，
+包括那些没有被选进同一个基的起点。
+反向结论则是在指数上取一整周期，不能把它解释成每个指定指数都满足要求。
+
+\step{与禁字问题的关系}
+若 $205\cdot3^m$ 没有三连一，则上述长常值段只能是长零段。
+线性上界控制相邻指数中这些段的起点，不能控制由短零段和长度一、二的连续一段
+组成的整个字。取固定 $\lambda$ 后再令 $B$ 增大是证明的必要次序，
+目前没有得到足以对全部短段求和的一致误差。
+
+\begin{thebibliography}{9}
+\bibitem{bilu} Y. Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf}{The many faces of the subspace theorem},
+Astérisque 317 (2008), 1--38, 定理 2.3。
+\end{thebibliography}
+\end{document}

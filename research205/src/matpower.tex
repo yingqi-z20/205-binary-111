@@ -1,0 +1,24 @@
+\section{选择大基数的多项式并处理进位}\label{sec:ratsim}
+本节先给出合法底数构造所需的代数部分。
+固定 $k\to\infty$，取奇素数 $D\in[\log_2 k,2\log_2 k]$，
+$\beta$ 为满足 $D\beta=k-O(D)$ 的正整数，$H=\lfloor k/D^4\rfloor$。
+考虑
+\[
+           U(X)=V+\sum_{i=1}^{D-1}A_i X^i+A_DX^D,
+                         \qquad W=U(2^\beta),
+\]
+各系数为整数，绝对值至多为 $2^{O(k/D^3)}$，$A_D\ne0$ 固定（可依赖 $k$）。
+各 $A_i$，$1\le i<D$，允许独立地在 $\gg H$ 个不同的值中选择。
+$V$ 在最后选择，且我们只使用 $2^k\le W<2^{k+1}$ 的情形。
+
+\begin{lemma}\label{lem:rat-sim}
+能先固定内部各 $A_i$，再至多排除 $k^{o(1)}$ 个 $V$，
+使余下的 $W$ 同时具有以下性质。对任何固定多项式矩阵 $P$ 和非负权重
+$\mathbf E,\mathbf B$，若无穷多个所选 $W$ 存在非零整数向量 $x$ 使
+\[
+           P(W)x=0,\qquad \log_2|x_i|\le k(B_i+o(1)),\qquad
+                                v_2(x_i)\ge k(E_i-o(1)),
+\]
+则有非零子空间 $V'\subseteq\ker_{\Q(Z)}P$ 满足 $D(V')\le0$。
+\end{lemma}
+

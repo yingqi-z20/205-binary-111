@@ -1,0 +1,238 @@
+\section{任意三进位号、部分任意因子与多尺度选择}\label{sec:scaletree}
+
+若允许检验者指定 $0\le b\le m$，要求 $a=3^b u$ 的检验就可以
+把实际模数改为 $205\cdot3^{m-b}$。
+现在不仅允许这种操作，还允许同一个频率的不同项独立选择不同的 $b$。
+
+\begin{theorem}[模检验失效的指数有满计数维数]\label{thm:scaletree}
+设 $k,D,M,L,\delta$ 如定理 \ref{thm:bohr}，
+$\mathcal P$ 为\emph{任意}固定有限素数集，允许含 $3$。
+存在 $\xi>0$，使允许的频率换成不超过 $D$ 项 $\pm b$ 的和，
+\begin{equation}\label{eq:tree-term}
+                 1\le b\le 2^{(1+\xi)n},\qquad b_*\le b^\xi ,
+\end{equation}
+则定理 \ref{thm:bohr} 中除指数集的密度之外所有结论继续成立，
+而且所得同一个集合 $\mathcal E$ 满足
+\begin{equation}\label{eq:tree-density}
+          \#\{m\in\mathcal E:N\le m<2N\}=N^{1-o(1)} .
+\end{equation}
+特别地，若 $\mathcal P=\{2,3\}$，可用任意有符号和
+$\sum_{\nu\le D}\pm2^{i_\nu}3^{j_\nu}$，
+只要各项不超过 $2^n$。还可给每项附加一定比例位数的任意整数因子，
+精确限制见式 \eqref{eq:tree-term}。
+\end{theorem}
+
+该结论只要求经典子空间定理和对数线性形式的下界。
+常数 $\xi$ 不依赖式 \eqref{eq:tree-density} 中想逼近一的程度。
+以下论证不提供它的数值。
+
+\subsection{两种误差分别计量}
+
+\begin{lemma}\label{lem:bohr-strong}
+用引理 \ref{lem:bohr-sum} 的记号。
+若 $z_1,\ldots,z_d$ 没有非空零子和，$T=\log_2\max |z_i|$，
+则存在仅依赖 $S,d$ 的 $C_d$，对任意 $0<\eta'<1/2$ 有
+\begin{equation}\label{eq:loss-strong}
+ \log_2|\textstyle\sum_i z_i|\ge
+                (1-\eta')T-C_d B-O_{S,d,\eta'}(1) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $d$ 归纳。$d=1$ 直接成立。
+若损失至多 $\eta'T+B$ 已够。否则如引理 \ref{lem:bohr-sum} 的证明，
+式 \eqref{eq:ST} 的乘积小于 $2^{-\eta'T}$，得到一个非平凡关系，
+系数属于依赖 $S,d,\eta'$ 的有限集。取关系中的最小零子和，
+用引理 \ref{lem:bohr-sum} 第 1 项，
+可找两项 $z_i,z_j$ 使 $h(z_i/z_j)\le C B+O_{S,d,\eta'}(1)$，
+这里和以下的 $C$ 可依赖于 $S,d$ 而不依赖 $\eta'$。
+理由是先乘关系的非零整数系数，额外的素因子贡献只加在常数项上，
+而该引理的倍数只依赖原处集和项数。
+合并两项后，新最大对数至少为 $T-C B-O_{S,d,\eta'}(1)$，
+新 $B$ 至多为 $C' B+O_{S,d,\eta'}(1)$，
+这是将两个比值都写成既约分数直接得到的。对新和用同一个 $\eta'$ 归纳即证。
+\end{proof}
+
+沿用式 \eqref{eq:bohr-large} 及其证明中
+$Q,\mathcal H,A_0,\eta$ 的选择。唯一的修改是对
+$U=\sum h_j a_j$ 令
+\[
+       R(U)=\min\{|u|:u\in\Z,\ X\mid Q(U-u)\},
+\]
+并把式 \eqref{eq:bohr-large} 中 $|U|\ge2^{2K}$ 换成 $R(U)\ge2^{2K}$。
+模 $Q$ 同余时，$e(U(y-X)/X)$ 的值在这一替换下不变。
+称满足修改后条件的指数为异常，记 $T=\lfloor\log_2 R(U)\rfloor$。
+若选择不唯一，可以有多个 $T$。
+以下固定处集 $S$，含实处、$2,3,5,41$ 和 $\mathcal P$。
+
+\begin{lemma}\label{lem:tree-approx}
+任取足够小的正常数 $\sigma,\nu$。存在足够小的 $\xi>0$，使以下结论成立。
+取 $K$ 足够大后固定，$n$ 充分大。每处异常均满足 $2K\le T\le\sigma n$，
+并有
+\begin{equation}\label{eq:tree-approx}
+       |U_0|=R(U),\qquad |Q U_0-x_m V|\le 2Q\,2^K,\qquad |V|\asymp2^T .
+\end{equation}
+这里 $U_0$ 由 $U$ 的部分带系数的项组成，所取各项大小至多为 $2^{2T}$。
+$V$ 仍是有界个二次幂的有符号和。每个 $T$ 上可能的 $(U_0,V)$ 对数
+至多 $2^{\nu T}$，这些对可以预先列入与 $m$ 无关的集合。
+\end{lemma}
+\begin{proof}
+重复引理 \ref{lem:bohr-close} 的前几行，得到整数 $V_{\rm old}$，
+由 $Q2^{K+1}E$ 及最后一项 $(Qj-2^{A_0}c)2^{n-A_0}$ 组成。
+现在 $|j|\le O(2^{\xi n})$。把
+$2^n Q U-X V_{\rm old}$ 完全展开，
+将最后一项仍作为一项，反复去掉任何零子和，\emph{允许跨两边去掉}。
+剩下的是 $2^n Q U_0-X V$，其中 $X\mid Q(U-U_0)$，因为 $X$ 为奇数。
+特别地，不会全部消失。剩下各项的 $B_S$ 总和至多为 $C\xi n+O(1)$，
+最大对数不超过 $(2+\xi)n+O(1)$。而和的大小至多为 $2Q\,2^{n+K}$。
+于是由式 \eqref{eq:loss-strong}，先选固定的 $\eta'$ 充分小，再选 $\xi$ 充分小，
+每一项的大小至多为 $2^{(1+\sigma/2)n}$。
+因此 $|U_0|\le2^{\sigma n}$，且上述最后一项若非零必已被删去。
+由于同余的步距 $X/\gcd(X,Q)\gg2^n$，有 $|U_0|=R(U)$。
+
+对 $U_0$ 本身用式 \eqref{eq:loss-strong}，不妨令 $\eta'=1/4$。
+若最大项的对数为 $T'$，则 $B\le C\xi T'+O(1)$。取小 $\xi$，
+$T\ge2K$ 足够大即有 $T'\le2T$。
+$V$ 的位号界与前节相同。
+各项中的任意因子至多 $2^{2\xi T+O(1)}$，其余素数指数只有多项式种选择，
+故总对数至多 $2^{C\xi T+O(\log(2+T))}$。再取小 $\xi$ 即可。
+\end{proof}
+
+\begin{lemma}[一个尺度内至多一个短区间]\label{lem:local-cluster}
+还可把 $\xi$ 选得足够小，使对\emph{每个}固定 $R\ge1$，
+当 $P$ 足够大时，在任意长度 $RP$ 的指数区间内，
+由式 \eqref{eq:tree-approx} 给出的 $P\le T<2P$ 的所有异常指数，
+均在一个长度至多 $10P$ 的子区间内。
+这里 $K$ 可从任意预先固定的有限列表中选取，
+$P$ 的起点可以依赖 $R$ 和该列表。
+\end{lemma}
+\begin{proof}
+取两个这样的指数，按照式 \eqref{eq:bohr-pair} 比较，
+其中使用 $U_0$ 和 $U_0'$，$K$ 用列表中的最大值代替。
+展开并各自去掉内部零子和后，
+所有项的 $B_S$ 总和至多为 $C\xi P+O(1)$，因为两边新乘的 $2,3$ 的幂
+都不增加 $B_S$。最大项的对数至多 $C(1+R)P$。
+若没有横跨两边的零子和，式 \eqref{eq:loss-strong} 把损失限制在
+\[
+            C(1+R)\eta' P+C'\xi P+O_{S,d,\eta'}(1).
+\]
+先把 $\xi$ 选到使第二项至多为 $P/8$，再依 $R$ 选 $\eta'$ 使第一项至多 $P/8$。
+这与实际损失至少为 $P-K-O(1)$ 矛盾。
+
+因此有横跨两边的最小零子和。取其中分属两边的各一项，
+其比值高度至多为 $C''\xi P+O(1)$，由引理 \ref{lem:bohr-sum} 第 1 项。
+左项的三进赋值至少为 $m'-m$，右项的三进赋值至多为 $4P/\log_2 3$，
+因为 $V$ 按二次幂展开，而 $U'_0$ 的每一项绝对值至多为 $2^{4P}$。
+再选小 $\xi$ 即得 $m'-m\le10P$，所有要缩小 $\xi$ 的地方均与 $R$ 无关。
+\end{proof}
+
+\subsection{逐层保留指数区间}
+
+\begin{proof}[定理 \ref{thm:scaletree} 的证明]
+令 $\alpha=\log_2 3$。由式 \eqref{eq:matveev}，存在固定 $\kappa\ge2$ 使
+\[
+                   \|d\alpha\|_{\mathbb T}\gg d^{-\kappa}
+                   \qquad(d=1,2,\ldots).
+\]
+因此在任一固定等差数列上任意 $H$ 项中，
+$\{\log_2 205+m\alpha\}$ 在任一圆弧中的比例与弧长之差为 $O(H^{-1/(2\kappa)})$。
+为验证此式，用狄利克雷逼近为旋转步长选既约分数 $p/q$，
+使 $q\le\sqrt H$，误差为 $O(1/(q\sqrt H))$。
+由上式 $q\gg H^{1/(2\kappa)}$。每 $q$ 项与等距点的距离为 $O(H^{-1/2})$，
+余下不足 $q$ 项，故断言成立。
+
+\proofstep{固定不随目标指数变化的参数。}
+取
+\[
+        a=1/(4\kappa),\qquad 0<\nu<a/(100\kappa),\qquad \sigma=10^{-5}.
+\]
+按两个引理选定 $\xi$。依照定理 \ref{thm:bohr} 的证明固定等差数列、
+列表 $K_1,\ldots,K_J$ 和 $\mathcal B$。
+仍有式 \eqref{eq:bohr-frost}。对每个 $T\ge2K_i$，
+把引理 \ref{lem:tree-approx} 中所有可能的区间
+$|Q U_0-x V|\le2Q\,2^{K_i}$ 预先标记，
+每个长度 $O(2^{K_i-T})$，共至多 $2^{\nu T}$ 个。
+$K_1$ 可固定得足够大，使所有这些标记覆盖的 $\mu$ 测度至多 $1/4$，
+因为 $\sum_{i,T\ge2K_i}2^{\nu T-s(T-K_i)}$ 可以任意小。
+这一步只在实区间中取测度，不能直接推出无限并的自然密度。
+
+把 $\mathcal E$ 取为 $\mathcal B$ 中对所有 $K_i$ 都没有修改后异常的指数，
+删去有限多个小者。对每个这样的 $m$，将前节最后一段的 $|U|$ 换为 $R(U)$，
+在 $Q$ 的同余类上先用最小绝对值代表，即得所需的所有合法 $y$。
+常数 $c$ 不依赖下文为计数另选的任何参数。
+只需估计 $\mathcal E$ 的大小。
+
+\proofstep{最小一层。}
+令 $B$ 为可任意取大的固定整数，以下区间树每个节点有 $B$ 个等长子区间。
+先取充分大的固定整数 $T_0>2K_J$，令 $H_*=\lceil2^{a T_0/8}\rceil$。
+在任一长度至少为 $H_*$ 的整数区间内，都有一个 $m\in\mathcal B$
+避开所有 $T\le T_0$ 的实区间标记。
+确实，转到旋转坐标中，未标记的所需集合是
+$O(2^{K_J}+J2^{\nu T_0})$ 个区间之并，
+测度至少为仅要求前 $K_J$ 位合法时的 $3/4$。
+该测度下界不依赖 $T_0$。
+由旋转误差界，$T_0$ 充分大时总误差为
+$O((2^{K_J}+J2^{\nu T_0})H_*^{-1/(2\kappa)})=o(1)$。
+这里始终只检查已固定的那条等差数列。
+
+在 $[N,2N)$ 内放一个从 $N$ 开始、长为 $H_h=H_0 B^h$ 的整数区间，
+其中
+\[
+   h=\lfloor\log_B(N/H_*)\rfloor,\quad H_0=\lfloor N/B^h\rfloor,\quad
+   H_j=H_0B^j\quad(0\le j\le h).
+\]
+于是 $H_*\le H_0\le B H_*$ 且 $N/2\le H_h\le N$。
+递归均分，每个最底层区间只保留刚才保证存在的一个指数。
+
+\proofstep{按同一父区间删除整个孩子。}
+用引理 \ref{lem:local-cluster}，固定 $R=100B^2$，
+令 $P_0>T_0+H_*$ 足够大使该引理在 $P\ge P_0$ 时适用。
+对所有二的幂 $P\ge P_0$，将 $[P,2P)$ 的异常分配到满足
+\begin{equation}\label{eq:tree-level}
+             H_j/(100B^2)\le P<H_j/(100B)
+\end{equation}
+的那一层 $j$。这些范围首尾相接，最低端小于 $P_0$，
+过大的 $P$ 统一交给根节点。
+对式 \eqref{eq:tree-level} 中的每个 $P$，
+在任一长 $H_j$ 的父区间内，相关的所有异常集中于长至多 $10P$
+的区间中。这比孩子长 $H_j/B$ 更小，故至多删除两个孩子。
+此类 $P$ 每层只有 $O(\log B)$ 个。
+根节点另收的 $P\ge H_h/(100B)$，
+由 $P\le T\le\sigma n\le 4\sigma N\le 8\sigma H_h$ 知
+总和至多 $16\sigma H_h$，且个数也为 $O(\log B)$。
+按每个至多删除 $10P B/H_h+2$ 个孩子计，
+根节点额外删去至多 $160\sigma B+O(\log B)$ 个。
+因而当 $B$ 充分大时，每个节点这一步都至多删去 $B/4$ 个孩子。
+
+\proofstep{补上固定但可能很长的中间范围。}
+还需要考虑 $T_0<T\le2P_0$，这些 $T$ 已经固定。
+令 $j=j(T)$ 为满足 $H_j\le 2^{aT}$ 的最大层号。
+$T_0$ 先按 $B$ 取足够大，$N$ 最后取充分大，可保证 $1\le j<h$。
+在任一长 $H_j$ 的区间内，两个不同指数的 $x_m$ 至少相距
+$\gg H_j^{-\kappa}\ge 2^{-T/4}$ 的常数倍。
+每个标记长度 $O(2^{K_J-T})=O(2^{-T/2})$，
+所以该区间内至多有 $J2^{\nu T}$ 个底层保留指数落入这些标记。
+同一 $j$ 对应的 $T$ 至多有 $1+(\log_2 B)/a$ 个，
+并有
+\[
+              B^j>2^{aT}/(B H_0)\ge2^{aT}/(B^2 H_*).
+\]
+因此每个 $j$ 层节点这一补充删除的指数总数至多 $(B/2)^{j-1}$。
+事实上 $\log_B(B/2)\ge1/2$，所写上界的二进对数至少为
+$7aT/16-O_B(1)$（用对应的最大 $T$），而所需者至多为
+$\nu T+O_{B,J,a}(1)$。增大 $T_0$ 即可，比较不依赖于 $P_0$ 的值。
+
+\proofstep{合并。}
+对每个节点只计算它自己及下属节点的所有删除。
+第零层有一个指数。第 $j$ 层归纳有至少
+\[
+      (3B/4)(B/2)^{j-1}-(B/2)^{j-1}\ge (B/2)^j
+\]
+个。根节点余下的指数都属于 $\mathcal E$。
+故 $\#(\mathcal E\cap[N,2N))\gg_B N^{\log_B(B/2)}$。
+令 $B$ 取任意大的固定值便得式 \eqref{eq:tree-density}。
+\end{proof}
+
+这里在大尺度上只用子空间定理的定性结论。
+该定理开始适用的起点 $P_0$ 可以很大。中间范围的删除安排在远比
+$T$ 大的区间上，避免了预先对 $P_0$ 作任何有效估计。
+本节没有声称 $\mathcal E$ 自身的密度为正。

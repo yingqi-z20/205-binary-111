@@ -1,0 +1,1044 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={两次二进制禁串检查的计数},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 二进制数位与算术}
+\fancyhead[R]{\small\color{muted}两次检查的联合计数}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+
+\newcommand{\val}{\nu_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\ds}{\delta_*}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\av}{\mathrm{av}}
+\begin{document}
+\begin{center}
+{\fontsize{20}{28}\selectfont\bfseries\color{navy}两次二进制禁串检查的计数}\par
+\vspace{4pt}
+{\large\color{pine}二进等距映射、乘法特征的导子与逐位计数}
+\end{center}
+
+称一个二进制字\emph{合法}，如果它不含 $111$。置
+\[
+ X_m=205\cdot3^m,\quad E=\{m\in\Z_{\ge1}:X_m\text{ 合法}\},\qquad
+ \lambda^3=\lambda^2+\lambda+1,\quad\lambda>1.
+\]
+写 $\alpha=\log_2\lambda=0.87914642\ldots$，$\delta=1-\alpha$，$D=2\alpha-1=0.75829284\ldots$。
+合法 $n$ 位字允许高位补零，共 $\asymp 2^{\alpha n}$ 个。在 $2^n$ 个输入上，
+若两次检查各自有通过比例 $\asymp 2^{-\delta n}$ 且独立，同时通过的数量级应为 $2^{Dn}$。
+本文证明完整周期上的这个上界，又在区间上读得更长，进一步降低计数指数。
+
+\section{关于指数的结论}
+\begin{theorem}\label{th:app}
+设 $I$ 为任意 $N$ 个连续整数。以下各项也允许 $I$ 为任意 $N$ 项奇公差整数等差数列。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 对互异的非零整数 $b_1,b_2$ 与任意整数 $a_1,a_2$，有
+\[
+ \#\{m\in I:b_1m+a_1,\ b_2m+a_2\in E\}
+ \ll_{\,\val(b_2-b_1)} N^{D-0.0092\delta}.
+\]
+常数只需依赖 $b_2-b_1$ 的二进赋值。特别地，对每个 $j\ge1$，
+$m$ 和 $2^jm$ 同时属于 $E$ 的个数为 $O(N^{D-0.0092\delta})$，常数与 $j$ 无关。
+\item 若每个 $m$ 可各自选取任意大的 $j$，仍有
+\[
+ \#\{m\in I\cap E:\exists j\ge1,\ 2^jm\in E\}\ll N^{D-0.0092\delta}\log(2N)\ll N^{0.7572}.
+\]
+\item 同时要求指数与乘积合法时，有
+\[
+ \#\{m\in I\cap E:m\text{ 合法}\}\ll N^{D-0.0092\delta} .
+\]
+\end{enumerate}
+\end{theorem}
+定理的每一项都附加了一次检查。它没有排除单个 $m$ 属于 $E$ 的可能性。
+证明中实际只读取每个乘积中约 $\log_2 N$ 个相邻的二进制位。下面还给出有限位计数的
+极限公式，并证明在起始兼容时主项对每个平移都严格为正。全文所用数值证书仅涉及三状态矩阵。旧总稿第 94 节在若干特例上已得到 $0.75794$。这里将其平移估计重复用于低段，得到 $0.7572$。
+
+\section{二进整数上的计数定理}
+在二进整数环 $\Z_2$ 上用均匀概率测度。模 $2^n$ 的值总用 $[0,2^n)$ 内的代表元。
+从低到高读字，状态 $s=0,1,2$ 表示刚读过的末端有多少个连续的 $1$。
+续读 $0$ 时回到 $0$，续读 $1$ 时状态加一，到达 $3$ 即失败。
+允许起始状态不为零，以免遗漏跨边界的禁串。
+
+给定两个映射 $f_i:\Z_2\to\Z_2$，$i=1,2$，满足以下三条假设。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 它们都保持二进距离，即 $\val(f_i(t)-f_i(t'))=\val(t-t')$。
+\item 有奇数值函数 $s_i$，使对每个 $r\ge1$ 和 $u,v\in\Z_2$，
+\[
+ f_i(u+2^r v)\equiv f_i(u)+2^r s_i(u)v\pmod {2^{2r}} .
+\]
+\item 斜率比 $\sigma=s_2/s_1$ 对某个固定 $d\ge 0$ 满足
+\[
+ \val(\sigma(t)-\sigma(t'))=d+\val(t-t')\qquad(t\ne t').
+ \tag{1}
+\]
+\end{enumerate}
+实质上只需逐层的有限同余式。等距映射在每一层均诱导一个排列。
+
+\begin{theorem}\label{th:joint}
+固定两个起始状态。令 $\A_n(z)$ 为 $t\bmod 2^n$ 中使
+$f_1(t)$ 和 $f_2(t)+z$ 的最低 $n$ 位各自续读合法的集合。则存在非负连续函数 $c(z)$，使
+\[
+ \#\A_n(z)=2^{Dn}\big(c(z)+O_d(2^{-n/400})\big),
+ \qquad \sup_{z\in\Z_2}c(z)\ll_d 1. \tag{2}
+\]
+这里的常数对全部满足上述条件的映射及平移一致。若两个起始状态中至少一个小于 $2$，则对每个 $z$ 都有
+\[
+ c(z)\gg_d1,\qquad \#\A_n(z)\asymp_d 2^{Dn}.
+\]
+而且使两项的全部二进数位都合法的 $t\in\Z_2$ 构成的集合，
+在距离 $|t-t'|_2=2^{-\val(t-t')}$ 下的豪斯多夫维数恰为 $D$。
+若两个起始状态都为 $2$，则仅当两个首位能同时取 $0$ 时有相同的正性和维数结论，
+否则第一位就没有解。
+\end{theorem}
+
+这给出一个限制证明方法的例子。取 $m=2t$ 和任意固定 $j\ge1$。
+在二进整数中，同时要求 $205\cdot9^t$ 和 $205\cdot9^{2^jt}$ 从最低位起永远不含 $111$，
+解集有严格正的维数。原题需要的是普通正整数指数。
+下文先证 \textup{(2)}，再在第 9 节证明正性和维数结论。第 10 节给出普通整数的有限窗口下界和二进整数的加法结论。
+
+\section{数字矩阵与可分段的上界}
+记 $e(t)=\exp(2\pi\mathrm i t)$。引入三状态矩阵
+\[
+ B(w)=\begin{pmatrix}1&w&0\\1&0&w\\1&0&0\end{pmatrix},
+ \qquad P_k(x)=B(e(x/2^k))\cdots B(e(x/2)),\qquad P_0=I_3.
+\]
+从状态 $i$ 走到 $j$ 的 $k$ 位字 $a$ 对矩阵元 $(P_k(x))_{ij}$ 贡献 $e(ax/2^k)$。
+由于 $B(1)$ 的最大特征值是 $\lambda$，且某次幂逐项严格为正，
+每个起始状态的合法 $k$ 位字数均为 $\asymp\lambda^k$。
+以下范数为欧氏算子范数。所需两个矩估计是
+\[
+ 2^{-k}\sum_{0\le x<2^k}\|P_k(x)\|\ll 2^{k/3},
+ \qquad
+ 2^{-k}\sum_{0\le x<2^k}\|P_k(x)\|^2\ll\lambda^k. \tag{3}
+\]
+第一个用附录中的有理数证书，第二个对九个矩阵元分别用正交性即可。
+
+置 $\chi=0.46$，$\ds=\delta+0.001$。
+我们要用一个逐段相乘的非负函数 $V_k$，它同时满足
+\begin{align}
+ \lambda^{-k}\|P_k(x)\|&\le V_k(x) \qquad(0\le x<2^k),\nonumber\\
+ \sum_{x\bmod 2^k}V_k(x)&\ll 2^{\chi k},\qquad
+ \sum_{x\bmod 2^k}V_k(x)^2\ll 2^{\ds k}.\tag{4}
+\end{align}
+具体地，先置 $L_a(x)=\lambda^{-a}\sup_{0\le t\le1}\|P_a(x+t)\|$。矩阵元的频率只用到
+$0,\ldots,2^a-1$，故用整数采样值恢复 $P_a(x+t)$ 时，插值系数为
+\[
+ 2^{-a}\sum_{b=0}^{2^a-1} e\big(b(x+t-y)/2^a\big).
+\]
+其模一致为 $O(1/(1+\operatorname{dist}(x-y,2^a\Z)))$，对 $y\bmod 2^a$ 的总和为
+$O(1+a)$。三角不等式与 \textup{(3)} 给出
+\[
+ \sum L_a\ll(1+a)2^{(1+1/3-\alpha)a},
+ \qquad \sum L_a^2\ll(1+a)^2 2^{\delta a}.
+\]
+由于 $1+1/3-\alpha<\chi$，可固定一个充分大的块长 $p$，
+使 $\sum L_p\le 2^{\chi p}$ 和 $\sum L_p^2\le 2^{\ds p}$。
+
+把 $x$ 的 $k$ 个比特从低到高每 $p$ 位分为一段，最后允许短段。
+定义 $V_k(x)$ 为各段的 $L_a(x_{\rm seg})$ 的乘积，其中 $a$ 和 $x_{\rm seg}$ 是该段的长度与数值。
+在 $P_k$ 每一段的矩阵积中，更低的位只给自变量加上 $[0,1)$ 内的偏移，
+更高的位只给指数加上整数。矩阵范数的次乘性给出 \textup{(4)} 第一行。
+各段独立求和给出第二行。此后分割时，至多常数个块可改用任意固定的有界非负表，
+两个和的估计只改变隐含常数。
+
+\section{把乘法相关按精确周期分开}
+令 $G_k=(\Z/2^k\Z)^\times$，对 $k\ge1$ 定义
+\[
+ U_k(a)=\sum_{h\in G_k}V_k(h)V_k(ah),\qquad a\in G_k.
+\]
+群上的范数 $\|\cdot\|_{2,\av}$ 采用均匀概率测度。把 $U_k$ 在乘法特征中展开。
+一个特征的\emph{导子}是能使其分解通过的最小模数 $2^j$，主特征取 $j=0$。
+以 $U_{k,j}$ 表示只保留导子为 $2^j$ 的投影，空和取零。
+它只依赖 $a\bmod 2^j$。
+
+\begin{lemma}\label{lem:spec}
+对 $0\le j\le k$，有
+\[
+ \|U_{k,j}\|_{2,\av}\ll
+ 2^{-(1-2\chi)(k-j)-(1/4-\ds)j}. \tag{5}
+\]
+\end{lemma}
+
+\begin{proof}
+主特征项是 $(\sum_{G_k}V_k)^2/|G_k|$，由 \textup{(4)} 可得，$j=1$ 时没有新特征。
+设 $2\le j\le k$。对导子为 $2^j$ 的特征 $\psi$，分段求和给出
+\[
+ \sum_{x\in G_k} V_k(x)\psi(x)=B_{k,j} T_\psi,\qquad
+ T_\psi=\sum_{x\in G_j} W_j(x)\psi(x),\qquad
+ B_{k,j}\ll 2^{\chi(k-j)}.
+\]
+这里将完全在第 $j$ 位分界以上的块求和，得到标量 $B_{k,j}$。
+若有跨界块，则在该块内部对上面的位求和，把余下的表当作 $W_j$ 的末块。
+故 $W_j$ 仍是按块相乘的函数，满足 \textup{(4)} 的两个和估计。对全部模 $2^j$ 特征有
+\[
+ \sum_{\psi\bmod2^j}|T_\psi|^2=|G_j|\sum_{x\in G_j}W_j(x)^2\ll2^{(1+\ds)j}.
+ \tag{6}
+\]
+
+只对导子恰为 $2^j$ 的特征，再证明
+\[
+ |T_\psi|\ll 2^{(1/4+\ds/2)j}. \tag{7}
+\]
+$j\le 2p$ 时增大常数即可。否则取 $j/2\le l<j/2+p$ 且 $p\mid l$，置 $q=j-l$。
+写 $x=u+2^l v$，其中 $0\le u<2^l$ 为奇数，$0\le v<2^q$。
+有 $W_j(x)=W^-(u)W^+(v)$。因 $2l\ge j$，$w\mapsto1+2^l w$ 把模 $2^q$ 的
+加法群同构到相应的乘法子群。又 $\psi(1+2^{j-1})\ne 1$，故存在奇数 $b$ 使
+\[
+ \psi(x)=\psi(u)e\big(bu^{-1}v/2^q\big).
+\]
+当 $u$ 变化时，$bu^{-1}\bmod 2^q$ 每个值最多重复 $2^{l-q}=O_p(1)$ 次。
+对 $u$ 用柯西不等式，再对 $v$ 的离散傅里叶变换用平方和恒等式，得到
+\[
+ |T_\psi|^2\ll
+ \left(\sum_u W^-(u)^2\right)2^q\left(\sum_v W^+(v)^2\right)
+ \ll 2^{j/2+\ds j}.
+\]
+这证明了 \textup{(7)}。最后，$U_k$ 在 $\psi$ 处的傅里叶系数为
+$|B_{k,j}T_\psi|^2/|G_k|$。把四次方中的两次用 \textup{(7)}，另两次用 \textup{(6)}，
+\[
+ \|U_{k,j}\|_{2,\av}^2
+ \ll 2^{-2k+4\chi(k-j)}\,2^{(1/2+\ds)j}\,2^{(1+\ds)j}.
+\]
+开平方即得 \textup{(5)}。
+\end{proof}
+
+精确导子的作用在 \textup{(7)} 中最明显。若同时估计所有特征，$b$ 可能是偶数，
+$bu^{-1}$ 的重复次数就可能随 $j$ 指数增长。
+
+
+\section{逐位增量和极限公式}
+固定 $z$，把它并入 $f_2$。在下文中所有估计对这个平移一致。记
+$H=B(1)/\lambda$。令 $Y_{i,n}(t)$ 为三维行向量。
+若 $f_i(t)$ 的最低 $n$ 位续读合法且结束于状态 $a$，则为 $2^{\delta n}e_a^{\mathsf T}$，
+否则为零。这里 $e_a$ 是第 $a$ 个标准基列向量。
+由于 $f_i$ 是等距映射，给定 $t\bmod 2^{n-1}$，输出的下一位均匀取 $0,1$。
+所以
+\[
+ \E(Y_{i,n}\mid t\bmod 2^{n-1})=Y_{i,n-1}H.
+\]
+记 $\Delta_{i,n}=Y_{i,n}-Y_{i,n-1}H$，置
+\[
+ M_n=\E(Y_{1,n}^{\mathsf T}Y_{2,n}),\qquad
+ R_n=\E(\Delta_{1,n}^{\mathsf T}\Delta_{2,n}).
+\]
+交叉项的条件期望为零，故有精确递推
+\[
+ M_n=H^{\mathsf T}M_{n-1}H+R_n,\qquad
+ \one^{\mathsf T}M_n\one=2^{-Dn}\#\A_n(z). \tag{8}
+\]
+
+\step{最后一位只用奇频率。}
+设 $n=r+k$，$r=\lceil n/2\rceil$，$k\ge1$。在 $t=u+2^r v$ 中固定 $u\bmod2^r$。
+只有 $u\in\A_r(z)$ 才有贡献。按假设 \textup{(ii)}，两个输出的高 $k$ 位分别为
+\[
+ w_i=b_i+s_i(u)v\bmod2^k,\qquad b_i=\fl{(f_i(u)\bmod 2^n)/2^r}.
+\]
+从固定的低段末状态开始，把 $2^{-\delta r}\Delta_{i,n}$ 看成 $w_i$ 的向量函数。
+在相差 $2^{k-1}$ 的两个输入上其和为零，故傅里叶系数只在奇频率上非零。
+在奇频率 $h$ 上，减去的 $n-1$ 层函数本身的系数为零。
+所以用平均归一化时，每个系数的模不超过
+\[
+ 2^{-k}2^{\delta k}\|P_k(\pm h)\|=\lambda^{-k}\|P_k(h)\|\le V_k(h).
+\]
+写 $w_2=\sigma(u)w_1+\text{常数}$，对 $w_1$ 用正交性。
+负号可在估计矩阵范数时用复共轭消去，无需假定 $V_k(-h)=V_k(h)$。
+从而
+\[
+ \|R_n\|\ll 2^{-Dr}\sum_{u\in\A_r(z)} U_k(\sigma(u)). \tag{9}
+\]
+
+\step{低位的重数。}
+令 $K_r=2^{-Dr}\#\A_r(z)$。由 \textup{(1)}，指定 $\sigma(u)\bmod 2^j$，
+则 $u$ 至少固定了最低 $\max(0,j-d)$ 位。这些位也固定了 $f_1(u)$ 对应的低位。
+由于 $f_1$ 在模 $2^r$ 下是排列，合法续字数给出
+\[
+ \max_a\#\{u\in\A_r(z):\sigma(u)\equiv a\bmod 2^j\}
+ \ll_d 2^{\alpha(k-j)}\qquad(0\le j\le k).
+\]
+对每个 $j$，按同一剩余类出现的次数用柯西不等式，再用引理 \ref{lem:spec}，
+\begin{align*}
+ \sum_{u\in\A_r(z)}|U_{k,j}(\sigma(u))|
+ &\ll_d \sqrt{K_r}\,
+ 2^{(Dk+\alpha(k-j)+j)/2}
+ 2^{-(1-2\chi)(k-j)-(1/4-\ds)j}\\
+ &\ll_d \sqrt{K_r}\,2^{0.751k}.
+\end{align*}
+最后一步中，$k-j$ 的系数是 $(D+\alpha)/2-1+2\chi<0.739$，
+$j$ 的系数恰为 $(D+1)/2-1/4+\ds=0.751$。
+因为 $D>0.75828$，\textup{(9)} 蕴含
+\[
+ \|R_n\|\ll_d (k+1)2^{-(D-0.751)k}\sqrt{K_r}
+ \ll_d 2^{-n/400}\sqrt{K_r}. \tag{10}
+\]
+
+\step{无需预先假设计数上界。}
+$H$ 的各次幂一致有界。迭代 \textup{(8)}，令 $L_n=\max_{0\le i\le n}K_i$，
+由 \textup{(10)} 的可和性和 $R_1=O(1)$ 得
+\[
+ L_n\le C_d(1+\sqrt{L_n}).
+\]
+所以 $L_n=O_d(1)$，从而 $\|R_n\|\ll_d 2^{-n/400}$。
+$H$ 的另外两个特征值是一对模为 $\lambda^{-3/2}$ 的共轭复数，
+故 $H^j=H_\infty+O(\lambda^{-3j/2})$，其中 $H_\infty$ 是特征值 $1$ 的谱投影。
+对 \textup{(8)} 再迭代一次得到
+\[
+ M_n=H_\infty^{\mathsf T}
+ \left(M_0+\sum_{i\ge1}R_i\right)H_\infty+O_d(2^{-n/400}).
+\]
+取全体矩阵元之和即为 \textup{(2)}。每个 $K_n$ 在模 $2^n$ 的剩余类上为常数，
+所以一致极限 $c(z)$ 连续。若 $z\equiv z'\bmod 2^n$，还得到
+$|c(z)-c(z')|\ll_d 2^{-n/400}$。
+
+
+\section{每个平移都有很多可延伸的分支}
+取 $H$ 的正右特征向量
+\[
+ \fr=(1,\lambda-1,1/\lambda)^{\mathsf T},\qquad
+ Q_n(z)=\fr^{\mathsf T}M_n(z)\fr.
+\]
+$Q_n$ 与 $K_n$ 在每层相差有界正因子，极限 $Q_\infty$ 与 $c$ 因而有同一零点集。
+
+称两个状态不同时为 $2$ 的状态对为安全的。
+\step{任意两个等距映射的共同合法分支。}
+令 $\varphi=(1+\sqrt5)/2$。给两个当前状态的无序对赋权
+\[
+\begin{array}{c|cccccc}
+ \text{状态对}&00&01&02&11&12&22\\ \hline
+ \text{权}&1&\varphi/2&1/2&1/\varphi&1/(2\varphi)&0
+\end{array}
+\]
+两输出的下一位随输入下一位同时翻转，故只可能给出 $00,11$ 或 $01,10$ 这两种配对。
+对表中每一列，把非法分支的权算作零，则无论哪种配对，两子结点权的和都至少为
+当前权的 $\varphi$ 倍。例如从 $01$ 出发，两种和为
+$1+1/(2\varphi)$ 和 $(1+\varphi)/2$，均等于 $\varphi^2/2$。
+从 $02$ 与 $12$ 出发，最小值分别为 $\varphi/2$ 与 $1/2$。
+从 $00$ 与 $11$ 出发，最小值分别为 $\varphi$ 与 $1$。
+若两个起始状态中至少一个小于 $2$，迭代便得一致的下界
+\[
+ \#\A_n(z)\gg \varphi^n,\qquad
+ Q_n(z)\gg 2^{-(D-\log_2\varphi)n}. \tag{11}
+\]
+
+
+\step{分支上的概率测度。}
+从任一安全状态对出发，每步以正比于子结点权的概率选择一条合法边，
+总能停留在安全状态。对于得到的路径测度 $\mu$，取 $\gamma=\log_2\varphi$，
+有
+\[
+ \max_u\mu\{t:t\equiv u\bmod 2^l\}\le 2\varphi\cdot2^{-\gamma l}.\tag{12}
+\]
+这是因为每步转移概率至多为子权除以 $\varphi$ 倍父权，连乘后中间权全部消去。
+式 \textup{(11)} 的计数下界也可以只计末状态安全的路径。
+幂指数 $\gamma=0.69424\ldots$ 还小于所要的 $D$，
+但它足以在斜率中选出一条对所有后续平移均有效的分支。
+\section{应用于三的幂的第一步}
+先记一个同余事实。对任意非零整数 $a$，
+\[
+ \val(9^a-1)=3+\val(a). \tag{13}
+\]
+奇数 $a$ 由模 $16$ 即得，每次平方使赋值加一，负指数在 $\Z_2$ 中用逆元解释。
+因此 $9^t$ 连续延拓到 $\Z_2$，且 \textup{(13)} 对非零二进整数仍成立。
+定义奇数
+\[
+ L=\lim_{h\to\infty}\frac{9^{2^h}-1}{2^{h+3}}\in\Z_2^\times.
+\]
+若括号中的商记为 $L_h$，则 $L_{h+1}-L_h=2^{h+2}L_h^2$，
+所以 $L_h\equiv L\bmod 2^{h+2}$。于是对 $w\in\Z_2$，
+\[
+ 9^{2^h w}\equiv 1+2^{h+3}Lw\pmod{2^{2h+5}}. \tag{14}
+\]
+先对非负整数 $w$ 展开，再用连续性即可。
+
+对奇数 $C\in\Z_2^\times$、非零二进整数 $b$，写 $v=\val(b)$，$b'=b/2^v$，
+$c=C\bmod2^{3+v}$。定义
+\[
+ f_{C,b}(t)=\frac{C9^{bt}-c}{2^{3+v}},\qquad
+ s_{C,b}(t)=Cb'L\,9^{bt}.
+\]
+式 \textup{(13)} 保证等距，式 \textup{(14)} 取 $h=r+v$、$w=b' w_0$
+即得假设 \textup{(ii)}，其中增量是 $2^r w_0$。
+两个这样的函数的斜率比为一个奇单位乘 $9^{(b_2-b_1)t}$，
+故假设 \textup{(iii)} 的 $d=3+\val(b_2-b_1)$。
+
+\step{先得到指数 $D$。} 在定理 \ref{th:app} 的三项中，暂将 $D-0.0092\delta$ 换成 $D$。
+第一项中将 $m$ 按奇偶拆成 $m=2t+e$，$e=0,1$。则
+\[
+ X_{b_i m+a_i}=C_i9^{b_i t},\qquad C_i=205\cdot3^{a_i+b_i e}.
+\]
+即使常数指数为负，$C_i$ 在 $\Z_2$ 中仍是奇数。只对原指数为正的项要求整个乘积合法。
+删去每个乘积最低的 $3+\val(b_i)$ 位，余下的低 $n=\lceil\log_2 N\rceil$ 位必合法，
+正是 $f_{C_i,b_i}(t)$ 的前 $n$ 位。按奇偶拆分后 $t$ 的公差仍为奇数，故模 $2^n$ 互异。
+定理 \ref{th:joint} 在起始状态 $0,0$、平移 $0$ 的情形便给出第一项。
+
+若 $m$ 为奇数，$X_m\equiv7\bmod8$，故后两项只需考虑 $m=2t$。
+第二项先对 $1\le j<n$ 应用第一项并求和。对 $j\ge n$，式 \textup{(14)} 表明
+\[
+ \frac{205\cdot9^{2^j t}-(205\bmod 2^{3+j})}{2^{3+j}}
+ \equiv 205Lt+\fl{205/2^{3+j}}\pmod{2^n}.
+\]
+当 $j\ge\max(n,5)$ 时右边与 $j$ 无关。因此只需再检查一个固定的 $j$
+和至多四个小 $j$。第三项中，$m$ 合法等价于 $t$ 合法，
+取 $f_1(t)=t$ 和 $f_2(t)=f_{205,1}(t)$，此时 $d=3$。
+这样就得到了三项的初步版本。
+
+
+
+\section{把带平移的估计再用于低段}
+本节将指数从 $D$ 降至 $D-0.0092\delta$。核心是一个平方平均。
+对斜率随低位变化的两组数位权，先在导子的中点切开。
+高段给出一个正交性估计。低段仍然是同样的两组权，可以再按导子切开一次。
+若一开始就对低段取最大值，会损失这一步的收益。
+
+\subsection{数位权和斜率}
+本节在构造 $L_j$ 时用向量范数 $\|v\|=\max_i |v_i|/\fr_i$ 所诱导的算子范数。
+由逐项取绝对值并用 $B(1)\fr=\lambda\fr$，有 $L_j(x)\le 1$ 及 $L_j(0)=1$。
+更换范数只给单块的矩估计增加一个固定因子，所以可重新选择 \textup{(4)} 的块长，使两个常数为
+\[
+ \chi=0.4545,\quad \ds=\delta+0.0001,\qquad
+ \tau=1-2\chi=0.091,\quad \zeta=\tfrac14-\ds,\quad \beta=1-\ds.
+\]
+这仍可行，因为 $1+1/3-\alpha<0.4545$。
+称上述 $V_k$ 或其在固定常数个切口处分割后得到的段权为\emph{数位权}。
+为明确所用的封闭性，任意固定个切口穿过的块可将块内各位全部固定，再对固定值求和。
+这样一个权恰好写成 $O_p(1)$ 个非负乘积之和，
+每个乘积的各段权仍满足 \textup{(4)} 的两个和估计，且常数与段长无关。
+也允许事先在指定切口重新开始分块。以下只分割固定次数，隐含常数可吸收这些操作。
+
+在定理 \ref{th:app} 第一项中交换两式使 $v_1=\val(b_1)\le\val(b_2)$，
+则 $3+v_1\le d=3+\val(b_2-b_1)$。用上一节的 $f_i,s_i$，令
+\[
+ a(x)=s_2(x)/s_1(x),\qquad z(x)=\nu/s_1(x),\qquad r_0=\val(\nu)
+\]
+其中 $\nu$ 为非零二进整数。第三项改用 $f_1=f_{205,1}, f_2(x)=x$，
+相应地令 $b_1=1, b_2=0$。此时以下性质仍成立。
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item $a$ 是奇数值函数，且 $\val(a(x)-a(y))=d+\val(x-y)$。
+ \item 对每个 $l\ge1$，$a(x+2^l w)\equiv a(x)+2^l a'(x)w\bmod 2^{2l}$，
+ $z$ 亦有同样形式的展开。其中
+ \[
+  a'(x)=8L(b_2-b_1)a(x),\quad z'(x)=-8Lb_1z(x).
+ \]
+ \item 若 $0\le r_0<H$ 且 $2^H\mid X$，则
+ \[
+ \val(a'(x)X+z'(x))=3+v_1+r_0\le d+r_0 .\tag{16}
+ \]
+\end{enumerate}
+前两条由 \textup{(13)}、\textup{(14)} 直接得到。最后一条用到了
+$\val(a'(x)X)\ge d+H>3+v_1+r_0$。
+
+对两个长 $k$ 的数位权 $V,W$，定义非负和
+\[
+ U_k(x;H)=\sum_{\substack{h\bmod2^k\\2^H\mid h}}V(h)W(a(x)h+z(x)).
+\]
+这里 $H\le k$。下文始终有 $0\le r_0<H$。把 $W$ 按模 $2^j$ 的条件平均分解。
+$W^{(0)}$ 是均值，$W^{(j)}$ 是模 $2^j$ 和模 $2^{j-1}$ 条件平均的差。
+在 $U_k$ 中替换为 $W^{(j)}$ 得 $U_{k,j}(x;H)$。这次按加性频率的导子分层。
+投影是带符号的，且只依赖 $x\bmod2^j$。
+
+\subsection{一次切分的估计}
+对一组非负实数 $m(x)$，$0\le x<2^k$，写
+\[
+ m_i(y)=\sum_{x\equiv y\bmod 2^i}m(x),\qquad
+ B_i(m)=\left(\sum_{y\bmod2^i}m_i(y)^2\right)^{1/2}.
+\]
+以下的 $U_l$ 可以取新的两段数位权，仍用相同的 $a,z,H$。
+
+\begin{lemma}\label{lem:iter}
+当 $0\le j\le 2H$ 且 $j\le k$ 时，
+\[
+ |U_{k,j}(x;H)|\ll 2^{-\tau k+(2\tau+\ds)H}. \tag{17}
+\]
+当 $2H<j\le k$ 时，有逐点界
+\[
+ |U_{k,j}(x;H)|\ll 2^{-\tau(k-j)+\ds(j-H)}. \tag{18}
+\]
+此外，置 $l=\lceil j/2\rceil$，$s=j-l$，$i=\max(l,j-3-v_1-r_0)$，则
+\begin{align}
+ \sum_x m(x)|U_{k,j}(x;H)|
+ &\ll_d 2^{-\tau(k-j)+(3/2-\beta)s}
+ \left(\sum_{y\bmod2^i}m_i(y)^2 U_l(y;H)^2\right)^{1/2}.\tag{19}
+\end{align}
+若分割后有若干不同的低段权，右边取其中的最大值。
+\end{lemma}
+
+\begin{proof}
+当 $j\ge H$ 时，两权分别在第 $j$ 位后求和、取平均。高段贡献至多
+$O(2^{\chi(k-j)}2^{-(1-\chi)(k-j)})$。低段上对 $V$ 和 $W$ 用柯西不等式。
+$h$ 和 $a(x)h+z(x)$ 各自固定了最低 $H$ 位，且各自不重复。
+固定的 $H$ 位上各因子至多为一。
+
+
+对模 $2^j$ 的条件平均再取差，只需将第 $j$ 位翻转并作差后除以二。
+翻转后这两个性质依然成立。由此得 \textup{(18)}，对 $H\le j\le 2H$ 同样成立，
+进而得到该范围的 \textup{(17)}。当 $j<H$ 时，用 $V$ 的和及 $W^{(j)}$ 的最大值，
+得到 $O(2^{\chi(k-H)-(1-\chi)(k-j)})$，这也足够。
+
+为证 \textup{(19)}，先把 $m(x)$ 逐点乘以模为一的复数，把左边化为和的绝对值。
+仍用原来非负的 $m_i$ 控制带相位后的剩余类和的模。去掉 $2^{-\tau(k-j)}$ 的公共因子，
+令 $P=2^s$、$L_1=2^l$。分解
+\[
+ h=X+L_1 y,\qquad x\equiv u+L_1 w\bmod2^j,\qquad
+ 0\le X,u<L_1,\quad 0\le y,w<P .
+\]
+第一个权在低 $j$ 位上的因子写成 $A(X)B(y)$，第二个写成 $A'(X')B'(y')$，
+其中 $B'$ 已对最高位取差，只留下模 $P$ 的奇频率。根据 \textup{(b)}，
+\begin{align*}
+ X'&=(a(u)X+z(u))\bmod L_1,\\
+ y'&\equiv c_{u,X}+a(u)y+(a'(u)X+z'(u))w\pmod P .
+\end{align*}
+此处 $c_{u,X}$ 是进位。以 $D_u(t)$ 记带相位的 $m$ 在 $x\equiv u\bmod L_1$
+上的和，每项再乘 $e(tw/P)$。对 $B'$ 作平均归一化的傅里叶展开，再对 $y$ 求和，
+得到的绝对值上界为
+\[
+ P\sum_{u,X:\,2^H\mid X} A(X)A'(X')
+ \sum_{t\bmod P\ \text{奇}}|\widehat B'(t)\widehat B(-a(u)t)
+ D_u((a'(u)X+z'(u))t)|.
+\]
+对 $t$ 用柯西不等式。由 \textup{(16)} 及正交性，
+\[
+ \sum_{t\bmod P}|D_u((a'(u)X+z'(u))t)|^2
+ \le P\sum_{y_0\bmod2^i:\ y_0\equiv u\bmod L_1} m_i(y_0)^2 .
+\]
+另一因子记作 $J_u$，由 \textup{(a)} 和平方和恒等式，
+\[
+ \sum_u J_u^2=\sum_{t\bmod P\ \text{奇}}|\widehat B'(t)|^2
+                  \sum_u|\widehat B(-a(u)t)|^2
+ \ll_d P^{-2\alpha+0.0002}.
+\]
+其中 $l-s\le1$，对每个奇数 $t$，$-a(u)t\bmod P$ 的每个值只出现 $O_d(1)$ 次。
+对 $X$ 的和恰为 $U_l(u;H)$。最后对 $u$ 用柯西不等式，便得所需结论。
+\end{proof}
+
+
+\begin{corollary}\label{cor:layer}
+当 $2H<j\le k$，有
+\[
+ \|U_{k,j}(\cdot;H)\|_{2,\av}
+ \ll_d 2^{-\tau(k-j)-\zeta j+r_0/2-\ds H}. \tag{20}
+\]
+\end{corollary}
+\begin{proof}
+在 \textup{(19)} 中取 $m(x)=|U_{k,j}(x;H)|$。
+用两权的平方和估计可得 $U_l\ll2^{\ds(l-H)}$。
+又 $B_i(m)\le 2^{(k-i)/2}(\sum m(x)^2)^{1/2}$。
+约去左边的一个二范数，改为平均归一化后，除去 $2^{-\tau(k-j)}$，指数为
+\[
+ (3/2-\beta)s+\ds(l-H)-i/2\le -\zeta j+r_0/2-\ds H+O_d(1).
+\]
+这里 $i\ge j-d-r_0$，$s,l$ 与 $j/2$ 相差至多 $1/2$。
+\end{proof}
+
+\subsection{第二次切分}
+设 $\mathcal T$ 是模 $2^k$ 的一个子集，满足
+\[
+ \#\mathcal T\ll_d 2^{Dk},\qquad
+ \max_a\#\{x\in\mathcal T:x\equiv a\bmod 2^u\}
+ \ll_d 2^{\alpha(k-u)}\qquad(0\le u\le k). \tag{21}
+\]
+若用一组代表而同一剩余类有有界重数，以下证明也逐字成立。
+\begin{lemma}\label{lem:twice}
+当 $0\le r_0<H\le k/40$ 时，
+\[
+ \sum_{x\in\mathcal T}U_k(x;H)
+ \ll_d (1+k)^2 2^{0.74201 k-\ds H+(1+\alpha)r_0/2}. \tag{22}
+\]
+\end{lemma}
+
+\begin{proof}
+对任意 $H\le l\le k$，写 $Z_l=(\sum_{x\in\mathcal T}U_l(x;H)^2)^{1/2}$。
+逐点界给出
+\[
+ Z_l\ll_d 2^{Dk/2+\ds(l-H)}. \tag{23}
+\]
+下面给出第二个界。将 $U_l$ 再按导子 $2^u$ 分层。
+当 $u>2H$ 时，由 \textup{(20)} 及 \textup{(21)}，这一项对 $Z_l$ 的贡献至多
+\[
+ C_d 2^{\alpha(k-u)/2+u/2-\tau(l-u)-\zeta u+r_0/2-\ds H}.
+\]
+$u$ 的系数为 $\delta/2+\tau-\zeta>0$，上界在 $u=l$ 时最大。
+对于 $u\le2H$，由 \textup{(17)} 得到 $O_d(2^{Dk/2-\tau l+(2\tau+\ds)H})$。
+这也不超过刚才的最大值乘常数，因为
+\[
+ -\delta k/2-(\delta/2+\tau-\zeta)l+(2\tau+2\ds)H\le0 .
+\]
+故由三角不等式，
+\[
+ Z_l\ll_d (1+k)2^{\alpha k/2+(\delta/2-\zeta)l+r_0/2-\ds H}. \tag{24}
+\]
+
+现在对原式用引理 \ref{lem:iter}，取 $m=\one_{\mathcal T}$。
+$j\le2H$ 的部分由 \textup{(17)} 直接满足 \textup{(22)}，因为
+$D-\tau+(2\tau+2\ds)/40<0.679$。
+其余每一层，由 $m_i(y)\ll_d 2^{\alpha(k-i)}$，\textup{(19)} 给出
+\[
+ \sum_{x\in\mathcal T}|U_{k,j}(x;H)|
+ \ll_d 2^{-\tau(k-j)+(3/2-\beta)j/2+\alpha(k-j+r_0)/2} Z_l .
+\]
+这里 $i\ge l$，故 $\sum_y m_i(y)U_l(y;H)^2=Z_l^2$。
+分别代入 \textup{(23)} 和 \textup{(24)}。除去
+$(1+k)2^{(1+\alpha)r_0/2-\ds H}$，剩下的指数是以下两式中较小的一个，
+另加 $O_d(1)$。
+\begin{align*}
+ A_0 k+B_0 j,\qquad & A_0=(\alpha+D)/2-\tau,\quad
+ B_0=(3/2-\beta+\ds-\alpha)/2+\tau,\\
+ A_1 k+B_1 j,\qquad & A_1=\alpha-\tau,\quad
+ B_1=B_0-(\ds-\delta/2+\zeta)/2 .
+\end{align*}
+第一式随 $j$ 增加，第二式随 $j$ 减少。
+在 $j=0.638 k$ 处，两个系数 $A_i+0.638 B_i$ 分别小于 $0.742001$ 和 $0.741953$。
+这些表达式关于 $\alpha$ 都是仿射的，用 $0.87914,0.87915$ 两端代入即可。
+对各层求和就得到 \textup{(22)}。
+\end{proof}
+
+
+\subsection{限制到一个短区间}
+\begin{proof}[定理 \ref{th:app} 的证明]
+仍按第 7 节将指数中的奇偶分开，先对 $t$ 的 $N$ 项奇公差等差数列证明上界。
+若拆分后不足 $N$ 项，可延长数列，因为这里仅检查二进整数的有限位。
+设
+\[
+ n=\lceil\log_2 N\rceil,\quad H=\fl{0.0092 n},\quad K=n+H,\quad
+ k=\fl{K/2},\quad R=2^K .
+\]
+只需证明 $N$ 充分大的情形，此时 $1\le H\le k/40$。
+对 $f_1(t)$ 检查 $K$ 位，对 $f_2(t)$ 检查 $K-H$ 位，均从状态 $0$ 开始。
+记两项合法指示之积为 $g(t)$，周期为 $R$。用假定独立时的量级作归一化，设
+\[
+ S(\nu)=2^{\delta(2K-H)}R^{-1}\sum_{t\bmod R} g(t)e(\nu t/R).
+\]
+由定理 \ref{th:joint}，前 $K-H$ 位同时通过者有 $O_d(2^{D(K-H)})$ 种。
+每一种再读 $H$ 位只检查 $f_1$，因它是等距映射，至多有 $O(2^{\alpha H})$ 种补法。
+故 $S(0)\ll_d 1$。
+
+当 $0\le r_0=\val(\nu)<H$，写 $t=x+2^{K-k}v$，$0\le x<2^{K-k}$。
+低段的两项都必须合法。这样的 $x$ 构成 $\mathcal T$，由定理 \ref{th:joint} 和第一项的
+合法续字数满足 \textup{(21)}，其中 $K-k=k$ 或 $k+1$。高段以
+$f_1$ 的相应 $k$ 位 $y$ 为自变量，$f_2$ 的高段就是
+$a(x)y+\text{常数}\bmod 2^{k-H}$。相位中依赖 $y$ 的部分为 $e(z(x)y/2^k)$。
+第二个高段条件放到模 $2^k$ 展开时，只出现被 $2^H$ 整除的频率 $h$。
+它的归一化傅里叶系数由 $V_{k-H}(h/2^H)$ 的常数倍控制。
+为得到 $V_k(h)$，在最低 $H$ 位单独分块即可，因为零频率的段权均为一。
+对另一个高段用同样的矩阵界。若相位符号相反，用共轭同时调整。
+对 $y$ 用正交性给出
+\[
+ |S(\nu)|\ll 2^{-D(K-k)}\sum_{x\in\mathcal T} U_k(x;H).
+\]
+于是由 \textup{(22)} 及 $(D-0.74201)/2>0.00813$，吸收多项式因子后有
+\[
+ |S(\nu)|\ll_d 2^{-0.0081 K-\ds H+(1+\alpha)r_0/2}. \tag{25}
+\]
+
+写所检验的数列为 $t=t_0+D_0 i$，$0\le i<N$。把各个质量
+$2^{\delta(2K-H)}g(t)/R$ 放在圆周的 $D_0^{-1}(t-t_0)/R$ 处，
+其中 $D_0^{-1}$ 取模 $R$ 逆元。目标弧长 $N/R\le2^{-H}$。
+取 $B=2^{H-1}$，若 $u$ 是弧中点，则弧上
+\[
+ \frac1{B^2}\left|\sum_{j=0}^{B-1} e(j(x-u))\right|^2\ge \frac4{\pi^2}.
+\]
+该三角多项式的各系数模至多 $1/B$。故弧内质量至多为
+\[
+ \ll_d B^{-1}\left(1+\sum_{1\le j<B}|S(jD_0^{-1})|\right)\ll_d 2^{-H}.
+\]
+最后一步用到 $\val(jD_0^{-1})=\val(j)$（按模 $R$ 取代表时仍成立），以及
+\[
+ \sum_{1\le j<B}2^{(1+\alpha)\val(j)/2}
+ \le B\sum_{u\ge0}2^{-\delta u/2}\ll B,\qquad
+ H-0.0081K-\ds H<0 .
+\]
+恢复计数得
+\[
+ \sum_{0\le i<N}g(t_0+D_0 i)
+ \ll_d 2^{K-H-\delta(2K-H)}
+ =2^{Dn-\delta H}O_d(1)\ll_d N^{D-0.0092\delta}.
+\]
+这给出第一项和第三项。第二项中 $b_1=1,b_2=2^j$，所以 $d=3$，
+较短的窗口正用在第二式上，长度为 $n$。按第 7 节的稳定同余式仍只需合并
+$O(\log(2N))$ 项。由于 $D-0.0092\delta<0.75719$，可将对数吸收进 $0.7572$。
+\end{proof}
+
+
+\section{每个平移的主项都严格为正}
+回到定理 \ref{th:joint}，以下不再假设映射来自三的幂。
+我们先在第 6 节的分支中选择一个斜率，使这个斜率的仿射映射对所有截距都有足够多的解。
+然后固定一个足够长的低位前缀，在每个后继结点重复使用这一斜率的有限位信息。
+关键在于斜率选好以后，截距仍然可以逐块任意变化。
+
+\subsection{在给定的斜率分布中反复选择}
+以下沿用第 8 节的 $\chi,\ds,\tau,\beta$ 和数位权，$V_n$ 总是从最低位开始每 $p$ 位分块。
+为免与有平移的和混淆，写
+\[
+ T_n(a)=\sum_{h\bmod2^n\ \text{奇}} V_n(h)V_n(ah),\qquad a\in\Z_2^\times .
+\]
+对任意长度为 $l$ 的低段，切分后得到的低段权可逐点用 $C_p V_l$ 控制。
+这是因为所有完整块不变，末尾不足 $p$ 位的块上 $L_i(x)$ 有一致正下界。
+事实上 $B(z)$ 在单位圆上可逆，有限张表中的各项都严格为正。
+
+\begin{lemma}\label{lem:thin}
+设 $\rho$ 是奇数上的非负有限测度，总质量至多一，满足
+\[
+ \rho(b+2^j\Z_2)\le C\,2^{-\kappa j}\quad(j\ge1).
+\]
+则
+\[
+ \int T_n\,d\rho
+ \ll_C 2^{-\tau n}+\sum_{j=2}^n
+ 2^{-\tau(n-j)+(3/2-\beta-\kappa)j/2}
+ \left(\int T_{\lceil j/2\rceil}^2\,d\rho\right)^{1/2}. \tag{26}
+\]
+\end{lemma}
+\begin{proof}
+在引理 \ref{lem:iter} 的证明中取斜率函数 $a(x)=x$、平移 $z(x)=0$，
+只在奇数 $x$ 上求和，$h$ 改为只取奇数。给 $x\bmod 2^n$ 的权是 $\rho$ 在该类的质量。
+$j=0,1$ 直接按高段的一次矩估计，合计为 $O(2^{-\tau n})$。
+当 $j\ge2$ 时 $X$ 为奇数，原证明中 $a'(u)X+z'(u)=X$ 是单位，故取 $i=j$。
+对每个奇数 $t$，奇数 $u$ 给出的 $-ut\bmod 2^s$ 的重数至多为二。
+其余切分和正交性完全相同，因而 \textup{(19)} 仍成立，
+低段的和可以用 $C_p^2 T_l$ 控制。最后用
+\[
+ \sum_{y\bmod2^j}m_j(y)^2 T_l(y)^2
+ \le C2^{-\kappa j}\int T_l^2\,d\rho,\qquad l=\lceil j/2\rceil ,
+\]
+即得 \textup{(26)}。这一步只要求 $\rho$ 在每个球上满足所给上界，
+无需其在各小球之间均匀分配。
+\end{proof}
+
+\begin{lemma}\label{lem:slope}
+若 $\rho$ 是满足引理 \ref{lem:thin} 条件且 $\kappa\ge0.6942$ 的概率测度，
+则在一个 $\rho$ 质量至少 $1/2$ 的集合上，对所有 $n\ge1$ 同时有
+\[
+ T_n(a)\le C'2^{-0.068 n}, \tag{27}
+\]
+其中 $C'$ 只需依赖 $C$ 及所选的固定块长。
+\end{lemma}
+\begin{proof}
+先由柯西不等式知 $T_n\ll 2^{\ds n}$。设已限制到某个集合，
+在其上对所有 $l$ 有 $T_l\le A2^{-c l}$。把 $\rho$ 限制在这里，不重新归一化。
+由 \textup{(26)}，
+\[
+ \int T_n\,d\rho\ll_C (1+A)(1+n)2^{-bn},\qquad
+ b=\min\{\tau,(\kappa+\beta-3/2+c)/2\}.
+\]
+于是任取 $c'<b$，再去掉存在某个 $n$ 使 $T_n>A'2^{-c'n}$ 的点，
+所去质量至多为
+\[
+ \frac{O_C(1+A)}{A'}\sum_{n\ge1}(1+n)2^{-(b-c')n}.
+\]
+选定 $A'$ 使之不超过 $1/12$。
+从 $c=-0.121$ 开始，先后六次取
+\[
+ -0.025,\qquad 0.023,\qquad 0.047,\qquad
+ 0.059,\qquad 0.065,\qquad 0.068 .
+\]
+每次都满足严格不等式，因为 $\kappa+\beta-3/2>0.07324$。
+至多共去掉一半质量，余下集合有 \textup{(27)}。
+\end{proof}
+
+\subsection{先做仿射映射，再逐块延伸}
+若某个奇斜率 $a$ 满足 \textup{(27)}，考虑输入 $x$ 和输出 $ax+b$ 的联合检查。
+截距 $b\in\Z_2$ 和安全起始状态任意。用第 6 节的 $Q_n$ 计数。
+这里 $H\fr=\fr$，由 \textup{(8)} 直接得到
+$Q_n-Q_{n-1}=\fr^{\mathsf T}R_n\fr$。在这一仿射情形中，
+第 5 节的奇频率论证可对整个长 $n$ 的块使用，不需要先固定一半低位。
+所以
+\[
+ |Q_n-Q_{n-1}|\ll T_n(a)\ll C'2^{-0.068n}.
+\]
+同时，\textup{(11)} 给出
+$Q_n\gg 2^{-(D-\gamma)n}$，其中 $D-\gamma<0.0641$。
+选定充分大的 $n_0$，使得从 $n_0+1$ 起的增量绝对值总和小于这个下界在 $n_0$ 处的一半。
+则以后每层 $Q_n$ 都有一致正下界，前面有限层则直接用 \textup{(11)}。
+
+在通过的末端中，若有一个以状态 $22$ 结束，其上一步必为 $11$，
+而同一父结点的另一条边必给出 $00$。
+故末状态安全的通过者至少占一半。由此得到常数 $b_*>0$，
+只依赖 \textup{(27)} 中的常数，使每个长度 $l$、每个截距、
+每个安全起始状态都至少有
+\[
+ b_*2^{Dl} \tag{28}
+\]
+个合法且末状态安全的输入。增量的可和性也给出了同阶的一致上界。
+
+\begin{proof}[定理 \ref{th:joint} 正性和维数部分的证明]
+先固定任意平移和安全起始状态。把 \textup{(12)} 的路径测度经 $\sigma$ 映到斜率上。
+由 \textup{(1)}，斜率模 $2^j$ 固定时，$t$ 至少固定了低 $\max(0,j-d)$ 位。
+故像测度满足引理 \ref{lem:slope} 的条件，可取 $C=2\varphi\cdot 2^{\gamma d}$。
+从而能选到一条始终安全的路径 $t_*$，使 $a=\sigma(t_*)$ 满足 \textup{(27)}，
+常数只需依赖 $d$。
+
+任给 $\epsilon>0$，取 $l$ 足够大，使 $b_*2^{Dl}\ge2^{(D-\epsilon)l}$。
+固定 $t_*$ 的最低 $l$ 位。在此后的每个深度 $r\ge l$ 的后继结点 $u$ 上，
+$\sigma(u)\equiv a\bmod 2^l$。由定理的假设 \textup{(ii)}，接下来的长 $l$ 的两个输出块
+均是输入块的斜率为奇数的仿射映射，以第一块输出为自变量，
+第二块就是 $ay+b_u\bmod2^l$。截距未知也无妨。
+若结点安全，按 \textup{(28)}，它有至少 $2^{(D-\epsilon)l}$ 个长 $l$ 的安全延伸。
+在每一块的终点如此重复。
+
+对 $\epsilon=0.001$，这给出对所有 $n\ge l$ 的下界
+\[
+ \#\A_n(z)\ge 2^{(D-0.001)l\lfloor(n-l)/l\rfloor}.
+\]
+末尾不足一块时沿任一安全边延伸。这里 $l$ 只需依赖 $d$。
+在 \textup{(2)} 中取一个只依赖 $d$ 的充分大 $n$，
+上式除以 $2^{Dn}$ 后超过误差项绝对值上界的两倍，因为 $0.001<1/400$。
+故 $c(z)$ 有只依赖 $d$ 的正下界。再合用 \textup{(11)} 处理有界的 $n$ 即得所有层的比较。
+
+对一般 $\epsilon>0$，在上述子树的每个分块结点均匀选择安全延伸。
+所得概率测度赋予模 $2^n$ 一个类的质量至多为 $O_l(2^{-(D-\epsilon)n})$，
+因为只扔掉了开头和结尾至多两块。
+覆盖整个支撑的球的直径的 $D-\epsilon$ 次幂之和因而有正下界。
+维数至少为 $D-\epsilon$，让 $\epsilon$ 趋于零。
+上界直接由 \textup{(2)} 的同层覆盖得到。
+
+最后，若起始状态为 $22$ 且首位可以同时取 $0$，这个选择固定了输入的一位。
+把两个输出各除以二，从状态 $00$ 重新开始。
+新的映射满足相同假设，\textup{(1)} 中的 $d$ 变为 $d+1$。
+若首位不能同时取 $0$，则根本没有通过者。至此定理全部证毕。
+\end{proof}
+
+
+\subsection{一个关于直线的推论}
+\begin{corollary}
+除去豪斯多夫维数至多为
+\[
+ \tfrac12+\alpha-\gamma=0.684904\ldots
+\]
+的一组奇斜率 $a$，每个 $a$ 对所有 $b\in\Z_2$ 和所有安全起始状态都有
+\[
+ \#\{x\bmod2^n:x,\ ax+b\text{ 的低 }n\text{ 位都续读合法}\}
+ \asymp_a 2^{Dn}.
+\]
+\end{corollary}
+\begin{proof}
+取 $\kappa>1/2+\alpha-\gamma$，可假定 $\kappa<1$。
+将 $\ds$ 在需要时移近 $\delta$，使得
+$\kappa+\beta-3/2>D-\gamma$。
+从 $c=-0.121$ 起，有限次严格增加即可将 $c$ 取到 $D-\gamma$ 以上，
+其中每一步
+\[
+ c'<\min\{\tau,(\kappa+\beta-3/2+c)/2\}.
+\]
+确实，上述右侧的迭代极限为 $\min(\tau,\kappa+\beta-3/2)>D-\gamma$。
+
+每一步假定旧界 $T_l(a)\le A2^{-cl}$ 对所有 $l$ 成立，先固定正整数 $A$。
+长 $n$ 的坏类定义为对 $l\le n$ 都有旧界，但 $T_n(a)>2^{-c'n}$ 的剩余类。
+在这些类组成的有限二叉树上，深度 $j$ 的每个结点有容量 $2^{-\kappa j}$。
+覆盖坏类所需的最小总容量，等于能放在坏类上的最大质量，
+其中每个结点下的质量不得超过其容量。
+这是向上递推的直接结果，叶子按是否为坏类取自身容量或零，
+内结点取自身容量与两子值之和中的较小者，所得值可向下分配。
+
+对这个最大质量的分布用 \textup{(26)}，只需 $l\le n$ 的旧界。
+如引理 \ref{lem:slope} 中的计算，最小总容量是 $O_A((1+n)2^{-(b-c')n})$，
+其中 $b$ 为上式给 $c'$ 的严格上界。对 $n$ 求和收敛，
+故无穷次落入坏类的斜率集有零 $\kappa$ 维豪斯多夫测度。
+其余满足旧界的斜率对所有 $n$ 都有带某个常数的新界。
+对 $A$ 作可数并，再迭代有限步，最后应用 \textup{(28)} 及其上界的论证。
+令 $\kappa$ 降至 $1/2+\alpha-\gamma$ 即得结论。
+\end{proof}
+
+\section{指定的两次检验确实会留下很多整数}
+\begin{corollary}\label{cor:actual}
+令 $t$ 取任意 $N$ 项正整数奇公差等差数列，$N$ 充分大。写
+\[
+ n=\fl{\log_2 N}-6,\qquad H=\fl{0.0092 n},\qquad K=n+H.
+\]
+对任意 $j\ge1$，同时满足下列两个条件的 $t$ 恰有
+$\asymp N^{D-0.0092\delta}$ 个，常数与 $j$ 无关。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $205\cdot9^t$ 的最低 $3+K$ 位合法。
+ \item $205\cdot9^{2^j t}$ 的最低 $3+j+n$ 位合法。
+\end{enumerate}
+若再要求第一项恰在加读下一位时首次出现 $111$，仍有同阶个数。
+第二项亦可改为 $t$ 本身的最低 $n$ 位合法。
+两项均检查到无穷时，在 $\Z_2$ 中的共同解集的豪斯多夫维数为 $D$。
+\end{corollary}
+\begin{proof}
+第一项中被删去的三位是 $101$，故起始状态为 $1$。
+第二项被删去的 $3+j$ 位等于 $205$ 的相应低位，均合法。
+起始状态无论是什么，都构成安全状态对。
+改为检查 $t$ 时起始状态为 $0$。定理 \ref{th:joint} 立刻给出维数结论，
+并给出前 $n$ 层的归一化主项 $c\gg1$，因为 $d=3$。
+在 \textup{(25)} 的区间论证中使用指定的起始状态，各个系数上界保持不变。
+
+\step{零频率。}
+仍以 $g_{K,n}$ 表示通过两项的指示函数，$S_{K,n}$ 表示第 8 节的归一化和。
+先读 $n$ 层，再只让第一项继续 $H$ 层，
+得 $S_{K,n}(0)=\one^{\mathsf T}(H_0^H)^{\mathsf T}M_n\one$，
+其中为避免混淆写 $H_0=B(1)/\lambda$。
+第 5 节的极限矩阵满足 $H_0^{\mathsf T}M_\infty=M_\infty$。
+故一致地
+\[
+ S_{K,n}(0)=c+O(2^{-n/400}),\qquad S_{K+1,n}(0)=c+O(2^{-n/400}).
+\]
+这里均用定理 \ref{th:joint} 中相应平移和起始状态的 $c$。
+若要求下一位恰好失败，取非负函数 $g_{K,n}-g_{K+1,n}$，
+仍用 $2^{\delta(K+n)}$ 归一化，但取周期 $2^{K+1}$。
+归一化总质量为 $(1-2^{-\delta})c+O(2^{-n/400})$，也有一致正下界。
+
+\step{区间内的下界。}
+对第一种计数置 $R=2^K,B=2^H$，对恰好失败的计数置 $R=2^{K+1},B=2^{H+1}$。
+沿用第 8 节的圆周测度 $\mu$，写 $M=\mu(\mathbb R/\Z)\asymp1$。
+由 \textup{(25)} 和其后按赋值求和的估计，
+$\sum_{1\le h<B}|\widehat\mu(h)|=o(1)$。第二种情形中，
+较短周期的第一项仅在偶频率上有贡献，此时使用原来一半的频率，
+第二项用 $K+1,H+1$ 的估计，固定的加一不影响指数余量。
+因此对积分为一的核
+\[
+ F_B(x)=B^{-1}\left|\sum_{h=0}^{B-1}e(hx)\right|^2
+\]
+有 $M/2\le(\mu*F_B)(x)\le2M$，对所有 $x$ 一致。
+任意长 $1/B$ 的弧内的质量至多 $5M/B$，
+因为在中心到两端 $F_B$ 都至少为 $4B/\pi^2$。
+又 $F_B(y)\le1/(4B\|y\|^2)$，$\|y\|$ 表示到最近整数的距离，
+故卷积中距离中心至少 $16/B$ 的部分至多为
+\[
+ 2\sum_{h\ge16}\frac{5M}{4h^2}\le M/6.
+\]
+所求弧 $I$ 的长度 $N/R$ 至少是 $64/B$。
+从两端各去掉 $16/B$，余弧上由 $I$ 内的质量产生的卷积至少为 $M/3$。
+在余弧积分，得 $\mu(I)\ge M|I|/6$。按 $1/B$ 的小弧覆盖也有同阶上界。
+取原弧为半开弧，恰对应给定的 $N$ 个下标。还原归一化后即得结论。
+\end{proof}
+
+因此即使同时检查两个随区间增长的窗口，仍有预测数量级的普通整数在下一位就失败。
+这个结论和二进整数中共同解集的维数，都不能推出存在完整乘积合法的正整数指数。
+
+
+\subsection{每个二进整数都是两个合法指数之和}
+置
+\[
+ \mathcal S=\{t\in\Z_2:205\cdot9^t\text{ 的每个有限低位字均合法}\}.
+\]
+这里的指数只在二进整数中取，$\mathcal S$ 含有 $0$。
+\begin{corollary}\label{cor:sum}
+有 $\mathcal S+\mathcal S=\Z_2$。对每个 $b\in\Z_2$，
+$\mathcal S\cap(b-\mathcal S)$ 的豪斯多夫维数恰为 $D$。
+更一般地，取 $a\in\Z_2\setminus\{0,1\}$、$v=\val(a)$，则
+\[
+ \mathcal S-a\mathcal S=
+ \{b\in\Z_2:205\cdot9^b\bmod2^{3+v}\text{ 合法}\}.
+\]
+对右侧的每个 $b$，满足 $t,at+b\in\mathcal S$ 的 $t$ 的集合都有维数 $D$。
+\end{corollary}
+\begin{proof}
+$205\cdot9^{at+b}$ 最低 $3+v$ 位固定。若这些位合法，用第 7 节的
+$f_{205,1}$ 和 $f_{205\cdot9^b,a}$，第一个起始状态是 $1$，故状态对安全。
+式 \textup{(13)}、\textup{(14)} 对二进整数指数仍适用，$d=3+\val(a-1)$。
+定理 \ref{th:joint} 给出非空性和维数。取 $a=-1$ 即得前两句。
+\end{proof}
+
+普通整数也有相应的有限位结论。对每个充分大的正整数 $M$，
+以 $N=M-1$ 取推论 \ref{cor:actual} 的 $n,K$，在分拆
+\[
+ M=u+v,\qquad u,v\in\Z_{\ge1}
+\]
+中，恰有 $\asymp M^{D-0.0092\delta}$ 个有序对使 $205\cdot9^u$ 的低 $3+K$ 位
+与 $205\cdot9^v$ 的低 $3+n$ 位同时合法。即使再要求两项中第一项在下一位首次失败，
+仍有同阶个数。证明只须在推论 \ref{cor:actual} 中选取 $t=u$ 和
+$f_2=f_{205\cdot9^M,-1}$。此时两个起始状态都是 $1$，$d=4$，
+所以全部隐含常数均与 $M$ 无关。
+
+\clearpage
+\section*{附录\quad 一次矩的整数证书}
+\addcontentsline{toc}{section}{附录 一次矩的整数证书}
+这里完整列出 \textup{(3)} 的第一个界所用的旧证书，使本文可单独复核。
+取 $s=10^6$，$R=1587/1000$。置
+\[
+ p(z)=s^{-1}\sum_{i=0}^4 c_i(z^{2i+1}+z^{-2i-1}),\qquad
+ (c_0,\ldots,c_4)=(198761,7198,21921,-9738,17819).
+\]
+记 $w=1+p$，$D(z)=D_0+\sum_{j=1}^{10}(D_j z^j+D_j^{\mathsf T}z^{-j})$。
+下表的每一行从左到右依次填入 $D_j$ 的三行，$j=0,\ldots,10$。
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrrr}\toprule
+1000000&-197857&-41078&-197857&672797&-120408&-41078&-120408&454166\\
+59431&-88281&-99293&-25680&34792&7389&1915&-16694&23698\\
+18331&-427&-12357&-21271&11210&4402&-3292&-8393&7485\\
+7976&-7752&-12786&2448&3715&1331&1662&-1463&2702\\
+5667&3387&1021&-11005&2828&-601&-5154&224&1980\\
+10013&-11018&-5221&-2264&5043&181&-551&-728&3482\\
+1062&-1228&-1113&-719&512&110&-69&-221&363\\
+1341&-272&-376&-430&722&65&-69&-179&509\\
+-76&-170&-229&-45&-102&61&-32&9&-63\\
+445&-72&-22&-190&278&-39&-66&-46&189\\
+134&-141&-95&-31&69&4&-5&-14&48\\
+\bottomrule\end{tabular}
+\end{center}
+在单位圆上 $w(z)>0$，因为 $2\sum|c_i|<s$。需要核验以下两个不等式。
+\[
+ D(z)\succ0,\qquad
+ \frac12\sum_{y=z,-z}\frac{B(y)^*D(y)B(y)}{w(y)}
+ \preceq R D(z^2). \tag{15}
+\]
+从 $z_0=1$ 出发，每步等概率选取 $z_{j-1}$ 的两个平方根之一为 $z_j$。
+令 $u_j=B(z_j)u_{j-1}$，$W_k=\prod_{j=1}^k w(z_j)$。
+由于 $w(z)+w(-z)=2$，有 $\E W_k=1$。由 \textup{(15)} 对每步取条件期望，
+\[
+ \E\frac{u_k^*D(z_k)u_k}{W_k}\le R^k u_0^*D(1)u_0.
+\]
+紧致性给出 $D(z)$ 一致正定。柯西不等式推出 $\E\|u_k\|\ll R^{k/2}\|u_0\|$。
+$z_k$ 在 $2^k$ 次单位根上均匀，前面各项由它依次平方得到。
+取 $u_0$ 为三个标准基向量，使用 $1587^3<4\cdot 1000^3$，即得 \textup{(3)}。
+
+\step{有限的整数核验步骤。}
+把 \textup{(15)} 右边减左边后乘 $2000s^2(1-p(z)^2)$ 得矩阵 $J$。
+对 $D,J$ 的各阶顺序主子式应用下列算法。
+写主子式为 $f=a_0+\sum_{i=1}^d a_i(z^i+z^{-i})$，令 $t=(1+\Re z)/2$。
+由二项式展开，
+\[
+ \Re z^i=\sum_{r=0}^i (-1)^{i-r}\binom{2i}{2r}t^r(1-t)^{i-r}.
+\]
+每一项乘 $(t+1-t)^{d-i}$，按 $t^h(1-t)^{d-h}$ 收集系数，再除以 $\binom dh$ 得
+Bernstein 系数。若它们全正就停止。否则在区间中点二分，反复用相邻两系数的平均值
+生成下一行，首列从上向下和末列从下向上分别给出两个子区间的系数。
+只要全部子区间都通过就有严格正性，计算可统一清分母。下面的三元组依次给出
+次数、停止的子区间数、所需最大深度。
+\[
+\begin{array}{c|ccc}
+  &1\text{ 阶}&2\text{ 阶}&3\text{ 阶}\\ \hline
+ D&(10,1,0)&(20,1,0)&(30,1,0)\\
+ J&(38,8,4)&(76,6,3)&(114,6,3)
+\end{array}
+\]
+这六项检查可由同一研究目录中的 \texttt{205/fourier.py} 重现。
+另有 $0.87914<\alpha<0.87915$、$\log_2\varphi>0.6942$，
+分别用 $1.83928675<\lambda<1.83928676$ 与 $\varphi>1.61803$ 后比较整数幂即可。
+\end{document}

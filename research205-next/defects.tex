@@ -1,0 +1,580 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={乘法封闭的上下文无关语言中只有有界次三连一的字},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法轨道与形式语言}
+\fancyhead[R]{\small\color{muted}有界次三连一}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\cnt}{\operatorname{occ}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vv}{\operatorname{v}_2}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{27}\selectfont\bfseries\color{navy}乘法封闭的上下文无关语言中\\[2pt]只有有界次三连一的字}\par
+\vspace{4pt}
+{\large\color{pine}从全增长率到合法字的增长率}
+\end{center}
+正整数一律用不带前导零的二进制字表示。称不含 $111$ 的字合法，合法字集记作 $\legal$。
+在字块中允许前导零。$\cnt(w)$ 计 $111$ 在字 $w$ 中出现的总次数，允许重叠。
+例如 $\cnt(1111)=2$。置
+\[
+ \lambda^3=\lambda^2+\lambda+1,\quad \lambda>1,\qquad
+ \alpha=\log_2\lambda=0.8791464\ldots,\qquad \delta=1-\alpha .
+\]
+本文不限定文法是否有歧义，允许每条产生式右端有多个非终结符。
+
+\section{结论}
+\begin{theorem}[固定三处以外全部合法]\label{th:cost}
+令 $g>1$ 为奇整数，$D$ 是非空的正整数集，标准二进制表示构成上下文无关语言，
+且 $gD\subseteq D$。存在三个固定字 $P,T,S$，允许空字，使
+\begin{equation}\label{eq:pockets}
+ \#\{x\in D:x<2^n,\ \bbin(x)\in P\legal T\legal S\}
+            =2^{\alpha n+o(n)} .
+\end{equation}
+更精确地，两个合法段可以通过反复使用同一个非终结符的返回推导产生。
+因而存在仅依赖于文法的可计算常数 $C$，使
+\begin{equation}\label{eq:bound}
+ \lim_{n\to\infty}\frac1n\log_2
+     \#\{x\in D:x<2^n,\ \cnt(\bbin(x))\le C\}=\alpha .
+\end{equation}
+\end{theorem}
+
+若希望用上下文无关集合 $D$ 作归纳不变量，从 $615$ 起逐次乘 $3$，或从 $1845$ 起逐次乘 $9$，
+则不论文法如何，$D$ 都不能保证 $111$ 的出现次数随位长趋于无穷。
+甚至将例外集中在固定的三个字及其交界，余下两段仍能保持合法字的完整增长指数。
+本结论没有把 $C$ 降为零。因而仍允许一种文法始终强迫出现至少一次 $111$。
+本文也不保证所数的字来自指定整数的乘法轨道。
+
+对首尾另有如下限制。若 $x$ 的每个非空前缀及每个非空后缀 $w$ 都有
+$\cnt(w)\le\eta |w|$，称 $x$ 满足两端的 $\eta$ 界。
+\begin{theorem}[每个前缀与后缀]\label{th:prefix}
+保留定理 \ref{th:cost} 的假设。固定 $a_0\in D$，令
+\[
+ v=\vv(a_0),\qquad h=\vv(g^2-1),\qquad b_0=v+h,\qquad
+ \sigma=a_0\bmod 2^{b_0}.
+\]
+设 $\sigma$ 合法。给定以 $1$ 开头的合法字 $P_*$、长度至少 $b_0$ 且值模 $2^{b_0}$ 为 $\sigma$
+的合法字 $S_*$。对每个 $\eta>0$，
+\begin{equation}\label{eq:twoend}
+ \liminf_{n\to\infty}\frac1n\log_2
+ \#\{x\in D:x<2^n,\ \bbin(x)\in P_*\{0,1\}^* S_*,\
+                     x\text{ 满足两端的 }\eta\text{ 界}\}\ \ge\ \alpha .
+\end{equation}
+对固定的这对首尾，还可在 \eqref{eq:pockets}、\eqref{eq:bound} 中同时指定这对首尾，
+此时三个固定字和 $C$ 可依赖它们。这里不主张将 \eqref{eq:twoend} 和固定常数上界合并。
+\end{theorem}
+
+例如，第一条轨道可取 $g=3,\ a_0=1845,\ b_0=3,\ \sigma=5$，
+第二条轨道可取 $g=9,\ a_0=1845,\ b_0=4,\ \sigma=5$。
+若从更晚的一项开始，同样可取一个偶数指数的项，
+其模 $8$ 为 $5$，模 $16$ 为 $5$ 或 $13$。这些低位都合法。
+式 \eqref{eq:twoend} 允许任意小的固定 $\eta$，不能据此将 $\eta$ 置零。
+
+\step{与前篇的关系。}
+本文使用《固定幂次的二进制窗口与上下文无关语言的增长率》中的增长率定理。
+它断言，定理 \ref{th:cost} 假设下有
+\begin{equation}\label{eq:full}
+ \lim_{n\to\infty} n^{-1}\log_2\#\{x\in D:x<2^n\}=1 .
+\end{equation}
+该步用经典多处子空间定理。下文从 \eqref{eq:full} 出发的论证不再使用逼近定理。
+我们先从文法抽取可以独立反复选择的字对。乘法从高端看是实数缩放，从低端看是模二次幂的置换。
+同一乘数的两种参数可同时选择，使字对的两侧都能接出很长的合法部分。
+最后再回到原文法，把稀少的违规位置压到固定的三个字附近。
+
+\section{可重复的字对}
+删去文法中不能用于完整推导的成分。把每个终结符视为单独的叶子，每个节点孩子数有统一上界。
+返回推导 $A\Rightarrow^* U A V$ 只留下图示的一个空位，其他分支都已填成终结字。
+设 $M_A(a,b)$ 是其中满足 $|U|=a,\ |V|=b$ 的不同字对数，令
+\[
+ H=\sup\frac{\log_2 M_A(a,b)}{a+b},
+\]
+其中只用 $a+b>0,\ M_A(a,b)\ge1$ 的项，空上确界取零。
+插入任一固定内层和外层，再将同格式返回独立串接 $l$ 次，可以产生 $M_A(a,b)^l$ 个不同字。
+各层的两个位置都已知，故能逐层还原所选字对。
+
+\begin{lemma}[返回推导计数]\label{lem:return}
+若语言非空，则按长度不超过 $n$ 累计的字数的对数除以 $n$ 趋于 $H$。
+若一部分终结叶子标为红色，只计算不含红色的返回，所得上确界记为 $H_0$。
+任意根符号的全黑推导和从任意根到一个任意标签空位的全黑部分推导，
+在新增总长 $l$ 下的不同输出数都至多
+\[
+ C(l+1)^C 2^{H_0 l} .
+\]
+这里颜色由具体产生式决定，多个产生式允许输出同一个字，$C$ 只依赖文法。
+\end{lemma}
+\begin{proof}
+全黑完整推导的上界按可用非终结符数归纳。在根为 $A$ 的树中取一个最深的 $A$ 节点。
+从根至该节点给出一个全黑返回，其两个终结段的长度确定后，输出数由 $H_0$ 控制。
+该节点下展开一条规则，各孩子以下都不再有 $A$，用归纳假设。
+规则和孩子数有界，长度的分拆方式至多为多项式，得到上界。
+有一个空位时，沿根到空位的链，取根符号在链上最后出现的节点。
+到它为止仍是一个返回。若尚未结束，展开下一步，旁支用已证的全黑完整树上界，
+主链剩余部分按链上可用符号数归纳。输出为有序字对，拼接各段只需再指定长度，故仍有上述界。
+对无标记文法，全黑上界和前述反复串接的下界证明极限结论。
+\end{proof}
+
+\begin{lemma}[两侧均长或只有一侧]\label{lem:ratio}
+在 \eqref{eq:full} 下可以固定一个符号 $A$，
+取一列 $k=a+b\to\infty$ 及返回字对集 $\bb\subseteq[0,2^a)\times[0,2^b)$，使
+\begin{equation}\label{eq:mass}
+       |\bb|=2^{k-o(k)} .
+\end{equation}
+每一边的长度或者恒为零，或者至少为 $\rho k$，其中 $\rho>0$ 固定。
+整数按所定长度补零还原成字，第二个字也按从高到低的次序书写。
+\end{lemma}
+\begin{proof}
+按非终结符的依赖图选一个有增长率一的符号 $A_0$，
+要求从它可达但不能回到它的所有符号都有严格小于一的增长率。
+这种选择存在，因为在强连通分量之间可以沿有向边下降，
+且同一分量的两个符号可在固定上下文中互换，增长率相同。
+在以 $A_0$ 为根的子文法中用引理 \ref{lem:return} 及长度放大，得到 \eqref{eq:mass}。
+取子列固定返回符号 $A$，并使两边长度比例收敛。$A$ 必与 $A_0$ 同一分量，记该分量为 $J$。
+
+若存在 $J$ 内符号的一条规则同时使用两个 $J$ 内的孩子，
+用固定推导补足各条到达和返回的路径，便有
+$A\Rightarrow^* F A G A H'$，其中 $F,G,H'$ 固定。
+把两个孩子分别用作下一层主链上的返回点。具体地，先填左孩子为任一长 $l$ 的 $A$ 字，
+在右孩子处再用一次相同的双分支，填其右孩子为独立的同长 $A$ 字，留下其左孩子。
+沿一列 $l\to\infty$，有 $2^{l-o(l)}$ 个这样的 $A$ 字，否则累计增长率小于一。
+两侧各长 $l+O(1)$，满足要求。
+
+余下情形每步至多有一个孩子在 $J$ 中，故每个返回是一条 $J$ 内路径，
+每步输出的两侧字来自有限个固定终结字及增长率严格小于一的外部分量。
+若两侧的极限比例都为正，则已结束。设右侧长度 $b=o(k)$，左侧短时同理。
+将右侧非空的步骤单独取出，至多有 $b$ 步。剩余是至多 $b+1$ 段右侧始终为空的路径。
+设右侧恒空的正长返回的最高增长指数为 $r$，空集按零处理。
+若 $r<1$，取 $\theta<1$ 不小于 $r$ 及全部外部分量的增长率。
+每个单独步骤的输出数在固定新增总长 $l$ 下至多为
+$C(l+1)^C2^{\theta l}$。右侧恒空的一整段也有此界，沿链找根符号最末重现处，
+对返回用 $r$ 的界，其余按链上符号数归纳即可。
+
+现有 $s\le2b+1=o(k)$ 个部分。指定每部分的类型和端点只需 $O(s)$ 比特。
+左右两侧全部长度的选择数至多为 $\binom{k+2s}{2s}=2^{o(k)}$，
+而 $\prod_i(1+l_i)^C\le(1+k/s)^{Cs}=2^{o(k)}$。故总字对数至多 $2^{\theta k+o(k)}$，
+与 \eqref{eq:mass} 矛盾。于是 $r=1$，只取右侧恒空的返回，并在必要时重复，得到所求。
+\end{proof}
+
+\section{两种位置上的短字测试}
+写 $e(t)=\exp(2\pi\mathrm i t)$，$K_l$ 为所有长 $l$ 的合法字按二进制取值所得的集合。
+定义
+\[
+ B(z)=\begin{pmatrix}1&z&0\\1&0&z\\1&0&0\end{pmatrix},\qquad
+ P_l(x)=B(e(x/2^l))\cdots B(e(x/2)),\qquad
+ Z_l(x)=|K_l|^{-1}\sum_{y\in K_l}e(xy/2^l).
+\]
+矩阵从低到高读字，状态为刚读完的连续一的数目。于是 $|K_l|\asymp\lambda^l$，
+$|Z_l(x)|\ll \lambda^{-l}\|P_l(x)\|$，这里用欧氏算子范数。
+附录的整数证书给出
+\begin{equation}\label{eq:mom}
+  2^{-j}\sum_{x=0}^{2^j-1}\|P_j(x)\|\ll 2^{j/3}.
+\end{equation}
+固定 $\chi=0.46$，有 $1+1/3-\alpha<\chi<1/2$。
+将 $P_l$ 切成靠右的 $j$ 个矩阵和另外 $l-j$ 个矩阵，后者的积逐项取模至多为
+$B(1)^{l-j}$，故
+\begin{align}
+  \sum_{|x|\le 2^j}|Z_l(x)|&\ll 2^{\chi j},\qquad 0\le j\le l,\label{eq:short}\\
+  \sum_{x=0}^{2^j-1}|Z_l(2^{l-j}x)|&\ll 2^{\chi j},\qquad 0\le j\le l .\label{eq:shortb}
+\end{align}
+第一式直接用周期为 $2^j$ 的右段，第二式在代入 $2^{l-j}x$ 后
+右端 $l-j$ 个矩阵全部为 $B(1)$，左段正好是 $P_j(x)$。
+
+\step{高端从实数读入。}
+固定非负光滑函数 $\psi$，积分为一，支撑在 $(0,1/4)$ 内。
+对一个长 $a$ 的块，暂时放弃它的高 $t$ 位，其中 $1\le t<a$，置 $l=a-t$。用周期 $2^l$ 的函数
+\[
+ H(s)=\frac{2^l}{|K_l|}\sum_{y\in K_l}\sum_{j\in\Z}\psi(s-y-2^l j).
+\]
+其均值为一，最大值 $O(2^{\delta l})$。若 $H(s)>0$ 且 $0\le u\le 5/8$，
+则 $\fl{s+u}=\fl{s}$，且这个整数的低 $l$ 位合法。
+以 $e(hs/2^l)$ 为基的系数满足
+\[
+ |\widehat H(h)|\ll (1+|h|/2^l)^{-3}|Z_l(h)|.
+\]
+由 \eqref{eq:short} 及 $Z_l$ 的周期性，
+\begin{equation}\label{eq:hshell}
+ \sum_{2^j\le |h|<2^{j+1}}|\widehat H(h)|
+ \ll \begin{cases} 2^{\chi j}, &0\le j\le l,\\
+                   2^{\chi l-2(j-l)},&j>l.
+       \end{cases}
+\end{equation}
+
+\step{低端在模二次幂下读入。}
+长 $b$ 的块放弃低 $t$ 位，$1\le t<b$，置 $l'=b-t$。在模 $2^b$ 的整数上用函数
+\[
+ L(s)=\frac{2^{l'}}{|K_{l'}|}
+   {\bf1}_{\{\lfloor(s\bmod 2^b)/2^t\rfloor\in K_{l'}\}}.
+\]
+均值一，最大值 $O(2^{\delta l'})$。
+对 $z\bmod 2^b$，称 $z/2^b$ 的既约分母 $2^d$ 为该频率的分母。
+对 $e(zs/2^b)$ 的系数取模得
+\[
+ |\widehat L(z)|=|Z_{l'}(z)|\left|2^{-t}\sum_{i=0}^{2^t-1} e(iz/2^b)\right| .
+\]
+当 $1\le d\le t$ 时它为零。当 $d>t$ 时写 $z=2^{b-d}u$，$u$ 为奇数，$|u|\le 2^{d-1}$。
+几何级数给第二个因子的上界 $\min(1,2^{d-t}/|u|)$。
+第一个因子以 $2^{d-t}$ 为周期，每一周期由 \eqref{eq:shortb} 控制。
+按 $u$ 的周期段求和，得到
+\begin{equation}\label{eq:lshell}
+   \sum_{z:\,\text{分母为 }2^d}|\widehat L(z)|\ll(1+t)2^{\chi(d-t)}
+                \qquad(t<d\le b).
+\end{equation}
+
+\section{同一乘数对所有进位都适用}
+取引理 \ref{lem:ratio} 的字对集，置 $d_k=k-\log_2|\bb|=o(k)$。
+若一侧长度为零，先将字对集替换成非空侧与其自身的笛卡儿积。
+这样可以把一列 $2j$ 个独立块按外端配对，看成 $j$ 对等长块。
+下文只用这一族字确实都在语言中，无需改写实际文法。
+在替换后重新记 $a,b,k,d_k$，于是两侧都有 $a,b\ge\rho k$，可按需缩小 $\rho$。
+固定 $0<\varepsilon<\rho/4$，取 $t=\lceil\varepsilon k\rceil$。
+
+实数 $c$ 在 $[1/16,5/8]$ 中均匀选择，$R_0$ 在模 $2^b$ 的 $1\bmod 2^h$ 的类中独立均匀选择，
+$h\ge1$ 固定。
+
+\begin{lemma}[任意平移]\label{lem:uniform}
+除概率 $O_h((1+t)2^{(d_k-t)/2})$ 的参数外，对任意 $z\in\mathbb R$、$z'\in\Z$ 同时有
+\begin{equation}\label{eq:mix}
+ \left|\frac1{|\bb|}\sum_{(U,V)\in\bb}
+     H(cU+z)L(R_0V+z')-1\right|<\tfrac12 .
+\end{equation}
+于是对每一对平移，至少有 $c_1|\bb|2^{-\delta k}$ 种字对使所有适用的测试为正，
+$c_1>0$ 为绝对常数。
+\end{lemma}
+\begin{proof}
+记 $F(x,y)=|\bb|^{-1}\sum_{\bb} e(xU+yV)$。
+对 $j\ne0$ 及分母为 $2^d$ 的 $z_1\ne0$，有
+\begin{equation}\label{eq:cs}
+ \E\left|F(jc/2^{a-t}, z_1R_0/2^b)\right|
+ \ll_h
+ 2^{d_k/2}\left(2^{-a}+\frac{2^{-t}}{|j|}\right)^{1/2} 2^{-d/2}.
+\end{equation}
+若一个频率为零，右边删掉该侧的因子，$2^{d_k/2}$ 保留。
+具体地，在第一变量中，相位 $jc/2^{a-t}$ 模一的密度至多为
+$O(1+2^{a-t}/|j|)$。第二变量在模一分母整除 $2^d$ 的网格上，
+每点概率至多 $2^h 2^{-d}$。均匀积分和网格平均用正交性分别要求
+$U=\widetilde U$、$V\equiv\widetilde V\bmod 2^d$。
+固定第一个字对，第二对至多有 $2^{b-d}$ 种。频率为零时撤去对应的限制，
+上界改乘 $2^a$ 或 $2^d$。除以 $|\bb|$ 并用柯西不等式，即得 \eqref{eq:cs} 和两个单侧式。
+
+将 \eqref{eq:mix} 左侧展开，非恒定项逐项取模，平移只影响相位。
+对高端，由 \eqref{eq:hshell} 和 $\chi<1/2$，
+\[
+ \sum_{j\ne0}|\widehat H(j)|
+   \left(2^{-a}+2^{-t}/|j|\right)^{1/2}\ll2^{-t/2}.
+\]
+对低端，由 \eqref{eq:lshell}，
+\[
+ \sum_{z_1\ne0}|\widehat L(z_1)|\,2^{-d(z_1)/2}\ll(1+t)2^{-t/2}.
+\]
+非恒定项至少用一侧，故取模后的总和期望为 $O_h((1+t)2^{(d_k-t)/2})$。
+马尔可夫不等式给出结论，最后用两测试函数的最大值即得个数。
+\end{proof}
+
+\step{为何要分开两个方向。}
+一个返回产生的是一对可能完全相关的字。
+若从高到低依次处理整字，就要在还未知道中间部分时固定最末端的所有选择。
+式 \eqref{eq:mix} 同时允许任意的高位平移和低位进位，
+因此每次只需选定当前这一对字。证明没有使用二者之间的独立性。
+
+\section{先使两端完全符合要求}
+固定 $a_0\in D$，用定理 \ref{th:prefix} 的 $v,h,b_0,\sigma$。现在暂不要求 $\sigma$ 合法。
+令
+\[
+ D_\sigma=\{x\in D:x\equiv\sigma\bmod2^{b_0}\}.
+\]
+它含 $a_0$ 且对乘 $g^2$ 封闭。与正则语言取交后仍是上下文无关语言，
+这是因为可在每个非终结符上标出读完其输出前后的自动机状态。
+对 $D_\sigma$ 用 \eqref{eq:full}，再用引理 \ref{lem:ratio} 选定 $\bb$ 及 $A$。
+固定外层和内层推导，因而每个下式的字都在 $D_\sigma$ 中，
+\begin{equation}\label{eq:layout}
+    X=F\,U_1\cdots U_j\,W\,V_j\cdots V_1\,G,\qquad (U_i,V_i)\in\bb .
+\end{equation}
+这里 $F,W,G$ 都固定。同一字母在算术式中表示相应二进制整数。
+若原来只有左侧非空，将内层的固定字并到 $G$，取 $W$ 为空字。若只有右侧非空，将它并到 $F$。
+此时式 \eqref{eq:layout} 正是前述将 $2j$ 个独立块从两端配对的写法。
+
+\step{首对字的要求。}
+仍固定任意以 $1$ 开头的合法 $P_*$，取长度至少 $b_0$ 的 $S_*$，要求其值模 $2^{b_0}$ 为 $\sigma$。
+当 $\sigma$ 合法时取任意给定的合法 $S_*$。否则只取长 $b_0$ 的 $\sigma$ 本身。
+记
+\[
+     f=|F|+a,\qquad s=|G|+b,\qquad
+     I=[FU_1]_2,\qquad J=[V_1 G]_2 .
+\]
+则 $2^{f-1}\le I<2^f$，$J\equiv\sigma\bmod 2^{b_0}$。
+把引理 \ref{lem:uniform} 中的 $R_0$ 抬高为模 $2^s$ 的 $1\bmod2^h$ 类中的均匀选择。
+要求
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item $cI$ 的整数部分为长 $f-2$ 的合法字，以 $P_*$ 开头并以零结束，
+ 小数部分在 $(1/8,1/4)$ 内；
+ \item $R_0J\bmod2^s$ 按 $s$ 位书写，以 $S_*$ 结尾，此前为以零开头和结束的合法字。
+\end{enumerate}
+给定 $I$，每个合适的整数 $q$ 对应的 $(q+1/8,q+1/4)/I$ 都在 $[1/16,5/8]$ 内。
+可选 $q$ 有 $\asymp\lambda^f$ 个，故第一件事概率 $\gg 2^{-\delta f}$。
+第二个输出在模 $2^s$ 的 $\sigma\bmod2^{b_0}$ 类中均匀，
+因为 $J$ 恰有 $v$ 个二因子。其概率也 $\gg2^{-\delta s}$。
+隐含常数可依赖固定的首尾条件和文法。
+
+反过来，给定参数 $(c,R_0)$，符合条件的首对字至多有 $O(\lambda^{f+s})$ 种。
+第一侧给定 $\fl{cI}$ 至多有 $17$ 种 $I$，第二侧是置换。
+因此，至少有一种首对字可用的参数概率满足
+\begin{equation}\label{eq:good}
+ \Pr(\text{首对可选})\gg|\bb|\,2^{-\delta(f+s)}\lambda^{-(f+s)}\gg 2^{-d_k}.
+\end{equation}
+由于 $d_k=o(k)$，引理 \ref{lem:uniform} 中的例外概率为 $o(2^{-d_k})$。
+所以可以使首对和所有平移的测试同时成立。
+
+预先固定最后一对字，并取 $j\ge3$。
+\step{从两个参数回到一个真实乘数。}
+固定上述选择，保留 $R_0$ 的有限模数。可在 $c$ 的某个开区间上同时保留全部条件。
+确实，(a) 使用开区间，\eqref{eq:mix} 的左端对两个平移在一个紧周期和一个有限周期上取最大，
+所得函数连续，且要求为严格不等式。对任意 $r\ge1$ 有
+\[
+      \vv(g^{2r}-1)=h+\vv(r),
+\]
+因为奇次幂不改变赋值，而对模八为一的数每平方一次赋值增一。
+所以 $g^{2r}$ 模 $2^s$ 恰好遍历 $1\bmod2^h$ 的各类，指定一类后 $r$ 仍可沿等差数列变化。
+由于 $\log_2 g$ 无理，存在任意大的 $r$ 和正整数 $\ell$，使
+\begin{equation}\label{eq:fix}
+       R=g^{2r}\equiv R_0\bmod 2^s,\qquad c=R/2^\ell
+\end{equation}
+落在所选区间。事实上，可用 $r$ 有正下密度，只须把开区间取对数后投到模一的圆周上。
+下文固定一个这样的 $R$，并取 $\ell>4k+2|F W G|+10$。
+
+\section{从两端逐对往里生成}
+\begin{lemma}\label{lem:thin}
+对每个 $\tau>0$，在 $D_\sigma$ 内，取长度不超过 $n$ 且具有上述首尾 $P_*,S_*$ 的字。
+当 $\sigma$ 合法时，额外要求满足两端的 $\tau$ 界。
+否则只额外要求整字出现 $111$ 不超过 $\tau n$ 次。
+在这两种情形，字数的对数除以 $n$ 的下极限都至少为 $\alpha$。
+\end{lemma}
+\begin{proof}
+取足够小的 $\varepsilon$，充分大的 $k$，再按上节固定 $R,\ell$。
+对 \eqref{eq:layout} 中的正整数乘 $R$，所得 $Y=RX$ 仍在 $D_\sigma$ 中。
+设 $N=|X|$。若 $I'$ 为从首位算起的 $q$ 位，则
+\[
+       \fl{Y/2^{N-q+\ell}}=\fl{c(I'+u)},\qquad 0\le u<1.
+\]
+条件 (a) 使首段不受后面各位影响，并给出 $|Y|=N+\ell-2$。
+低端 (b) 的结论由 \eqref{eq:fix} 保留。
+设已经选定的前缀为 $I'$，下一块选 $U$。
+则高侧新增 $a$ 位恰为
+\[
+    \fl{2^a c I'+cU+cu}\bmod 2^a
+\]
+所表示的 $a$ 位，其中 $u\in[0,1)$ 来自仍未确定的部分。
+测试 $H(2^acI'+cU)>0$ 使这些位固定且末 $a-t$ 位合法。
+设已经选定的长 $q'$ 的后缀为 $J'$，在它上方添加 $V$。
+低侧新增 $b$ 位等于
+\[
+        \left(RV+\fl{RJ'/2^{q'}}\right)\bmod 2^b .
+\]
+测试 $L(R_0 V+\fl{RJ'/2^{q'}})>0$ 保证本块的高 $b-t$ 位合法。
+
+现在让 $i$ 从 $2$ 到 $j-1$。上两式的平移都已知。
+引理 \ref{lem:uniform} 每次给出至少 $c_1|\bb|2^{-\delta k}$ 种联合选择。
+两侧输出没有重叠，因为中间尚有 $\ell+O(k+|F W G|)$ 位，
+取 $\ell$ 时已留足空间。首尾已选的字及随后通过测试的部分都不会再改动。
+
+\step{对所有前缀、后缀的核算。}
+若 $\sigma$ 合法，两端首先各有至少 $\rho k-2$ 位完全合法。
+某一长边上，每个随后整块或截取的块只需去掉至多 $t$ 位就剩一段合法字。
+把若干段拼成前缀或后缀时，每个交界另至多增加两次命中。
+因而在同侧通过测试的区域内，自外向内长度为 $q$ 的任一初段，
+在 $q<\rho k-2$ 时无命中，其余情形命中数至多
+\[
+        \left(2+\frac{q}{\rho k}\right)(t+4).
+\]
+先取 $\varepsilon$ 充分小，再取 $k$ 大，可使上述比值小于 $\tau/3$。
+任何从首或尾出发且已进入中间空白段的初段，
+长度至少 $(j-2)\rho k$。整字的命中数至多
+\[
+   2j(t+4)+O(\ell+k+|F W G|) .
+\]
+故 $j$ 足够大时它们的比值也小于 $\tau$。
+
+若 $\sigma$ 不合法，只看整字，额外计入 $O(|S_*|)$ 次命中即可。
+
+\step{计数。}
+对固定的 $j$，由位置已知和乘法单射性，所得不同 $Y$ 至少有
+\[
+       (c_1|\bb|\,2^{-\delta k})^{j-2}
+          =2^{(j-2)(\alpha k-d_k+O(1))}.
+\]
+它们的长度都是 $jk+|F W G|+\ell-2$。
+对给定 $n$ 取不超过 $n$ 的最大这种长度，先让 $n$ 趋于无穷，
+再取任意大的可用 $k$。由于 $d_k/k\to0$，下极限至少为 $\alpha$。
+\end{proof}
+
+这已证明定理 \ref{th:prefix} 的 \eqref{eq:twoend}。
+在这一部分，首对的作用是使初始段完全合法，免去最短前缀、后缀内可能出现的一次违规。
+若只需把总次数压低到任意小的比例，就可以略去首对的特殊处理。
+
+\section{抽去稀少的违规位置}
+我们最后只用上下文无关语言的结构。
+\begin{lemma}[稀少的红叶]\label{lem:red}
+在引理 \ref{lem:return} 的带色文法中，若 $N\to\infty,\ r=o(N)$，
+则长至多 $N$ 且有一棵不超过 $r$ 个红叶的推导树的不同字至多有
+\begin{equation}\label{eq:red}
+      2^{H_0 N+o(N)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+无红叶的情形已由引理 \ref{lem:return} 覆盖。
+否则在推导树中取连接根和全部红叶的最小子树。保留根、红叶和在这棵子树中分叉的节点。
+保留的节点共 $O(r+1)$ 个，将连接它们的单支链缩成边。
+记录保留节点的规则，并在每条边上留下一个全黑的单空位部分推导。
+具体地，保留节点的规则自带它的直接孩子。若该孩子通向另一个保留节点，
+从该孩子开始，到下一个保留节点为止，以后者为空位。
+此外，保留节点处不通向红叶的其余孩子各给一棵全黑完整树。允许链长为零。
+故总共只有 $s=O(r+1)$ 个需要描述的全黑部分。
+有序树形状、有限种标签和保留规则只需 $O(r+1)$ 比特。
+
+设这些部分的新增长度为 $l_i$。长度总和至多 $N$，所有长度的安排数至多
+$\binom{N+s}{s}=2^{o(N)}$。每个部分用引理 \ref{lem:return} 计数，
+多项式因子的积由
+\[
+ C^s\prod_i(1+l_i)^C\le C^s(1+N/s)^{Cs}=2^{o(N)}
+\]
+控制。代回各输出后，整字唯一确定。即使同一字有很多棵推导树，上界仍成立。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:cost} 和定理 \ref{th:prefix} 余下部分的证明]
+对原文法，或在要指定首尾时对与首尾条件取交之后的文法，
+在非终结符上再标记一个三状态自动机的起止状态。
+它从高到低读，状态是当前连续一的数目与 $2$ 的较小者。
+从状态 $2$ 再读到一时记一个红叶，仍留在状态 $2$，其他叶子全黑。
+一棵完整树的红叶数恰等于 $\cnt$。只保留能在完整推导中使用的带状态符号。
+
+由引理 \ref{lem:thin}，先令 $\tau$ 依次趋于零，每次再选足够大的 $N$，
+沿一列 $N\to\infty$ 有至少 $2^{\alpha N-o(N)}$ 个不同字只含 $o(N)$ 个红叶。
+引理 \ref{lem:red} 迫使 $H_0\ge\alpha$。反向，任一全黑返回的两个终结段都合法。
+若某一正长格式的字对数大于 $\lambda^{a+b}$，重复 $l$ 次，则因两个端点状态相容，
+拼接所得的两段仍各自合法，数量却超过 $O(\lambda^{l(a+b)})$，矛盾。故 $H_0=\alpha$。
+
+带状态符号只有有限个，固定其中一个 $A$ 使全黑返回的上确界就是 $\alpha$。
+选定可用的外层 $P A S$ 和内层 $A\Rightarrow^* T$，不要求这两部分全黑。
+任一全黑返回 $A\Rightarrow^* U A V$ 都给出 $P U T V S$。
+对任何 $\epsilon>0$，取一组长 $a+b>0$、至少有 $2^{(\alpha-\epsilon)(a+b)}$ 个字对的全黑返回，
+独立重复后按长度累计，得到 \eqref{eq:pockets} 的下界。上界由
+$\sum_{i+j\le n}|K_i||K_j|\ll(n+1)\lambda^n$ 给出。
+
+这些字的红叶全部来自 $P,T,S$。
+在有限带状态文法中，为每个可用符号找一棵最短外层和一棵最短内层推导，
+以它们合计的终结字数的最大值为 $C$，便得到可计算的界。
+可通过枚举有限推导直到每个可用符号均有一组见证来取一个同样有效的上界。
+对固定 $C$，任意 $\cnt\le C$ 的字可以在每次命中的最后一位处断开并去掉该位，
+留下至多 $C+1$ 段合法字。计入位置选择，长至多 $n$ 的字数上界为 $n^{O_C(1)}\lambda^n$，
+证明了 \eqref{eq:bound}。
+\end{proof}
+
+\step{为何最后还剩一个常数。}
+全黑返回允许把合法的两段任意多次插在同一内层的两边。要得到无一次违规的完整字，
+仍须同时让通向这个符号的外层和将它填满的内层都不产生红叶。
+例如仅从增长率看，含有至少一个 $111$ 的全体字也满足 \eqref{eq:pockets}，
+可以把一个 $111$ 放在固定的 $T$ 中。
+这个例子只说明最后一步计数的限度，它没有乘法封闭性。
+
+\clearpage
+\section*{附录\quad 一次矩的整数证书}
+\addcontentsline{toc}{section}{附录 一次矩的整数证书}
+这里完整列出 式 \eqref{eq:mom}所用的旧证书，使本文可单独复核。
+取 $s=10^6$，$R=1587/1000$。置
+\[
+ p(z)=s^{-1}\sum_{i=0}^4 c_i(z^{2i+1}+z^{-2i-1}),\qquad
+ (c_0,\ldots,c_4)=(198761,7198,21921,-9738,17819).
+\]
+记 $w=1+p$，$D(z)=D_0+\sum_{j=1}^{10}(D_j z^j+D_j^{\mathsf T}z^{-j})$。
+下表的每一行从左到右依次填入 $D_j$ 的三行，$j=0,\ldots,10$。
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrrr}\toprule
+1000000&-197857&-41078&-197857&672797&-120408&-41078&-120408&454166\\
+59431&-88281&-99293&-25680&34792&7389&1915&-16694&23698\\
+18331&-427&-12357&-21271&11210&4402&-3292&-8393&7485\\
+7976&-7752&-12786&2448&3715&1331&1662&-1463&2702\\
+5667&3387&1021&-11005&2828&-601&-5154&224&1980\\
+10013&-11018&-5221&-2264&5043&181&-551&-728&3482\\
+1062&-1228&-1113&-719&512&110&-69&-221&363\\
+1341&-272&-376&-430&722&65&-69&-179&509\\
+-76&-170&-229&-45&-102&61&-32&9&-63\\
+445&-72&-22&-190&278&-39&-66&-46&189\\
+134&-141&-95&-31&69&4&-5&-14&48\\
+\bottomrule\end{tabular}
+\end{center}
+在单位圆上 $w(z)>0$，因为 $2\sum|c_i|<s$。需要核验以下两个不等式。
+\[
+ D(z)\succ0,\qquad
+ \frac12\sum_{y=z,-z}\frac{B(y)^*D(y)B(y)}{w(y)}
+ \preceq R D(z^2). \tag{A}
+\]
+从 $z_0=1$ 出发，每步等概率选取 $z_{j-1}$ 的两个平方根之一为 $z_j$。
+令 $u_j=B(z_j)u_{j-1}$，$W_k=\prod_{j=1}^k w(z_j)$。
+由于 $w(z)+w(-z)=2$，有 $\E W_k=1$。由 \textup{(A)} 对每步取条件期望，
+\[
+ \E\frac{u_k^*D(z_k)u_k}{W_k}\le R^k u_0^*D(1)u_0.
+\]
+紧致性给出 $D(z)$ 一致正定。柯西不等式推出 $\E\|u_k\|\ll R^{k/2}\|u_0\|$。
+$z_k$ 在 $2^k$ 次单位根上均匀，前面各项由它依次平方得到。
+取 $u_0$ 为三个标准基向量，使用 $1587^3<4\cdot 1000^3$，即得 \eqref{eq:mom}。
+
+\step{有限的整数核验步骤。}
+把 \textup{(A)} 右边减左边后乘 $2000s^2(1-p(z)^2)$ 得矩阵 $J$。
+对 $D,J$ 的各阶顺序主子式应用下列算法。
+写主子式为 $f=a_0+\sum_{i=1}^d a_i(z^i+z^{-i})$，令 $t=(1+\Re z)/2$。
+由二项式展开，
+\[
+ \Re z^i=\sum_{r=0}^i (-1)^{i-r}\binom{2i}{2r}t^r(1-t)^{i-r}.
+\]
+每一项乘 $(t+1-t)^{d-i}$，按 $t^h(1-t)^{d-h}$ 收集系数，再除以 $\binom dh$ 得
+Bernstein 系数。若它们全正就停止。否则在区间中点二分，反复用相邻两系数的平均值
+生成下一行，首列从上向下和末列从下向上分别给出两个子区间的系数。
+只要全部子区间都通过就有严格正性，计算可统一清分母。下面的三元组依次给出
+次数、停止的子区间数、所需最大深度。
+\[
+\begin{array}{c|ccc}
+  &1\text{ 阶}&2\text{ 阶}&3\text{ 阶}\\ \hline
+ D&(10,1,0)&(20,1,0)&(30,1,0)\\
+ J&(38,8,4)&(76,6,3)&(114,6,3)
+\end{array}
+\]
+这六项检查可由同一研究目录中的 \texttt{205/fourier.py} 重现。
+另有 $0.87914<\alpha<0.87915$，
+用 $1.83928675<\lambda<1.83928676$ 后比较整数幂即可。
+\end{document}

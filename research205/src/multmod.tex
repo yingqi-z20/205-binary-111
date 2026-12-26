@@ -1,0 +1,142 @@
+\section{小倍增支撑的两误差下界}\label{sec:multmod}
+
+式 \eqref{eq:flat-value} 的下界还有算术版本。
+整数乘法中一个方向所需的读数往往只接近唯一可解。
+而定理 \ref{thm:partialflux} 要求精确唯一。
+这里用随机的局部编号在所有方向同时满足它，
+并允许原张量之外还有许多模非零的错误位置。
+
+\begin{theorem}[投影大小与模支撑]\label{thm:multmod}
+点集 $x$、$k$ 以及常数 $A,K,\eta>0$ 固定。
+取任意非空集合 $E\subseteq\prod_{i=1}^k B_i$，
+令 $B_i$ 为整数向量的有限集。
+假设 $N=|E|\le2^{A n}$，且 $|E+E|\le K|E|$。
+若同格式整数张量 $U$ 满足
+\begin{equation}\label{eq:multmod-gap}
+               \mathsf H(U)\le \Psi(E;x)-\eta n ,
+\end{equation}
+则存在 $c>0$，使对充分大的 $n$ 及\emph{每个}素数幂 $P$ 有
+\[
+ \#\{w\in E:U_w\not\equiv0\bmod P\}
+ \ \le\ 2^{-cn}\big(N+\#\{w\notin E:U_w\not\equiv0\bmod P\}\big).
+\]
+这里 $\mathsf H$ 是第 \ref{sec:partial} 节采用的全局几何谱泛函。
+\end{theorem}
+
+\begin{proof}
+可先限制到每点在 $E$ 中实际出现的字母表，
+因为这不减少左边也不增大右边。记
+$\mathcal U=\{w:U_w\not\equiv0\bmod P\}$，$U_0=|\mathcal U|$，
+$D=|E\cap\mathcal U|$。若 $D=0$ 即可。
+固定一个小常数 $\delta>0$，将证明以下两个条件不能同时满足：
+\begin{equation}\label{eq:multmod-contr}
+              D\ge2^{-\delta n}N,\qquad
+              D\ge2^{-\delta n}U_0 .
+\end{equation}
+
+\proofstep{给每个方向指定读数。}
+在点 $i$ 将字母表随机单射到所有长为
+$b_i=\lceil h(\{i\})\rceil$ 的二进制串中，所有单射等可能，各点独立。
+对第 \ref{sec:flat} 节的方向次序，读点 $i_j$ 的前
+\[
+     l_j=\lfloor h(A_j)\rfloor-\lfloor h(A_{j-1})\rfloor
+\]
+位。因 $h(A_j)-h(A_{j-1})\le h(\{i_j\})$，故 $0\le l_j\le b_{i_j}$。
+所有方向读到的位数相同，读数空间大小 $N'=2^{\lfloor\log_2 N\rfloor}$。
+每个点只需在各个可能前缀长度处切开二进串，
+可把中间各段合并成一个指标。
+因此指标的总个数有只依赖点集的上界，位数和 $O_{A,k}(n)$。
+按式 \eqref{eq:flat-psi}，定理 \ref{thm:partialflux} 中的通量
+$\Phi=\Psi(E;x)+O_x(1)$，因为每个增量仅有常数的取整误差。
+
+\proofstep{消除干扰。}
+给定一个方向和一个任意坐标 $w'$，考虑所有在这个方向
+与它的读数相同的 $w\in E$。其个数的期望为 $O_{K,k}(1)$。
+事实上，先固定哪些点的字母与 $w'$ 的相同，记不同的点的次序下标集为 $J$。
+按本方向顺序生成 $w$，相同的点无选择，不同的点按
+式 \eqref{eq:flat-conditional} 至多有 $O_K(2^{l_j})$ 种选择。
+任一这样的 $w$ 在编号后读数相同的概率至多为
+$\prod_{j\in J}2^{-l_j}$。这是因为两个不同的字母的编号无放回抽取。
+相乘并求和即得断言。
+
+再在每个点独立地以概率 $p=2^{-2\delta n}$ 保留每个字母。
+未保留的局部坐标清零。一个给定 $w$ 的保留概率为 $p^k$，
+两个不同的 $w,w'$ 都保留的概率至多为 $p^{k+1}$。
+令 $g$ 为 $E\cap\mathcal U$ 中保留且对每个方向在保留的整个
+$\mathcal U$ 上读数唯一的坐标数，$U'$ 为保留的模支撑大小。
+对所有 $w'\in\mathcal U$ 和有限多个方向用刚才的期望估计，有
+\[
+        \mathbb E g\ge p^kD-O_{K,x}(p^{k+1}U_0),\qquad
+        \mathbb E U'=p^k U_0 .
+\]
+在式 \eqref{eq:multmod-contr} 下，考察
+$g-(D/(4U_0))U'$ 的期望，可选一个结果满足
+\[
+              g\ge p^kD/2,\qquad U'/g\le4 U_0/D .
+\]
+
+\proofstep{使用部分可读的通量界。}
+在定理 \ref{thm:partialflux} 中取模数本身为 $P$，
+用上面的 $g$ 个坐标。置换、补零、限制都不升高价格。故对 $L\ge1$
+\[
+ \mathsf H(U)\ge\Psi(E;x)
+     -O_{K,x,A}\left(n/L+L\sqrt{n\log(2+n)}+L(\delta n+1)\right).
+\]
+先选足够大的固定 $L$，再选充分小的 $\delta$，即与式 \eqref{eq:multmod-gap} 矛盾。
+因此式 \eqref{eq:multmod-contr} 至少有一项不成立。
+若是第二项不成立，利用 $U_0=D+|\mathcal U\setminus E|$ 将 $D$ 项吸收，
+稍微减小指数即得定理。
+\end{proof}
+
+\begin{corollary}[任意整数模数，误差阈值接近一]\label{cor:multgrid}
+沿用定理 \ref{thm:multmod} 的集合和参数。
+取任意整数 $M\ge2,H\ge1,a_0$，$M\nmid a_0$，设
+\begin{equation}\label{eq:multmod}
+    a_0 T_E=Z+G+L,\qquad HZ\in\Z^{\mathrm{format}},
+          \qquad G\in M\Z^{\mathrm{format}} .
+\end{equation}
+存在 $c'>0$，使当 $H\le2^{c'n}$、$\mathsf H(Z)\le\Psi(E;x)-\eta n$ 时，
+\[
+                     \|L\|_F/\sqrt N\ge 1-O(2^{-c'n}).
+\]
+若 $L=0$，则对 $H$ 无上界也不能有上述代价缺口。
+\end{corollary}
+\begin{proof}
+可设 $\|L\|_F^2\le N$。在 $E$ 上 $|L_w|<1$ 的位置，
+$HZ_w\bmod HM$ 非零，且因 $HL$ 整数，
+一共至多有 $2H-1$ 种这样的剩余类。给每一类选一个使它非零的
+$HM$ 的完整素数幂，用定理 \ref{thm:multmod}。
+在 $E$ 外，$HZ_w$ 模该素数幂非零要求 $HL_w$ 是非零整数，
+故这类位置至多为 $H^2\|L\|_F^2$。
+相加得 $E$ 上 $|L_w|<1$ 的位置至多为
+$2H\cdot2^{-cn}(1+H^2)N$。取 $c'<c/5$ 即得结论。
+若 $L=0$，支撑内只有一种非零余数，支撑外没有错误，直接得到矛盾。
+\end{proof}
+
+\begin{corollary}[任意布局上的乘法两误差比较]\label{cor:mult-ATG}
+在推论 \ref{cor:multflat} 中，令目标为任意一个相应的乘法张量。
+若式 \eqref{eq:multmod} 中 $H=2^{o(n)}$，
+相对实误差不超过固定 $\epsilon<1$，则 $\mathsf H(Z)\ge\mathcal W_n-o(n)$。
+模数可任意，包括 $3^{2t}$。即使 $H$ 任意，只要 $L=0$，结论也成立。
+在这些要求下，对 $a_0=1$ 的最小允许几何谱值为
+$\mathcal W_n+o(n)$，合法乘数和非法乘数都一样。
+\end{corollary}
+\begin{proof}
+定理 \ref{thm:multflat} 的证明已核对了倍增条件及
+$\Psi(E;x)=\mathcal W_n+o(n)$。下界代入推论 \ref{cor:multgrid} 即得，
+上界可取 $Z$ 恰为目标本身。
+\end{proof}
+
+若要求 $Z$ 由 $J$ 个经局部变换的共享指标乘积相加而成，
+每项代价至多为 $W$，则有 $W+\Delta(S)\log_2 J\ge\mathcal W_n-o(n)$。
+三点布局取 $a_0=1$ 时，定理 \ref{thm:triangle} 给出了达到主项的单项构造。
+一般点数下的上界只针对谱值本身。
+
+定理 \ref{thm:multmod} 也可以代入定理 \ref{thm:productscalar} 的证明，
+把其中的共享指标乘积换为任意满足这里条件的 $T_E$，
+并把 $w(Y)$ 换为 $\Psi(E;x)$。所需模数范围仍为 $HM\le 2^{cn}$，
+此处 $c>0$ 充分小。因为取完整素数幂相加后得到同样的
+式 \eqref{eq:countgrid}，后面的条件化只用零一支撑。
+因此，若读入不同候选乘数 $Y$，用线性特征产生同一格式的
+乘法目标，再希望借助两种误差把每个候选的谱值压低正比例，
+上述范围内仍须先通过随机标量判别。

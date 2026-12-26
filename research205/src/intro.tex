@@ -1,0 +1,189 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{问题与结论}{opening}
+\noindent{\color{teal}\bfseries 阶段研究稿\enspace / \enspace 2026 年 12 月 20 日}\par
+\vspace{14pt}
+\noindent{\color{ink}\fontsize{23}{30}\selectfont\bfseries
+$205\cdot 3^m$ 的二进制表示中是否必有 $111$？}\par
+\vspace{7pt}
+\noindent{\large\color{graytext}算术张量几何的适用范围、真实进位与可能的反例集合}\par
+\vspace{10pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{9pt}
+\noindent\textbf{原命题仍未解决。}
+记 $X_m=205\cdot3^m$，$n$ 为其二进制位数。称不含 $111$ 的二进制串为合法串，
+令 $E$ 为使 $X_m$ 合法的正整数 $m$ 的集合。
+我们没有证明 $E=\varnothing$，也没有找到 $E$ 的元素。
+本文没有扩大逐个指数的枚举范围，任何证明都不依赖题述 $m\le 2^{40}$ 的计算结论。
+
+\medskip
+\noindent\textbf{对算术张量几何路线的判断。}
+OpenAI 的算术张量几何（ATG）可以检验几类具体的反证方案。
+其中最直接的一类，要把真实的 $X_m$ 映到一个高代价张量，
+同时让所有同位数、同余且合法的候选映到低代价张量。
+我们在下述两种模型中确定了障碍。它们没有排除其他 ATG 构造。
+
+\begin{enumerate}
+\item \textbf{多项式读出。}
+令 $m$ 为正偶数，$\mathcal A$ 为同位数且模 $8\cdot205$ 与 $X_m$ 同余的全部合法整数。
+允许逐坐标加上 $3^m$ 的整数倍。对给定的有理多项式特征，若实线性读出
+使候选的代价连同项数及特征秩的开销仍严格小于目标代价（式 \eqref{eq:rankterm} 的反向严格不等式），
+则在这些特征的有理线性组合中，必有 $F$ 满足
+\[
+          F(X_m)\in1+3^m\Z,\qquad F(\mathcal A)\subseteq3^m\Z .
+\]
+对一切充分大的偶数 $m$，这迫使
+$\deg F>2^{3.15\,n/\log_2 n}$。若限制不同根重数的种数，
+还可给出不同根数的精确下界。证明见定理 \ref{thm:localglobal}、
+推论 \ref{cor:optimal} 和 \ref{cor:shell-multiplicity}。
+\item \textbf{乘法窗口。}
+令 $W_*=3^{m/2}$。对每个充分大的正偶数 $m$，能同时选出许多奇数 $W$，
+使 $205W^2$ 全串合法且与 $X_m$ 同位数。
+在定理 \ref{thm:allpowers} 所述的任意固定有理函数矩阵检验下，
+$W$ 与 $W_*$ 的联合熵、展平秩的对数和几何谱值分别相差 $o(n)$。
+在规定的张量误差模型中，模数可取完整的 $3^m$。
+\emph{这并不保证 $3^m\mid205W^2$。}
+若有这一整除性，同位数立刻给出 $205W^2=X_m$。
+\end{enumerate}
+
+\noindent\textbf{关于真实整数。}
+奇数指数的最低三位均为一。有限树证书还排除了普通二进制重量至多八、
+或有符号二进制重量至多七的所有正指数，位号无上限。
+令 $s=\log_2\lambda$，其中 $\lambda^3=\lambda^2+\lambda+1$，$\lambda>1$。
+对任意首项、正公差的 $N$ 项正整数等差数列 $I$，定理 \ref{thm:uniform} 给出
+\[
+              \#(E\cap I)\ll N^{1-1.41(1-s)}\ll N^{0.829597}.
+\]
+计数上界仍允许孤立的反例。另一条逐个指数的结果说明，
+若 $X_m$ 合法，若干互不重叠的窗口处的真实进位必须携带大量共同信息。
+我们还没有得到与之矛盾的进位上界。
+
+\medskip
+\noindent\textbf{一项可独立使用的张量下界。}
+对固定阶数 $k\ge2$ 的对角张量 $D_N=\sum_{i=1}^N e_i^{\otimes k}$，
+设 $aD_N=Z+G+L$，整数 $M\ge2$ 不整除整数 $a$，
+$G$ 逐项属于 $M\Z$，$HZ$ 逐项为整数，$H$ 为正整数，
+$\|L\|_F\le\epsilon\sqrt N$，$0<\epsilon\le\epsilon_0<1$。
+定理 \ref{thm:fullprice} 给出复分拆秩的下界
+\[
+     \operatorname{pr}_{\C}Z
+       \left(1+\frac{\log H}{\log(M/\epsilon)}\right)\gg_{k,\epsilon_0}N .
+\]
+实误差为零时有 $\operatorname{pr}_{\C}Z\ge N$。这一证明不依赖 ATG 的两误差定理。
+
+\vfill
+\noindent\small{\color{graytext}本文为研究推导，未经同行评议或形式化验证。下一页列出主要定理和外部依赖。}\normalsize
+
+\clearpage
+\pdfbookmark[0]{主要定理与阅读路线}{guide}
+\markboth{主要定理与阅读路线}{}
+\noindent{\Large\bfseries\color{ink}主要定理与阅读路线}\par
+\medskip
+\noindent 各部分保留了推导中有独立用途的中间版本。下表给出优先阅读的结论。
+点击定理号可跳转。所有记号在相应各节内定义。
+
+\medskip
+\begingroup\small\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.26}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{ink}}p{.202\linewidth}X>{\raggedleft\arraybackslash}p{.19\linewidth}@{}}
+\toprule
+问题 & 本稿所得 & 定理或推论\\
+\midrule
+哪些指数已排除 & 稀疏指数的有限树证书，以及第几个非零位最迟必须出现。 & \ref{thm:signed}、\ref{thm:signedinfinite}\\
+进位的作用 & 每一行二项式系数的奇数部分分布。固定个窗口给出的候选上界和信息下界。&
+ \ref{thm:binomial}、\ref{thm:bincarry}、\ref{cor:binmulti}\\
+反例的结构 & 排除八项等差数列。任意公差的统一计数上界和仿射相关的双重计数上界。&
+ \ref{thm:sevenap}、\ref{thm:uniform}、\ref{thm:curves}\\
+真实幂的长块 & 最长重复块为 $o(n)$。多切口非消去。另在截断高度假设下有长真子块的根基估计。&
+ \ref{thm:rep}、\ref{thm:cuts}、\ref{thm:rad}\\
+有限状态归纳 & 正则归纳不变量的充要条件。允许记录短串精确计数和固定自动机状态的加强。&
+ \ref{thm:regular}、\ref{thm:types}、\ref{thm:jointstate}\\
+合法串的覆盖 & 余数分布和重复分段法的界。最优性限于文中指定的傅里叶判据。&
+ \ref{thm:mixing}、\ref{thm:optimal}\\
+精确张量分离 & 从几何代价差到局部模判别。每个旁支的根数，多个多项式与不同重数的最优代价。&
+ \ref{thm:localglobal}、\ref{thm:branches}、\ref{thm:shells}\\
+高精度的分离 & 加入实误差后，短整数关系和多尺度差分仍可阻止一批低次构造。&
+ \ref{thm:precise}、\ref{thm:filter}、\ref{thm:rankuse}\\
+乘法张量 & 有理函数矩阵的联合读数公式。对每个充分大的偶数指数，构造同时通过固定检验的合法平方。&
+ \ref{thm:rat}、\ref{cor:rat-all}、\ref{thm:allpowers}\\
+分拆秩与几何秩 & 网格计数和展平四次矩给出两误差下界。对角目标允许任意模数和公分母。&
+ \ref{thm:boxrank}、\ref{thm:robust}、\ref{thm:fullprice}\\
+直接读取数位 & 低位合法性判定的展平下界。按位号索引的张量也有近最大代价的合法平方样本。&
+ \ref{thm:entangle}、\ref{thm:digitprice}、\ref{thm:digitsquare}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\textbf{怎样识别外部依赖。}
+稀疏证书、二项式进位和等差数列计数均独立于 OpenAI 的预印本。
+定理 \ref{thm:rep} 等使用经典的多处子空间定理 \cite{ST}。
+几何谱比较在有关章节明确引用 \cite{ATG,EG,SAC}。
+第 \ref{sec:boxrank} 至 \ref{sec:rankuse} 节给出了受 ATG 启发的另一套证明，
+基本下界不需要其两误差定理。
+式 \eqref{eq:vojta} 及其推论单独以 \cite{Vojta} 的定理 A 为前提，
+包括长块根基与第 \ref{sec:jet} 至 \ref{sec:jetuse} 节的典型性结果。
+
+\medskip
+\noindent\textbf{附件。}
+四篇可独立阅读的短稿分别讨论三进分离、二项式进位、有理函数矩阵和两误差下的分拆秩。
+短稿独立编号。总稿末尾第 \pageref{sec:status} 页给出研究边界与计算复核说明。
+
+\clearpage
+\bookmarksetup{startatroot}\section{记号与基本障碍}\label{sec:start}
+设 $X_m=205\cdot3^m$，$n_m=\lfloor\log_2 X_m\rfloor+1$。
+称一个二进制串\emph{合法}，如果它不含连续三个 $1$。前补零不改变合法性。
+令 $\cS_k\subseteq[0,2^k)\cap\Z$ 为所有合法 $k$ 位串的值，允许前导零。
+奇数 $m$ 有 $X_m\equiv5\cdot3\equiv7\pmod8$，最低三位已经是 $111$。
+偶数 $m=2t$ 则 $X_m\equiv5\bmod8$。
+
+对正整数 $a$，有
+\begin{equation}\label{eq:order}
+ v_2(9^a-1)=3+v_2(a).
+\end{equation}
+这是因为奇次幂不改变 $9-1$ 的二进赋值，每次平方多出一个因子
+$9^b+1\equiv2\bmod8$。所以 $t\mapsto205\cdot9^t\bmod 2^k$ 在一个
+$2^{k-3}$ 周期内恰好遍历模八余五的所有剩余类，$k\ge3$。
+例如使 $t$ 为该周期的倍数，可以把任意给定的足够多的低位固定成
+$205=(11001101)_2$ 前补零。
+
+令 $s_k=\#\cS_k$。按前缀 $0,10,110$ 分类，
+\begin{equation}\label{eq:trib}
+ s_0=1,\quad s_1=2,\quad s_2=4,\quad
+ s_k=s_{k-1}+s_{k-2}+s_{k-3}\ (k\ge3),\qquad s_k\asymp\lambda^k=2^{sk},
+\end{equation}
+其中 $\lambda=1.8392867552\ldots$ 是 $\lambda^3=\lambda^2+\lambda+1$ 的正根，
+$s=\log_2\lambda=0.8791464216\ldots$。代入递推或使用本原非负矩阵的主特征根
+即得增长率。本文 $\log_2$ 表示以二为底，未标底时以各节约定为准，没有另行说明时取自然对数。
+$\ll$ 表示至多相差常数因子，$\asymp$ 表示双向的 $\ll$。
+
+\vspace{4pt}
+\noindent\textbf{为什么要分开讨论。}
+在同长度条件下，若 $205\cdot3^m\mid y$，则 $y=X_m$。
+所以一个彻底解答必须解释，为什么整个整数与这种高度集中的素因子分解不相容。
+仅仅证明在轨道上满足若干必要条件的指数很稀少，无法排除最后一个。
+以下分别说明各方法用了哪一部分信息，又在哪一步失去了区分能力。
+
+\subsection*{例子：八个指数中一定能排除一个}
+若把目标改成排除一整组指数，可以立即看到三位窗口的作用。
+设 $m,m+d,\ldots,m+7d$ 是八个正整数，$d>0$。
+若其中有奇数，已知对应乘积含 $111$。否则写 $d=2h$，
+$w=3+v_2(h)$，由 \eqref{eq:order} 可令 $9^h=1+2^w u$，$u$ 奇。
+因为 $w\ge3$，有
+\[
+       X_{m+jd}\equiv X_m+j\,2^w u X_m\pmod{2^{w+3}}.
+\]
+乘积在位号 $w,w+1,w+2$ 上的三位数值依次为
+$\lfloor X_m/2^w\rfloor+j u X_m\bmod 8$。
+公差为奇数，八项中恰有一个在这个窗口取到七。
+因此 $E$ 中没有八项等差数列。这一观察见第 \ref{sec:seven} 节所述的工作区早期笔记。
+
+\medskip
+对单个 $m$，这个论证无法指定命中的是哪一项。
+第 \ref{sec:seven} 节还说明，同时只看七项时，指定的许多局部检验可以一起通过。
+这给出了一个具体例子，说明成组的结论如何在回到单个指数时失效。
+
+\clearpage\pdfbookmark[0]{各节索引}{tocpage}\markboth{各节索引}{}
+\begingroup\small
+\renewcommand{\contentsname}{各节索引}
+\tableofcontents
+\endgroup
+

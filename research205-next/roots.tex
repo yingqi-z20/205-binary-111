@@ -1,0 +1,475 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={有理乘数的二进稀疏性与相对熵},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 有理乘数的稀疏性}
+\fancyhead[R]{\small\color{muted}奇数次根与条件傅里叶系数}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\Zt}{\mathbb Z_2}
+\newcommand{\Qt}{\mathbb Q_2}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\hes}{\operatorname{ht}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\ct}{\operatorname{occ}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\va}{\boldsymbol a}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\ub}{\overline{\dim}_{\rm B}}
+
+\newcommand{\A}{\mathbb Z_{(2)}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\fa}{\mathcal F}
+\newcommand{\ba}{\mathcal B}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\sseq}{\mathsf{Sp}}
+\newcommand{\chx}[1]{\chi_{#1}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\sym}{\mathcal P}
+\newcommand{\inc}{\mathsf C}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}有理乘数的二进稀疏性与相对熵}\par
+\vspace{4pt}
+{\large\color{pine}允许任意平移、任意奇分母及额外的稀疏线性项}
+\end{center}
+
+记 $\A=\{a/b:a,b\in\Z,\ b\text{ 奇}\}$，$\bT=\R/\Z$，对数以 $2$ 为底。
+称 $S\subset\A$ \textbf{稀疏}，如果有正整数 $M$ 和固定的奇正整数 $B$，使每个 $s\in S$ 都能写成
+\begin{equation}\label{eq:sp}
+       B s=\sum_{j=1}^r \epsilon_j 2^{u_j},\qquad
+       r\le M,\quad \epsilon_j=\pm1,\quad u_j\in\Z_{\ge0}.
+\end{equation}
+允许空和。等价地，允许把 $s$ 表为有界多项 $c_j2^{u_j}$ 之和，
+系数取自 $\A$ 的一个固定有限子集。有限并、和集和乘积集保持此性质。
+特别地，如果集合中各数的既约分母无界，便不稀疏。
+
+\section{一个有限长度的推论}
+
+\begin{theorem}[带有一个任意辅助变量的有理乘法]\label{th:rational}
+给定任意序列 $(p_i,q_i)\in\A^2$。设 $\{p_i\}$ 稀疏，$\{q_i\}$ 不稀疏。
+对每个 $\varepsilon>0$，有正整数 $J$ 和 $\eta>0$，使对一切充分大的 $n$、
+任意平移 $\tau_i$ 成立如下结论。要求同一对 $(x,y)$ 在 $1\le i\le J$ 上均满足
+\[
+         p_i x+q_i y+\tau_i
+        \quad\text{的所查 }n\text{ 位中，}111\text{ 至多出现 }\eta n\text{ 次。}
+\]
+允许 $x$ 随 $y$ 任意改变。
+\begin{enumerate}
+\item 在 $\Zt$ 中，所有变量和平移均在 $\Zt$，检查低 $n$ 位。
+可能的 $y\bmod 2^n$ 至多有 $2^{\varepsilon n}$ 个。
+\item 在 $\R$ 中，$y\in[0,1)$，$x,\tau_i\in\R$，检查小数点后 $n$ 位。
+可能的 $\fl{2^n y}$ 至多有 $2^{\varepsilon n}$ 个。
+\end{enumerate}
+\end{theorem}
+
+实数取小数部分的通常二进制展开，二进有理数用末尾补零的版本。出现次数允许重叠。
+如 $q_i=1/3^i$，即使 $p_i=1+2^{i!}$，两个结论也都成立。
+当 $p_i=0$ 时，定理给出允许许多输入的乘数族必须满足的算术条件。
+没有声称 \eqref{eq:sp} 是充分条件。
+
+本文把早先处理整数频率的尾部论证 \cite{old} 推广到所有奇分母同时存在的系统。
+新的困难是 $x$ 可以与 $y$ 完全相关，平移本身也可以在不同位上带有任意信息。
+后文将把平移的整条轨道放进条件信息，允许稀疏项 $p_i x$ 在保留的信息以外任意变化。
+配套文稿《任意无穷多个仿射指数的首尾计数》还会用到下述动力系统版本。
+
+\section{兼容的奇数次根}
+
+令 $\G=\operatorname{Hom}(\A,\bT)$，取逐坐标收敛拓扑，即所有满足加法关系的
+$(x_a)_{a\in\A}\in\bT^{\A}$。这是紧度量群。记
+$\chx{a}(X)=\exp(2\pi\mathrm i X_a)$。
+知道 $X_1$ 后，$X_{1/D}$ 是它的某个 $D$ 次根，各个奇正整数 $D$ 的选择必须兼容。
+$X\mapsto 2X$ 有两个逆像，两个选择在坐标 $1$ 上相差 $1/2$。
+更一般地，若 $2^k X=2^k X'$，则 $X_1-X'_1=j/2^k\bmod1$，
+对任意 $a\in\A$ 有
+\begin{equation}\label{eq:root}
+       X_a-X'_a=(a\bmod2^k)j/2^k\bmod1 .
+\end{equation}
+这是因为奇分母在模 $2^k$ 下可逆。
+
+在 $\G^2\times\Omega$ 上取保概率变换
+\[
+ T(X,Y,\omega)=(2X,2Y,S\omega),
+\]
+其中 $\Omega$ 为标准 Borel 空间，$S$ 可逆且双向可测。概率 $\mu$ 只假设 $T$ 不变、
+遍历，三个坐标可任意相关。令 $\ba$ 是由 $\omega$ 生成的 $\sigma$ 代数，
+$\fa_0$ 为全体信息，$\fa_k=T^{-k}\fa_0$ 由 $(2^kX,2^kY,\omega)$ 生成。
+置 $\fa_\infty=\bigcap_k\fa_k$，均按 $\mu$ 完备化。记 $P,Q$ 为 $X_1,Y_1$
+各自的首位，$P^n=(P,P\circ T,\ldots,P\circ T^{n-1})$，$Q^n$ 同理。
+对有限分割 $V$ 定义相对熵率
+\[
+ h(V\mid\ba)=\lim_{n\to\infty} \frac{\HH(V^n\mid\ba)}n .
+\]
+极限由次可加性存在。以下假设
+\begin{equation}\label{eq:pos}
+            h=h(Q\mid\ba)>0 .
+\end{equation}
+写
+\[
+ \inc(p,q)=\left|\Exp_\mu\!\left(\chx{p}(X)\chx{q}(Y)\mid\fa_\infty\right)\right|
+              \qquad(p,q\in\A).
+\]
+
+\begin{theorem}[条件傅里叶系数的反推]\label{th:inverse}
+对任意 $\rho>0$ 和稀疏的 $S_0\subset\A$，集合
+\[
+     \{q\in\A:\ \text{存在 }p\in S_0,\quad \|\inc(p,q)\|_1\ge\rho\}
+\]
+稀疏。结论中的公共分母和项数可以依赖系统、$\rho$ 和 $S_0$。
+\end{theorem}
+
+\step{有限个辅助变量}
+若把 $pX$ 换成固定有限维的 $\sum p_j X^{(j)}$，各系数集都稀疏，
+同一论证仍适用。只需把 $P$ 换成各首位的向量，按位置合并稀疏项即可。
+下文写一个辅助变量的情形。
+
+\section{给定共同的未来以后}
+
+置 $U=(P,Q)$，$H=h(U\mid\ba)$。先证
+\begin{equation}\label{eq:ent}
+       \HH(U^n\mid\fa_n)=nH,\qquad
+       \HH(Q^n\mid\fa_n)\ge nh-o(n).
+\end{equation}
+为看清奇数次根的影响，对奇正整数 $D$ 记 $U_D$ 为
+$X_{1/D},Y_{1/D}$ 的首位对。$U_D^n$ 与 $U^n$ 的任一取值给定后，
+另一变量都有至多 $(2D+2)^2$ 种可能，因圆周上乘以 $D$ 是分段线性的 $D$ 重覆盖。
+所以 $h(U_D\mid\ba)=H$。按逆序链式法则及条件熵的收敛，
+\[
+  H=\HH(U_D\mid 2X_{1/D},2Y_{1/D},\omega)
+   =\HH(U\mid 2X_{1/D},2Y_{1/D},\omega).
+\]
+第一式中给定的圆周坐标正是 $U_D$ 从下一位起的全部数位。
+第二式因 $D$ 奇，给定这些坐标后两种首位选择在乘以 $D$ 后仍一一对应。
+沿整除递增且最终包含每个奇数因子的 $D$ 取极限，得到
+$\HH(U\mid\fa_1)=H$。由 \eqref{eq:root}，$\fa_k$ 由
+$\fa_{k+1}$ 及 $U\circ T^k$ 生成。逐项相加得第一式。
+再减去
+$\HH(P^n\mid Q^n,\fa_n)\le\HH(U^n\mid\ba)-\HH(Q^n\mid\ba)$
+便得第二式。
+
+下面用到比第二式略强的版本。若 $G$ 为任意固定有限值可测函数，则
+\begin{equation}\label{eq:half}
+ \HH(Q^n\circ T^n\mid\fa_{2n},U^n,G^n)\ge nh-o(n).
+\end{equation}
+事实上，由 $U^n,\omega$ 预测 $G^n$ 的条件熵为 $o(n)$。
+为证明这一点，先额外给出 $U_D^n$，代价至多 $2\log(2D+2)$。
+余下熵至多为 $\sum_{j=1}^n\HH(G\mid U_D^j,\ba)$。
+先令 $n\to\infty$ 并除以 $n$，再令 $D$ 沿上面的序列增大，极限为零，
+因为各奇数次根的全部数位连同 $\omega$ 生成全体信息。
+从 $\HH(U^{2n}\mid\fa_{2n})=2nH$ 中减掉前 $n$ 位对的至多 $nH+o(n)$、
+$G^n$ 的 $o(n)$ 以及后 $n$ 位中在给定 $Q$ 后 $P$ 的至多 $n(H-h)+o(n)$，
+即得 \eqref{eq:half}。
+
+
+\section{一个二进极限为何必须有理}
+
+\begin{lemma}\label{lem:rat}
+设 $a\in\Zt$，$a_k$ 为其低 $k$ 位代表。若有非零有界函数 $f$ 满足
+\begin{equation}\label{eq:tail}
+      f\,\overline{\chx{a_k}(Y)}
+      \quad\text{对 }\fa_k\text{ 可测}\qquad(k\ge1),
+\end{equation}
+则 $a\in\Q$。
+\end{lemma}
+\begin{proof}
+因 $|f|$ 对 $\fa_\infty$ 可测，可先在支集上除以模长，支集外取零。
+这里的支集指非零集。可进一步取得处处模长为一的版本。
+具体地，$f^{2^l}$ 对 $\fa_l$ 可测，故可写成 $f_l\circ T^l$。
+在 \eqref{eq:tail} 用 $k+l$ 并取 $2^l$ 次幂，得到
+$f_l\overline{\chx{a_k}(Y)}$ 对 $\fa_k$ 可测。
+这里用了 $a_{k+l}\equiv a_k\bmod 2^k$ 以及保测性。
+非零集 $A_l=\{|f_l|=1\}$ 属于 $\fa_\infty$，且
+$T^{-1}A_{l+1}=A_l$ 模零集。故 $\bigcup_{l\ge0} A_l$ 是正测度不变集，
+由遍历性为满测度。逐点取第一个非零的 $f_l$，即得模长为一的 $F$，仍满足 \eqref{eq:tail}。
+
+将 $F$ 的辐角按整周等分成 $16$ 段，记段号为 $G$。
+由 \eqref{eq:half}，给定同一组 $\fa_{2n},U^n,G^n$ 后，可以找到至少
+$2^{nh-o(n)}$ 种 $Y_1$ 的第 $n+1$ 至 $2n$ 位组成的整数 $V$。
+严格地说，取一个条件分布，其支集大小至少为该数，并使所需有限多个
+几乎处处等式均在其中成立。可行性来自条件熵的平均和支集上界。
+固定其中一个 $V'$，对其余各取代表，置 $v=V-V'$。
+两个 $Y_1$ 的差模一为 $v/2^{2n}$。
+由 \eqref{eq:tail} 在 $T^i$ 处取 $k=2n-i$，因共同的 $\fa_{2n}$，
+两个 $F\circ T^i$ 的比值辐角模一为
+\[
+                  2^i a_{2n} v/2^{2n},\qquad 0\le i<n.
+\]
+所有这些数到整数的距离不超过 $1/16$。在此范围内倍增使距离加倍。
+倒推得到带符号整数 $w$ 使
+\[
+         w\equiv a_{2n}v\bmod2^{2n},\qquad
+         |w|\le 2^{n-3},\quad |v|<2^n .
+\]
+任意两向量 $(v,w)$ 的行列式被 $2^{2n}$ 整除而绝对值严格小于它，故全共线。
+在这条直线上满足同余的整数向量组成秩一群，取正第一坐标生成元 $(b_n,c_n)$。
+由盒中向量数目，
+\[
+    1\le b_n\le2^{(1-h)n+o(n)},\qquad
+    |c_n|\le2^{(1-h)n+o(n)},\qquad a b_n-c_n\in2^{2n}\Zt .
+\]
+相邻 $n,n+1$ 的生成元的行列式也被 $2^{2n}$ 整除。
+因 $h>0$，对充分大的 $n$ 它只能为零。故 $c_n/b_n$ 最终固定，
+同时在二进意义下趋于 $a$，证毕。
+\end{proof}
+
+接下来固定一个序列 $p_i\in S_0,q_i\in\A$，满足
+$\liminf_i\|\inc(p_i,q_i)\|_1>0$。沿子列可以写成
+\begin{equation}\label{eq:trim}
+     p_i=p_*+\sum_{j=1}^s c_j 2^{u_{j,i}},\quad
+     p_*,c_j\in\A,\quad u_{j,i}\to\infty .
+\end{equation}
+这是把 \eqref{eq:sp} 中有界的位置固定并合并。若 $q_i\to a$ 于 $\Zt$，
+则 $a\in\A$。为此，取 $\fa_\infty$ 可测的模一因子 $\theta_i$，使
+\[
+  \int \theta_i\,\chx{p_i}(X)\chx{q_i}(Y)\,d\mu=\|\inc(p_i,q_i)\|_1 .
+\]
+取 $\theta_i\chx{p_i-p_*}(X)\chx{q_i}(Y)$ 的 $L^2$ 弱收敛子列。
+极限 $f$ 与固定的 $\chx{p_*}(X)$ 配对非零，且 $|f|\le1$。
+对固定 $k$，最终 $p_i-p_*\in 2^k\A$，$q_i-a_k\in 2^k\A$。
+故乘上 $\overline{\chx{a_k}(Y)}$ 后的函数最终均对 $\fa_k$ 可测。
+此性质在弱极限下保持。引理 \ref{lem:rat} 即给出所需有理性。
+
+\section{有限次剥离}
+
+\begin{lemma}\label{lem:contract}
+存在 $\fa_\infty$ 可测函数 $0\le r<1$ 几乎处处，使
+\[
+              \inc(0,a)\le r \qquad(a\in\A,\ v_2(a)=0).
+\]
+\end{lemma}
+\begin{proof}
+令 $\pi_j$ 为给定 $\fa_k$ 后 $Q^k$ 所表示的整数为 $j$ 的条件概率。
+由 \eqref{eq:root}，奇单位 $a$ 使不同 $j$ 给出的单位圆值距离至少
+$2\sin(\pi/2^k)$。对条件平均的模平方展开得
+\[
+ \left|\Exp(\chx a(Y)\mid\fa_k)\right|
+   \le r_k:=\sqrt{1-2\sin^2(\pi/2^k)\big(1-\sum_j\pi_j^2\big)} .
+\]
+取 $r=\inf_{k\ge1}\Exp(r_k\mid\fa_\infty)$ 即有上界。
+若 $r=1$，则在此事件上对每个 $k$ 都有 $r_k=1$ 几乎处处。
+而由 \eqref{eq:ent}，某个 $k$ 有 $\mu\{r_k<1\}>0$。
+遍历性保证几乎每条轨道在某个 $i\ge0$ 进入这个集合。
+此时给定 $\fa_{k+i}$ 后，$Q^{k+i}$ 的最后 $k$ 位分布不退化，
+因为它正是给定 $\fa_k$ 后的条件分布与 $T^i$ 的复合，故 $r_{k+i}<1$。
+这排除了 $\{r=1\}$ 有正测度的可能。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:inverse} 的证明]
+若结论不成立，对每个 $i$ 选一对 $(p_i,q_i)$ 使 $\|\inc(p_i,q_i)\|_1\ge\rho$，
+且 $q_i$ 不具有 $M=i$、$B$ 为 $1$ 至 $i$ 全部奇数之积的表示 \eqref{eq:sp}。
+于是没有无限子列上的 $q_i$ 构成稀疏集。设 $S_0$ 在 \eqref{eq:sp} 中的项数界为 $M_0$。
+
+在每一步重取子列，固定 $p_i$ 的项数和系数，各指数要么固定，要么趋于无穷，
+如 \eqref{eq:trim} 所示。取 $q_i$ 的二进收敛子列。由上一节，极限 $q_*\in\A$。
+若 $q_i=q_*$ 在无穷多项成立，则该步的 $q_i$ 在此子列上稀疏。
+沿前面各步代回，每次只加固定有理数及乘二的非负整数次幂，故原序列也有稀疏子列，矛盾。
+否则删去有限项后令
+\[
+    k_i=\min\big(\{v_2(q_i-q_*)\}\cup\{u_{j,i}:1\le j\le s\}\big)\to\infty,
+    \qquad
+    p'_i=(p_i-p_*)2^{-k_i},\quad q'_i=(q_i-q_*)2^{-k_i}.
+\]
+新系数都在 $\A$ 内，$p'_i$ 仍由原表示中剩下的项给出。
+下一步至少有一个 $p$ 项的指数为零，或 $q'_i$ 为奇单位，必要时再取子列。
+
+记 $A=\chx{p_*}(X)\chx{q_*}(Y)$，$B_i=\chx{p'_i}(X)\chx{q'_i}(Y)$。
+原字符是 $A(B_i\circ T^{k_i})$。先给定 $\fa_{k_i}$，再给定 $\fa_\infty$。
+由递减条件期望的收敛，$\Exp(A\mid\fa_{k_i})$ 可在任意固定有限 $L^u$
+中以 $o(1)$ 的代价换成 $\Exp(A\mid\fa_\infty)$。
+又因 $T^{-1}\fa_\infty=\fa_\infty$，得到
+\begin{equation}\label{eq:cost}
+ \|\inc(p_i,q_i)\|_u
+ \le \big\|\inc(p_*,q_*)\,(\inc(p'_i,q'_i)\circ T^{k_i})\big\|_u+o(1).
+\end{equation}
+在 $u=1$ 时此式保证下一步的 $\liminf$ 仍至少为 $\rho$。
+
+当有 $p$ 项固定时，删去这些项，至多发生 $M_0$ 次，允许其和为零。
+除此之外，从第二步起 $p_*=0$ 且 $q_*$ 为奇单位，
+这时 \eqref{eq:cost} 的第一个因子至多为引理 \ref{lem:contract} 的 $r$。
+取整数 $R$ 使 $\int r^R\,d\mu<\rho$，这是可能的。
+若能经历 $R$ 次这样的步骤，在已用 $j$ 次之后令 $u=R/(R-j)$。
+普通步骤用第一因子至多一，遇到上述收缩步骤时用 Hölder 不等式取出 $\|r\|_R$，
+并将下一步的指数改为 $R/(R-j-1)$。最后只用剩余项的无穷范数至多一。
+总步数至多 $R+M_0+1$，故有限次取子列后得到
+$\rho\le\|r\|_R^R$，矛盾。定理得证。
+\end{proof}
+
+
+\section{从有限数字段得到平稳系统}
+
+以下把用于应用的步骤单列，便于在展开式中使用。对 $\Omega$ 取可数个圆周坐标组成的
+双向序列空间，$S$ 为左移。可以增添任意个常数序列。
+取 $L\to\infty$，每次有随机的 $X,Y\in\G$ 和
+$\omega=(\omega_{i,l})_{i\ge1,l\in\Z}\in\Omega$，不要求其分布平稳。
+记 $\sigma_L$ 是在 $l=0,\ldots,L-1$ 中均匀取时刻所得的 $T^l$ 像分布的平均。
+为处理圆周二进制数位的不连续性，还把 $Y_1$ 的整个单向二进制数字序列作为额外坐标，
+随 $T$ 作左移。允许取任一合法的二进制编码，即各位的值相加模一给出 $Y_1$。
+记 $Q_l$ 为移位 $l$ 后此序列的首位，$Q_{[l,l+m)}$ 为其长 $m$ 的块。
+给定有限个 $\omega$ 坐标组成的集合 $D$，写 $\omega_{D+l}$ 表示各时间指标加 $l$ 的读数。
+
+\begin{proposition}[有限段判据]\label{prop:finite}
+设 $(p_i,q_i)\in\A^2$ 固定，$\{p_i\}$ 稀疏。假设对于某个常数 $h>0$，
+对任意固定 $m\ge1$ 及有限 $D$ 都有
+\begin{equation}\label{eq:finiteh}
+  \liminf_{L\to\infty}\frac1L\sum_{l=0}^{L-1}
+          \HH(Q_{[l,l+m)}\mid\omega_{D+l})\ge hm-O(1)
+\end{equation}
+且 $O(1)$ 可与 $m,D$ 无关。同时对每个固定 $i$，下列圆周变量在
+平均时刻的分布的每个极限都避开同一非空开弧 $I$，即对 $I$ 赋零质量，
+\begin{equation}\label{eq:circle}
+        (2^l X)_{p_i}+(2^l Y)_{q_i}+\omega_{i,l}.
+\end{equation}
+则 $\{q_i\}$ 稀疏。
+\end{proposition}
+
+\begin{proof}
+沿子列使增添了数位坐标的 $\sigma_L$ 弱收敛。极限是紧度量空间上的不变概率。
+把数位坐标与 $Y_1$ 的求值相等关系写成闭条件，极限中仍成立。
+由 \eqref{eq:circle}，对每个 $i$ 该条件在时刻零避开 $I$ 也几乎处处成立。
+
+对有限值的连续坐标 $V$，条件熵 $\HH(V\mid\omega_D)$ 对分布上半连续且凹。
+一个直接理由是把它写成连续概率预测器的平均对数损失的下确界，
+预测器以 $\omega_D$ 为输入。对固定分布，先把真实条件概率与少量均匀分布混合，
+再用连续函数在 $L^1$ 中逼近并归一化，便可任意逼近该下确界。
+因此由凹性、上半连续性和 \eqref{eq:finiteh}，
+在极限测度下 $\HH(Q_{[0,m)}\mid\omega_D)\ge hm-O(1)$。
+令 $D$ 递增至全部坐标后，再除以 $m$ 取极限，得相对熵率至少 $h$。
+
+在满足上述闭条件的所有不变概率中，可以取到相对熵率至少 $h$ 的遍历概率。
+事实上相对熵率是对 $m,D$ 的 $\HH(Q_{[0,m)}\mid\omega_D)/m$ 的下确界，
+故上半连续。又因两份概率混合时，给出混合标号的代价至多一比特，
+熵率对有限混合仿射，故最大化者组成非空紧面。
+在此面上依次最大化可数个稠密连续测试函数的积分，得到极点，因而遍历。
+忘掉额外的数位坐标所得因子仍遍历，且首 $m$ 位给定 $Y_1$ 后至多有两种表示，
+两种编码的首 $m$ 位也互相至多相差常数个选择，故不影响熵率。
+
+固定一个在 $I$ 内支撑的非负连续函数，圆周积分为一，以有限三角多项式一致逼近到误差小于 $1/4$。
+每个 \eqref{eq:circle} 在时刻零的分布都避开 $I$，所以存在固定的有限非零整数集 $F$
+及常数 $\rho>0$，每个 $i$ 都有 $a_i\in F$ 使
+\[
+ \rho\le\left|\Exp_\mu\!\left[
+     \chx{a_i p_i}(X)\chx{a_i q_i}(Y)\exp(2\pi\mathrm i a_i\omega_{i,0})
+                           \right]\right|
+       \le \|\inc(a_i p_i,a_i q_i)\|_1 .
+\]
+最后一步因 $\ba\subset\fa_\infty$。由定理 \ref{th:inverse}，$\{a_i q_i\}$ 稀疏。
+这也推出 $\{q_i\}$ 稀疏。具体地，对固定 $a_i$ 提出其二次幂因子 $2^t$，
+把表示中位置低于 $t$ 的有限种和先合并，这些和各被 $2^t$ 整除。
+余下逐项右移，再把奇因子放进公共分母。最后取有限并即可。
+\end{proof}
+
+\section{应用到实数和二进整数}
+
+\begin{proof}[定理 \ref{th:rational} 的证明]
+反设结论不成立，沿某列 $n\to\infty$，可取趋于无穷的 $J$，$\eta\to0$，
+对某些平移有超过 $2^{\varepsilon n}$ 个不同的 $y$ 读数。
+每种任取一个代表及其 $x$，在代表中等概率抽样。以下用 $L=n$。
+
+对实数 $z$ 令 $\iota(z)_a=az\bmod1$。取 $X=\iota(x),Y=\iota(y)$，
+$\omega_{i,l}=2^l\tau_i\bmod1$，负时间也按此式。
+对 $i>J$ 可取零平移。令 $Q_l$ 为 $y$ 的第 $l+1$ 位。
+对 $0\le l\le n-3$，\eqref{eq:circle} 落入 $I=(7/8,1)$ 时有一次 $111$。
+故在平均时刻的每个弱极限上 $I$ 的质量为零。
+
+对二进数 $z\in\Qt$，记 $\langle z\rangle_2\in\bT$ 为它的二进展开中
+严格负幂的有限和模一。这是加法同态，核为 $\Zt$。
+取
+\[
+   X_a=\langle a x/2^n\rangle_2,\quad
+   Y_a=\langle a y/2^n\rangle_2,\quad
+   \omega_{i,l}=\langle 2^{l-n}\tau_i\rangle_2 .
+\]
+此时 $Q_0,\ldots,Q_{n-1}$ 是 $y$ 低 $n$ 位从高到低排列，
+仍有同一开弧避开性质。
+
+在两种情形，$\omega$ 都是预定的，$\HH(Q_{[0,n)})\ge\varepsilon n$。
+对每个 $m$，各取模 $m$ 的一种起点分成不重叠长 $m$ 块，漏掉至多 $2m$ 位。
+把全部 $m$ 种起点所得的熵上界相加，即得
+\[
+  \sum_{l=0}^{n-1}\HH(Q_{[l,l+m)}\mid\omega_{D+l})
+       \ge m(\varepsilon n-2m).
+\]
+命题 \ref{prop:finite} 推出 $\{q_i\}$ 稀疏，矛盾。
+\end{proof}
+
+\step{使用范围}
+在 \eqref{eq:finiteh} 中，条件信息只固定有限多个坐标，再令段长趋于无穷。
+因此即使平移量随输入而变，只要每个有限窗口只读到所求块之前已经给出的信息，
+仍可用条件熵的链式法则验证该式。这正是下一篇文稿中应用于高阶余项的方式。
+
+\renewcommand{\refname}{前期文稿}
+\begin{thebibliography}{9}
+\bibitem{old} 《固定无穷多个平移条件时的零熵结论》，本工作区
+\texttt{205/tail.md}，第 2 至 5 节。本文重证了所用的动力系统论证。
+\end{thebibliography}
+\end{document}
+

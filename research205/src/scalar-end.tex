@@ -1,0 +1,167 @@
+\subsection{稀疏整数测量与条件化}
+
+\begin{proof}[定理 \ref{thm:scalar} 的证明]
+写 $\mathcal G=(\Z/K\Z)^{d_0}$，
+对每个坐标 $I$ 记 $s_I=(H Z_y(I))_{y\in\mathcal A}\bmod K\in\mathcal G$。
+令
+\[
+ B=1+R\log K,\quad F_0=1+\log|\mathcal G|,\quad
+ \zeta=B F_0/N,\qquad \rho=\zeta^{1/3}/(8N).
+\]
+先假定 $\zeta$ 充分小。对非对角位置独立取随机变量 $W_I$，
+以概率 $1-\rho,\rho/2,\rho/2$ 分别取 $0,1,-1$，对角位置取零。
+记 $U=\sum_{I\notin\mathcal D}W_I s_I$，
+$P(g)=\mathbb P(U=g)$。对 $\xi\in\mathcal G$ 写
+\[
+ \theta_{\xi I}=\langle\xi,s_I\rangle/K\bmod1,\qquad
+ w_\xi=\prod_{I\notin\mathcal D}(1-\rho+\rho\cos(2\pi\theta_{\xi I})).
+\]
+这是 $P$ 的傅里叶系数，全为正数且 $w_0=1$，所以 $P(g)\le P(0)$。
+置
+$A_\xi=\sum_{y\in\mathcal A}\tilde\xi_y H Z_y$，其中 $\tilde\xi_y$ 是任意整数提升。
+它的有理分拆秩至多为 $R$。对于记号 $D_\xi=D(A_\xi), E_\xi=E(A_\xi)$，
+有 $w_\xi\le\exp(-c\rho E_\xi)$。
+
+\proofstep{对角位移的平均代价。}
+给 $\xi$ 以正比于 $w_\xi$ 的概率，记此平均为 $\mathbb E_w$。
+由 $\sum_\xi w_\xi\ge1$，
+\[
+ \mathbb P_w(E_\xi>t)\le\min(1,|\mathcal G|\exp(-c\rho t)),
+ \qquad \mathbb E_w E_\xi\ll F_0/\rho.
+\]
+用引理 \ref{lem:boxdiag}，选 $q=(B\rho/F_0)^{1/2}\le1$，得到
+\[
+ \frac{\mathbb E_w D_\xi}N
+ \ll_k\frac{\sqrt{B F_0/\rho}}N\ll_k\zeta^{1/3}.
+\]
+对 $\mathcal D$ 上均匀且独立取的 $J$，由傅里叶反演和
+$1-\cos(2\pi t)\le2\pi^2\|t\|_{\mathbb T}^2$，
+\begin{equation}\label{eq:scalar-event}
+ \mathbb P(U=-s_J)=\mathbb E_J P(-s_J)
+ \ge(1-O_k(\zeta^{1/3}))P(0).
+\end{equation}
+即使 $P(0)$ 很小，以下论证只需要这个相对下界。
+
+\proofstep{条件化时的二阶矩。}
+对任意实数组 $l$ 支撑在非对角位置，以下一致地对 $g\in\mathcal G$ 成立
+\begin{equation}\label{eq:scalar-moment}
+ \mathbb E\left[\langle W,l\rangle^2\,1_{U=g}\right]
+   \ll \rho\|l\|_F^2 P(0).
+\end{equation}
+事实上，令 $\phi(t)=1-\rho+\rho\cos t$，
+$\phi(t)\ge1-2\rho$。对实变量 $z$ 研究
+\[
+ F_\xi(z)=
+ \mathbb E\left[e(\langle\xi,U\rangle/K)
+             \exp(\mathrm iz\langle W,l\rangle)\right]
+ =\prod_{I\notin\mathcal D}\phi(2\pi\theta_{\xi I}+z l_I).
+\]
+对数求两次导数得到
+\[
+ -F_\xi''(0)=w_\xi(B_\xi-C_\xi^2),\qquad
+ B_\xi=-(\log F_\xi)''(0),\qquad C_\xi=(\log F_\xi)'(0).
+\]
+$C_\xi$ 为实数，$|B_\xi|\le C\rho\|l\|_F^2$，
+因为 $|(\log\phi)''|\ll\rho$。
+在 $g=0$ 处反演，左侧之和非负，故
+$\sum_\xi w_\xi C_\xi^2\le\sum_\xi w_\xi B_\xi$。
+因此 $\sum_\xi |F_\xi''(0)|\ll\rho\|l\|_F^2\sum_\xi w_\xi$。
+再在任意 $g$ 处反演即为 \eqref{eq:scalar-moment}。
+
+\proofstep{只保留一个对角坐标。}
+以 $U=-s_J$ 为条件，取
+\[
+ V=e_J+W
+\]
+其中 $e_J$ 为数组的一个标准基向量。
+由构造，$\langle V,D_N\rangle=1$，
+$\langle V,H Z_y\rangle\in K\Z$。
+将 $L$ 分成对角和非对角两部分 $L_1,L_2$。
+由 $P(-s_J)\le P(0)$、\eqref{eq:scalar-event}、\eqref{eq:scalar-moment}
+及二范数三角不等式，条件二阶矩满足
+\[
+ \big(\mathbb E|\langle V,L\rangle|^2\big)^{1/2}
+ \le(1+O_k(\zeta^{1/3}))
+ \left(\frac{\|L_1\|_F}{\sqrt N}+C\sqrt{\rho}\,\|L_2\|_F\right).
+\]
+右侧再用柯西不等式及 $N\rho=\zeta^{1/3}/8$ 得到 \eqref{eq:scalar-cov}。
+这个估计对每个 $L$ 同时成立，分布没有用到误差数组。
+取 $f(b)=\langle V,\mathcal L b\rangle$，式 \eqref{eq:scalar-system}
+中的每个整除误差仍被 $M$ 整除，每个 $Z_y$ 的读数也被 $M$ 整除，
+故得到第一项结论。
+
+\proofstep{反向只要对角读出。}
+先选均方指标小于 $\sigma^2+\delta$ 的随机线性型。
+每个样本对全部 $d_0+1$ 个输入给出一个非负平方距离向量，坐标有界。
+可将期望向量任意逼近为有限凸组合，再按卡拉泰奥多里定理
+缩减到至多 $d_0+2$ 个样本 $f_i$，仍满足上述严格界。
+对权重 $p_i$，在 $T$ 的对角线上放 $\lfloor Np_i\rfloor$ 个 $f_i$，
+非对角及未放满的对角位置全部填零。每个坐标选最近的 $M$ 倍数作整除误差。
+向下取整使已选样本的贡献不增加，剩下少于 $d_0+2$ 个对角位置
+只在目标上各贡献一的平方误差。除以 $N$ 即证第二项。
+\end{proof}
+
+\subsection{对原题的两个推论}
+
+\begin{corollary}[一半的误差阈值]\label{cor:scalarhalf}
+在定理 \ref{thm:threshold} 的同一批真实偶数指数上，
+取固定的候选同余条件 $\cC_m(M_0)$，任意固定平面点集 $S$ 上的 $D_{2^r}$，
+$\log n_m=o(r)$。允许式 \eqref{eq:scalar-system} 的任意整数模数 $M$，
+只要求
+\[
+ \log_2 M\gg n_m,\qquad \log(HM)=2^{o(r)} .
+\]
+假设每个 $Z_y$ 满足式 \eqref{eq:prcheap} 后的固定正缺口条件，且 $J=2^{o(r)}$。
+存在 $c>0$，只要 $\deg T\le c n_m$，最小的相对实误差满足
+\[
+ \epsilon_{\min}=\tfrac12+o(1).
+\]
+这里对一个渐近构造序列，准确含义是任意这样的序列均有
+$\liminf\epsilon\ge1/2$，并有一个恒取 $1/2$ 的例子。
+尤其可以直接使用 $M=3^m$ 或 $M=2^{\lceil n_m/2\rceil}$。
+\end{corollary}
+\begin{proof}
+只保留定理 \ref{thm:threshold} 证明中的多项式个插值节点 $y_i$，
+此时 $d_0=2^{o(r)}$。取 $c$ 充分小，使权重 $a_i\in 2^{-B}\Z$
+满足 $2^{B+1}\le M$，且 $\sum_i|a_i|=1+o(1)$。
+用单项式向量作 $b$。定理 \ref{thm:scalar} 允许把张量换成随机实多项式
+$f$，每个输入的模距离二范数至多为 $(1+o(1))\epsilon$。
+对每个样本写
+\[
+ f(X_m)=1+M j_*+l_*,\qquad f(y_i)=M j_i+l_i,
+\]
+$j_*,j_i$ 取整数，$|l_\bullet|$ 为相应模距离。
+插值给出 $1+l_*-\sum_i a_i l_i\in (M/2^B)\Z$。
+该格到 $1$ 的距离为一。因此对每个样本有
+$1\le |l_*|+\sum_i|a_i|\,|l_i|$。
+取二范数得 $1\le(2+o(1))\epsilon$。
+反向取恒等于 $D_{2^r}/2$ 的张量多项式，全部 $Z,G$ 取零即可。
+\end{proof}
+
+\noindent\textbf{两种精度的区别。}
+以上下界不需要令实误差事先趋零，也不要求候选张量的分母很小。
+同一序列上，推论 \ref{cor:radix-short} 用稍高的线性次数，
+已可使 $M=3^m$ 时的误差小于等于 $2^{-n_m}$。
+若把实误差要求为严格的零，定理 \ref{thm:manyvar} 反而强制超多项式次数。
+三者比较时可统一取固定的候选模数 $M_0=8$、$r=n_m$ 和 $H=1$。
+
+\begin{corollary}[标量判别的对偶形式]\label{cor:scalardual}
+若 $b$ 的取值为整数向量，那么式 \eqref{eq:scalar-random} 还等于
+\[
+ \sigma^2=\max_{\pi}
+ \min_{f\ {\text{实线性}}}
+ \left[\pi_* |f(b(x))-1|_M^2+
+            \sum_{y\in\mathcal A}\pi_y |f(b(y))|_M^2\right],
+\]
+其中 $\pi$ 遍历给目标和候选分配的所有概率向量。
+\end{corollary}
+\begin{proof}
+线性型的每个系数可在模 $M$ 下取代表，故确定性平方距离向量的集合是紧集。
+其凸包对应随机标量判别，依旧紧。将最大坐标写成对所有概率向量的最大内积，
+在两个紧凸集上对双线性函数使用极小极大定理即可。
+\end{proof}
+
+上述结果为一般特征给出另一种检验途径。若对某个选择的输入分布，
+每个实标量读出的模均方损失都与零相隔正距离，
+那么这类对角目标构造即使引入所有许可的低代价项，也不能把相对实误差降到零。
+该推论保留了整数模距离，不能把它随意换成有限域上的点值比较。

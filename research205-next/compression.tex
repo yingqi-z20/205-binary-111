@@ -1,0 +1,524 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={用文法输出较小的整数并保留三的因子},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 辅助整数与形式语言}
+\fancyhead[R]{\small\color{muted}保留三的因子的压缩}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\val}[1]{[#1]_2}
+\newcommand{\ord}{\nu_3}
+\newcommand{\G}{\mathcal G}
+\newcommand{\zcard}{\#}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{26}\selectfont\bfseries\color{navy}用文法输出较小的整数并保留三的因子}\par
+\vspace{4pt}
+{\large\color{pine}两段可变零串、精确除法和可见下推归纳}
+\end{center}
+
+称正整数的标准二进制字中没有 $111$ 时为合法，记这些整数构成的集合为 $\legal$。
+用 $\ord$ 表示 $3$ 的重数，$\ord(0)=+\infty$。
+如果每个充分大的合法 $x$ 都能给出一个整数 $y$，满足
+\begin{equation}\label{eq:goal}
+          0<|y|<x/205,\qquad \ord(y)\ge\ord(x),
+\end{equation}
+代入 $x=205\cdot3^m$ 就能排除所有充分大的反例。哪怕只对一个包含这些幂次的
+较小集合中的合法数完成这一步，也能达到目的。
+
+本文证明一大类生成 $y$ 的办法无法做到这一点。
+允许把字符串分成多段，嵌套、并列生长，重新排列多个分量，
+同时生成多个候选整数，再任意挑选一个。候选之间还可以做固定的有理运算。
+关键限制来自同时延长输入的两段零串。所用的 $3$ 进曲线思路承接此前
+《用固定矩阵压小合法整数，同时保留 $3$ 的因子》，这里用的是另一种计算模型。
+
+\section{允许的构造与结论}
+
+\step{输入集合}
+令 $D$ 为正整数集。可直接取全部正整数。更一般地允许 $D$ 满足以下两条。
+\begin{enumerate}
+\item $D$ 含某个 $205\cdot9^j$，$j\ge0$，且 $9D\subseteq D$。
+\item 标准二进制表示可由有限自动机或可见下推自动机识别。
+后者的一个字母始终入栈，另一个始终出栈，空栈出栈另有转移。
+按终态接受，允许非确定性。它的入栈转移只看控制状态和输入，
+出栈转移还可看弹出的符号。
+\end{enumerate}
+例如可同时要求 $205\mid x$，对 $x$ 的低位或奇模余数加上在乘九下封闭的轨道条件。
+若还要先乘若干次九才开始检验，直接把 $j$ 加大即可。
+
+\step{生成字与候选数}
+用一部固定的多重上下文无关文法生成元组
+\[
+                   (w,z_1,\ldots,z_h),\qquad x=\val w .
+\]
+$w$ 为标准二进制字。$z_i$ 为辅助二进制字，允许前导零和空字，空字值为零。
+非终结符各有固定个数的分量，规则将各子节点的分量与固定终结字拼接，
+每个子分量恰好使用一次，次序任意。规则和非终结符都只有有限多个。
+可以先把不需要的分量从非终结符中投影出去，这个模型也包含允许删除分量的版本。
+文法不要求无歧义。有限状态换能器、一般上下文无关文法在若干轨道上的投影
+都是特例。可用分隔符把多个输出写在同一字上，也可用分量直接表示各条轨道。
+
+对元组可使用任意固定有限个有理系数有理函数 $Y_i$，自变量包括
+\begin{itemize}
+\item 每个字的数值、字长、零和一的个数；
+\item 上述各个计数（含字长）作指数时所得的二的幂。
+\end{itemize}
+故可以直接选用某个 $z_i$ 的值，也可取若干值的差、乘积等。
+允许精确除法，要求在下文所考察的每个元组上分母非零且各 $Y_i$ 都取整数。
+记所得整数为 $y_i$。选择候选的规则不必由文法计算。
+
+\begin{theorem}[压缩限制]\label{th:main}
+设 $D$ 如上，固定整数 $l\ge0$。假设每个充分大的 $x\in D\cap\legal$
+至少有一个文法元组，以 $x$ 为输入。
+只对这些输入的全部元组要求上述整数性。则不能保证每个这样的元组中
+都至少有一个候选满足
+\begin{equation}\label{eq:strong}
+          0<|y_i|<\frac{x}{205\cdot3^l},
+          \qquad \ord(y_i)\ge\ord(x)-l .
+\end{equation}
+事实上，存在常数 $r_0,C,c>0$，对每个 $r_0\le r\le \log_3 n-C$ 的整数 $r$，
+至少有 $c n^2 3^{-r}$ 个不同的 $x\in D\cap\legal$，其字长不超过 $n$ 且
+$\ord(x)=r$，各有一个元组无法满足 \eqref{eq:strong}。
+\end{theorem}
+
+$D$ 取全部正整数时，以下证明不需引用前篇关于自动机的结果。
+此时还可把 $205$ 换成 $1$。对一般 $D$，常数 $205$ 无法统一减小。
+取 $D$ 为 $205$ 的倍数全体，且要求 $3^l\mid x$，候选 $x/(205\cdot3^l)$
+就恰能取到上界。常数分母的整除可在有限状态内核对。
+
+定理中每次推导可给出一张固定长度的候选表，每张表只须有一项成功。
+若不同推导给出不同的表，则每张表均须满足这点。
+它没有排除先在任意多张可能失败的表中搜索出一张成功的表。
+对单值计算或一次生成固定个数备选值的计算，没有这一区别。
+
+\section{如何在输入中自由延长两段零串}\label{sec:room}
+对正整数 $q$，记 $q_{3'}=q/3^{\ord(q)}$。
+下面要用的性质把输入集合的要求与文法完全分开。
+取 $A=205$，若 $D$ 是全部正整数也可取 $A=1$。
+
+\begin{lemma}[两段零串]\label{lem:room}
+给定正整数 $q,r$，存在固定非空二进制字 $P,T$，其中 $P$ 首位为一，$T$ 末位为一，
+以及 $a_0,b_0,d\ge1$，其中 $d$ 只依赖 $D$ 的自动机，使每个
+\begin{equation}\label{eq:grid}
+      w=P\,0^a\,1\,0^b\,T,\qquad
+      a\in a_0+d\Z_{\ge0},\quad b\in b_0+d\Z_{\ge0}
+\end{equation}
+均为某个 $x\in D\cap\legal$ 的标准字。而在 $a=a_0,b=b_0$ 处还有
+\begin{equation}\label{eq:mod}
+               3^r\mid x,\qquad \gcd(x,q_{3'})\mid A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{不加筛选时的直接构造}
+设 $D$ 为全部正整数，$A=1$。取 $T=1,d=1$，并令 $a_0,b_0$ 均为某个正偶数 $f$ 的正倍数，
+使 $2^f\equiv1$ 模 $M=3^r q_{3'}$ 的奇数部分 $M_0$。
+这时 $x\equiv4\val P+3\bmod M_0$。以 $0,f,\ldots,(k-1)f$ 为 $P$ 中一的位置，
+就有 $\val P\equiv k\bmod M_0$。用中国剩余定理选正整数 $k$，使 $4k+3$ 模 $3^r$
+为零，模 $q_{3'}$ 的奇数部分为一。$x$ 为奇数，满足全部要求。
+
+\step{有归纳筛选时}
+令 $D'$ 为 $D$ 中满足 \eqref{eq:mod} 的奇数全体，$A=205$。
+这些附加限制是正则的，故可在原自动机的有限控制中同时检查。
+$D'$ 仍对乘九封闭，且含有充分晚的全部 $205\cdot9^j$。
+此处只用前篇《二进制禁串与可见下推归纳不变量》定理 1 的一个推论，
+\begin{equation}\label{eq:growth}
+              \#\{x<2^n:x\in D'\cap\legal\}\gg_{D'} \lambda^n,
+             \qquad \lambda^3=\lambda^2+\lambda+1,\quad\lambda>1.
+\end{equation}
+具体地，乘数为九，起点为奇数 $205\cdot9^j$，$v_2(9^2-1)=4$。
+轨道模 $16$ 交替取 $5,13$，两个余数均合法。
+前篇给出某个固定 $t$，使 $x\in D'$ 且 $9^t x$ 合法的 $x<2^n$ 有 $\gg\lambda^n$ 个。
+将上界 $2^n$ 先缩小一个固定倍数，再用封闭性，就得到 \eqref{eq:growth}。
+
+\step{零多于一的记录点}
+若零为出栈字母，按原顺序观察输入。若零为入栈字母，按倒序观察。
+设游走从零开始，读零加一，读一减一。每次严格创下新高时的零，
+在第一种情形是从空栈出栈，在第二种情形是正读时永不弹出的入栈。
+后一点可直接从匹配看出，倒读时未能和右侧的任何一配对的零，正读时始终留在栈中。
+
+设 $L$ 大于识别 $D$ 的原自动机控制状态数加二。我们证明除了增长率严格低于 $\lambda$ 的一批合法字外，
+在观察方向上均会从某个新高起读到
+\begin{equation}\label{eq:pattern}
+                            0^L\,1\,0^{L+1}
+\end{equation}
+且两边都还有字母。于是前一段零全部刷新记录，后一段零除第一个外都刷新记录。
+
+用下列概率生成合法字。沿着记录末尾连续一的个数 $i=0,1,2$ 的图，
+每条允许的边 $i\to j$ 取概率 $v_j/(\lambda v_i)$，其中
+\[
+                    (v_0,v_1,v_2)=(1,\lambda-1,\lambda^{-1}) .
+\]
+从状态零开始。任一长 $n$ 合法字的概率与 $\lambda^{-n}$ 相差有界倍数。
+每遇到一个零，图状态回到零，故连续读到的首返字 $0,10,110$ 独立同分布，
+概率为 $\lambda^{-1},\lambda^{-2},\lambda^{-3}$。
+每次首返对游走的平均贡献为 $\lambda^{-1}-\lambda^{-3}>0$。
+因此以 $1-O(e^{-c_1n})$ 的概率，在前 $\lfloor n/2\rfloor$ 步中
+已经创下至少 $c_2 n$ 次新高。这里可取前 $\lfloor n/6\rfloor$ 个首返，
+对其独立有界增量用指数矩估计。字的倒序也合法，故两种观察方向均可这样计数。
+
+从此游走首次达到高度 $1,2,\ldots$ 的各段为独立同分布的字，
+因为每次达到新高时图状态都为零，且正漂移保证到达时间有限。
+在首次达到高度一之后，按每 $2L$ 次相邻升高分组。
+每组恰为 \eqref{eq:pattern} 的概率是固定正数，这个字恰在末尾首次达到相对高度 $2L$。
+故在前 $\lfloor n/2\rfloor$ 步内没看到所需式样的概率为 $O(e^{-c_3 n})$，
+相应的字数是 $O((\lambda-\epsilon)^n)$，其中 $\epsilon>0$。
+
+由 \eqref{eq:growth} 可取一个被接受的合法字，含上述两段零且两边都有字母。
+在识别 $D$ 的原自动机中固定一条成功运行。在每段连续刷新记录的零中，各有两个位置之间的控制状态相同。
+对空栈出栈的情形，这段可任意重复。对永不弹出的入栈，重复后多压入的符号
+也永不弹出，后续运行照旧。两处可独立重复，步长统一取 $d=L!$。
+回到通常方向，得到 \eqref{eq:grid}。多插入零不破坏合法性。原字在 $D'$ 中，保证起点满足 \eqref{eq:mod}。延长后只要求仍在 $D$ 中，故 $d$ 与 $q,r$ 无关。
+\end{proof}
+
+\section{文法中的两个独立增量}\label{sec:pump}
+以下引理的要点是，增量的上界完全不依赖 $P,T$。
+这让我们能在选定 $P,T$ \emph{以前}把需要避开的素因子都放进 $q$。
+
+\begin{lemma}[有界的两个方向]\label{lem:pump}
+固定元组文法，存在只依赖文法的正整数 $J,h_0$，有以下性质。
+设对 \eqref{eq:grid} 中充分长的每个输入都有文法元组。
+则可找到一个这样的元组和推导，以及两个向量
+\[
+               \uu=(u_1,u_2),\quad \vv=(v_1,v_2)
+                    \in\{0,\ldots,J\}^2,\qquad \det(\uu,\vv)\ne0 ,
+\]
+可以在这条推导的两个位置分别插入 $i,j$ 次固定的单孔推导，
+使新输入仍有同样的 $P,T$ 和中间的一，两段零的长度变成
+\begin{equation}\label{eq:motion}
+                        (a,b)+i\uu+j\vv .
+\end{equation}
+当 $i,j$ 均为 $h_0$ 的正倍数并充分大时，
+每个输出字均为若干固定字和固定字的幂的拼接，幂次为 $i/h_0$ 或 $j/h_0$ 减去固定常数。
+\end{lemma}
+
+\begin{proof}
+首先给输入的各个位置着色，标出段 $P,0^a,1,0^b,T$。
+文法可同时生成这些颜色，按次序核对段的先后和各段允许的字母。
+只需给每个分量记录段序的有限状态转移，标明它是在哪个最终字中的片段。
+还给各非终结符注明在最终各字中各分量的相对次序、哪些分量含有 $P$ 内的字母、
+哪些含有 $T$ 内的字母。上述信息只有有限多种，规则拼接时局部核对即可。
+空分量可按语法拼接次序定位。这里没有把 $P,T$ 的具体内容或长度写进文法。
+记录终端贡献的五维向量，即输入五段的字母个数。
+
+\step{从一棵实际推导树提取小增量}
+设着色后的非终结符种数为 $k$。若一棵树有一条路上有多于 $k$ 个非终结符，
+取其中一个高度刚超过 $k$ 的子树，在一条最长路上有同一个带标记非终结符出现两次。
+用下面那棵子树替代上面那棵，就取下了一个根与孔同类型的单孔推导。
+它的大小有固定上界，且被取下的终端贡献逐项非负。
+重复此事直到得到一棵有界小树。于是整棵树的五维向量等于一个有界向量
+加上若干来自固定有限集合的增量。每个被取下的单孔推导都能插回
+\emph{原始}推导树的某个同类型节点上方，因为其根类型确实在原树中出现过。
+
+选取 \eqref{eq:grid} 中 $a\to\infty$、$b/a\to\sqrt2$ 的输入并任选成功推导。
+在分解中对 $P,T$ 或中间的一有正贡献的增量总数不超过 $|P|+|T|+1$。
+它们对 $a,b$ 的总贡献在固定 $P,T$ 后有界。
+其余增量只影响 $a,b$ 及辅助输出。若其中非零二维向量只沿一个方向，
+$b/a$ 将趋近有限个有理斜率之一或趋于无穷，不可能。
+故某次分解中有两个独立增量，坐标上界 $J$ 由小树大小决定。
+
+\step{保留两侧的实际字}
+在带标记的节点上插入这样一个不产生新 $P,T$ 字母的单孔推导。
+孔和根含 $P$ 片段的分量数相同，故孔中任意两个非空的 $P$ 片段不能并入同一根分量。
+它们的相对次序又被标记固定。因此根中各个 $P$ 片段按原序一一原样保留。
+对 $T$ 同理。单独的中间一也保留，剩下两段的字母均为零。
+故在原树上插入两种推导，得到 \eqref{eq:motion}。
+两处若有嵌套，固定好内外次序即可，外面的单孔推导只包裹一份里面的结果。
+
+\step{幂的形式}
+一个单孔推导把若干字变量变成同样多个字，每个变量恰出现一次。
+忽略常量字，记录每个变量进入哪个输出分量，得到有限集上的自映射。
+取一个只依赖最大分量数的公共幂 $h_0$，使每个这样的自映射的 $h_0$ 次幂都幂等。
+一次施行 $h_0$ 步后，不在像中的分量都是固定字；
+再施行时，像中每个分量只给自身加上固定前后缀。
+因而在第一次成组迭代以后，每个像中分量变成
+$B^{i/h_0-1} W C^{i/h_0-1}$，其中 $W$ 是第一次所得的分量。
+如 $W$ 内还有另一处插入，代入该处的表达式即可。两组迭代的幂次不相乘。
+\end{proof}
+
+\section{有理函数的整数值}\label{sec:integer}
+\begin{lemma}[独立整数参数上的精确除法]\label{lem:int}
+令 $H\in\Q(u,v,S,T)$。若当整数 $u,v$ 充分大时，
+$H(u,v,4^u,4^v)$ 均有定义且为整数，则 $H$ 属于 $\Q[u,v,S,T]$。
+\end{lemma}
+
+\begin{proof}
+先证一参数情形 $H\in\Q(u,S)$。
+将分子按 $S$ 在 $\Q(u)$ 上除以分母。代 $S=4^u$，
+若有真分式部分，则其绝对值为 $O(u^C4^{-u})$，
+因为非零多项式在这条序列上由最高次的非零项支配。
+而商部分的值的分母至多为 $O(u^C)$，把常数 $C$ 取大即可。
+由整数性，真分式部分对所有充分大的整数 $u$ 只能为零。
+故其分子恒为零，$H$ 可写为
+\[
+               \frac{\sum_{i=0}^k P_i(u) S^i}{Q(u)},
+                    \qquad P_i,Q\in\Z[u] .
+\]
+设 $Q$ 还有一个非常数不可约因子 $q$ 不整除某个 $P_i$，
+按有理系数约去公因子后可将 $q$ 取得本原。
+有无穷多素数 $p$ 使 $q$ 模 $p$ 有根。确实，若只有有限多个，
+先平移令 $q(0)=a\ne0$，取这些素数的乘积 $M$，
+则 $q(aM j)/a$ 为整数且模每个这样的素数均为一，
+但随 $j$ 可有任意大的绝对值，矛盾。
+
+选这样的充分大奇素数 $p$，避开 $\res(q,P_i)$ 的素因子，
+且 $4$ 模 $p$ 的阶大于 $k$。设 $u_0$ 为根。取 $u=u_0+p t$，
+整数性给出 $\sum_i P_i(u_0)(4^u)^i=0\bmod p$。
+因 $4^p\equiv4\bmod p$，随 $t$ 变化出现多于 $k$ 个不同的自变量值。
+所有系数都必须消失，与结式非零模 $p$ 矛盾。故一参数结论成立。
+
+回到两个参数，取互素的分子与分母。如果分母的某个不可约因子含有
+$z=u$ 或 $z=S$，它与分子关于 $z$ 的结式非零。
+固定充分大的整数 $v$，代 $T=4^v$，可同时保留该因子关于 $z$ 的次数和结式非零，
+也可保证分母不恒为零。因为任何一个非零系数多项式在 $v,4^v$ 处最终非零。
+这与固定该 $v$ 后的一参数结论矛盾。对 $v,T$ 重复此论证，分母只能为常数。
+\end{proof}
+
+\section{一条三进曲线的全部多项式关系}
+这里 $S,T$ 表示形式变量。取非负整数 $p,q,r,s$，满足
+\[
+            p\ge r,\quad q\ge s,\quad \Delta=ps-qr\ne0 .
+\]
+对正整数 $A_1,B_1,C_1$，令
+\[
+        F(S,T)=C_1+B_1 S^r T^s + A_1 S^p T^q,
+              \qquad 3\nmid B_1.
+\]
+假设 $\ord(F(1,1))\ge R\ge1+\ord(\Delta)$。
+记 $d_4=\log 4$ 为 $3$ 进对数，$\ord(d_4)=1$。
+由对数、指数级数互逆，$u\mapsto4^u$ 将 $\Z_3$ 一一映到 $1+3\Z_3$。
+取
+\begin{equation}\label{eq:curve}
+       U\in 1+3^R\Z_3,\qquad V=-\frac{C_1+A_1 U}{B_1}
+\end{equation}
+则 $V\in1+3^R\Z_3$。令
+\begin{equation}\label{eq:logs}
+ \binom{u}{v}=\frac1{d_4}\begin{pmatrix}p&q\\r&s\end{pmatrix}^{-1}
+                   \binom{\log U}{\log V},\qquad S=4^u,\quad T=4^v .
+\end{equation}
+这给出 $u,v\in\Z_3$，并有 $S^pT^q=U,\ S^rT^s=V$。
+特别地 $F(S,T)=0$。
+
+\begin{lemma}[关系恰由一个三项式生成]\label{lem:curve}
+若 $Q\in\Q[u,v,S,T]$ 在 \eqref{eq:curve}、\eqref{eq:logs} 的整条曲线上为零，
+则 $F\mid Q$。若 $F\nmid Q$，则在参数圆盘上只有有限个零点。
+\end{lemma}
+
+\begin{proof}
+\step{对数的独立性}
+以 $U$ 为自变量，$\log U,\log V$ 在 $\Q_3(U)$ 上代数无关。
+给出一个形式证明。若有关系，取总次数最小且最高次非零项数最少的关系，
+记为 $P(U,X,Y)$，其中 $X=\log U,\ Y=\log V$。
+把一个最高次系数除成一。沿着 $U$ 求导得到
+\[
+               P_U+\frac{P_X}{U}+\frac{P_Y}{U+C_1/A_1}.
+\]
+由最小性，这个形式多项式为零。最高齐次部分 $H(X,Y)$ 的系数因此全是常数。
+比较低一层的齐次部分，分别在 $0,-C_1/A_1$ 取留数，
+有理函数的导数没有留数，故 $H_X=H_Y=0$，不可能。
+总次数零的非平凡关系显然也不存在。此论证在任一非空开子圆盘上都成立。
+
+由 \eqref{eq:logs}，$u,v$ 和这两个对数互为可逆线性组合。
+而 $S,T$ 的 $|\Delta|$ 次幂都是 $U,V$ 的有理函数，
+故把系数域扩到 $\Q_3(U,S,T)$ 后，$u,v$ 仍代数无关。
+这里可在某一点附近的亚纯函数芽域中理解所有关系。
+所以将 $Q$ 按 $u,v$ 展开，每个系数在 $S,T$ 的参数曲线上都为零。
+
+\step{消去两个单项式}
+$F$ 在 $\Q_3[S,T]$ 中绝对不可约。将 $S,T$ 分别替换为
+$X^sY^{-q},X^{-r}Y^p$，若 $\Delta<0$ 则改用二者的倒数。
+所得为
+\[
+                   C_1+B_1Y^{|\Delta|}+A_1X^{|\Delta|}.
+\]
+在代数闭包中，取 $C_1+B_1Y^{|\Delta|}$ 的任一单根作艾森斯坦判别，
+即可知此式不可约，在洛朗多项式环中也仍不可约。
+上述单项式代换的指数矩阵满秩，非单项式仍是非单项式，
+且 $F$ 有非零常数项，故 $F$ 本身不可约。
+
+$S,T$ 给出无限多个不同点，因为 $U$ 可由二者恢复。
+若一个系数多项式不被 $F$ 整除，它与 $F$ 只有有限个公共零点，
+这由关于一个变量的结式即得。因此每个系数都被 $F$ 整除。
+整除性从 $\Q_3$ 下降到 $\Q$ 可直接做多项式除法。
+最后，若非恒零的解析式在紧圆盘内有无限多个零点，必有聚点，
+在该点按首个非零幂次展开即得矛盾，除非在某个开子圆盘上恒为零。
+上面已证明后一种情形也会给出 $F\mid Q$。
+\end{proof}
+
+\section{把两种增长放在同一张整数格上}
+\begin{proof}[定理 \ref{th:main} 的证明]
+\step{先定模数，再定输入}
+令 $d$ 为引理 \ref{lem:room} 中只依赖 $D$ 的步长，$J,h_0$ 来自引理 \ref{lem:pump}。
+写 $h=d h_0$。预先遍历所有坐标不超过 $J$ 的非负独立向量 $\uu,\vv$，取
+\[
+       \begin{pmatrix}p&q\\r&s\end{pmatrix}
+                =h\begin{pmatrix}u_1+u_2&v_1+v_2\\ u_2&v_2\end{pmatrix}.
+\]
+这些矩阵的行列式 $\Delta$ 非零。取正整数 $M$ 为所有 $|\Delta|$ 的公倍数，令
+\[
+                         Q_0=4^M-1,\qquad R=1+\ord(M).
+\]
+用引理 \ref{lem:room} 取满足 \eqref{eq:mod} 的起点，其中模数为 $Q_0$，
+要求的重数为 $R$。以后把固定尾字记为 $T_0$，以区别于变量 $T$。
+
+先把输入格 \eqref{eq:grid} 的步长加大为某个 $d$ 的倍数 $D_0$，
+使 $2^{D_0}\equiv1\bmod 3^R Q_0$。在这个较稀的格上使用引理 \ref{lem:pump}，
+得到一组实际向量 $\uu,\vv$。把两处插入次数取为
+\[
+                         i=i_0+2h u,\qquad j=j_0+2h v,
+                 \qquad u,v\in\Z_{\ge0},
+\]
+其中 $i_0,j_0$ 均为充分大的 $D_0 h_0$ 的倍数。
+故在 $u=v=0$ 仍有起点的模条件。
+变化 $u,v$ 时，所有新输入均在原来步长 $d$ 的格内，仍属于 $D\cap\legal$。
+\emph{这里不要求变化后的所有输入都满足起点的模条件。}
+
+\step{输入是三项式，候选是多项式}
+令 $a_*,b_*$ 为 $u=v=0$ 时两段零的长度。对 $S=4^u,T=4^v$，
+输入恰好是上一节的 $F(S,T)$，其中
+\[
+    A_1=\val P\,2^{a_*+b_*+1+|T_0|},\qquad
+    B_1=2^{b_*+|T_0|},\qquad C_1=\val{T_0}.
+\]
+$B_1$ 是三进单位。$F(1,1)$ 满足需要的重数条件。
+另一方面，固定字 $Z$ 的重复有
+\[
+              \val{Z^k}=\val Z\,\frac{2^{k|Z|}-1}{2^{|Z|}-1}
+                               \qquad (|Z|>0).
+\]
+由引理 \ref{lem:pump}，各个字的数值、各计数以及二的计数次幂
+都是 $u,v,S,T$ 的有理系数多项式，因为两个参数的步长都是 $2h_0$ 的倍数。
+候选值原本是这些量的有理函数，由引理 \ref{lem:int} 可写成
+\[
+                           y_i=Q_i(u,v,S,T),\qquad Q_i\in\Q[u,v,S,T] .
+\]
+
+\step{保留重数的候选必须带有因子 $F$}
+对所有满足 $F\nmid Q_i$ 的候选，用引理 \ref{lem:curve} 选曲线上同一个点，
+使它们全都非零。于是该点的某个三进邻域中，它们的重数有共同的有限上界。
+对于重数 $\ord(x)$ 足够大的输入，这些候选全都不满足 \eqref{eq:strong}。
+
+其余候选为 $Q_i=F H_i$。若 $H_i$ 是非零常数 $c_i$，
+设其既约分母为 $b_i$。由于 $y_i$ 始终是整数，$b_i$ 整除 $F(1,1)$，
+并整除格上每个输入。考察两个非负参数点，令其差为
+\[
+        \begin{pmatrix}p&q\\r&s\end{pmatrix}^{-1}\binom{M}{M}\in\Z^2 .
+\]
+把两点平移进入正象限即可。从一个点到另一个点，两个非常数项都乘 $4^M$，
+两输入相减消去这两项后，得到 $b_i\mid C_1(4^M-1)$。
+再改用右端向量 $(0,M)^{\mathsf T}$，直接相减只剩中间项的变化，
+得到 $b_i\mid B_1\,4^{ru+sv}(4^M-1)$。
+因 $b_i$ 整除奇数输入，$B_1$ 又是二的幂，故 $b_i\mid Q_0$。
+由起点条件，
+\[
+                       (b_i)_{3'}\mid A .
+\]
+若 $\ord(c_i)<-l$，候选的重数不够。否则 $b_i\mid A\cdot3^l$，
+必有 $|y_i|/x\ge1/(A\cdot3^l)$，同样不能成功。$H_i=0$ 时显然也不行。
+
+若 $H_i$ 不是常数，则可选一个开区间 $I\subset(0,+\infty)$，
+使在 $v/u\in I$ 且 $u\to\infty$ 时，全部这类
+$|H_i(u,v,4^u,4^v)|$ 一致趋于无穷。
+确实，写成若干 $P_{ab}(u,v)4^{au+bv}$ 的和，
+选择正斜率避开各不同指数对给出的平局，再避开各非零 $P_{ab}$ 最高齐次部分的零方向。
+取足够小的闭邻域，指数最大的那项严格支配。
+如果只有一项且指数为零，它的系数是非常数多项式，结论仍成立。
+取邻域内部为 $I$。故在这个实方向范围内，所有非常数商也终将过大。
+
+\step{同时满足实方向和三进邻域，并计数}
+把上面选出的曲线点记为 $(u_*,v_*)\in\Z_3^2$，对应 $U_*,V_*$。
+在式 \eqref{eq:logs} 中，若 $U,V$ 分别足够接近 $U_*,V_*$，
+则 $(u,v)$ 留在所选三进邻域中。
+固定一个足够大的 $k\ge R$，对每个充分大的整数 $m$ 取
+\[
+       U\in U_*+3^k\Z_3,\qquad
+       V=\frac{-C_1-A_1 U+3^m}{B_1}.
+\]
+这时 $F(4^u,4^v)=3^m$。让 $U$ 跑遍上述圆盘模 $3^{m+1}$ 的各类，
+便得到至少 $3^{m+1-k}$ 个不同的 $(u,v)\bmod 3^{m+1}$。
+因为若参数同余，则 $U=4^{pu+qv}$ 同余。每一类中的所有整数点
+都留在所选邻域且 $\ord(x)=m$，由 $4^{3^{m+1}}\equiv1\bmod3^{m+1}$ 即见。
+
+现在在 $v/u\in I$ 里取一个随 $n$ 等比例放大的实矩形，
+两边均长 $\gg n$，$u,v\asymp n$，并使每个对应输入的字长不超过 $n$。
+这是可能的，因字长是 $u,v$ 的固定仿射函数。若 $m\le \log_3 n-C$ 且 $C$ 充分大，
+每个剩余类在矩形中均含 $\gg n^2/3^{2m+2}$ 个格点。
+各点的输入不同，因二维增量独立，固定首尾后又可唯一读出两段零的长度。
+故至少得到
+\[
+                       \gg 3^{m+1-k}\frac{n^2}{3^{2m+2}}
+                         \gg n^2 3^{-m}
+\]
+个失败输入。这里 $m$ 即定理陈述中的重数 $r$，与原命题的指数没有预设关系。
+\end{proof}
+
+\section{两个推论和适用范围}
+
+\step{筛去任意固定数量的低重数输入}
+如果只要求对 $\ord(x)\ge r_1$ 的输入给出构造，可把 $3^{r_1}\mid x$ 加入 $D$。
+这是保持乘九封闭性的正则条件，且仍含有充分晚的全部 $205\cdot9^j$。
+所以先用任意别的办法处理全部固定低重数，再对剩余输入用这种压缩，仍受到同一限制。
+这也说明，仅提高适用门槛不能避开定理。
+
+\step{在有界比例下，重数条件强迫整倍数}
+给定任意常数 $B>0$，在证明最后所得的同一批失败元组上，取 $n$ 充分大。
+某一候选如果满足
+\[
+               |y_i|\le B x,\qquad \ord(y_i)\ge\ord(x)-l ,
+\]
+那么 $y_i$ 必是 $x/(A\cdot3^l)$ 的整数倍。因为不是 $F$ 的倍数的候选
+在三进邻域内重数有界，而带有非常数商的候选在实方向上超过任意固定倍数。
+其余候选只有常数商，上面的分母限制恰好给出此结论。
+例如，不加任何预筛、$l=0$ 时，所有满足条件的候选都是 $x$ 的整数倍。
+如需无界增长的重数，可在每个充分大的字长上界 $n$ 处取
+$m=\lfloor(\log_3 n)/2\rfloor$，得到至少常数乘 $n^{3/2}$ 个这样的输入。
+
+\step{与原问题的距离}
+证明允许文法有任意固定大小，允许用比合法性更强的可见下推归纳条件先筛掉部分输入。
+关键是有两个短而独立的可重复推导，以及精确整数运算。
+例如，任意整数矩阵逐位相乘所得的值
+未必能由这种文法以二进制输出。随输入变化任意搜索、取整除法和一般指数运算
+也未由本定理排除。失败输入只知道有很高的三进重数，并未证明它的去三因子部分等于 $205$。
+原命题仍待解决。
+
+\end{document}

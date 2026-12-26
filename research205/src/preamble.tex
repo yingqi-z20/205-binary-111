@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=23mm,bottom=23mm,left=24mm,right=24mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,array,tabularx,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{172C46}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{graytext}{HTML}{4B6275}
+\definecolor{paleblue}{HTML}{E8F1F5}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={205 × 3 的幂与二进制禁串 111},pdfauthor={研究笔记},pdfsubject={算术张量几何、分块高度与指数计数}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .7pt minus .25pt}
+\linespread{1.18}
+\setlist{leftmargin=2.1em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\ctexset{section={format=\raggedright\Large\bfseries\color{ink},beforeskip=6pt,afterskip=9pt},
+ subsection={format=\raggedright\large\bfseries\color{teal},beforeskip=14pt,afterskip=6pt},
+ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=6pt,afterskip=.55em}}
+\newtheoremstyle{chinese}{9pt}{7pt}{\normalfont}{}{\color{ink}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{chinese}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{文献与核查入口}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{graytext}算术张量几何与二进制禁串}
+\fancyhead[R]{\small\color{graytext}\leftmark}
+\fancyfoot[L]{\small\color{graytext}研究笔记\enspace$\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{graytext}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\ignorespaces}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vTwo}{v_2}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=7000
+\clubpenalty=7000

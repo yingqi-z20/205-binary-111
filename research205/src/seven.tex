@@ -1,0 +1,232 @@
+
+\section{七个相邻公差位置的联合判别}\label{sec:seven}
+
+记 $E=\{m\ge1:X_m\text{ 合法}\}$。本节从两个方向研究有限多个平移的联合条件。
+一方面，真正的联合反例有很强的计数限制。另一方面，即使把多个乘积的
+首尾、模数及它们之间的倍数关系都放在一起，这些局部条件也能被同时满足。
+以下的七项结论中，公差固定为四。
+
+\begin{theorem}[七项和八项]\label{thm:sevenap}
+\begin{enumerate}
+ \item $E$ 不含任何正公差的八项等差数列。
+ \item 在任意 $N$ 项正整数等差数列中，使
+ $m,m+4,\ldots,m+24$ 全部属于 $E$ 的起点数是 $O(N^{0.206667})$。
+ \item 令 $K=\lfloor(\log_2 N)/10\rfloor$。在每个充分长的区间 $N\le m<2N$，
+ 至少有 $\gg N^{0.84133}$ 个偶数起点，使七个 $X_{m+4i}$，$0\le i\le6$，
+ 都能通过高、低各 $K$ 位的合法性检查。
+ 而且每个数的位号 $K,K+1,K+2$ 都是 $111$。
+ 对这些起点，令 $n=n_m$，给定任意正奇数 $D\le2^{c n/\log_2 n}$，
+ $c>0$ 是某个绝对常数。存在同一个正整数 $Y$，使各
+ \[
+ Y_i=81^iY\quad(0\le i\le6)
+ \]
+ 都合法，且分别与 $X_{m+4i}$ 同位数、同首尾各 $K$ 位、模 $D$ 同余。
+ 特别地 $D$ 可同时含有 $205$ 和 $3^{\lfloor c' n/\log_2 n\rfloor}$。
+\end{enumerate}
+\end{theorem}
+
+第 1 项的观察也见同一工作区已有的低位笔记。
+若八项全为偶数，写公差 $2d$，$w=3+v_2(d)$，
+$9^d=1+C2^w$，$C$ 奇。因 $2w\ge w+3$，
+$X_m(9^d)^i$ 的位号 $w,w+1,w+2$ 所成的块值随 $i=0,\ldots,7$
+按奇公差遍历模八各类，必有一次等于七。存在奇数项的情形更直接。
+第 3 项说明，靠任意固定的首尾长度和任意固定的同余条件，
+不能把八项直接降成七项，即使还允许要求七个替代值完全遵守原来的乘法关系。
+
+\subsection{任意有限平移组的进位图}
+取包含零的有限非负偶数集合 $F$，写
+\[
+ R_i=3^i\quad(i\in F),\quad Q=\max R_i,\qquad
+ \mathcal L_F=\{y\ge0:\ R_i y\text{ 对所有 }i\in F\text{ 都合法}\}.
+\]
+若有奇数平移量，连同零一起检查已经被奇偶性排除。
+读过 $y$ 的低 $j$ 位，其值为 $u$ 时，取状态
+\[
+ c=\left\lfloor4Q u/2^j\right\rfloor,\qquad 0\le c<4Q .
+\]
+初态为零。读入下一位 $b\in\{0,1\}$，转到
+$\lfloor c/2\rfloor+2Qb$。删去满足下式的边
+\begin{equation}\label{eq:seven-delete}
+ \text{存在 }i\in F,\qquad
+ \left\lfloor c/(Q/R_i)\right\rfloor+4b\equiv7\bmod8 .
+\end{equation}
+因为 $\lfloor c/(Q/R_i)\rfloor=\lfloor 4R_i u/2^j\rfloor$，
+其低三位加上 $4b$ 模八正好检查乘积新确定的一位和它前面的两位，
+这里用了 $R_i$ 为奇数。
+整数 $y$ 属于 $\mathcal L_F$ 当且仅当读完后补无限个零从不走到被删边，
+这时至多再读 $\lceil\log_2(4Q)\rceil$ 个零就回到状态零。
+
+令 $\Gamma_F$ 为从零可达且可回到零的所有状态和其间的边。
+这个图强连通，零处有自环。
+若 $\mathcal L_F$ 有正元素，上述图还有经过非零位的回路，
+故邻接矩阵谱半径 $\rho_F>1$，例如可在统一长度的槽中二选一。
+又因任意路径的读数不能有 $111$，
+$\rho_F\le\lambda<2$。置 $\sigma_F=\log_2\rho_F$。
+所有真实联合解的 $X_m$ 补零后都只能沿 $\Gamma_F$ 走。
+因此定理 \ref{thm:reganalytic} 给出，对固定的 $F$，
+\begin{equation}\label{eq:jointprogression}
+ \#\{m\in I:m+F\subset E\}\ll_F N^{\sigma_F-\delta_F},\qquad \delta_F>0,
+\end{equation}
+$I$ 为任意 $N$ 项正整数等差数列。也可用 $m=P(t)$ 的多项式版本。
+该不等式只在 $\mathcal L_F$ 有正元素时需要，其余情形无解。
+
+\proofstep{七项的整数证书。}
+现在取 $F=\{0,4,\ldots,24\}$。
+以下两个数既分别模八余五，又互素
+\begin{equation}\label{eq:sevenwords}
+ A=6127376033624807387397,\qquad
+ B=619632641756395562807557.
+\end{equation}
+它们都在 $\mathcal L_F$。直接对 $i=0,\ldots,6$，
+$z=A81^i$ 及 $B81^i$ 检验
+$z\mathbin{\&}\lfloor z/2\rfloor\mathbin{\&}\lfloor z/4\rfloor=0$ 即可，
+其中 $\&$ 表示按位与。两组数的最大位数分别为 $111,118$。
+这两个数在这里只是辅助点，没有假设它们在 $205$ 的乘三轨道上。
+
+对于 $Q=81^6$，按式 \eqref{eq:seven-delete} 建图。
+文件 \texttt{seven\_graph.cpp} 先从零正向遍历，得到 $17296569$ 个可达状态，
+在其内部再从零逆向遍历，得到 $10521994$ 个可回到零的状态。
+逆向只需检查 $2(c\bmod 2Q)$ 和这个数加一，
+所读位等于 $1_{c\ge2Q}$。
+令 $M$ 是保留图的邻接矩阵。程序构造严格正整数向量 $v$ 并逐坐标检查
+\[
+ 115401887\,v<10^8 Mv<115401901\,v .
+\]
+构造向量时从一向量开始乘 $325$ 次 $M$，
+若新向量的最大坐标达到 $2^{61}$ 就各项除以二向上取整。
+这只是选向量的办法，结论只用最后一个严格不等式。
+由正的左佩龙向量或直接迭代，
+\[
+ 1.15401887<\rho_F<1.15401901,\qquad
+ .2066668<\sigma_F<.206667 .
+\]
+后一对有理对数界也在附带程序中以有理计算验证。
+这给出定理 \ref{thm:sevenap} 第 2 项。
+所处理的是固定乘数的有限图，与指数 $m$ 枚举无关。
+
+
+\subsection{有限个平移的局部判据}
+
+\begin{theorem}[同一组首尾与同余替代]\label{thm:joint-fake}
+设 $F,\mathcal L_F$ 如上，考虑以下条件。
+\begin{enumerate}
+ \item $\mathcal L_F$ 中有 $A\equiv5\bmod8$。
+ \item 令 $g_F$ 为其所有正元素的最大公因数。存在整数 $v\ge0$
+ 使 $g_F\mid205\cdot3^v$。
+\end{enumerate}
+任一条件失败就不可能有真实联合反例，并且仅用固定模数和乘法关系就能排除。
+两条件都可在有限图上判定。
+若两者都成立，则有以下反向结论。
+给定 $a,b>0$，满足
+\[
+ (1+\mu)a+\mu b<1,\qquad \mu=4.12 .
+\]
+在任意 $N$ 个连续正整数中，至少有
+\[
+ \gg_{F,a,b} N^{1-(1-\sigma_F)(a+b)}
+\]
+个偶数 $m$，使定理 \ref{thm:sevenap} 第 3 项对所有 $i\in F$ 的
+$X_{m+i},R_i Y$ 成立，低端检查 $K=\lfloor a\log_2 N\rfloor$ 位，
+高端检查 $h=\lfloor b\log_2 N\rfloor$ 位，
+模数上界中的常数可依赖 $F,a,b$。每个真实乘积在位号 $K$ 处都开始一个 $111$。
+\end{theorem}
+\begin{proof}
+有真实联合反例时，以 $A=X_m$ 便同时满足两条。
+若条件 1 失败，模八就已足够。若条件 1 成立，$g_F$ 为奇数，
+条件 2 失败时取模 $g_F$ 即可排除。
+条件 1 由固定最低三位、检查从该处能否读到合法终止状态来判定。
+找到一个正元素 $A$ 后，只需对 $A$ 的有限个因子，
+用求余自动机与进位图的乘积检查是否有不被该因子整除的合法正元素。
+从低位读时同时记录二的幂的余数即可。
+所以这两条是有限判据。
+
+\proofstep{首尾候选块。}
+固定如条件 1 的 $A$，其位数记为 $l$。
+取所有从零经过 $K$ 步回到零、以低端 $101$ 开始的路径，读出的整数记为 $U$。
+取所有从零经过 $h-l$ 步回到零的路径，读出的整数记为 $W$，
+并令 $V=2^{h-l}A+W$。
+由本原矩阵的佩龙定理，两族的大小分别为
+$\asymp_F 2^{\sigma_F K}$ 和 $\asymp_F 2^{\sigma_F h}$。
+第一族的指定三步路径在图内，因为 $A$ 可以接着读并补零回到零。
+$R_i U<2^{K-2}$，$R_i W<2^{h-l-2}$，故 $U,V$ 都在 $\mathcal L_F$，
+而且 $V$ 恰有 $h$ 位。
+
+对每对 $U,V$，要求 $m=2t$，$n=n_m$，
+\begin{equation}\label{eq:fake-seven-conditions}
+ X_m\equiv U+7\cdot2^K\bmod2^{K+3},
+ \qquad X_m/2^{n-h}\in[V,V+1/(2Q)).
+\end{equation}
+第一个条件使每个 $X_{m+i}$ 的低 $K$ 位为 $R_i U$，
+再接三位一，因为 $R_i\equiv1\bmod8$。
+第二个条件使每个 $X_{m+i}$ 在位号 $n-h$ 以上的整个整数部分恰为 $R_i V$，
+包括位号 $n-h$。这些高部长度至少 $h$。
+不同的 $U,V$ 给出互不相交的要求。
+
+\proofstep{在实际指数上计数。}
+先只取给定区间的后半段，使 $m\gg N$。
+按式 \eqref{eq:order}，低端要求固定 $t$ 模 $2^K$ 的唯一一类，剩下
+$M\asymp N/2^K$ 个连续的参数值。
+取 $\theta=\log_2 9$，高端要求是步长 $\beta=2^K\theta$ 的圆周旋转
+进入长 $w_V=\log_2(1+1/(2QV))\asymp_F 2^{-h}$ 的区间。
+式 \eqref{eq:twist} 证明中引用的 Wu 和 Wang 线性形式下界
+在此可直接取 $\|j\theta\|_{\mathbb T}\gg |j|^{-\mu}$，因 $\mu>4.1163051$。
+取 $M_0=\lfloor M/(\log M)^2\rfloor$，
+由狄利克雷逼近取既约 $u/v$，$1\le v\le M_0$，
+$|v\beta-u|\le1/M_0$。则
+\[
+ v\gg M_0^{1/\mu}2^{-K},\qquad v w_V\to\infty,
+\]
+第二式正由 $a,b$ 条件保证。
+每个完整的连续 $v$ 项从该段实际起点算，与间距 $1/v$ 的网格逐点相差
+至多 $1/M_0\le1/v$，故贡献 $v w_V+O(1)$ 项。
+最后不足 $v$ 项的部分至多贡献 $v w_V+O(1)$。
+因此均匀地对每个 $U,V$ 有 $(1+o(1))M w_V$ 个符合条件的 $m$。
+乘回首尾块数便得所需下界。
+
+\proofstep{校正中段的余数。}
+从 $\mathcal L_F$ 取有限多个正数 $A_1,\ldots,A_r$，
+使其最大公因数为 $g_F$。这可由条件 1 的 $A$ 起步，每次令最大公因数严格下降。
+取 $B=2^d$，$d$ 固定且充分大，使 $Q\max A_j<B/4$。
+以下需要一个初等事实。若 $D$ 为正奇数，
+长 $L\ge C_B\log(2D)\log(2+\log(2D))$ 的 $B$ 进制串，
+每位只许填零或一，仍可达到每个模 $D$ 的类。
+
+为证此事实，$D>1$ 时令 $u=\lceil\log_B D\rceil$。
+对非零频率 $a'/D$，记 $x_i$ 为 $B^i a'/D$ 模一的居中代表，
+记 $e_i=B x_i-x_{i+1}$，$|e_i|\le B$。
+任意连续 $u$ 个 $e_i$ 唯一确定 $a'$，因为它们把段首相位固定到
+长度 $B^{-u}<1/D$ 的区间，且 $B$ 与 $D$ 互素。
+故它们不能全为零。$e_i\ne0$ 时，
+$|x_i|\ge1/(2B)$，等概率取零一的该位傅里叶因子
+$|\cos\pi x_i|\le\theta_B=\cos(\pi/(2B))<1$。
+将 $L$ 位分为 $k=\lfloor L/u\rfloor$ 段，用赫尔德不等式，
+全部非零频率的模之和至多为
+\[
+ \sum_{\ell=1}^u\binom u\ell(2B\theta_B^k)^\ell
+ =(1+2B\theta_B^k)^u-1 .
+\]
+取 $C_B$ 足够大使其小于一，傅里叶反演即得所述事实。
+
+现在令
+\[
+ Y=2^{n-h}V+U+2^K\sum_{j=1}^r A_j B^{(j-1)L} z_j ,
+ \qquad z_j=\sum_{i=0}^{L-1}b_{ji}B^i,\quad b_{ji}\in\{0,1\}.
+\]
+取 $L=\lfloor(n-h-K-\lceil\log_2 Q\rceil-5)/(rd)\rfloor$。
+每个 $R_i$ 乘进来后，各个 $d$ 位槽仍有至少两个高端零，
+且低端 $R_i U$ 和高端 $R_i V$ 之间有足够分隔，所以数位都合法。
+各 $R_i Y$ 的低 $K$ 位和位号 $n-h$ 以上的部分完全满足要求，
+也就有相同位数。按题设的 $D$ 上界，常数取足够小，前述事实允许
+每个 $z_j$ 达到模 $D$ 的所有类。
+因 $2,B$ 均为模 $D$ 单位，校正量可达到 $g_F$ 生成的整个子群。
+而 $X_m,V,U$ 都被 $g_F$ 整除，前者用了 $m$ 充分大及条件 2。
+故可令 $Y\equiv X_m\bmod D$。这也同时校正了所有 $R_iY$。
+\end{proof}
+
+对式 \eqref{eq:sevenwords}，$g_F=1$，取 $a=b=1/10$，
+$1-(1-\sigma_F)/5>.84133$，定理 \ref{thm:sevenap} 的证明完毕。
+即使不采用大图计数，只用两个辅助数，并在首尾的选取中各固定一种填法，
+以上证明仍给出 $\gg N^{0.8}$ 个起点。
+取 $D=205\cdot3^{\lfloor c'n/\log_2 n\rfloor}$，
+同时保留的三进赋值仍远小于 $m$。
+

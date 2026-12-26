@@ -1,0 +1,455 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={同一奇数部分的反例与移动的二进窗口},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 同一奇数部分的反例}
+\fancyhead[R]{\small\color{muted}移动窗口与稀疏记录}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\Zt}{\mathbb Z_2}
+\newcommand{\Qt}{\mathbb Q_2}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\hes}{\operatorname{ht}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\ct}{\operatorname{occ}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\va}{\boldsymbol a}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\ub}{\overline{\dim}_{\rm B}}
+\begin{document}
+
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}同一奇数部分的反例与移动的二进窗口}\par
+\vspace{4pt}
+{\large\color{pine}多次倍增、单个位翻转和两条仿射函数的组合}
+\end{center}
+
+记 $X_m=205\cdot3^m$，$E=\{m\ge1:\ X_m\text{ 的二进制表示避开 }111\}$。
+令 $\ct_K(m)$ 是 $X_m$ 的最低 $K$ 位内 $111$ 的出现次数，允许重叠，
+位数不足向高端补零。对数均以 $2$ 为底。本文只使用配套文稿
+《二进整数中的投影、独立方向与截集》\cite{proj} 的独立坐标定理，所需结论在第 2 节列出。
+
+\section{反例可以在哪些指数上成组出现}
+
+\begin{theorem}[同一奇数部分]\label{th:odd}
+对每个 $\varepsilon>0$，存在正整数 $J$ 和常数 $C$，使对所有 $N\ge2$，
+\begin{equation}\label{eq:odd}
+ \#\big\{q\ge1:\ q\text{ 奇},\
+      \#\{v\ge0:\ 2^v q\le N,\ 2^v q\in E\}\ge J\big\}
+ \le C N^\varepsilon .
+\end{equation}
+其中各个 $v$ 可以任意分布，并可随 $q$ 改变。
+把内层条件 $2^v q\in E$ 放宽为
+$\ct_{\lceil C_1\log N\rceil}(2^v q)\le c_1\log N$，仍有同样的上界，
+其中 $C_1,c_1>0$ 也只依赖于 $\varepsilon$。
+\end{theorem}
+
+这也给出指数本身的计数。给定 $\varepsilon>0$，在 $E\cap[1,N]$ 中去掉
+$O_\varepsilon(N^\varepsilon)$ 个指数后，每个奇数部分至多出现 $J_\varepsilon$ 次。
+用 $\varepsilon/2$ 作定理中的参数，再用每个 $q$ 至多对应 $1+\log N$ 个指数即可。
+
+\begin{theorem}[任意公差及两条仿射函数]\label{th:aff}
+给定 $\varepsilon,A>0$。设 $I$ 是任意 $N$ 项整数等差数列，公差非零，
+$V$ 为非负整数中任意一段连续的至多 $1+A\log N$ 个位置。
+取整数 $a,b,c,d$，其中 $(a,b)\ne(0,0)$，$(b,d)\ne(0,0)$。令
+\[
+ m_v(t)=a t+c+2^v(b t+d).
+\]
+存在只依赖 $\varepsilon,A$ 的 $J,C,c_0>0$，使
+\begin{equation}\label{eq:aff}
+ \#\big\{t\in I:\ \#\{v\in V:\ m_v(t)\in E\}\ge J\big\}
+ \le C N^\varepsilon .
+\end{equation}
+$J$ 取整数。即使将 $m_v(t)\in E$ 换成 $m_v(t)>0$ 且 $X_{m_v(t)}$ 的整个二进制表示中
+$111$ 至多出现 $c_0\log N$ 次，上界仍然成立。
+系数、公差、$I$ 和 $V$ 的起点都可随 $N$ 任意变化。
+\end{theorem}
+
+在 \eqref{eq:aff} 中取 $m_v(t)=2^vt$ 就得到倍增的结论。
+固定 $d\ne0$，也可取 $m_v(t)=t+2^vd$。
+分别取 $d=1,-1$，再用抽屉原理，得到如下限制。
+在 $0\le t<2^n$ 中，若只改变 $t$ 的某一个二进位就能得到 $E$ 的元素，
+称该位可用。对每个 $\varepsilon>0$，有至少 $J_\varepsilon$ 个可用位的 $t$
+至多有 $O_\varepsilon(2^{\varepsilon n})$ 个。位号只考虑 $0,\ldots,n-1$。
+
+这里的 $J$ 随要求的精度变化，不能在这些定理中直接取 $J=1$。
+定理约束多个成功指数共享同一参数的情况，仍然允许一个孤立的反例。
+
+\step{证明中的困难}
+例如 $v$ 很大时，$205\cdot9^{2^v t}$ 删去低端固定部分后，
+最先看到的很多位都来自同一个关于 $t$ 的线性项。
+本文要读到高阶项开始出现的位置。每次改变 $v$，高阶项在自己对应的窗口里保留
+同一个导数，所有较低阶项的读数位置都在移动。预先记录其中很少一部分，
+就能在几乎每个待求块上找到一次较低阶项全部已有记录的检查。
+
+\section{有限层的方向判据}
+
+对非零二进整数 $z$ 写 $\odd(z)=z/2^{v_2(z)}$，它是二进奇单位。
+$\K_L$ 表示所有长 $L$ 的合法字所表示的数，允许高端补零。对 $\vv\in\Zt^9$ 写
+\[
+ C_L(\vv)=\max_{\tau\in\Zt^9}
+ \#\{x\bmod 2^L:\ v_i x+\tau_i\bmod 2^L\in\K_L,\ 0\le i\le8\}.
+\]
+它只依赖 $\vv\bmod2^L$，将 $\vv$ 乘以任一共同奇单位不改变此量。
+固定低 $L$ 位再检查高 $M$ 位，得到
+$C_{L+M}(\vv)\le C_L(\vv)C_M(\vv)$。
+根据 \cite[定理 1]{proj}，当九个坐标在 $\Q$ 上线性无关时，
+\begin{equation}\label{eq:proj}
+ \log C_L(\vv)=o(L).
+\end{equation}
+九这个数来自 $\log\lambda<8/9$，其中 $\lambda>1$ 满足
+$\lambda^3=\lambda^2+\lambda+1$。
+
+\begin{lemma}[移动展开的阶数]\label{lem:dir}
+给定 $\delta>0$。设 $x\in\Zt^\times$，$\alpha,\beta\in\Zt$ 至少一个为奇单位。
+对 $i\ge1$，在 $\alpha+i\beta\ne0$ 时定义
+\[
+ u_i=x^i\frac{\odd(\alpha+i\beta)}{\odd(i!)}.
+\]
+存在只依赖 $\delta$ 的整数 $D,H,L$，使对每组三个参数都可取
+$1\le d\le D-8$，满足
+\begin{equation}\label{eq:dir}
+ v_2(\alpha+i\beta)\le H\quad(d\le i\le d+8),\qquad
+ C_L\big((u_i)_{d\le i\le d+8}\big)\le2^{\delta L}.
+\end{equation}
+可将 $L$ 换成任意正整数倍。可以只根据三参数的某个固定有限精度选取 $d$。
+\end{lemma}
+
+
+\begin{proof}
+先固定参数。取 $z\in\Zt$ 在 $\Q(x,\alpha,\beta)$ 上超越。
+该域可数，故可这样取。令一列正整数 $d$ 在二进意义下趋于 $z$。
+$\alpha+(z+j)\beta$ 对 $0\le j\le8$ 都非零，$z+j$ 也非零。
+因此涉及这些量的有限个赋值都最终固定。约去共同奇单位 $u_d$，有
+\[
+ \frac{u_{d+j}}{u_d}
+ \longrightarrow b_j
+ \frac{\alpha+(z+j)\beta}
+ {(\alpha+z\beta)\prod_{h=1}^j(z+h)},\qquad 0\le j\le8,
+\]
+其中 $b_j$ 为非零的 $x^j$ 乘以某个 $2$ 的整数次幂。
+看作形式变量 $Z$ 的有理函数，这九项在无穷远处的首项分别为 $b_j Z^{-j}$，
+包括 $\beta=0$ 的情形。在 $\Q(x,\alpha,\beta)$ 上作非平凡线性组合时，
+下标最小的非零项不能抵消。代入超越数 $z$ 后仍非零。
+故极限向量在 $\Q$ 上线性无关。
+
+由 \eqref{eq:proj} 取一个达到要求的有限层，沿序列取充分靠后的一个普通整数 $d$，
+在这一层就有相同的计数。固定 $d$ 后，所有相关赋值有限，奇数部分在这些点连续。
+所以同一组 $d,H,L$ 在三参数的某个邻域中都可用。
+参数空间是紧集，取有限个这样的球覆盖之。取阶数和赋值上界的最大值，
+各层长度的一个公倍数作为 $L$，由次乘性即得结论。
+\end{proof}
+
+该步骤只在选择方向时使用一个辅助超越数。实际的三个参数全部为有理数也可以。
+特别地，固定一个方向可能只有很弱的计数界，改变展开阶数能在某个有限层得到所需的强界。
+
+\section{窗口内各阶项的位置}
+
+记
+\[
+ \Lambda=\frac18\sum_{j\ge1}(-1)^{j-1}8^j/j\in\Zt^\times .
+\]
+二进指数级数在 $8\Zt$ 上收敛，$9^y=\exp(8\Lambda y)$ 对 $y\in\Zt$
+由连续延拓定义。先处理归一化后的函数
+\begin{equation}\label{eq:model}
+ Y_v(t)=U\,9^{\,a t+2^{v+b_0}(b t+d_0)},\qquad
+ U\in\Zt^\times,\quad a,b,d_0\in\Zt,\quad b_0\in\Z_{\ge0}.
+\end{equation}
+假设 $(a,b)\ne(0,0)$，参数 $t$ 限于使 $P(t)=bt+d_0$ 为奇单位的点。
+设 $w=v+b_0+3$。展开为
+\begin{align}
+ Y_v(t)&=\sum_{i\ge0}2^{iw-f_i}Z_i(t),\qquad
+ f_i=v_2(i!),\notag\\
+ Z_i(t)&=U\,9^{at}\frac{(\Lambda P(t))^i}{\odd(i!)} .
+ \label{eq:expand}
+\end{align}
+定义 $u=\min(3+v_2(a),v_2(b))<\infty$，$v_2(0)=+\infty$，并写
+\[
+ x(t)=\Lambda P(t),\qquad
+ \alpha=8\Lambda a/2^u,\qquad
+ \beta(t)=b/(2^u P(t)).
+\]
+这些参数符合引理 \ref{lem:dir} 的条件。逐项求导得
+\begin{equation}\label{eq:der}
+ Z_i'(t)=2^u Z_i(t)(\alpha+i\beta(t)).
+\end{equation}
+而且对 $h\ge1$、$z\in\Zt$ 都有
+\begin{equation}\label{eq:tay}
+ Z_i(t+2^h z)\equiv Z_i(t)+2^h z Z_i'(t)\pmod{2^{u+2h}},
+\end{equation}
+对 $i$ 一致。事实上，把
+$\exp(8\Lambda a\,2^h z)$ 和 $(1+2^h z b/P(t))^i$ 相乘。
+指数级数的每个正次系数都被 $2^u$ 整除，因为
+$v_2(j!)\le j-1$ 且 $8\Lambda a$ 至少被 $8$ 整除。
+另一个因子的正次系数也被 $2^u$ 整除，故得 \eqref{eq:tay}。
+
+\step{待求的 $L$ 位}
+先固定引理 \ref{lem:dir} 的参数与见证阶数集合 $\mathcal I=\{d,\ldots,d+8\}$。
+记 $g_i=v_2(\alpha+i\beta(t))\le H$，$i\in\mathcal I$。
+在知道 $t$ 最低 $h$ 位之后，取其标准代表 $t_0$，写 $t=t_0+2^h z$。
+只要 $h$ 超过固定门槛，就可由 $t_0$ 确定 $\mathcal I$、$g_i$
+及以下方向的模 $2^L$ 值
+\[
+ V_i(t_0)=Z_i(t_0)\odd(\alpha+i\beta(t_0)),\qquad i\in\mathcal I .
+\]
+由引理 \ref{lem:dir}，约去共同的 $U9^{at_0}$ 后，
+$C_L((V_i(t_0))_{i\in\mathcal I})\le2^{\delta L}$。
+门槛与 $a,b,d_0,U$ 无关，因为 $x(t),\beta(t)$ 在 $P(t)$ 为单位时
+均保持模任意 $2^j$ 的同余。
+
+对 $i\in\mathcal I$ 在 $Y_v(t)$ 中观察从下列位号开始的 $L$ 位
+\begin{equation}\label{eq:pos}
+     r_i=h+u+iw-f_i+g_i.
+\end{equation}
+只考虑 $h\ge H+L+1$，$w\ge D+H+L+2$。
+由 \eqref{eq:der}、\eqref{eq:tay}，在第 $i$ 项和其后各项的总和中，
+这 $L$ 位是 $V_i(t_0)z+\tau_{i,v,h}\bmod2^L$，其中 $\tau_{i,v,h}$
+在给定 $t_0$ 后完全确定。具体而言，$i$ 项的线性增量恰为
+$2^{r_i}V_i(t_0)z$。对 $j>i$，其整项的改变量至少被 $2^{jw-f_j+h+u}$ 整除，
+而 $(j-i)w-f_j+f_i-g_i\ge L$，这里用 $f_j\le j-1$。
+所以高阶项都可按已知的 $t_0$ 来算。
+
+\step{较低阶的读数}
+对于每个 $0\le j<i$，只需另知道 $Z_j(t)$ 在
+\begin{equation}\label{eq:address}
+ r_i-(jw-f_j)
+   =h+u+(i-j)w+f_j-f_i+g_i
+\end{equation}
+开始的 $L$ 位。把这些块与前段的仿射式相加，再计入最多 $i$ 的进位，
+就得到整个 $Y_v(t)$ 的观察块。进位界来自 $i+1$ 个二进整数相加，
+每个数的低于 $r_i$ 的余数均在 $[0,2^{r_i})$ 内。
+因此在给定前缀和上述较低阶读数后，若九个观察块都合法，
+$z\bmod 2^L$ 的选择数至多为
+\begin{equation}\label{eq:options}
+               (D+1)^9\,2^{\delta L}.
+\end{equation}
+关键在于 \eqref{eq:address} 随 $v$ 以正速度 $i-j$ 移动，
+方向 $V_i(t_0)$ 则与 $v$ 无关。
+
+
+\section{只记录少数读数}
+
+\begin{proposition}[局部参数计数]\label{prop:count}
+给定 $0<\delta<1/10$ 及 $A>0$。存在正整数 $J_0$、常数 $c_*>0$
+以及整数 $V_0$，使下述结论对 \eqref{eq:model} 的所有参数一致。
+取 $n\ge1$、$s\ge0$，固定 $t$ 的低 $s$ 位，要求 $P(t)$ 为单位。
+在长度至多 $A n+1$ 的一个区间中任取 $J_0$ 个互异的整数 $v\ge V_0$。
+对每个这样的 $v$ 和每个 $i\in\mathcal I$，
+让 $h$ 遍历下文分块所用的起点，要求 $Y_v(t)$ 中由 \eqref{eq:pos} 指定的
+观察块至多有 $c_* n$ 个不合法。
+则这些 $t$ 在模 $2^{s+n}$ 下至多有 $O_{\delta,A}(2^{6\delta n})$ 个不同值。
+\end{proposition}
+
+\begin{proof}
+先选引理 \ref{lem:dir} 中的 $D,H,L$，再把 $L$ 换成充分大的倍数，使
+\[
+ 9\log(D+1)\le\delta L,\qquad 1/L\le\delta .
+\]
+固定 $V_0$ 使上一节关于 $w$ 的门槛成立。选固定的 $h_*$ 使 $h\ge h_*$
+时上一节的 $h$ 门槛全部成立。
+从 $s$ 起先任取至多 $h_*$ 位，直到 $h_0=\max(s,h_*)$，再从 $h_0$ 起
+每次取 $L$ 位，余下不足 $L$ 位的任取。若 $s+n<h_0$，直接用常数界即可。
+下文 $h$ 遍历 $h_0,h_0+L,\ldots$ 中满足 $h+L\le s+n$ 的起点。
+每种初始选择已确定了所有阶数 $i$ 及 $g_i$，之后不再改变。
+固定一种初始选择。记给定的 $J_0$ 个下标组成的集合为 $W$。
+
+\step{地址的总数}
+将 \eqref{eq:address} 的读数按三元组
+\[
+ (i,j,\ h+u+(i-j)(v+b_0+3)+f_j-f_i+g_i)
+\]
+编号，保留 $i,j$ 作为标签。不同标签读到相同的二进位也无妨。
+$P_0=\sum_{i\in\mathcal I}i\le 9D$。
+对固定标签，全部起点都落在跨度至多 $(1+DA)n$ 的整数区间中。
+所以对所有 $h$ 及 $v\in W$，编号的总数至多为 $B n$，
+其中 $B=9D(2+DA)$ 与 $J_0$ 无关。
+
+\step{预定记录}
+每个编号以概率 $\rho$ 独立选中，选中就记录对应的 $L$ 位。
+给定 $h$，一次检查 $v$ 的全部编号都被选中的概率为 $\rho^{P_0}$。
+对这个 $h$ 而言，不同 $v$ 所用的编号集互不相交，
+因为 \eqref{eq:address} 对固定 $(i,j)$ 严格递增。
+所以没有一次完整记录可用的概率至多
+$(1-\rho^{9D})^{J_0}$。先取 $0<\rho<1$ 使 $\rho L B\le\delta/2$，
+再取 $J_0$ 大到使 $(1-\rho^{9D})^{J_0}\le\delta/2$。
+于是
+\[
+ \mathbb E\left[L\cdot\#\{\text{选中的编号}\}
+       +L\cdot\#\{h:\text{无完整记录}\}\right]\le\delta n.
+\]
+固定一个不超过此界的选择。它完全可在知道初始选择和 $W$ 后预定，
+无须知道 $t$ 的其余各位。对有完整记录的 $h$，预定一个可用的 $v(h)\in W$。
+不同 $h$ 可以使用同一份记录。
+
+\step{逐段恢复}
+对每个可能的模 $2^{s+n}$ 余数选一个符合检查条件的代表 $t$。
+记录可来自代表的更高位，计数时照付全部 $L$ 位的代价。
+另对每个 $h$ 记录一比特，指明在所选 $v(h)$ 上九块中是否有不合法者。
+无完整记录时标记可任取固定值。这个标记表至多用 $n/L\le\delta n$ 位。
+
+若无完整记录，或选中的检查有不合法块，便直接记录这 $L$ 位参数。
+第二种情况总共至多有 $9J_0 c_* n$ 组，取 $9J_0 c_* L\le\delta$。
+其余每组从已恢复的前缀和记录中，按 \eqref{eq:options} 只有
+$\le2^{2\delta L}$ 种选择。可直接把这些选择数相乘，无须对每一组另作编码取整。
+初始与结尾的代价为 $O_{\delta,A}(1)$。
+于是可能的余数个数的对数至多
+\[
+ \delta n+\delta n+\delta n+2\delta n+O_{\delta,A}(1),
+\]
+依次计入预定记录及未覆盖组、标记、另行直记和正常延伸。
+这给出命题所写的稍宽的界。
+\end{proof}
+
+注意这里只要对 $W$ 中每个 $v$，在从最低位到所有相关观察块结束为止的区间内，
+一共至多有 $c_*n$ 次 $111$，就满足命题的要求。
+事实上固定 $i,v$ 后，$h$ 每次增加 $L$，所以这些块不重叠。
+如果 $W$ 也可依赖于 $t$，对所有选择取并只多出 $(1+An)^{J_0}$ 的因子。
+
+\section{从局部参数回到普通整数}
+
+证明定理 \ref{th:aff}。记 $n=\lceil\log N\rceil$。
+先忽略固定多个最小的 $v$，特别只用 $v\ge1$。
+把 $t$ 按奇偶分为 $t=2z+i$，$i\in\{0,1\}$。
+每个非空部分的 $z$ 仍位于一个至多 $N$ 项的整数等差数列中。
+此时
+\begin{equation}\label{eq:parity}
+ X_{m_v(t)}
+ =205\cdot3^{ai+c}\,9^{\,a z+2^{v-1}(2bz+bi+d)} .
+\end{equation}
+这里把非正指数的幂也按二进奇单位解释，最后只对题设正值作要求。
+
+若 $2bz+bi+d=0$，则 $b\ne0$，至多损失一个 $z$。
+若 $b=0$，该式中的仿射函数是固定的非零常数，提出其二次幂因子即可。
+其余情形如下处理。记 $F(z)=2bz+bi+d$，
+$z$ 所在数列的公差为 $\Delta$，令 $s=v_2(\Delta)$、$r=v_2(2b)$。
+按 $e=v_2(F(z))$ 分组。
+若存在 $e<r+s$，整个数列上这个赋值都相同。否则除去至多一个满足
+$e\ge r+s+n$ 的点，只需处理 $r+s\le e<r+s+n$ 的至多 $n$ 组，
+因为任意两不同下标的像之差赋值小于 $r+s+n$。
+
+
+在一个非空组内取 $z_*$，令 $l=\max(0,e-r)$。
+则 $z=z_*+2^l y$，$F(z)=2^e P(y)$，其中 $P(y)$ 有二进整数系数，在组内取奇数值。
+不同 $y$ 在低 $s'=\max(0,s-l)$ 位全同，模 $2^{s'+n}$ 两两不同。
+将 \eqref{eq:parity} 写成
+\[
+ U9^{\,a2^l y+2^{v-1+e}P(y)},\qquad
+ U=205\cdot3^{ai+c}9^{a z_*}.
+\]
+这就是 \eqref{eq:model}，其位置参数用 $v-1$，$b_0=e$。
+若 $b=0$，直接以 $z$ 为变量，此时 $a\ne0$，同样适用。
+取 $0<\delta<\min(\varepsilon/10,1/10)$，取定命题 \ref{prop:count} 的常数。
+只要 $J=J_0+V_0+2$，通过 $J$ 次就总有至少 $J_0$ 次的 $v-1$ 超过或等于门槛。
+把 $c_0$ 取为 $c_*$。所有 $W$ 的选择及各组数目合计只带来
+$O_{\delta,A}((1+n)^{J_0+1})$ 的因子。
+命题给出的 $2^{6\delta n}$ 乘以这一因子仍为 $O_{\varepsilon,A}(N^\varepsilon)$。
+这证明了定理 \ref{th:aff}。 \hfill$\square$
+
+\begin{proof}[定理 \ref{th:odd} 的证明]
+只需用 \eqref{eq:model} 中
+\[
+ U=205,\quad a=0,\quad b=1,\quad d_0=b_0=0,\qquad t=q
+\]
+的情形，把位置参数换成 $v-1$，只用 $v\ge1$。
+$q$ 是奇数，模 $2^n$ 下在 $1\le q\le N$ 中互异，取 $s=0$、$A=1$、$u=0$。
+对 $2^v q\le N$ 有 $v\le n$，故每个观察块的右端不超过
+\[
+             n+D(n+2)+H .
+\]
+于是只要取充分大的固定 $C_1$，就只用了所说的低位检查。
+同样用命题 \ref{prop:count}，再对位置的选择取并即得。
+\end{proof}
+
+\section{二进参数的结论}
+
+令 $\K\subset\Zt$ 为所有有限低段都避开 $111$ 的二进整数。
+同一证明还说明
+\[
+ \mathcal Q=\left\{q\in\Zt^\times:\ 205\cdot9^{2^v q}\in\K
+                         \text{ 对无穷多个 }v\ge0\text{ 成立}\right\}
+ \quad\text{的填充维数为零。}
+\]
+事实上，固定 $\delta>0$ 充分小，用 $A=1$ 选好命题 \ref{prop:count} 的常数。
+对于任一固定的 $J_0$ 元位置集 $W$，各位置不小于 $V_0$，
+令 $n$ 充分大便可使该组位置的跨度不超过 $n$。
+因此这组检查的全部二进奇数解在第 $n$ 层至多占 $O(2^{6\delta n})$ 个余数，
+上盒维数至多为 $6\delta$。对所有 $W$ 取可数并，覆盖 $\mathcal Q$，
+最后令 $\delta$ 趋于零即可。
+
+这里能回到普通整数作定理 \ref{th:odd} 的计数，靠的是对同一 $O(\log N)$
+宽度内所有位置集同时有效的有限估计。只知道某个无限集的填充维数为零，
+通常不能推出它的普通整数点有这样的区间上界。
+
+\renewcommand{\refname}{配套文稿}
+\begin{thebibliography}{9}
+\bibitem{proj} 《二进整数中的投影、独立方向与截集》，2026 年 12 月，
+源文件 \texttt{project.tex}。本文只需该文的定理 1。
+\end{thebibliography}
+\end{document}

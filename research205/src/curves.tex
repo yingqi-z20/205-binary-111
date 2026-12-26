@@ -1,0 +1,445 @@
+\section{两个指数满足非平移的仿射关系时}\label{sec:curves}
+
+固定整数 $a\notin\{0,1\}$，写
+\[
+ \xi=1-s,\qquad D=2s-1=0.75829284\ldots,\qquad
+ \sigma=\tfrac12(D-3/4)=0.00414642\ldots .
+\]
+本节的 $D$ 是增长指数。记 $g_J,p_J$ 如第 \ref{sec:count} 节。
+利用周期性，对任意 $t\in\Z_2$ 定义 $g_J(t)$，只需知道 $t\bmod2^{J-3}$。
+这里要把 $t$ 与 $at+b$ 的低位合法性同时计数。
+这种关系包含加倍、取负再平移等情形。
+斜率为一时，两次检查可能完全相同，结论一般不成立。
+
+\begin{theorem}[双重合法的密度与区间计数]\label{thm:curves}
+存在非负连续函数 $c_a:\Z_2\to\R$，相对于归一化哈尔测度积分为一。
+下列结论对 $b\in\Z_2$ 一致。
+\begin{enumerate}
+\item 对每个 $\epsilon>0$，
+\begin{equation}\label{eq:curvecycle}
+ \frac{1}{2^{J-3}}\sum_{t\bmod 2^{J-3}}g_J(t)g_J(at+b)
+ =p_J^2\left(c_a(b)+O_{a,\epsilon}(2^{-(\sigma-\epsilon)J})\right).
+\end{equation}
+若 $b\equiv b'\bmod2^j$，则
+$|c_a(b)-c_a(b')|\ll_{a,\epsilon}2^{-(\sigma-\epsilon)j}$。
+\item 令 $I$ 是任意长 $N$、公差为正奇数的整数等差数列。取
+\[
+ K=\lfloor 1.00305\log_2 N\rfloor+O(1),\quad
+ H=\lceil 0.00310\log_2 N\rceil+O(1),\quad J=K-H .
+\]
+则
+\begin{equation}\label{eq:curves}
+ \sum_{t\in I}g_K(t)g_J(at+b)=
+ Np_Kp_J\left(c_a(b)+O_a(N^{-0.00002})\right).
+\end{equation}
+这里以及以下隐常数也可依赖 $O(1)$ 中的固定界。
+\item 记 $E$ 为全部正整数反例。任意连续 $N$ 个正整数中满足
+$m\in E,\ am+2b\in E$ 的个数对整数 $b$ 一致地为
+\[
+ O_a(N^{D-0.003\xi})=O_a(N^{0.75794}).
+\]
+\end{enumerate}
+\end{theorem}
+
+对每个 $a$，至少存在一个完整的模二次幂剩余类，
+其中所有 $b$ 的 $c_a(b)$ 都有同一个正下界。
+对其中的整数平移，在 $t,at+b$ 都为正的区间上，两窗口通过者确实有
+$\asymp_a N^{D-0.003\xi}$ 个（可把下界取为 $1/2$ 的剩余类）。
+再将 $K$ 增加三位、$J$ 不变，通过者的渐近比例为 $(\lambda/2)^3$。
+所以即使要求第一项在接下来的三位检查失败，仍有同阶个数。
+此处没有断言每个平移都给出正密度常数，尤其没有用到 $c_2(0)>0$。
+
+\subsection{将要用的加性权重}
+
+下面证明的要点是处理\emph{同时变化的斜率和平移}。
+需要对两个加性傅里叶和的绝对值之积求平均。
+第一步把每个绝对值上界写成若干固定长度数位段上的非负函数之积。
+第二步对这些上界再作一次傅里叶变换，按实际导子拆分。
+在导子的中点切开后，斜率随低段变化，使两组傅里叶系数可以用正交性比较。
+同时，斜率与平移的导数之和控制高段是否重叠。下面把这两步分别写出。
+
+用 $\lesssim$ 表示允许右端乘以任意固定 $\epsilon>0$ 所对应的
+$O_{a,\epsilon}(Q^\epsilon)$，$Q=2^k$ 为当前半段的模数。
+下述非负上界可依 $\epsilon$ 选择。取 $\alpha=0.3324$。
+对 $0\le d\le k$，模 $2^d$ 上可取非负权重 $G_d$ 满足
+\[
+ \left|\sum_{x\in\mathcal B}e(hx/2^d)\right|\le G_d(h),\quad
+ \mathbf E G_d\lesssim 2^{\alpha d},\qquad
+ \mathbf E G_d^2\lesssim 2^{sd},\qquad \max G_d\lesssim 2^{sd},
+\]
+其中 $\mathcal B$ 是任意指定初末状态的合法 $d$ 位块。
+而且将自变量的二进位按任意固定数目的切口分段，$G_d$ 可写为
+有界多项分段函数乘积之和，每段函数非负，分别满足对应长度的三个上界。
+
+具体构造见引理 \ref{lem:prodmaj} 的前两段。将 $d$ 位从低到高分成固定大长度
+$B=B(\epsilon)$ 的小段，最后一段可缩短。
+对长 $j$ 的每一段，取 $\sup_{0\le t\le1}\|F_j(i+t)\|_{\mathrm{op}}$，
+$i$ 为该段的值。把各段因子相乘，得到 $G_d$。
+引理 \ref{lem:add}、帕塞瓦尔等式及三角插值给出所需矩上界。
+穿过切口的小段可先固定其全部位，额外代价只依赖 $B$。
+我们也可以从开始就让某几个切口成为小段边界。
+将某段最高或最低一个比特固定，或再乘一个低位条件的指示函数时，
+下面都事先在相应边界切开。以下任意多个 $\lesssim$ 合用时，
+先把各段所用的 $\epsilon$ 取得足够小。
+
+\subsection{斜率和平移的平均不等式}
+
+令 $\mathcal X=\{x\in\Z_2:x\equiv5\bmod8\}$，定义
+\[
+ f(x)=205\cdot9^b(x/205)^a,\qquad
+ u(x)=f'(x)=a9^b(x/205)^{a-1}.
+\]
+$9^b$ 由式 \eqref{eq:order} 取相容的极限。
+对所有 $x\in\mathcal X$，$v_2(u(x))=d_0=v_2(a)$，
+$v_2(u'(x))=d_1=v_2(a(a-1))\ge1$，且
+\begin{equation}\label{eq:slopemap}
+ v_2(u(x)-u(y))=d_1+v_2(x-y)\qquad(x\ne y).
+\end{equation}
+这是对 $x/y\equiv1\bmod8$ 用与式 \eqref{eq:order} 相同的分解，
+负幂先取逆。以上函数在每个奇数点附近的泰勒系数都是二进整数，
+负整数次幂也有此性质。下文只需一次展开和余项的整性。
+
+令 $\mathcal A$ 为 $\mathcal X$ 中互不相同模 $2^{k+e_0}$ 的合法低位代表集，
+$e_0=0$ 或 $1$，即各代表的最低 $k+e_0$ 位合法。
+记 $M=\#\mathcal A$。不要求每个代表的 $f$ 值合法。
+令 $G,G'$ 为上述两组长 $k$ 的权重。研究
+\begin{equation}\label{eq:corrshift}
+ \mathcal R=\sum_{x\in\mathcal A}\frac1Q\sum_{h\bmod Q}
+              G(h)G'(u(x)h+z(x)).
+\end{equation}
+自变量的剩余类总按对应模数解释。
+
+\begin{lemma}[两种移位]\label{lem:shift}
+在下述两种情况下都有
+\begin{equation}\label{eq:shift}
+ \mathcal R\lesssim Q^{2\alpha}M+Q^{s+1/4}\sqrt M .
+\end{equation}
+\begin{enumerate}
+\item $z=0$，$G$ 额外乘以 $h$ 为奇数的指示函数。
+\item $0\le H\le k/100$，$E_0=2^H$，$z(x)=C/x$，
+其中 $C$ 是二进整数，$0\le r=v_2(C)\le H$。
+此时在式 \eqref{eq:shift} 右边第一项再乘 $E_0^{2(s-2\alpha)}$，
+第二项再乘 $E_0^{s/2-\xi}$。$G$ 额外乘以 $E_0\mid h$ 的指示函数。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+加性傅里叶系数用均值归一化，符号约定为
+$\widehat G(t)=\mathbf E_h G(h)e(-ht/Q)$。
+将式 \eqref{eq:corrshift} 中 $G'$ 按频率的导子 $V=2^v\mid Q$ 分层。
+即先取给定自变量模 $V$ 的条件平均，$V>1$ 时减去给定模 $V/2$ 的条件平均。
+减法保留模 $V$ 的奇数频率，$V=1$ 保留均值。
+在这一层可把 $G$ 也换成给定自变量模 $V$ 的条件平均，
+因为 $u(x)h+z(x)\bmod V$ 只依赖 $h\bmod V$。
+
+\proofstep{小导子。}
+两种条件平均在模 $V$ 上的二范数都至多为
+$\lesssim(Q/V)^\alpha V^{s/2}$，直接在 $v$ 位处切开即可。
+乘以 $u(x)$ 至多增加 $2^{d_0}$ 的重数。
+故一层的贡献绝对值至多为
+$\lesssim M(Q/V)^{2\alpha}V^s$。
+第一种情形用它处理 $v\le6$，第二种用它处理 $v\le 2H+6$，
+便得到所述第一项。
+
+\proofstep{导子中点的展开。}
+其余各层写 $V=LP$，$P=2^{\lfloor v/2\rfloor}$，$L=P$ 或 $2P$。
+将 $h=X+L y$，$0\le X<L$，$0\le y<P$。
+按分段性质，除去 $\lesssim(Q/V)^{2\alpha}$ 的因子，
+只需处理下列形式的有界多项。第一个权重是 $A(X)B(y)$，
+第二个权重是 $A'(X')B'(y')$，其中 $X'+L y'$ 为第二个自变量模 $V$ 的代表。
+各因子具有相应段长的矩估计，且 $B'$ 只保留模 $P$ 的奇频率，
+因为上述减法将高段函数换成 $(B'(y)-B'(y+P/2))/2$。
+此后允许 $B'$ 有符号。第一种情形 $A$ 支持在奇数上，
+第二种情形支持在 $E_0$ 的倍数上。
+
+对每个可能的 $l=x\bmod L$ 取最小非负代表，令
+\[
+ N_l(w)=\#\{x\in\mathcal A:x\equiv l+L w\bmod V\},\qquad
+ D_l(t)=\sum_{w\bmod P}N_l(w)e(tw/P).
+\]
+这里 $D_l$ 是未归一化的和。对 $x\equiv l+Lw\bmod V$，
+用 $L^2\equiv0\bmod V$ 得
+\[
+ \begin{split}
+ X'&=(u(l)X+z(l))\bmod L,\\
+ y'&\equiv b_{l,X}+u(l)y+(u'(l)X+z'(l))w\bmod P .
+ \end{split}
+\]
+$b_{l,X}$ 是进位，具体值无关紧要。
+展开 $B'(y')$，先对 $y$ 取平均，再对 $w$ 带重数求和，去掉常数相位。
+这一项的绝对值除去前述公共因子后至多为
+\begin{equation}\label{eq:shift-expanded}
+ \sum_l \frac1L\sum_X |A(X) A'(X')|
+   \sum_{t\bmod P,\ t\ \mathrm{odd}}
+   |\widehat B'(t)\widehat B(-u(l)t)D_l((u'(l)X+z'(l))t)|.
+\end{equation}
+
+
+\proofstep{两次使用正交性。}
+在第一种情形，$X$ 为奇数，故 $u'(l)X+z'(l)$ 的二进赋值为 $d_1$。
+在第二种情形，$E_0\mid X$，而 $v_2(z'(l))=r\le H$，
+$v_2(u'(l)X)\ge H+1$，故该赋值恰为 $r$。
+记这个固定赋值与 $\log_2 P$ 的较小者为 $j$。
+对式 \eqref{eq:shift-expanded} 最内一层用柯西不等式。
+含 $D_l$ 的因子即使把 $t$ 扩到全部类，其平方也仅为
+\[
+ P\sum_{w_0\bmod P/2^j}
+       \left(\sum_{w\equiv w_0\bmod P/2^j}N_l(w)\right)^2
+ \ll P(2^j Q/V)^s\sum_w N_l(w).
+\]
+这是因为内和的代表已经固定模 $V/2^j$，
+其余高位只有 $O((2^j Q/V)^s)$ 种合法补法。
+另一个因子记为 $H_l$。由式 \eqref{eq:slopemap}，固定奇数 $t$ 时，
+在模 $L$ 的 $l\equiv5\bmod8$ 中，$-u(l)t\bmod P$ 的重数至多 $2^{d_1+1}$。
+所以
+\[
+ \sum_l H_l^2=
+ \sum_{t\ \mathrm{odd}}|\widehat B'(t)|^2
+                  \sum_l|\widehat B(-u(l)t)|^2\lesssim P^{2s}.
+\]
+这里用的是两个归一化傅里叶变换的帕塞瓦尔等式。
+
+关于 $X$ 的平均由柯西不等式和重数上界 $2^{d_0}$ 控制为 $\lesssim L^s$。
+在第二种情形还可再乘 $E_0^{-\xi}$。
+事实上 $X\equiv0\bmod E_0$ 时 $X'\equiv z(l)\bmod E_0$ 也已固定。
+在长度为 $\log_2 L$ 的段内再切出低 $H$ 位，得
+\[
+ \frac1L\sum_{X\equiv0\bmod E_0}|A(X)|^2
+       \lesssim E_0^{-1} E_0^{2s}(L/E_0)^s
+             =L^s E_0^{-\xi}.
+\]
+$A'(X')$ 同样有这个界，固定重数只影响常数。
+最后在 $l$ 上作柯西估计，使用 $\sum_{l,w}N_l(w)=M$。
+先略去第二种情形中刚得到的因子 $E_0^{-\xi}$，第 $V$ 层的绝对值至多为
+\[
+ \lesssim (Q/V)^{2\alpha} L^s
+             P^{s+1/2}(2^j Q/V)^{s/2}\sqrt M
+ \ \ll\ 2^{js/2} Q^{s+1/4}\sqrt M\,
+            (V/Q)^{s/2+1/4-2\alpha}.
+\]
+因为 $s/2+1/4-2\alpha>0.024$，对 $V$ 求和，
+第二种情形再放回 $E_0^{-\xi}$ 即得引理。
+\end{proof}
+
+\subsection{完整周期的递推}
+
+\begin{proof}[定理 \ref{thm:curves} 第 1 项]
+设 $\mathcal T_J$ 为所有模 $2^J$、模八余五的 $x$，
+使 $x$ 和 $f(x)$ 的最低 $J$ 位都合法。
+由式 \eqref{eq:order}，$x=205\cdot9^t$ 将左端的指数条件一一对应到这个集合。
+以 $T_J(i,j)$ 记录两个读入终态分别为 $i,j$ 的个数，$i,j=0,1,2$。
+写 $A_0=M(1)$，$M(z)$ 如第 \ref{sec:add} 节，状态向量按行排列。
+则
+\begin{equation}\label{eq:curve-rec}
+ T_J=T_{J-1}\,(A_0\otimes A_0)/2+\mathcal E_J.
+\end{equation}
+具体地，仍让新读的 $x$ 位自由取两种值，把 $f(x)$ 的新位换成独立均匀位。
+这恰好给出右边第一项。误差可按两边原终态和本次读到的位分别处理。
+
+令 $k=\lfloor J/2\rfloor$，$Q=2^k$，低端长度为 $J-k$。
+写 $x=x_0+2^{J-k}y$，则高 $k$ 位的输入和输出为
+\[
+ y,\qquad b_{x_0}+u(x_0)y\bmod Q.
+\]
+固定两条路径在切口处的状态。
+两项的高位检验分别是 $y$ 上的合法路径指示和输出高位上的函数。
+后一个函数需减去最高一位的条件均值，
+所以傅里叶展开只留模 $Q$ 的奇频率。
+按式 \eqref{eq:corrshift} 取绝对值，$z=0$，
+$x_0$ 遍历 $\mathcal T_{J-k}$ 的相应部分。
+引理 \ref{lem:shift} 给出
+\begin{equation}\label{eq:curve-err}
+ \|\mathcal E_J\|\lesssim Q^{2\alpha}|\mathcal T_{J-k}|
+                  +Q^{s+1/4}|\mathcal T_{J-k}|^{1/2}.
+\end{equation}
+
+要点在于若 $|\mathcal T_{J-k}|\le C2^{D(J-k)}$ 且 $C\ge1$，
+则右边至多为 $O_{a,\epsilon}(C 2^{(D-\sigma+\epsilon)J})$。确实
+\[
+ 2\alpha+D<s+\tfrac14+D/2=2D-2\sigma.
+\]
+这里没有预设这个归纳上界。矩阵 $(A_0\otimes A_0)/(2\cdot2^D)$
+的谱半径为一，幂有界。
+对 \eqref{eq:curve-rec} 除以 $2^{DJ}$ 后从某个固定 $J_0$ 开始迭代，
+取 $0<\epsilon<\sigma$，使 $J_0$ 足够大，
+则所有误差项用归纳假设估计的总和至多为
+$C\cdot O_{a,\epsilon}(\sum_{j>J_0}2^{-(\sigma-\epsilon)j})\le C/2$。
+再令 $C$ 足够大使初值和所有更短长度都满足要求，强归纳完成。
+
+$A_0$ 的另外两个特征根为一对共轭复数，模为 $\lambda^{-1/2}$。
+于是归一化矩阵的幂指数收敛到秩一投影，误差为 $O(\lambda^{-3j/2})$
+（$j$ 为幂次）。把归纳所得的误差界代回递推，
+$2^{-DJ}T_J$ 以 $O_{a,\epsilon}(2^{-(\sigma-\epsilon)J})$ 的误差
+收敛到上述投影像中的行向量。
+另一方面，两个独立均匀的模八余五输入，读取合法串并按终态计数，
+概率向量乘以 $2^{J-3}$ 后恰好服从相同的无误差递推。
+其总和为 $2^{J-3}p_J^2\asymp 2^{DJ}$。
+所以两个归一化极限成非负比例，记比例为 $c_a(b)$。
+对终态求和即得 \eqref{eq:curvecycle}，并且同一比例对每一终态也成立。
+
+误差及初值界对 $b$ 一致，有限层只依赖 $b\bmod2^{J-3}$，
+故一致收敛同时给出连续性及所述模连续估计。
+让 $b$ 在模 $2^{J-3}$ 下均匀，左边的期望恰为 $p_J^2$。取极限得积分为一。
+\end{proof}
+
+\subsection{多读一段并限制指数区间}
+\begin{proof}[定理 \ref{thm:curves} 第 2、3 项]
+令 $R=2^{K-3}$，$E_0=2^H$，$k=\lfloor K/2\rfloor$，$Q=2^k$。
+在模 $R$ 的指数上作未归一化的和
+\[
+ S(\nu)=\sum_{t\bmod R}g_K(t)g_{K-H}(at+b)e(\nu t/R).
+\]
+在式 \eqref{eq:curve-rec} 之后已得到各终态上一致的渐近。
+从长 $K-H$ 的双重合法块出发，只要求第一串再读 $H$ 位合法，
+每一种第一串的终态都有 $O(2^{sH})$ 种补法。
+独立输入的对应补法计数给出
+\begin{equation}\label{eq:curve-main}
+ S(0)=Rp_Kp_{K-H}\left(c_a(b)+O_{a,\epsilon}(2^{-(\sigma-\epsilon)(K-H)})\right),
+ \qquad Rp_Kp_{K-H}\asymp Q^{2D}E_0^\xi .
+\end{equation}
+
+若 $r=v_2(\nu)\le H$，将 $x=205\cdot9^t$ 按低 $K-k$ 位 $x_0$ 及高 $k$ 位 $y$ 分开。
+在乘法子群 $1+2^{K-k}\Z/2^K\Z$ 上，
+$1+2^{K-k}w\mapsto w\bmod Q$ 是加法参数。
+其中 $9^{2^{K-k-3}}$ 的参数为奇数，故 $e(\nu t/R)$ 随 $y$ 变化时
+等于一个常数相位乘以 $e(C y/(Q x_0))$，
+这里 $C$ 是 $\nu$ 乘以一个与 $x_0$ 无关的奇单位，
+式中 $1/x_0$ 按模 $Q$ 解释。
+
+第一串高 $k$ 位仍检验 $y$，第二串只检验
+$b_{x_0}+u(x_0)y\bmod 2^{k-H}$。后者按模 $Q$ 展开，频率 $h$ 被 $E_0$ 整除，
+系数的模至多为
+\[
+ (E_0/Q)\,G_{k-H}(h/E_0)\,1_{E_0\mid h}
+ \ \ll\ (E_0^\xi/Q)\,G_k(h)\,1_{E_0\mid h}.
+\]
+这里取 $G_k$ 在最低 $H$ 位处分开，该段在零频率的因子至少为 $2^{sH}$，
+因为 $M(1)$ 的谱半径为 $\lambda$。
+于是引理 \ref{lem:shift} 第 2 项给出
+\[
+ |S(\nu)|\lesssim E_0^\xi
+  \left(Q^{2\alpha+D}E_0^{2(s-2\alpha)}
+           +Q^{s+1/4+D/2}E_0^{s/2-\xi}\right)
+ \lesssim Q^{2D-2\sigma}E_0^{s/2}.
+\]
+这里 $H\le k/100$，第一项可吸收。因此
+\begin{equation}\label{eq:curve-freq}
+ \frac{|S(\nu)|}{Rp_Kp_{K-H}}
+   \lesssim Q^{-2\sigma} E_0^{s/2-\xi}
+   \ll_a N^{-0.00316}.
+\end{equation}
+最后一步用 $\sigma\cdot1.00305-0.00310(s/2-\xi)>0.00317$，
+再取充分小的 $\epsilon$。只须在式 \eqref{eq:trib} 的增长率中用
+$0.8791464<s<0.8791465$ 即可核对。
+
+\proofstep{对区间的限制。}
+若 $I=\{t_0+D_0 i:0\le i<N\}$，则模 $R$ 的逆元 $D_0^{-1}$ 存在。
+将质量 $g_K(t)g_{K-H}(at+b)/(Rp_Kp_{K-H})$
+放到圆周点 $\{D_0^{-1}(t-t_0)/R\}$ 上，得到非负测度 $\mu$。
+由式 \eqref{eq:curve-main} 它的总质量有界，
+由式 \eqref{eq:curve-freq} 它在 $0<|j|<E_0$ 各频率上的傅里叶系数为
+$O_a(N^{-0.00316})$，因为乘奇数不改变二进赋值。
+
+这里给出所需的区间逼近。
+置 $L_0=\lfloor E_0/1000\rfloor$，把
+$|\sum_{j=0}^{L_0-1}e(jx)|^{2000}$ 乘以常数使积分为一，得到非负核 $W$，
+其次数小于 $E_0$。归一化前的积分 $\gg L_0^{1999}$
+（看 $\|x\|_{\mathbb T}\le 1/(4L_0)$）。
+用几何级数上界可知，离零超过 $\Delta=N^{-0.00308}$ 的核质量至多为
+$O((L_0\Delta)^{-1999})=O(N^{-0.03})$。
+对任意圆周区间 $B$，
+\[
+ (\mu*W)(B)=\mu(\mathbb T)|B|
+                +O_a(N^{-0.00316}\log E_0)
+\]
+因为区间的非零傅里叶系数为 $O(1/|j|)$。把区间两端分别扩大或缩小
+$\Delta$，用核尾部界，即得
+$\mu(B)=\mu(\mathbb T)|B|+O_a(N^{-0.00308})$。
+取 $B=[0,N/R)$，因 $N/R\asymp N^{-0.00305}$，
+用式 \eqref{eq:curve-main} 后即得 \eqref{eq:curves}。
+
+两串完全合法的指数当然满足上述有限窗口条件。
+任意连续正整数中的偶数除以二后仍为连续整数。
+因此上界指数为
+$1-(1-s)(2\cdot1.00305-0.00310)=D-0.003\xi$，证毕。
+\end{proof}
+
+\subsection{一个测度论表述}
+在 $\Z_2$ 上取归一化哈尔测度 $dt$。概率测度
+$g_J(t)\,dt/p_J$ 弱收敛到某个 $\mu_*$。
+事实上固定任何低位柱集，其概率的极限由状态矩阵 $A_0$ 的主特征向量给出，
+而柱集上的一致逼近可用于每个连续函数。
+若 $U,V$ 是两个独立的 $\mu_*$ 样本，则
+\[
+                  V-aU\quad\text{有连续密度 }c_a .
+\]
+对有限层的分布先取差，其密度正是式 \eqref{eq:curvecycle} 左边除以 $p_J^2$。
+一边由独立性和连续映射取弱极限，另一边用一致收敛，即得结论。
+特别地两个这样的指数集合之和（$a=-1$）含有一个完整的二进开球。
+此处的集合在 $\Z_2$ 中取闭支撑，不能由此推出其中存在正整数反例。
+
+
+\subsection{倍数可以无上界地变化}
+
+\begin{corollary}[同时检查任意一次左移]\label{cor:double-union}
+任意连续 $N$ 个正整数中，满足
+\[
+ m\in E,\qquad 2^j m\in E\quad\text{对某个 }j\ge1
+\]
+的个数为 $O(N^{0.75794})$。这里 $j$ 可由每个 $m$ 自选且没有上界。
+若第二个条件换成 $m$ 本身的二进制串合法，仍有相同上界。
+\end{corollary}
+这个并集问题也见同一工作区的 \texttt{205/overlap.md}。
+下面从本节的两种移位估计导出界，需核对常数对 $j$ 一致。
+
+\begin{proof}
+令 $m=2t$，$x=205\cdot9^t$。对 $j\ge1$ 取
+\[
+ f_j(x)=\frac{205(x/205)^{2^j}-(205\bmod2^j)}{2^j}.
+\]
+所以 $f_j(x)$ 是 $X_{2^j m}$ 去掉最低 $j$ 位的值。
+对第二种问题取
+\[
+ f_\infty(x)=8\frac{\log(x/205)}{\log 9}=8t,
+\]
+此处 $\log$ 指二进对数级数，它在 $1+8\Z_2$ 上收敛，且 $v_2(\log 9)=3$。
+乘以二的幂不改变合法性。统一地，$f_j$ 将 $\mathcal X$ 映入 $\Z_2$，
+且输入模 $2^d$ 确定输出模 $2^d$，$d\ge3$。
+这由式 \eqref{eq:order} 的幂差分解或对数级数的首项支配得到。
+
+\proofstep{一致的导数估计。}
+对于有限 $j$，$u(x)=f_j'(x)=(x/205)^{2^j-1}$。
+对于 $j=\infty$，$u(x)=8/(x\log 9)$。两种情形 $u,u'$ 都是奇单位，
+式 \eqref{eq:slopemap} 中 $d_1=0$，并且 $u$ 的泰勒系数都是二进整数。
+对增量 $2^d y$，$d\ge3$，有
+\[
+ f_j(x+2^d y)\equiv f_j(x)+2^d u(x)y\pmod{2^{2d-1}}.
+\]
+事实上 $f_j$ 的第 $i$ 阶泰勒系数是 $u$ 的第 $i-1$ 阶系数除以 $i$，
+所以 $i\ge2$ 时赋值至少为 $-v_2(i)$，而 $id-v_2(i)\ge2d-1$。
+
+\proofstep{逐项核对前面的应用。}
+在长 $L$ 的输入输出测试中，把原来的半长改为 $k=\lfloor(L-1)/2\rfloor$，
+使 $2(L-k)-1\ge L$。这样最高位也遵守用过的仿射展开。
+低段长度 $k+e_0$ 的 $e_0$ 现在为一或二，
+引理 \ref{lem:shift} 中只在估计合法补法时用到它，多一位只增加固定因子。
+第一种移位中 $u'(l)X$ 仍为奇数。
+第二种移位中只取 $r<H$，这已覆盖区间证明所需的 $0<|\nu|<2^H$
+及乘奇单位后的所有频率。此时 $u'(l)X$ 仍被 $2^H$ 整除，
+故与 $z'(l)$ 相加后的赋值恰为 $r$。
+因此完整周期的递推仍给出 $|\mathcal T_L|\ll 2^{DL}$，
+不需要密度常数。加长第一串后的总数
+$\ll Q^{2D}E_0^\xi$，式 \eqref{eq:curve-freq} 与区间估计也照常成立。
+所得上界 $O(N^{D-0.003\xi})$ 一致于 $j$。
+
+\proofstep{无限并集只需对数项。}
+当 $j\ge J+8$ 时，$f_j(x)\bmod2^J$ 已与 $j$ 无关。
+确实 $205\bmod2^j=205$，且
+\[
+ \frac{9^{2^j t}-1}{2^j}\equiv t\log9\pmod{2^J},
+\]
+用二进指数级数，因 $v_2(i!)\le i-1$，每个 $i\ge2$ 的余项赋值至少为
+$i(j+3)-j-i+1>J$。
+所以至多合并 $J+8=O(\log N)$ 组，所得界
+$O(N^{0.75793029}\log(2N))$ 可吸收入所述指数。
+\end{proof}

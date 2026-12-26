@@ -1,0 +1,220 @@
+设 $p$ 为素数，$x\in\Z_p$，$L\ge1$。
+把 $g_p:[1,\infty)\to[0,\infty)$ 定义为通过点
+$(p^j,j)$、在相邻两点之间线性的连续函数，即
+\[
+       g_p(u)=j+\frac{u-p^j}{(p-1)p^j}\qquad(p^j\le u\le p^{j+1}).
+\]
+它递增、凹，$g_p(pu)=1+g_p(u)$，且 $g_p(u)\le\log_p u$。
+
+\begin{theorem}[同时比较多个多项式]\label{thm:shells}
+设 $\mathcal A\subset\Z_p$ 是覆盖模 $p^L$ 全部剩余类的有限集。
+给定 $t\ge1$ 个多项式 $P_i\in\Q_p[z]$，$P_i(x)\ne0$。
+假设对每个 $y\in\mathcal A$，至少有一个 $i$ 使
+\begin{equation}\label{eq:shell-or}
+                 v_p(P_i(y))>v_p(P_i(x)).
+\end{equation}
+允许不同的样本使用不同的多项式。
+记 $d_i$ 为 $P_i$ 在全部开球
+\[
+        D_{k,c}=\{z:|z-x-cp^k|_p<p^{-k}\},
+     \qquad 0\le k<L,\quad 1\le c\le p-1
+\]
+内的根数之和，根在代数闭包中计重。则
+\begin{equation}\label{eq:shell-cost}
+       \boxed{\displaystyle\quad\sum_i g_p(1+d_i)\ge L.\quad}
+\end{equation}
+此外，至少有一个根在这些开球以外。因此
+\[
+          \prod_i(1+\deg P_i)>p^L .
+\]
+若 $L=qt+r$、$0\le r<t$，则
+\begin{equation}\label{eq:mult-exact}
+   \boxed{\displaystyle
+       \sum_i \deg P_i\ \ge\
+         1+(t-r)(p^q-1)+r(p^{q+1}-1).}
+\end{equation}
+对于给定的 $p,L,t$，式 \eqref{eq:shell-cost}、\eqref{eq:mult-exact}
+可以同时取等。
+\end{theorem}
+
+\begin{corollary}[单个分离多项式的不同根数]\label{cor:shell-multiplicity}
+若 $F\in\Q_p[z]$ 满足
+$v_p(F(x))<\min_{y\in\mathcal A}v_p(F(y))$，
+且它的根在代数闭包中至多有 $t$ 种不同的重数，
+则其不同根总数至少为式 \eqref{eq:mult-exact} 的右端，且一般可取等。
+\end{corollary}
+\begin{proof}
+将有相同重数的根合为一组。每组取首一的无重根多项式 $P_i$，
+由共轭不变性，它属于 $\Q_p[z]$。不足 $t$ 组时添常数。
+$F$ 为常数倍的 $\prod_i P_i^{a_i}$，$a_i$ 为正整数。
+若某个样本上全部因子的赋值都没有增加，乘积的赋值也不会增加。
+所以式 \eqref{eq:shell-or} 成立。可达性见下面的构造。
+\end{proof}
+
+\subsection{更强的逐层不等式}
+
+对非零多项式 $P$，$P(x)\ne0$，不要求其在所有样本上都有严格赋值差。
+在第 $k$ 层共有 $(p-1)p^{L-k-1}$ 个模 $p^L$ 的剩余类，
+其中的点满足 $v_p(y-x)=k$。
+定义 $\theta_k(P)$ 为这些类中含有一个 $y\in\mathcal A$ 满足
+$v_p(P(y))>v_p(P(x))$ 的比例。此处 $\mathcal A$ 甚至可以不完整。
+记 $n_k$ 为 $P$ 在此层全部 $D_{k,c}$ 内的计重根数。我们证明
+\begin{equation}\label{eq:shell-single}
+             \sum_{k=0}^{L-1}\theta_k(P)
+                         \le g_p\left(1+\sum_{k=0}^{L-1}n_k\right).
+\end{equation}
+
+\proofstep{第一步，计算一层上可以覆盖多少。}
+从较大的 $k$ 开始。处理第 $k$ 层前，令
+\[
+       A=\sum_{l>k}n_l,\qquad
+       T=\sum_{l>k}(l-k)n_l,\qquad M=p^{L-k-1},
+\]
+只计 $l<L$ 的层。对非负整数 $a$ 设
+\[
+          Q(a)=a+v_p(a!),\qquad
+          h(T)=\min\{j\ge1:Q(j)>T\}.
+\]
+置 $H=\min(A+1,h(T),M)$。则
+\begin{equation}\label{eq:shell-one}
+               \theta_k(P)\le
+             \min\left(1,\frac{n_k}{(p-1)H}\right).
+\end{equation}
+
+为证这点，取一个 $c$，令 $b$ 是 $D_{k,c}$ 内的计重根数。
+将 $z$ 写成 $x+p^k u$，将球内根在 $u$ 坐标中的首一乘积记为 $P_c(u)$。
+对 $u\in c+p\Z_p$ 的每个成功样本，有
+\begin{equation}\label{eq:shell-value}
+                        v_p(P_c(u))>T .
+\end{equation}
+事实上在 $u=0$ 处，球内因子的赋值为零。
+换到 $u$ 处，球外模长为一的根贡献不变，模长大于一的根贡献也不变。
+模长小于一的根失去它在零处的全部赋值，
+而各个更深层的根合计至少失去 $T$。
+即使还有不在所列诸球中的根，这些损失也不会减少。
+
+在该旁支内按 $u=c+pw$ 中的 $w\bmod M$ 编号。
+任取循环连续的 $H$ 个编号，即 $j,j+1,\ldots,j+H-1\bmod M$。
+其中至多 $b$ 个编号含有成功样本。否则可取 $b+1$ 个不同编号的成功样本。
+$H\le M$ 且 $M$ 是 $p$ 的幂，所以两编号在这个列表中的位置差
+与相应 $w$ 之差有相同的 $p$ 进赋值。
+在这 $b+1$ 个 $u$ 上对 $P_c$ 作拉格朗日插值。
+对于列表中第 $a$ 个位置（从零计），分母赋值至多为
+\[
+   b+v_p(a!(H-1-a)!)\le Q(H-1)\le T .
+\]
+因为只用了全部位置差的一部分，且 $b\le H-1$。
+结合 \eqref{eq:shell-value}，首项系数的赋值严格为正，与首一矛盾。
+对 $M$ 种起点求平均，该旁支的成功比例至多为 $b/H$。
+对 $c$ 求和平均得 \eqref{eq:shell-one}。
+
+\proofstep{第二步，把各层的比例相加。}
+令 $H_k$ 表示处理该层前的 $H$。
+进入下一层 $k-1$ 时，三个参数的更新是
+\[
+         (A,T,M)\longmapsto
+                (A+n_k,\ T+A+n_k,\ pM).
+\]
+处理 $k=0$ 后也按同样公式定义 $H_{-1}$。
+令 $n'=\min(n_k,(p-1)H_k)$。断言
+\begin{equation}\label{eq:shell-increase}
+                             H_{k-1}\ge H_k+n'.
+\end{equation}
+在 $A+1$ 和 $M$ 两个分量上这由更新公式立即成立。
+为处理 $h(T)$，简记 $H=H_k$，有
+\[
+       v_p((H+n'-1)!)\le v_p((pH-1)!)
+                   = H-1+v_p((H-1)!).
+\]
+最后一步将 $1,\ldots,pH-1$ 中的 $p$ 的倍数拿出来。
+因此
+\[
+       Q(H+n'-1)\le Q(H-1)+n'+H-1
+                           \le T+n_k+A,
+\]
+恰好给出第三个分量的断言。
+
+由凹性与 $g_p(pH)-g_p(H)=1$，
+\[
+ g_p(H_{k-1})-g_p(H_k)\ge g_p(H+n')-g_p(H)
+             \ge\frac{n'}{(p-1)H}\ge\theta_k(P).
+\]
+最初 $H_{L-1}=1$，最后 $H_{-1}\le1+\sum n_k$。
+相加即得 \eqref{eq:shell-single}。
+
+
+\begin{proof}[定理 \ref{thm:shells} 的下界]
+在每层上，式 \eqref{eq:shell-or} 给出 $\sum_i\theta_k(P_i)\ge1$。
+用式 \eqref{eq:shell-single} 再求和，得到 \eqref{eq:shell-cost}。
+取 $y\equiv x\bmod p^L$ 的一个样本。至少有一个根 $\alpha$ 满足
+$|y-\alpha|_p<|x-\alpha|_p$，否则没有多项式能获得严格赋值差。
+这时 $|\alpha-x|_p=|y-x|_p\le p^{-L}$，所以它没有计入任何 $d_i$。
+这就给出乘积的严格不等式。最后用凹性
+\[
+        t\,g_p\left(1+\frac{\sum_i d_i}{t}\right)\ge L .
+\]
+解出右侧自变量的最小值为 $p^q(1+(p-1)r/t)$，
+计入那个额外的根，恰得 \eqref{eq:mult-exact}。
+\end{proof}
+
+\subsection{同时取等的样本与乘积}
+
+取 $x=0$、$\mathcal A=\{1,\dots,p^L\}$。
+将从 $0$ 到 $L-1$ 的各层分成相邻各段，其中 $r$ 段长 $q+1$，
+其余长 $q$。空段忽略，相应多项式取一。
+对每个非空段 $[a,b)$ 写 $l=b-a$，取
+\[
+           P_{[a,b)}(z)=\prod_{j=1}^{p^l-1}\left(1-\frac{z}{p^a j}\right).
+\]
+在 $b=L$ 的最后一段再补一个因子 $1-z/p^L$。
+这些根全部互异。计入该段的旁支根数正是 $p^l-1$。
+
+若 $a\le v_p(y)<b$ 且 $b<L$，置 $w=y/p^a$，
+则 $P_{[a,b)}(y)$ 的赋值为正。对每个 $h\le l$，
+$1\le j<p^l$ 中 $p^h\mid w-j$ 的个数至少为 $p^h\mid j$ 的个数，
+且在 $h=l$ 处严格更多；更高次幂不再有分母贡献。
+若 $v_p(y)\ge b$，这些因子都是单位。
+对最后一段，所有 $y\in\mathcal A$ 满足 $v_p(y)\ge a$ 时，
+$P_{[a,L)}(y)$ 本身就是零。这证明 \eqref{eq:shell-or}。
+
+给定任意整数 $u\ge1$，还可取正整数次幂 $a_i$ 使
+\[
+                   F=\prod_iP_i^{a_i},\qquad
+        F(0)=1,\qquad v_p(F(y))\ge u\quad(y\in\mathcal A).
+\]
+从最后一段开始选 $a_i$，已选的更深各段在当前有限样本上造成的任何负赋值，
+都可以由当前段的正赋值乘上充分大的 $a_i$ 补足。
+之后再添的各浅段在这些样本上均为单位。
+因此式 \eqref{eq:shell-cost} 和式 \eqref{eq:mult-exact} 确可同时取等，
+单个 $F$ 的不同根数也达到下界。
+
+\proofstep{一个例子。}
+取 $p=3,L=5$，所有情形都要求在 $243$ 个剩余类上分离。
+$t$ 是所允许的重数种类上限。按本节给出的样本取最优多项式，有
+\[
+\begin{array}{c|rrrrr}
+             t&1&2&3&4&5\\ \hline
+   \text{不同根最少个数}&243&35&19&15&11 .
+\end{array}
+\]
+当 $t\ge L$ 时，下界为 $1+(p-1)L$，与每个旁支一个根再加一根相符。
+当 $t=1$ 时，下界为 $p^L$，即普通插值的次数界此时正好也适用于不同根数。
+
+\subsection{多个独立块的推论}
+设候选包含笛卡儿积 $\prod_{j=1}^u\mathcal A_j$，
+其中 $\mathcal A_j\subseteq\Z_p$ 覆盖模 $p^{L_j}$ 的全部剩余类。
+对目标 $\mathbf x\in\Z_p^u$ 和多项式 $P_1,\ldots,P_t$，
+若每个候选 $\mathbf y$ 都使某个
+$v_p(P_i(\mathbf y))>v_p(P_i(\mathbf x))$，则必有一个坐标 $j$ 满足
+\[
+                \sum_{i=1}^t g_p(1+\deg_{z_j}P_i)\ge L_j .
+\]
+事实上，丢掉在目标处为零的多项式。若每个坐标上都严格小于右边，
+从 $\mathbf x$ 开始逐坐标代换。在第 $j$ 步固定其他变量，
+定理 \ref{thm:shells} 表明可以在 $\mathcal A_j$ 选一个值，
+使所有多项式的赋值均不增加。代换后所有值仍非零，
+故可继续直到得到一个同时违背所有检验的候选，矛盾。
+这个推论对每块内部任意平移、乘以固定非零因子后再代入也适用，
+只须在变换前的坐标中计算覆盖深度，并要求目标在这些坐标中属于 $\Z_p^u$。
+
+

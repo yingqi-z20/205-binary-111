@@ -1,0 +1,198 @@
+\section{模整除误差下的有限损失界}\label{sec:modenergy}
+
+本节针对支撑由加法关系指定的张量。它包括所有整数乘法张量，
+不需要先知道乘数是否有某个禁串。
+目标是把第 \ref{sec:multmod} 节的渐近下界加强为具体的有限损失，
+而且不再要求段数固定。只需使用第 \ref{sec:partial} 节的
+$\mathsf H$ 及式 \eqref{eq:partial}。
+以下 $x$ 仍为固定的平面位置表，大小为 $k$，对数取二为底。
+
+\subsection{用赋值控制取幂时的支撑}
+令 $B_i$ 是各点字母表，$G$ 是一个有限阿贝尔群，
+$\phi_i:B_i\to G$ 可以是任意函数。取非空集合
+\begin{equation}\label{eq:modenergy-E}
+        E=\{w\in\prod B_i:\textstyle\sum_i\phi_i(w_i)=0\}.
+\end{equation}
+常数项可放在任一 $\phi_i$ 中。记 $N=|E|$，$D=\prod |B_i|$。
+如在引理 \ref{lem:flat-group}，设各投影的最大条件取值数不超过
+$2^{b_0+h(A\cup\{i\})-h(A)}$。
+对任意同格式整数张量 $U$，固定素数 $p$ 和整数 $b\ge0$，写
+\[
+ g=\#\{w\in E:v_p(U_w)\le b\},\qquad
+ \Gamma=\inf_{s>0}\log_2\left(
+                 \frac{\sum_w p^{s(b-v_p(U_w))}}{g}\right)
+                         \qquad(g>0).
+\]
+零坐标贡献为零。$\Gamma\ge0$，它衡量的是全部位置相对所选位置的赋值损失。
+
+\begin{theorem}[模支撑与赋值的有限界]\label{thm:modenergy}
+对 $g>0$ 的上述任意选择，
+\begin{equation}\label{eq:modenergy}
+       \mathsf H(U)\ge \Psi(E;x)
+                    - C_x\left(b_0+\log_2(N/g)+\Gamma\right).
+\end{equation}
+特别地，若 $U$ 模某个整数 $M$ 在 $E$ 上全为同一个非零剩余类，
+其他位置都为零，则 $\mathsf H(U)\ge\Psi(E;x)-C_x b_0$。
+\end{theorem}
+
+\begin{proof}
+取正整数 $t$ 次张量幂，在每个点合并各份指标。
+真正的支撑取 $E^t$，它仍由式 \eqref{eq:modenergy-E} 型条件指定，群换成 $G^t$。
+用 $\mathcal U_t$ 表示 $U^{\otimes t}$ 模 $p^{tb+1}$ 的非零支撑。
+$E^t$ 内有至少 $g^t$ 项属于 $\mathcal U_t$，因为每份都可选赋值至多 $b$ 的项。
+对任何 $s>0$，属于 $\mathcal U_t$ 就要求各份赋值之和至多为 $tb$。
+因此
+\begin{equation}\label{eq:modenergy-power}
+                    |\mathcal U_t|\le g^t 2^{t\Gamma}.
+\end{equation}
+事实上按总赋值给每个被计项赋予至少一的权重，
+再在全体位置上求和就得到定义中分子的 $t$ 次幂。
+这一步允许某个低赋值的错误和另一个高赋值的位置相乘，
+没有把素数幂误当成域。
+
+\proofstep{剔除绝大部分违反加法关系的位置。}
+从 $G^t$ 的全部字符中均匀选取一个 $\chi$。
+对各点在 $t$ 份上的群值 $z_i$，将 $\chi(z_i)$ 写成 $e(y_i)$，
+$0\le y_i<1$。每点只算 $m_i=\lfloor Q y_i\rfloor$，其中 $Q=64k$。
+当 $\|\sum_i m_i/Q\|_{\mathbb T}\le k/Q$ 时保留这个位置。
+对 $E^t$ 总会通过。对 $\sum_i z_i\ne0$ 的任意输入，
+$\sum_i y_i\bmod1$ 在某个阶数 $l\ge2$ 的有限子群中均匀，
+因为循环子群上的字符可以延拓。
+通过要求它距整数至多 $2k/Q$，故概率至多 $1/l+4k/Q\le 9/16$。
+
+这是逐项乘以一个零一数组。按各个 $m_i$ 的联合值分支，
+可用至多 $Q^k$ 个局部对角映射的张量积相加实现，每次只需 $O_x(1)$ 代价。
+独立作 $\lceil 3t\Gamma+3\sqrt t\rceil$ 次。
+由式 \eqref{eq:modenergy-power}，可固定一种选择使最后的模非零支撑 $\mathcal V_t$
+在 $E^t$ 外的元素不超过 $g^t 2^{-\sqrt t}$，而 $E^t$ 内一个都没有丢失。
+记 $V_t=|\mathcal V_t|\ge g^t$，新整数张量为 $U_t$。
+有
+\[
+              \mathsf H(U_t)\le t\mathsf H(U)+O_x(t\Gamma+\sqrt t).
+\]
+
+\proofstep{每个方向给每点多读少数几位。}
+按投影顺序的前缀 $A_j$，读第 $j$ 点的
+\[
+      l_j=\lfloor t h(A_j)\rfloor-\lfloor t h(A_{j-1})\rfloor
+                              +c_t,\qquad
+                c_t=\lceil t b_0\rceil+\lceil\sqrt t\rceil+2
+\]
+位。各点独立将其 $t$ 份字母的所有组合均匀随机单射到长度为
+$\lceil t\log_2|B_i|\rceil+c_t$ 的比特串，所读均为前缀。
+长度足够，因为每点的投影增量不超过其字母表对数。
+仍只在各个有关的前缀处切开标号，故指标数有固定上界。
+总读数空间大小的对数为 $\log_2 N'=\lfloor t\log_2 N\rfloor+kc_t$
+且与方向无关。总读入通量为 $t\Psi(E;x)+O_x(1)$，
+因为每个点多读相同的 $c_t$ 位在全圆上的积分恰为零。
+
+对任一固定 $w'\in\mathcal V_t$，在指定方向与它读数相同的其他
+$w\in E^t$ 的期望个数为 $O_k(2^{-\sqrt t})$。
+按哪些点不同分类，每个不同的点按已知的先前字母至多有
+$2^{t b_0+t(h(A_j)-h(A_{j-1}))}$ 个选择，
+相同读数的概率至多为 $2^{-l_j}$，且至少一个点不同。
+因此可使 $E^t\cap\mathcal V_t$ 中在所有方向均可读的坐标数
+$g_t\ge (1-o(1))V_t$。用到了外部错误数为 $o(V_t)$，
+以及每个不可读的正确坐标都在按 $w'$ 和方向统计的碰撞中出现过。
+
+\proofstep{最后才使用边界通量。}
+对 $U_t$ 用定理 \ref{thm:partialflux}，模数取 $p^{tb+1}$。
+全部位数为 $R_t=O_{E,x}(t)$，其中原字母表和 $b_0$ 此时都固定。
+在式 \eqref{eq:partial} 中先固定 $L$，两边除以 $t$，再令 $t\to\infty$。
+有 $E_{R_t}/t\to0$，$\log_2(V_t/g_t)\to0$，且
+\[
+    \limsup_t t^{-1}\log_2(N'/g_t)
+                          \le \log_2(N/g)+kb_0 .
+\]
+最后令 $L\to\infty$，即得式 \eqref{eq:modenergy}。
+
+在最后所说的同一非零剩余类情形，取 $p^a\parallel M$
+使该剩余类模 $p^a$ 非零。所有 $E$ 内坐标的赋值都是同一个 $b<a$，
+外部则更大，取 $s\to\infty$ 可见 $\Gamma=0$，且 $g=N$。
+\end{proof}
+
+这条定理对每个单独的有限张量成立。证明中取幂所用的 $t$ 与原题的指数无关，
+所有依赖原格式的误差都在取完极限后消失。
+特别地，在推论 \ref{cor:flat-group} 中若群关系给出的示性张量
+只要求由整数张量模任意整数表示，最小 $\mathsf H$ 仍然恰好等于 $\Psi$；
+将各点字母表嵌入直积后取商群，就有式 \eqref{eq:modenergy-E}，且 $b_0=0$。
+
+\subsection{分母、整除误差和实误差的同时估计}
+
+\begin{corollary}\label{cor:modenergy}
+仍设式 \eqref{eq:modenergy-E} 成立，令
+\[
+ T_E=Z+G_0+L,\quad HZ\ \text{整},\quad
+ G_0\in M\Z^{\mathrm{format}},\quad
+ \|L\|_F\le\epsilon\sqrt N,\quad 0\le\epsilon<1,
+\]
+其中 $M,H$ 为整数，$M\ge2$，$H\ge1$。则
+\begin{equation}\label{eq:modenergy-error}
+ \mathsf H(Z)\ge\Psi(E;x)-C_x\left(
+  b_0+\log_2\frac1{1-\epsilon^2}+\log_2(2H)
+     +\frac{\log_2(2H-1)}{\log_2(HM)}\log_2\frac DN\right).
+\end{equation}
+若 $H=1$，括号只需取 $b_0+\log_2(1/(1-\epsilon^2))$。
+若 $L=0$，括号只需取 $b_0$，与 $H$ 无关。
+\end{corollary}
+\begin{proof}
+用 $U=HZ$。因 $HL$ 是整数数组，在 $E$ 内至少有 $(1-\epsilon^2)N$
+个位置满足 $|L_w|<1$，在这些位置
+\[
+          U_w\equiv H-HL_w\bmod HM,\qquad 1\le H-HL_w\le 2H-1.
+\]
+记这些位置的集合为 $E_0$。在 $E$ 外，模 $HM$ 非零的位置至多为
+$H^2\epsilon^2 N$ 个。对每个完整素数幂 $p^a\parallel HM$ 以
+$a\log_2 p/\log_2(HM)$ 为权重，固定 $w\in E_0$，则
+$\min(1,v_p(U_w)/a)$ 的加权平均等于
+$\log_2\gcd(H-HL_w,HM)/\log_2(HM)$，至多为
+$\rho=\log_2(2H-1)/\log_2(HM)$。
+因而可固定一个 $p^a$，使在 $E_0$ 内均匀平均也不超过 $\rho$。
+
+
+若 $2\rho\ge1$，直接用 $s(A)\le\log_2(D/N)$ 及
+式 \eqref{eq:flat-crofton}，便有 $\Psi(E;x)\le \Delta(\{x_i\})\log_2(D/N)$。
+由于 $Z$ 非零，其价格至少为零，增大 $C_x$ 即可。
+否则取 $b=\lfloor2\rho a\rfloor<a$，由平均值界 $g\ge |E_0|/2$。
+在 $\Gamma$ 中取 $p^{sa}=D/N$（相等于一时取右极限）。
+赋值低于 $a$ 的至多 $(1+H^2\epsilon^2)N$ 个，其余项每个至少节省 $p^{sa}$，
+故
+\[
+ \Gamma\le 2\rho\log_2(D/N)+\log_2\left((2+H^2\epsilon^2)N/g\right).
+\]
+代入定理 \ref{thm:modenergy} 并利用 $\mathsf H(U)=\mathsf H(Z)$ 即可。
+
+若 $H=1$，则 $E_0$ 上的余数均为一，取任一 $p\mid M$，$b=0$，$s\to\infty$，
+有 $g\ge(1-\epsilon^2)N$，$\Gamma\le\log_2((1+\epsilon^2)/(1-\epsilon^2))$。
+用 $1+\epsilon^2\le1/(1-\epsilon^2)$ 即得加强。若 $L=0$，
+则直接用模 $HM$ 的固定余数结论。
+\end{proof}
+
+\begin{corollary}[任意乘数、任意分段的有限公式]\label{cor:modenergy-mul}
+在定理 \ref{thm:multflat} 的任何整数乘法张量上，记式 \eqref{eq:multflat}
+右端的积分主项为 $\mathcal R(X)$，$b$ 为输出位数。
+在推论 \ref{cor:modenergy} 的约束下取所有可能的 $Z$，则
+\begin{equation}\label{eq:modenergy-mul}
+ \inf_Z \mathsf H(Z)=\mathcal R(X)+O_x\left(
+   d+\log_2\frac1{1-\epsilon^2}+\log_2(2H)
+   +\frac{b\log_2(2H-1)}{\log_2(HM)}\right).
+\end{equation}
+若 $M=3^m$，$b\le A m$，括号可换成
+$d+\log_2(1/(1-\epsilon^2))+\log_2 H$，隐含常数还可依赖 $A$。
+若 $L=0$，任何 $H,M$ 下括号都只须取 $d$。
+\end{corollary}
+\begin{proof}
+每个点向群 $\Z/2^b\Z$ 贡献本点的输入乘 $X$ 减输出，常数 $C$ 放在一个点。
+故式 \eqref{eq:modenergy-E} 成立，$D/N=2^b$。
+定理 \ref{thm:multflat} 的证明给出
+$b_0=O(d)$、$\Psi(E;x)=\mathcal R(X)+O_x(d)$，
+代入推论 \ref{cor:modenergy} 即得下界。
+上界取 $Z$ 为原乘法张量，用式 \eqref{eq:multflat}。
+\end{proof}
+
+例如只要分段数与分母有界，固定误差阈值小于一，
+对完整模数 $3^m$ 和线性长度输出，这个公式的误差与 $m$ 无关。
+对真正的 $X_m$ 与第 \ref{sec:multfake} 节的合法乘数，
+两个积分之间仍只证明了 $o(n)$ 的差。这里的常数级结论是每一个乘数
+\emph{自身}的公式精度，不能将它解释成两批积分之间只有常数差。
+

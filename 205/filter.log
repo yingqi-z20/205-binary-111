@@ -1,0 +1,28 @@
+dictionary 0 tiles 3 root in 7899676461 7899676462 /2^32 overlap 0 / 67108864
+scalar 0 15 1 exponent < 84030 /10^5
+scalar 0 15 2 exponent < 86333 /10^5
+scalar 0 15 3 exponent < 97576 /10^5
+scalar 0 20 4 exponent < 33816 /10^5
+scalar 0 20 5 exponent < 36191 /10^5
+scalar 0 18 4 exponent < 51180 /10^5
+scalar 0 18 5 exponent < 51876 /10^5
+matrix h=3 p15=15 case=1 inv=2683690180 i=21 gap=305957 error<=230269 scale=2^36
+matrix h=3 p15=15 case=2 inv=2662352718 i=20 gap=372737 error<=271660 scale=2^36
+matrix h=3 p15=15 case=3 inv=2560603481 i=17 gap=410175 error<=331242 scale=2^36
+matrix h=3 p15=20 case=4 inv=2535995262 i=17 gap=402294 error<=296560 scale=2^36
+matrix h=3 p15=20 case=5 inv=2520390007 i=16 gap=332721 error<=305297 scale=2^36
+matrix h=3 p15=18 case=4 inv=2604696690 i=19 gap=335065 error<=208715 scale=2^36
+matrix h=3 p15=18 case=5 inv=2599470375 i=19 gap=334979 error<=181109 scale=2^36
+dictionary 1 tiles 422 root in 7967610627 7967610628 /2^32 overlap 24505949 / 67108864
+scalar 1 20 0 exponent < 9769 /10^5
+scalar 1 20 4 exponent < 23362 /10^5
+scalar 1 20 5 exponent < 26490 /10^5
+scalar 1 18 0 exponent < 30324 /10^5
+scalar 1 18 4 exponent < 38820 /10^5
+scalar 1 18 5 exponent < 39899 /10^5
+matrix h=10 p15=20 case=0 inv=2653739296 i=26 gap=277810 error<=226958 scale=2^36
+matrix h=10 p15=20 case=4 inv=2561605875 i=23 gap=347620 error<=156883 scale=2^36
+matrix h=10 p15=20 case=5 inv=2540868792 i=21 gap=369967 error<=324427 scale=2^36
+matrix h=10 p15=18 case=0 inv=2719446407 i=29 gap=164042 error<=127778 scale=2^36
+matrix h=10 p15=18 case=4 inv=2653520395 i=26 gap=308871 error<=113655 scale=2^36
+matrix h=10 p15=18 case=5 inv=2645267032 i=26 gap=316319 error<=89350 scale=2^36

@@ -1,0 +1,166 @@
+\section{保持原整数时，进位自由度的影响}\label{sec:carry}
+
+上一节改动了整数。这一节始终保持等式右边的整数不变。
+取任意 $n$ 位正奇数 $X$，当然可以取 $205\cdot3^m$。
+固定 $1<c<3/2$，$\ell=\lfloor c\log_2 n\rfloor$。
+把 $X$ 从低到高分为 $d=\lfloor n/\ell\rfloor$ 块，块长 $\ell_i\in\{\ell,\ell+1\}$
+（充分大的 $n$），令 $Q_i=2^{\ell_i}$，$k_i=\sum_{j<i}\ell_j$，$i=1,\ldots,d$，
+$B_i$ 为标准块值。允许把 $B_i$ 换成
+\[
+ C_i=B_i-u_{i-1}+Q_i u_i,\qquad u_0=u_d=0.
+\]
+望远镜相消给出
+\begin{equation}\label{eq:carry}
+ X=\sum_{i=1}^d 2^{k_i} C_i .
+\end{equation}
+要求 $C_i>0$ 以排除真零子和。对正有理数 $C_i=x_i/y_i$ 取最简分数，
+置 $R^*=\log_2\operatorname{rad}(\prod_i x_i y_i)$。
+
+\begin{theorem}[两种放宽都容许小根基]\label{thm:carry}
+给定任意固定 $\eta>0$。对每个充分大的 $n$ 及每个上述 $X$，可以分别做到以下两点。
+\begin{enumerate}
+\item 取非负整数进位 $u_i\le n^{c-1+\eta}$，所有 $C_i$ 为正整数，$R^*=o(n)$。
+\item 取奇分母有理进位 $-1<u_i\le 1+O(2^{-\ell})$，每块 $0<C_i\le Q_i$，
+且 $\log_2\max(x_i,y_i)\le\ell_i+O(\log\log n)$。
+所有进位和系数的分母同除一个与 $X$ 无关、位长为 $(\log n)^{O_c(1)}$
+的奇数，仍有 $R^*=o(n)$。
+\end{enumerate}
+两点中的 $o(n)$ 都可取为 $O(n^{1-\delta})$，$\delta>0$ 依赖固定参数。
+\end{theorem}
+
+于是，对同一个 $X_m$，即使所有项同号、没有真零子和、齐次化后的射影高度
+为 $n+o(n)$，也不能忽略标准分块的取值范围和整数性。
+确实，令齐次坐标为式 \eqref{eq:carry} 右边各项，先乘共同分母。
+未约去公因子时，最大项在总和的 $1/d$ 与一倍之间，且第一项只有多对数位，
+故约去公因子不改变主项。这两种放宽都还保证所有坐标与坐标和涉及的
+\emph{不同}素数的对数之和为 $o(n)$（对 $X=X_m$）。
+若各 $C_i$ 都是整数且 $0\le C_i<Q_i$，则逐块取余，必有全部 $u_i=0$。
+本定理没有覆盖这最后一种情形。
+
+\subsection{乘积剩余类的例外数}
+下面给出所需的模双曲线平均估计的证明，相关背景见 \cite{Hyperbola}。
+所有 $o(1)$ 都可以在固定参数下取得。
+
+\begin{lemma}\label{lem:prodcover}
+设 $q$ 是二的幂，$\sqrt q<H<q$，则不能表示成
+$xy\bmod q$，$1\le x,y\le H$ 的奇剩余类至多有 $q^{2+o(1)}/H^2$ 个。
+\end{lemma}
+\begin{proof}
+下文特征均为乘法特征，在偶数上取零。对非主特征有
+\begin{equation}\label{eq:fourprod}
+ \sum_{\chi\ne1\bmod q}\left|\sum_{a\le H}\chi(a)\right|^4
+ \le q^{1+o(1)} H^2 .
+\end{equation}
+这里 $\chi\ne1\bmod q$ 指模 $q$ 的所有非主特征。按本原导子 $v\mid q$ 分组，
+模 $q$ 的取值和相应模 $v$ 的特征完全相同，因为都是二的幂。
+对本原特征模 $v$，插入高斯和傅里叶展开。
+模长为 $\sqrt v$ 的证明可直接用本原性，即平移
+$a\mapsto a(1+v/2)$ 使偶频率上的和变号，
+奇频率上的和相差单位复数，再用帕塞瓦尔等式。
+由此区间和是频率 $0<|j|\le v/2$ 上的 $\overline\chi(j)$ 的加权和，
+除一个依赖 $\chi$ 的模一因子外，权重与特征无关，模长至多
+$O(v^{-1/2}\min(H,v/|j|))$（端点只取一次）。
+
+在 $J\le |j|<2J$ 上把四次矩扩到所有模 $v$ 特征，用正交性。
+满足 $j_1j_2\equiv j_3j_4\bmod v$ 的四元组至多有
+$O(q^{o(1)}J^2(1+J^2/v))$ 个，因为固定前两个后，后两个的整数积只有
+$O(1+J^2/v)$ 种可能，每种非零积的分解数为 $q^{o(1)}$。
+这个约数界可把大素数上的 $a+1$ 用 $p^{\epsilon a}$ 控制，
+固定有限个小素数上加常数，再让 $\epsilon$ 任意小。
+所以该段四次矩至多为
+\[
+ q^{o(1)} v^{-1}\min(H,v/J)^4 J^2(1+J^2/v)
+ \ \ll\ q^{o(1)} v H^2 .
+\]
+最后一步分别用 $J\min(H,v/J)\le v$、$\min(H,v/J)\le H$ 和 $v\le H^2$。
+二倍分段与导子组数均为 $O(\log q)$，用三角不等式即得式 \eqref{eq:fourprod}。
+
+各奇类的表示数均值为 $\lceil\lfloor H\rfloor/2\rceil^2/\varphi(q)\asymp H^2/q$。
+由特征正交，表示数偏离均值的平方和为式 \eqref{eq:fourprod} 的左边
+除以 $\varphi(q)$。只保留无表示的类，得到引理。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:carry} 的整数情形]
+取 $h=c-1/2+\rho<1$，$0<2\rho<\eta$，$H=\lfloor n^h\rfloor$。
+从低位逐块选择，最后一块另行处理。保持 $B_i-u_{i-1}$ 为奇数，
+初始由 $X$ 为奇数保证。模 $2Q_i$ 指定奇类
+\[
+ r_i=B_i-u_{i-1}+Q_i(B_{i+1}+1)\pmod{2Q_i}.
+\]
+能用引理 \ref{lem:prodcover} 的乘积表示时，取 $C_i=xy$。
+否则取其最小正剩余。于是 $u_i=(C_i-B_i+u_{i-1})/Q_i$
+是整数，且 $B_{i+1}-u_i$ 为奇数。
+由归纳 $u_i>-1$，且 $u_i\le O(H^2/2^\ell)=O(n^{c-1+2\rho})$。
+顶块 $B_d\ge Q_d/2$，故取 $C_d=B_d-u_{d-1}$ 仍为正。
+
+乘积所用素数总共贡献 $O(H)$。
+因模数只有两种，所有例外块合计至多有 $O(n^{2c-2h+o(1)})=O(n^{1-2\rho+o(1)})$
+种不同的值，每种最多贡献 $O(\log n)$。顶块另计 $O(\log n)$ 即得结论。
+\end{proof}
+
+\subsection{用同一个短分母支持许多有理系数}
+\begin{lemma}\label{lem:ratiocover}
+设 $q$ 是二的幂，$4\le H<q$，$\mathcal Y\subset[1,H]$ 是非空奇数集。
+不能表示成 $x/y\bmod q$、$1\le x\le H,\ y\in\mathcal Y$ 的剩余类
+至多有 $q^{2+o(1)}/(H|\mathcal Y|)$ 个，包括偶类。
+\end{lemma}
+\begin{proof}
+令 $L=\lfloor H/2\rfloor$，在模 $q$ 的加法群取函数
+$f(x)=L^{-1}\#\{1\le a,b\le L:a+b\equiv x\bmod q\}$，
+傅里叶系数取除以 $q$ 的归一化。于是 $\widehat f(0)=L/q$，
+对 $0<|j|\le q/2$ 有
+\[
+ |\widehat f(j)|\ll (H/q)\min(1,q^2/(H^2 |j|^2)).
+\]
+令 $r$ 均匀遍历模 $q$ 的所有类，$Z(r)=\sum_{y\in\mathcal Y} f(ry)$。
+则 $\mathbb E Z=L|\mathcal Y|/q$。
+把非零频率按 $J\le |j|<2J$ 分组，每组在 $r$ 的均方范数的平方至多为
+\[
+ q^{o(1)} (H/q)^2\min(1,(q/(HJ))^4)
+                 J|\mathcal Y|(1+JH/q)
+ \ \ll\ q^{o(1)}(H/q)|\mathcal Y|.
+\]
+这是因为帕塞瓦尔等式只保留 $j y\equiv j'y'\bmod q$ 的配对。
+固定 $j,y$，后一个非零整数积有 $O(1+JH/q)$ 种取值，
+每种仍只需乘约数界。用三角不等式相加，得
+$\operatorname{Var}Z\le q^{o(1)}(H/q)|\mathcal Y|$。
+无表示时 $Z=0$，故由切比雪夫不等式得所述上界。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:carry} 的有理情形]
+选 $h<1$ 使 $2c-2h<1$。再取固定 $b>1$ 充分大使
+$2c-2h+h/b<1$。令 $H=\lfloor n^h\rfloor$，$P=(\log n)^b$，
+$T$ 为所有不超过 $P$ 的奇素数的乘积，$\mathcal Y$ 为任选
+$j=\lfloor(\log H)/\log P\rfloor$ 个不同这样的素数的乘积组成的集合。
+则 $y\mid T,\ y\le H$，而
+\[
+ \log_2 T=O(P),\qquad |\mathcal Y|\ \ge\ n^{h(1-1/b)+o(1)} .
+\]
+实际只用到不超过 $P$ 的素数数目 $\gg P/\log P$。
+这可由 $\binom{2u}u\ge 4^u/(2u+1)$ 及每个素数在该二项式中的
+幂因子不超过 $2u$ 得出，后者是因为每个 $p^a$ 的取整差至多一。
+再用 $\binom{M}j\ge(M/j)^j$ 即得集合大小。
+
+在最高的 $\omega(T)+1$ 块以外逐块选择，这里 $\omega(T)$ 是 $T$ 的不同素因子数。
+进位分母始终整除 $T$，所以可模 $Q_i$ 取余。若奇分母有理数
+$B_i-u_{i-1}$ 模 $Q_i$ 可如引理 \ref{lem:ratiocover} 表示，取 $C_i=x/y$。
+否则取 $[1,Q_i]$ 内的整数代表。再由
+$u_i=(C_i-B_i+u_{i-1})/Q_i$，通分到分母 $T$ 后分子可约去 $Q_i$。
+显然 $u_i>-1$，且 $u_i\le1+1/(2^\ell-1)$。
+两种模数的全部例外合计至多有 $n^{2c-2h+h/b+o(1)}$ 种不同整数代表。
+其余各块的分子分母都不超过 $H$。
+
+在预留的高位块中，除顶块外，每块按固定次序消去 $T$ 中的一个素因子 $p$。
+若 $u_{i-1}$ 的最简分母已不含 $p$，照常取 $[1,Q_i]$ 内的整数代表即可。
+否则，选 $C_i=z/p$，其中 $1\le z\le pQ_i$ 唯一满足
+\[
+ z\equiv p(B_i-u_{i-1})\pmod {Q_i},\qquad
+ z\equiv-pu_{i-1}\pmod p .
+\]
+第二个同余合法，因为 $T$ 无平方因子。
+此时 $u_i$ 的分母仍整除 $T$ 且失去因子 $p$，不会重新引入已消去的素数。
+所有 $C_i$ 与进位仍满足前述界。
+所以 $u_{d-1}$ 为整数且属于 $\{0,1\}$，顶块 $C_d=B_d-u_{d-1}$ 为正。
+预留块总共至多贡献 $O((P+1)\log n)$ 位，配合 $O(H)$ 及例外类数的估计
+即得第二项结论。
+\end{proof}

@@ -1,0 +1,11 @@
+parts=3 width=one signed=0 v=1..125
+depth=1 nodes=125 max=60 exact=0
+depth=2 nodes=5690 max=118 exact=0
+depth=3 nodes=132342 max=202 exact=0
+depth=4 nodes=3681278 max=264 exact=1
+depth=5 nodes=79701462 max=315 exact=391
+depth=6 nodes=1173563870 max=412 exact=26726
+depth=7 nodes=7071485875 max=445 exact=280050
+depth=8 nodes=17559590020 max=477 exact=1166862
+depth=9 nodes=14692887658 max=485 exact=1597244
+seconds=1273.913

@@ -1,0 +1,232 @@
+\section{同一棵树上可变切口的两误差下界}\label{sec:treesim}
+
+在推论 \ref{cor:extract-m} 中，各个求和项都使用同一组点。
+下面允许每一项自行选择一个二分，二分可以有线性多个。
+每一侧可以作任意计算，项与项之间也可以任意抵消。
+约束是所用切分必须相容，即它们来自同一棵树上的边。
+这可以直接施加在指数的每个比特上。
+我们先给出一条独立于数字问题的转换定理。
+
+给有限指标集选定一个根指标，在每个非平凡二分中用不含根的一侧代表该切分。
+设所用的代表构成层状族 $\mathcal F$，记 $q=|\mathcal F|\ge1$，格式共有 $D$ 个坐标。
+若在树的叶子上放指标，就可以从根定向得到这样的族。
+反过来，层状族按包含关系连到最小的严格上级，
+加入全集并把各指标连到最小的包含它的集合即可得到树。
+称一个二分上的外积为该切分上的秩一项。
+记 $r_{\mathcal F}(Z)$ 为用任意允许切分上的复秩一项表示 $Z$ 的最少项数。
+不要求分解系数有理。
+
+\begin{theorem}[把大模数下的表示换成实数近似]\label{thm:treesim}
+设 $T=Z+G$，$HZ\in\Z^D$，$G\in M\Z^D$，
+$H\ge1,M\ge2$ 为整数。给定 $0<\delta<1$。
+若
+\begin{equation}\label{eq:treesim-size}
+ \log M\ge C_\delta\big(\log(2+\|T\|_F)+q\log(2Dq)\big),
+\end{equation}
+则存在实张量 $T_0$ 使
+\begin{equation}\label{eq:treesim}
+ \|T-T_0\|_F\le\delta\|T\|_F,\qquad
+ r_{\mathcal F}(T_0)\le C'_\delta\,r_{\mathcal F}(Z)
+                  \left(1+\frac{\log H}{\log M}\right).
+\end{equation}
+右边的秩界可以用实外积项实现。两个常数均只依赖 $\delta$，
+特别地不依赖点数、格式和切分数。
+\end{theorem}
+
+\begin{proof}
+记 $B=\|T\|_F$，$R=r_{\mathcal F}(Z)$，
+$A=R(1+\log H/\log M)$。若 $B=0$ 则显然，
+若 $R=0$，则 $T=G$，由 $B<M$ 也只能为零。
+若 $A\ge D$，直接按坐标展开 $T$。以下设 $1\le A<D$。
+
+\proofstep{同时压低所有选定切分的最大奇异值。}
+取
+\[
+ X=\lceil512 A/\delta^2\rceil,\qquad X_j=4^j X,\qquad
+ 0\le j<J=\lceil1024/\delta^2\rceil .
+\]
+从 $T$ 开始，每次在所有允许切分上找最大的奇异值，剥去这一项，
+做至最大值不超过 $B/\sqrt{X_{J-1}}$。
+这总会终止，因为每步范数平方减少该奇异值的平方。
+由第 \ref{sec:laminar} 节中的投影论证，层状性保证每一步所有切分的
+算子范数都不增。设 $R_j$ 为到达阈值 $B/\sqrt{X_j}$ 前剥去的项数。
+按单项的奇异值统计，得
+\[
+              \sum_{j<J}R_j/X_j\le4/3 .
+\]
+选择 $j$ 使 $R_j\le\delta^2 X_j/512$，记 $S=\delta^2 X_j\ge512 A$。
+到此阈值剥去的总和 $T_0$ 是实张量，有 $O_\delta(A)$ 个秩一项。
+假设 $T'=T-T_0$ 的范数大于 $\delta B$，将推出矛盾。
+对每个所选切分，$T'/\|T'\|_F$ 的约化矩阵的最大本征值至多为 $1/S$。
+
+\proofstep{临时剥去的项不需要清分母。}
+取
+\[
+ d=\lceil S^2(1+\log(2q))\rceil,\qquad t=\lceil32d/S\rceil .
+\]
+使用引理 \ref{lem:sym} 后的 $q$ 个互相对易的投影 $P_{A',t}$，$A'\in\mathcal F$。
+它们的乘积 $P$ 在 $T'^{\otimes d}$ 上非零。
+因为各自损失的相对范数平方至多为
+\[
+ \binom dt(2/S)^t\exp(S)\le
+           (2\mathrm e/32)^t\exp(S)<1/(2q).
+\]
+又 $S\ge512$ 保证 $1\le t\le d$。
+如式 \eqref{eq:archlam} 之前的证明，展开 $(T-T_0)^{\otimes d}$，
+有一个非零投影项至多含有
+$(t-1)R_j\le d/16$ 个 $T_0$。
+在这些位置分别换成恰当的标准基张量仍能使投影非零。
+余下的 $b\ge15d/16$ 个位置放原来的 $T$。
+将投影乘以 $(d!)^q$ 后取非零坐标 $z$，
+有 $0<|z|\le(d!)^q B^b$。
+
+\proofstep{模数给出的矛盾。}
+把 $T=Z+G$ 代入。
+同一项在一个切分上重复 $t$ 次就被相应的投影消去。
+所以只有至多 $h=(t-1)R$ 个 $Z$ 的项需要保留，且
+\[
+          h(1+\log H/\log M)\le 32d A/S\le d/16 .
+\]
+用整个 $Z$ 的整性条件可得 $H^h z\in M^{b-h}\Z$。
+因此
+\[
+       (14/16)d\log M \le qd\log d + d\log(2+B).
+\]
+由 $A<D$ 和 $J=O_\delta(1)$ 可知 $\log d=O_\delta(\log(2Dq))$，
+这与式 \eqref{eq:treesim-size} 中充分大的 $C_\delta$ 矛盾，定理得证。
+\end{proof}
+
+\begin{lemma}[消除切分间的抵消]\label{lem:orthtree}
+对任意同格式张量 $U,Y$，有
+\[
+ |\langle Y,U\rangle|
+  \le \max_{A\in\mathcal F}\|Y_{A\,|\,A^c}\|_{\rm op}\,
+                     \sqrt{r_{\mathcal F}(U)}\,\|U\|_F .
+\]
+\end{lemma}
+\begin{proof}
+按一组最短分解，记切分 $A$ 上的项数为 $r_A$。
+从当前最小的一个集合 $A$ 开始，在 $A$ 侧投影到这些项的左因子张成的空间。
+把整个当前张量的投影取出，所得 $U_A$ 在该切分上秩至多 $r_A$。
+对剩余部分，相当于作正交补投影，于是原来指定给 $A$ 的项全消失。
+其余每一项所用的切分均把 $A$ 整个放在一侧，
+故这一步不会增加它在自己切分上的秩。
+删去 $A$ 继续，得 $U=\sum_A U_A$，并由每一步的勾股定理有
+$\sum_A\|U_A\|_F^2=\|U\|_F^2$。
+各项分别用奇异值分解，再对 $\sum_A\sqrt{r_A}\|U_A\|_F$ 用柯西不等式即证。
+\end{proof}
+
+\begin{theorem}[移动切口和带符号求和]\label{thm:treelow}
+取 $F_n$ 如第 \ref{sec:entangle} 节。固定 $0<\alpha\le1/2$，
+$0\le\epsilon_0<1$。设 $\mathcal F$ 是任意相容切分族，
+每个切分两侧各至少有 $\alpha n$ 个比特。
+若
+\[
+ F_n=Z+G+L,\qquad HZ\in\Z^{2^n},\qquad G\in M\Z^{2^n},\qquad
+                         \|L\|_F\le\epsilon_0\|F_n\|_F ,
+\]
+$H\ge1$，$M\ge2$ 为整数，$\log M\ge C_{\alpha,\epsilon_0}n$，则
+\begin{equation}\label{eq:treelow}
+       r_{\mathcal F}(Z)\left(1+\frac{\log H}{\log M}\right)
+                                 \ge 2^{c_{\alpha,\epsilon_0} n}
+\end{equation}
+对充分大的 $n$ 成立，其中 $c_{\alpha,\epsilon_0}>0$。
+若 $G=0$，则无须整性和分母条件，$r_{\mathcal F}(Z)\ge2^{c_{\alpha,\epsilon_0}n}$。
+\end{theorem}
+
+\begin{proof}
+由定理 \ref{thm:fourth}，对每个这样的切分均有
+\[
+         \|(F_n)_{A\,|\,A^c}\|_{\rm op}\le 2^{-\kappa n}\|F_n\|_F
+\]
+对某个只依赖 $\alpha$ 的 $\kappa>0$ 成立。
+结合引理 \ref{lem:orthtree}，
+若 $\|U-F_n\|_F\le\epsilon_1\|F_n\|_F$，$\epsilon_1<1$，则
+\[
+            r_{\mathcal F}(U)\ge
+       \left(\frac{1-\epsilon_1}{1+\epsilon_1}\right)^2 2^{2\kappa n}.
+\]
+因为内积绝对值下界为 $(1-\epsilon_1)\|F_n\|_F^2$。这就给出 $G=0$ 的结论。
+
+为在式 \eqref{eq:treesim-size} 中只要求线性的位数，先压缩切分族。
+取 $0<\rho<\min(\kappa,\alpha/2)$，将允许切分按不含根的一侧的大小
+分入长度为 $\rho n$ 的半开区间。
+每一组保留全部包含极大的成员，它们两两不交，
+所以每组至多有 $1/\alpha$ 个。每个切分与一个包含它的保留切分相差至多 $\rho n$ 位。
+将这些位逐坐标展开，一个秩一项改用相应的新切分之后秩至多为 $2^{\rho n}$。
+故保留族 $\mathcal F'$ 满足
+\[
+     |\mathcal F'|=O_\alpha(1),\qquad
+           r_{\mathcal F'}(Z)\le 2^{\rho n}r_{\mathcal F}(Z)
+\]
+（这里可固定 $\rho=\min(\kappa/2,\alpha/4)$）。
+取 $T=F_n-L$，$B\le2\|F_n\|_F$，$\delta=(1-\epsilon_0)/4$。
+由 $D=2^n$，定理 \ref{thm:treesim} 对 $\mathcal F'$ 适用，得到 $T_0$。
+它到 $F_n$ 的相对距离至多 $\epsilon_1=(1+\epsilon_0)/2$。
+对 $U=T_0$ 使用前面的实数下界，因 $2\kappa-\rho>\kappa$，立即得到
+\eqref{eq:treelow}。
+\end{proof}
+
+\subsection{让整除精度随指数变化，再多检查一段数字}
+
+\begin{corollary}[逐项放入整个 $3$ 的幂]\label{cor:treeexp}
+沿用定理 \ref{thm:treelow} 的 $\alpha,\epsilon_0,\mathcal F$。
+存在 $\beta>0$ 和 $c>0$，使对充分大的 $n$ 及每个 $0\le b\le\beta n$，
+下列结论成立。令
+\[
+     F_{n,b}(t)=1_{\{205\cdot9^t\bmod2^{n+3+b}\in\cS_{n+3+b}\}},
+                \qquad 0\le t<2^n .
+\]
+若
+\begin{equation}\label{eq:treeexp}
+ F_{n,b}(t)=Z(t)+3^{2t} g(t)+L(t),\qquad
+ g(t)\in\Z,\qquad HZ(t)\in\Z,\qquad
+ \|L\|_F\le\epsilon_0\|F_{n,b}\|_F ,
+\end{equation}
+则
+\[
+           r_{\mathcal F}(Z)\,(1+2^{-n}\log H)\ \ge\ 2^{cn}.
+\]
+即使把整数 $g(t)$ 任意逐项选取，允许分母有 $2^{n+o(n)}$ 位，
+树上任意平衡切口的带符号外积和仍需要指数多项。
+\end{corollary}
+
+\begin{proof}
+先取 $b=0$。任选充分大的固定整数 $a$，
+给全部张量逐坐标乘以 $P(t)=1_{\{t\ge2^{n-a}\}}$。
+这是常数一减去最高 $a$ 位全零的指示函数，两个函数都在每个切分上为秩一。
+故 $r_{\mathcal F}(P Z)\le2r_{\mathcal F}(Z)$。
+余下的整除误差都被 $M=3^{2^{n-a+1}}$ 整除。
+另一方面
+\[
+              \|(1-P)F_n\|_F^2\ll\lambda^{n-a}
+\]
+因为前 $2^{n-a}$ 个指数至少通过了 $n-a+3$ 位的检查才能被计入。
+取 $a$ 充分大即可把这部分当作额外实误差，仍有固定上界小于一。
+用定理 \ref{thm:treelow} 即得。
+
+对于 $b>0$，引用后文的低位渐近式，实际上只需要定理 \ref{thm:seven}
+的证明对较短窗口给出的估计。对 $N=2^n$ 及 $2^{n-a}$ 分别使用，
+因为 $n+3+b\le1.4(n-a)$ 对固定 $\beta<0.4$ 和充分大的 $n$ 成立，
+故有
+\[
+ \|F_{n,b}\|_F^2\asymp \lambda^n 2^{-(1-s)b},\qquad
+ \|(1-P)F_{n,b}\|_F^2/\|F_{n,b}\|_F^2=(1+o(1))2^{-a}.
+\]
+从零而非一开始只改变至多一项。
+同时 $0\le F_{n,b}\le F_n$，故每个展平的算子范数都不超过 $F_n$ 相应的范数。
+因此定理 \ref{thm:treelow} 证明中所需的指数缺口仍然成立，
+只要取 $(1-s)\beta<\kappa$ 并将 $\kappa$ 减半。
+该证明及上面的截去小指数步骤完全适用。
+\end{proof}
+
+\noindent\textbf{具体可排除的表示。}
+例如，若允许把输入位任意排序，给出多个前缀与其补集的函数乘积，
+各自可再乘因子 $c\,9^{jt}$（$c$ 是任意常数，$j$ 是任意整数），
+这些因子可分配到两侧而不增加项数。
+只要每个前缀的长度在 $\alpha n$ 与 $(1-\alpha)n$ 之间，
+且所有项共用同一排列，就落在上述下界范围。
+这一步不限制局部计算，也不要求各项为实数。
+整除误差还可要求是 $205\cdot9^t$ 的倍数，这只是缩小允许范围。
+定理并未要求只检查一个给定指数的算法生成整张表，
+也没有排除使用彼此交叉、无法放在同一棵树上的切分。

@@ -1,0 +1,195 @@
+\section{用嵌套的切分处理任意大的模数}\label{sec:laminar}
+
+本节进一步加强定理 \ref{thm:price}。真正决定该渐近代价的参数
+可以取为分母位数与模数位数的\emph{比值}。证明会用到多个切分的同时投影，
+它也适用于一部分由不同共享指标组成的目标。
+
+\begin{theorem}[任意模数下的代价曲线]\label{thm:laminar}
+在 \eqref{eq:price-model} 的模型下，允许 $M=M_N\ge2$ 任意增长。
+设 $\epsilon\le\epsilon_0<1$，则
+\begin{equation}\label{eq:finite-laminar}
+ J\,2^{W/\Lambda}
+ \left(1+\frac{\log H}{\log M}\right)
+ \gg_{k,\epsilon_0}\frac{N}{1+\log N}.
+\end{equation}
+若 $\log M\ge C_{k,\epsilon_0}\log(2N)$，右边可直接换成 $N$ 的常数倍。
+特别地，若给定非负常数 $\alpha,\beta$，允许
+\begin{equation}\label{eq:permit-laminar}
+ 1+\frac{\log H}{\log M}\le N^{\alpha+o(1)},\qquad
+ J\le N^{\beta+o(1)},
+\end{equation}
+则在 $\epsilon\to0$ 要求下，最佳的渐近代价系数仍为
+$(1-\alpha-\beta)_+$。
+\end{theorem}
+
+\subsection{如何选取不交或嵌套的切分}
+称非空真子集族 $\mathcal F$ 为层状族，如果其任意两个成员互不相交或一个包含另一个。
+切分 $A$ 指 $A$ 与其补集的二分。
+记 $\delta_I(A)$ 为集合 $I$ 是否跨过切分 $A$ 的指示函数。
+对这两种允许的指标集合，均能找到层状族 $\mathcal F$ 和正数 $y_A$，使
+\begin{equation}\label{eq:treepacking}
+ \sum_{A\in\mathcal F} y_A=\Lambda,\qquad
+ \sum_{A\in\mathcal F} y_A\delta_I(A)\le\Delta(I)
+ \quad\text{对所有许可的 } I.
+\end{equation}
+
+为看这一点，对 \eqref{eq:cutprice} 取线性规划对偶。
+允许任意共享指标时，原问题相应增加变量 $x_I$，
+代价为 $\Delta(I)$，跨越约束中的系数为 $\delta_I(A)$。
+最优值为 $\Delta(S)$，下界由投影积分给出，上界取 $x_S=1$。
+每个切分只记不含指定根点的那一侧。对偶就是满足
+\eqref{eq:treepacking} 的不等式且最大化权重和。
+在最优解中再取使 $\sum_A y_A |A|^2$ 最大者，
+有界性由任一切分都跨过某条二元边得到。
+若两个正权重集合 $A,B$ 相交但互不包含，
+将二者最小的权重从二者分别移到交集、并集。
+两项新集合非空也不含根点。因为
+\[
+ \delta_I(A\cap B)+\delta_I(A\cup B)
+ \le\delta_I(A)+\delta_I(B),
+\]
+所有上界仍成立。这个不等式直接按 $I$ 是否跨过两个原切分分类可见。
+权重和不变，而平方和严格增大，矛盾。
+
+因此在 \eqref{eq:price-model} 中每个代价至多为 $W$ 的项
+都可以指派给一个 $A\in\mathcal F$，使它沿该切分的矩阵秩至多为
+$2^{W/\Lambda}$。以下证明只需要把 $Z$ 写成这样的项之和。
+不要求每项的坐标有理，仅要求它们的和满足整数格条件。
+
+\subsection{一个有整数倍数的正交投影}
+对任一复内积空间 $V$，在 $V^{\otimes d}$ 上置
+$\mathcal B_t$ 为下列子空间之和：任取 $t$ 个副本位置，取所有在这些位置上对称的张量。
+记 $P_t$ 为投影到 $\mathcal B_t^\perp$ 的正交投影。
+
+\begin{lemma}\label{lem:sym}
+$P_t$ 是置换算子的有理线性组合，在张量积标准基下 $d!P_t$ 是整数矩阵。
+若 $\rho$ 为迹为一的半正定算子，$\|\rho\|_{\rm op}\le h$，则
+\begin{equation}\label{eq:symprob}
+ \operatorname{tr}\big((1-P_t)\rho^{\otimes d}\big)
+ \le \binom dt(2h)^t\exp(1/h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+在对称群的有理群代数中，把所有 $t$ 个位置上的置换平均算子相加得到 $B$。
+它是中心元，且在任意酉表示中是半正定的。
+其核是在每组 $t$ 个位置上对称投影的核的交。
+看左正则表示中的有理最小多项式。零若是根就是单根，
+因为 $B$ 自伴。故投影到核的算子可写为 $B$ 的有理多项式，
+得到有理中心幂等元 $P$。若零不是根取 $P=0$。
+正则表示忠实，故在每个置换张量表示中 $P$ 的作用就是 $P_t$。
+对任意置换 $\sigma$，$P$ 在该置换处的系数乘以 $d!$ 等于
+左正则表示中 $\sigma^{-1}P$ 的迹。
+因 $P$ 是中心幂等元，$\sigma^{-1}P$ 的本征值只能是零或单位根。
+上述迹既是有理数又是代数整数，故为整数。
+
+$\rho^{\otimes d}$ 与全部置换对易。对其每个特征空间，
+子空间之和的维数不超过各自维数之和。
+所以 \eqref{eq:symprob} 左边至多为 $\binom dt$ 乘一组 $t$ 个位置的对称投影的贡献。
+若 $\rho$ 的本征值是 $\lambda_j$，
+后一贡献是 $\prod_j(1-\lambda_j z)^{-1}$ 的 $z^t$ 系数，
+由对称张量的单项式基可见。
+取 $z=1/(2h)$，用 $-\log(1-u)\le2u$ 对 $0\le u\le1/2$ 成立即得。
+\end{proof}
+
+给 $k$ 点张量取 $d$ 个副本。对 $A\in\mathcal F$，
+把 $A$ 内的点合为一个空间，仅在它的 $d$ 个副本上用上述投影，记为 $P_{A,t}$。
+这些投影两两对易。对不交集合这很直接。
+若 $A\subseteq B$，则在 $B$ 侧作一次置换就是在 $A$ 和 $B\setminus A$
+两侧同时作该置换。$P_{A,t}$ 与它对易，因为它来自中心元。
+
+\subsection{将接近目标的张量截成各切分均平坦的张量}
+写 $T=D_N-L=Z+G$，令 $F=|\mathcal F|$，
+$\delta=1-\epsilon_0$。
+取充分大的常数 $C=C_{k,\delta}$。
+只要某个切分下仍有大于 $C$ 的奇异值，就去掉相应的一个奇异向量外积项。
+每次范数平方减少去掉的奇异值的平方，故至多有 $4N/C^2$ 步。
+记去掉的项的总和为 $E$，令 $T'=T-E$。
+由于 $D_N$ 在每一切分上的算子范数都是一，
+一个去掉的项与 $D_N$ 的内积绝对值至多为其奇异值。
+这些奇异值的和至多为 $4N/C$，由柯西不等式即得。
+故取 $C\ge8/\delta$ 后，
+\[
+ |\langle T',D_N\rangle|\ge\delta N/2,\qquad
+ \|T'\|_F\ge\delta\sqrt N/2 .
+\]
+终止时每个所选切分上 $T'$ 的算子范数都至多为 $C$。
+对单位张量 $T'/\|T'\|_F$ 在 $A$ 侧的约化矩阵
+$\rho_A=T'_A(T'_A)^*/\|T'\|_F^2$，
+这里 $T'_A$ 表示展平矩阵，便有
+$\|\rho_A\|_{\rm op}\le h=C_1/N$，$C_1=4C^2/\delta^2$。
+
+这里必须避免把临时删去的项算进有理分母。
+直接用 $4N/C^2$ 同后面的投影参数相乘会抵消选择大 $C$ 的收益。
+为此在上述操作中先固定下限 $C_*=8/\delta$，从若干个尺度里选一次截断。
+确切地说，在每步总取当前所有所选切分中的\emph{最大}奇异值，直到不超过 $C_*$。
+记被删去的奇异值为 $\sigma_i$。
+一次删除可写成所用切分某一侧的正交投影，也可等价地写成另一侧的正交投影。
+因切分层状，对于任何其他切分，都可选完全位于其一侧的写法，
+所以其他切分的算子范数不会增大。这证明 $\sigma_i$ 不增。
+
+令 $C_j=2^j C_*$，$0\le j<J_*$，则
+\[
+ \sum_{j<J_*} C_j^2\,\#\{i:\sigma_i>C_j\}
+ \le\frac43\sum_i\sigma_i^2\le\frac{16}3 N.
+\]
+给定任意固定小常数 $\xi>0$，取 $J_*$ 充分大，
+可选一个 $C=C_j$，使得停止在该尺度时删去的总项数
+$R_E\le \xi N/C^2$。
+该 $C$ 仍有只依赖 $k,\delta,\xi$ 的常数上界。
+用这个尺度定义实际的 $T',E,C_1$。
+
+\subsection{投影非零与整除误差的比例}
+取 $d=N^2$，$t=\lceil 32 C_1 d/N\rceil$。
+先设 $N$ 充分大，使 $t\le d$。由引理 \ref{lem:sym}，
+每个 $P_{A,t}$ 使归一化的 $T'^{\otimes d}$ 损失的范数平方至多为
+$(2\mathrm e C_1 d/(tN))^t \exp(N/C_1)=o(1)$。
+所有投影对易，故它们的乘积 $P_*$ 满足
+\[
+ P_* T'^{\otimes d}\ne0.
+\]
+对某个切分的秩一项，即使它在不同副本中有不同的系数，
+只要\emph{同一个}这样的外积项出现在至少 $t$ 个位置，这一项就被投影消去。
+这是因为在该切分的一侧，$t$ 个副本完全对称。
+所以对同一切分的若干低秩项，
+若总共出现的次数大于 $t-1$ 乘以它们的秩之和，
+将每一项按秩展开，鸽巢原理保证每个展开项都被消去。
+各个切分的投影对易，因此对指派给不同切分的项也可把这些上界相加。
+
+展开 $(T-E)^{\otimes d}$，保留一个经 $P_*$ 作用后非零的项。
+其中来自 $E$ 的副本数 $a$ 至多为
+\[
+ a\le (t-1)R_E\le128\xi d/\delta^2.
+\]
+取 $\xi\le\delta^2/512$ 使 $a\le d/4$。
+将这 $a$ 个位置按坐标展开，可把它们各自换成某个标准基张量，
+且投影结果仍非零。到此临时删去的项已经不参与算术计算。
+其余 $b=d-a\ge3d/4$ 个位置保持为 $T$。
+将所得张量乘以整数矩阵 $(d!)^F P_*$，取任一非零坐标 $z$，则
+\begin{equation}\label{eq:archlam}
+ 0<|z|\le (d!)^F(2\sqrt N)^b.
+\end{equation}
+
+再将 $b$ 个 $T$ 写成 $Z+G$ 展开。
+由上述消去性，含超过
+$h_0=\lfloor(t-1)J\,2^{W/\Lambda}\rfloor$ 个 $Z$ 的项投影后全为零。
+若 $h_0\ge b$，已有 $J\,2^{W/\Lambda}\gg_{k,\delta} N$，足够。
+否则，因 $HZ$ 为整数且 $G$ 逐项被 $M$ 整除，
+\[
+ H^{h_0}z\in M^{b-h_0}\Z .
+\]
+在这里，代价较低的项可以分别为复张量。只有决定哪些项消失时才需要将 $Z$ 拆开，
+在检查剩余项的格时使用整个 $Z$。结合 \eqref{eq:archlam} 得
+\[
+ b\log M\le h_0\log(HM)+O_k(d\log(2N)).
+\]
+若 $\log M\ge C_{k,\epsilon_0}\log(2N)$，以足够大的常数吸收最后一项，
+代入 $h_0$ 上界就得到定理的加强版。否则由 \eqref{eq:logcost} 取 $m_0=M$
+即得 \eqref{eq:finite-laminar}。有限多个小 $N$ 可调整常数。
+证明中较大模数的情形不需要调用分拆秩的域扩张定理。
+
+\proofstep{匹配的上界。}
+仍用定理 \ref{thm:price} 的构造。
+这时允许 $M$ 任意大，$B_0$ 的选择保证
+$\log B_0\le\log M+O_{A,k}(\log(2N))$。
+因此 $1+\log H/\log M\le N^{a_0+o(1)}$。
+代价计算不变，给出 \eqref{eq:permit-laminar} 下匹配的上界。定理得证。

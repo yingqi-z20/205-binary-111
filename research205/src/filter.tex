@@ -1,0 +1,579 @@
+\section{以多尺度差分消去精度损失}\label{sec:filter}
+
+本节把式 \eqref{eq:precise-degree} 在任意固定多项式范围内的上下界拉到同一量级。
+仍取 $s=\log_2\lambda$。首先陈述不涉及张量的结果。
+
+\begin{theorem}[线性精度的短关系]\label{thm:filter}
+固定正奇数 $D$ 和 $0<\gamma<1$。
+若 $n\ge C_{D,\gamma}(d+2)^\gamma$，则定理 \ref{thm:precise}、
+推论 \ref{cor:precise} 和推论 \ref{cor:dyadichigh} 都可以改用
+\[
+                     E=d+\log_2 n .
+\]
+其中常数可依赖 $D,\gamma$。后一个推论可同时取
+$B=O_{D,\gamma}(d+\log n)$ 和 $\sum_y|a_y|\le 2^{O_{D,\gamma}(d)}$。
+\end{theorem}
+
+次数可以比窗口的位数大，
+因此不能把每次降一次的差分分别放进一个互不相交的槽中。
+我们的做法是在两端用 $O(\log k)$ 位放下一个消去 $\gg k$ 阶低次项的整系数算子。
+在中部另用 $O((\log k)^3)$ 位处理所有奇素数。每个算子的系数绝对值之和为 $2^{O(k)}$，但它不是通常的高阶差分。
+恢复通常的高阶差分会花费比 $k$ 多得多的精度。
+关键在于把这一步安排在归纳返回之后，使它在不同深度的代价不相加。
+
+\subsection{合法支撑、消失矩和单位根}
+
+对整系数洛朗多项式 $A$，记 $\|A\|_1$ 为系数绝对值之和。
+在第一个引理中，常数可依赖 $D$ 与固定的 $\rho>0$。
+令 $u=1/s+\rho$。以 $k$ 为趋于无穷的整数。
+
+\begin{lemma}[短区间内的消失矩]\label{lem:filter}
+存在非零 $A\in\Z[X]$，$\deg A\le U=\lceil k^u\rceil$，
+$\log_2\|A\|_1=O(k)$。支撑中每个指数 $t$ 都使 $Dt$ 合法。
+并且有固定常数 $c,C>0$，使
+\[
+ \operatorname{ord}_1 A\ge ck,\qquad
+ \operatorname{ord}_\zeta A\le Ck\quad(\zeta\ \text{为任意单位根}).
+\]
+\end{lemma}
+\begin{proof}
+取 $h=\lceil\log_\lambda k\rceil+C_D$。在低 $h$ 位选 $k$ 个互异的奇合法数，
+例如末两位固定为 $01$，在其上再接一位零和任意合法串。
+再在高处用 $O_D(1)$ 位校正到模 $D$ 为零，中间留零，
+得到 $Dz_1,\ldots,Dz_k$。于是 $z_j$ 为奇数，$z_j\ll_D k^{1/s}$，
+且与式 \eqref{eq:dyadic-extension} 中的节点一样，
+\[
+                     \sum_{a\ne j}v_2(z_j-z_a)\le C_0 k .
+\]
+取 $J=\lfloor(\rho/2)\log_2 k\rfloor$，
+以 $t_{ij}=2^i z_j$，$0\le i\le J$，$1\le j\le k$ 为指数。
+这些数互异，小于 $U$，乘以 $D$ 后仍合法。
+考虑系数各自独立地取 $0,\ldots,2^k-1$ 的多项式，
+一共有 $2^{(J+1)k^2}$ 种。
+
+令 $a=\lceil ck\rceil$。记录每个多项式的 $a$ 个矩
+$\sum b_{ij}t_{ij}^r$，$0\le r<a$。
+记录种数的二进对数至多为
+\[
+ a\big(k+O(\log k)\big)+\tfrac12 a(a-1)\log_2 U .
+\]
+将 $c>0$ 固定得充分小，这个数小于 $(J+1)k^2$。
+两个不同多项式的记录相同，其差 $A$ 满足第一条重数下界，
+因为各阶矩就是 $(X\,d/dX)^r A$ 在 $1$ 处的值。
+
+任取一个单位根 $\zeta$，在 $\overline{\Q}_2$ 中计算，$v_2(\zeta)=0$。
+写 $a_{ij}$ 为差的系数，取最小的含非零系数的 $i$。
+若 $A$ 在 $\zeta$ 处的重数至少为 $R+k$，$R=\lceil(C_0+2)k\rceil$，
+则对 $R\le r<R+k$，将第 $r$ 阶矩等式除以 $2^{ir}$，有
+\[
+             v_2\left(\sum_j a_{ij}\zeta^{t_{ij}}z_j^r\right)\ge R .
+\]
+对每个 $j$，将这 $k$ 式按 $\prod_{a\ne j}(X-z_a)$ 的系数相加。
+除 $j$ 外的项全消去，且 $z_j$ 是二进单位，故
+$v_2(a_{ij})\ge R-C_0 k>k$。这与存在非零且绝对值小于 $2^k$ 的系数矛盾。
+\end{proof}
+
+
+
+\subsection{两端的算子与埃尔米特插值}
+
+以下固定 $0<\tau<\sigma<1$。用 $d_0$ 表示原始次数上界，
+$\ell=\lceil\log_2(d_0+2)\rceil$，$d_0^\tau\le k\le d_0^\sigma$。
+所有常数可依赖 $D,\tau,\sigma$。令 $\mathcal T_b P(z)=P(z+b)$，
+$\Delta_b=\mathcal T_b-1$，$\partial=d/dz$。
+在至多 $d_0$ 次的多项式上，所有作用于导数或差分的幂级数都自动截断。
+对有理数 $a$ 记 $|a|_\diamond=\max(|a|,|a|_2)$，$|2|_2=1/2$。
+
+\begin{lemma}[在实处和二进处同时消掉一段泰勒项]\label{lem:filter-hermite}
+存在整数 $r\asymp k$ 和一族整系数多项式 $B_\alpha(X)$，满足
+\begin{enumerate}
+ \item 每个非零系数的指数 $z$ 都使 $Dz$ 合法，且能用 $O(\ell)$ 位表示。
+ $\|B_\alpha\|_1\le2^{O(k)}$，
+ $\operatorname{ord}_1 B_\alpha\ge c_1 k$，其中 $c_1>0$ 固定。
+ 族中有一个 $B_0$ 在 $1$ 处恰为 $r$ 重零点。
+ \item 在有理形式幂级数环中，有
+ \begin{equation}\label{eq:hermite-series}
+  Y^r U(Y)=\sum_\alpha b_\alpha Y^{e_\alpha}B_\alpha(\exp Y),
+     \qquad U(0)=1 ,
+ \end{equation}
+ 其中 $e_\alpha$ 非负，族的大小为 $O(k+\ell)$，
+ $|b_\alpha|_\diamond\le2^{O(k\ell)}$，且对每个 $j\ge1$ 有
+ \[
+                |[Y^j]U|_\diamond,\quad |[Y^j]U^{-1}|_\diamond
+                         \le 2^{O(\ell j)} .
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+在引理 \ref{lem:filter} 中固定一个 $\rho>0$，例如 $\rho=1$。
+写 $A(X)=\sum_z a_z X^z$，$r=\operatorname{ord}_1 A$。
+只用到 $ck\le r\le Ck$。取
+\[
+ h=\lfloor ck/(4\ell)\rfloor,\qquad J=\lceil C_0\ell\rceil,\qquad
+ K=(J+1)(h+1)\ge2r ,
+\]
+其中 $C_0$ 足够大。令 $F(Y)=A(\exp Y)$，取
+\[
+ B_{i,e}(X)=\sum_z a_z z^e X^{2^i z},\qquad
+                0\le i\le J,\quad 0\le e\le h ,
+\]
+约定 $z^0=1$。有 $B_{i,e}(\exp Y)=F^{(e)}(2^iY)$，
+故重数至少为 $r-e$，其中 $B_{0,0}=A$。其余第一项条件由 $e\ell=O(k)$ 立得。
+
+对次数小于 $K$ 的多项式 $P(T)$，
+在 $2^i$ 处的 $0$ 至 $h$ 阶导数确定 $[T^r]P$。写这个公式为
+\[
+              [T^r]P=\sum_{i,e} c_{i,e}P^{(e)}(2^i).
+\]
+这里 $|c_{i,e}|_\diamond\le 2^{O(K\ell)}$。
+具体地，取
+$L_i(T)=\prod_{j\ne i}((T-2^j)/(2^i-2^j))^{h+1}$，
+将 $(T-2^i)^e L_i(T)/e!$ 乘以 $1/L_i(T)$ 在 $2^i$ 处
+到 $h-e$ 次的泰勒截断，即得对应的基多项式。
+展开时各分母因子为 $2^i-2^j$ 或阶乘里的正整数，因子个数 $O(K)$，
+每个因子绝对值及其倒数的二进绝对值都至多 $2^{O(\ell)}$。
+分子也满足相同大小的乘积界，展开项数至多 $2^{O(K\ell)}$。
+
+对 $F(TY)$ 逐次使用这个公式。取 $b_{i,e}=c_{i,e}/[Y^r]F$，
+便得式 \eqref{eq:hermite-series}，且 $U=1+O(Y^{K-r})$。
+分母 $[Y^r]F=\sum a_z z^r/r!$ 是非零有理数，分子和分母均至多 $2^{O(k\ell)}$。
+对 $j\ge K-r\ge r$，指数函数展开给出
+$|[Y^j]U|_\diamond\le2^{O((k+j)\ell)}\le 2^{O(j\ell)}$，
+在二进处用 $v_2(n!)\le n$ 即可。
+取倒数时至多按 $j$ 的有序分拆求和，仍有同阶的上界。
+\end{proof}
+
+\subsection{中段的一族算子同时处理全部奇素数}
+
+在这一段不再要求一族算子的有理系数表示在实处也小。
+对素数 $p$，$\Z_{(p)}$ 表示分母不被 $p$ 整除的有理数环。
+本段最重要的区别是，对于每个奇素数可以使用同一族中的不同子集，
+最后控制的是同一个有理多项式的分母。
+
+\begin{lemma}[中段的局部消元]\label{lem:filter-odd}
+在上述 $d_0,\ell,k$ 下存在一族整系数多项式 $C_\alpha$，
+正奇数 $W$ 及正整数 $H_0,S$，满足
+\begin{align*}
+ &\log_2 W=O(\ell^{23}),\qquad S=O(k\ell^4),\qquad
+                 \log_2 H_0=O(k\ell^7),\\
+ &\|C_\alpha\|_1\le2^{O(k)},\qquad \operatorname{ord}_1 C_\alpha\ge k/2 .
+\end{align*}
+每个支撑指数 $z$ 都使 $Dz$ 合法且有 $O(\ell^3)$ 位。
+对每个奇素数 $p$ 及每个 $j\ge0$，在 $\Z_{(p)}[[X-1]]$ 中有
+\begin{equation}\label{eq:filter-ideal}
+ H_0\big(X^{W/2^j}-1\big)^S
+                         \ \in\ (C_\alpha(X):\alpha).
+\end{equation}
+右侧是该族生成的理想。分数幂按 $X=1$ 处的二项式级数解释。
+\end{lemma}
+\begin{proof}
+\proofstep{留出乘法所需的位。}
+取 $b=\lceil C_3\ell^2\rceil$，$S=2^{\lceil\log_2(k\ell^4)\rceil}$，
+$g=\log_2 S$，令
+\[
+       \mathcal Z=\left\{\sum_{i=0}^{g-1}\epsilon_i 2^{bi}:
+                                  \epsilon_i\in\{0,1\}\right\}.
+\]
+取 $\mathcal V=\{v\in\Z_{\ge0}:Dv\in\cS_{b-1}\}$。
+若 $z\in\mathcal Z$ 且 $v\in\mathcal V$，则 $Dvz$ 的各个 $b$ 位段
+或者为零，或者是最高位为零的 $Dv$，所以一定合法。
+对每个奇素数 $p$，对 $1\le t\le S$ 均可取 $t$ 个 $v_i\in\mathcal V$ 使
+\begin{equation}\label{eq:filter-unit}
+                  \det\big(\tbinom{v_i}j\big)_{\substack{1\le i\le t\\0\le j<t}}
+                              \in\Z_{(p)}^\times .
+\end{equation}
+确实，先在低 $b_0=O_D(\ell)$ 位取 $S$ 个不同的 $Dv$，
+用合法串的增长和高位余数校正即可。若 $p>2^{b_0}$ 则任取其中 $t$ 个。
+若 $p\le2^{b_0}$，取最小的 $p^a>S$，
+由引理 \ref{lem:odd} 在 $b-1$ 位中取 $Dv_i\equiv D(i-1)\bmod Dp^a$。
+矩阵行列式是范德蒙德乘积除以 $\prod_{j<t}j!$，
+分子分母的 $p$ 进赋值相同。
+
+\proofstep{同时控制多数同余碰撞。}
+在 $\mathcal Z$ 上取 $0\le a_z<2^k$，记录最初 $k$ 个幂矩。
+与引理 \ref{lem:filter} 相同，记录种数的二进对数为 $O(k^2\ell^3)$，
+而赋值种数的二进对数为 $Sk\ge k^2\ell^4$。
+取两组记录相同者之差，仍写为 $a_z$。它非零且满足
+$\sum_z a_z z^i=0$，$0\le i<k$。
+固定 $a_{z_*}\ne0$ 的一项。令 $h=\lceil 10\log_2\ell\rceil<g$，
+$\mathcal Z_0$ 为只用前 $h$ 个低段的 $\mathcal Z$。
+取 $W$ 为所有不同 $x,y\in\mathcal Z_0$ 的无序对的
+$|x-y|$ 之积的奇数部分。因为 $2^h=O(\ell^{10})$，$\log_2 W=O(\ell^{23})$。
+
+对每个奇素数 $p$，令
+\[
+ I_p=\{z\in\mathcal Z\setminus\{z_*\}:
+                         v_p(z-z_*)>v_p(W)\},\qquad
+                 f_p(T)=\prod_{z\in I_p}(T-z).
+\]
+固定高段后，低段的 $2^h$ 种选择中至多一种能属于该剩余类。
+故 $|I_p|\le S/2^h=O(k/\ell^6)$。取族
+\[
+            C_{p,v}(X)=\sum_z a_z f_p(z)X^{vz}\qquad(v\in\mathcal V).
+\]
+只需把相同的 $I_p$ 记一次，所以族是有限的。
+$\log_2(1+|f_p(z)|)=O(1+|I_p|\ell^3)$，
+而乘上 $f_p$ 至多损失 $|I_p|$ 个消失矩，得到所需大小和重数。
+取 $H_0=|a_{z_*}|\prod_{z\ne z_*}|z-z_*|$，它具有所述上界。
+
+\proofstep{在每一处消元。}
+令 $\mathcal Z'=\mathcal Z\setminus I_p$，$t=|\mathcal Z'|$。
+在系数环 $\Z_{(p)}[[X-1]]$ 上，把 $T^{v_i}$ 对
+$\prod_{z\in\mathcal Z'}(T-X^z)$ 取余，以 $(T-1)^j$，$0\le j<t$ 为基。
+所得矩阵在 $X=1$ 处正是式 \eqref{eq:filter-unit}，所以可逆。
+因而可以用这些余式表示 $\prod_{z\in\mathcal Z'\setminus\{z_*\}}(T-X^z)$。
+在 $T=X^z$ 代入，乘 $a_z f_p(z)$ 对 $z\in\mathcal Z'$ 相加，
+得到理想中包含
+\[
+              a_{z_*} f_p(z_*)\!
+                    \prod_{z\in\mathcal Z'\setminus\{z_*\}}
+                                      (X^{z_*}-X^z).
+\]
+对其中每个差 $u=z_*-z$，有 $W/(2^j u)\in\Z_{(p)}$。
+于是 $X^{W/2^j}-1$ 为 $X^u-1$ 的倍数，
+因为可将 $(1+(X^u-1))^{W/(2^ju)}$ 展开，
+且 $p$ 进整数的二项式系数仍为 $p$ 进整数。
+各 $X^z$ 为单位，且 $a_{z_*} f_p(z_*)$ 整除 $H_0$，得到式 \eqref{eq:filter-ideal}。
+\end{proof}
+
+
+\subsection{在保留的短段中处理剩余低次项}
+
+\begin{lemma}[带变化模数的短段]\label{lem:filter-node}
+设 $q$ 为奇数，$\log_2 q=O(\ell^{23})$，$l=\lceil\ell^{30}\rceil$，
+$d_0^\tau\le m_0\le C_4 d_0^\sigma\ell^4$，
+$\mathcal B=\{t\in\Z:qt\in\cS_l\}$。
+若次数小于 $m_0$ 的实多项式在 $\mathcal B$ 上距整数至多
+$2^{-C_5m_0 l}$，其中 $C_5$ 充分大，
+则最近整数是一个次数小于 $m_0$ 的有理多项式的值。
+这个多项式在全部整数上的分母整除 $2^{C_6m_0}$，$C_6$ 是固定整数。
+\end{lemma}
+\begin{proof}
+验证引理 \ref{lem:precise-rigidity} 的证明在此仍适用。
+在 $\mathcal B$ 上等概率取 $t$，
+由引理 \ref{lem:odd} 有 $|\mathcal B|\asymp\lambda^l/q$。
+对 $p^j\le2^{\ell^{27}}$，$p$ 为奇素数时，
+由对模 $qp^j$ 的同一估计得每个类的概率至多 $2/p^j$，即使 $p\mid q$ 也成立。
+对 $2^j\le 2^{\ell^{27}}$，先固定 $qt$ 的低 $j$ 位，
+在其余位中去掉接缝限制，用模 $q$ 的均匀性，得概率上界 $O(\lambda^{-j})$。
+对更大模数 $u$，固定高位前缀的简单估计给出
+$O(q\min(u,2^l)^{-s})$，它小于 $m_0^{-100}$。
+故引理 \ref{lem:gcd-height} 的根计数证明逐字适用，
+其中 $d$ 换为 $m_0$，对 $p^j\le m_0^{10}$ 直接取上面的概率界，
+更大幂至多贡献 $O(m_0^{6-10s})$ 乘以次数。
+
+取 $X=2^l$，在 $\mathcal B$ 上对多项式和最近整数作
+引理 \ref{lem:precise-rigidity} 中的矩阵构造，以 $m_0-1$ 为次数上界。
+非零子式的误差上界为
+$2^{O(m_0^2l)}(2^{-C_5m_0l})^{\Omega(m_0)}<1$。
+约分后的结式对数为 $O(m_0^4l)<m_0^6$。
+去掉所有离某个分母根至多 $\sqrt X$ 的整数，
+连同例外点，所占比例为 $O(qm_0 X^{1/2-s})=o(1)$。
+所以非常数分母将迫使 $\log X=O(\log m_0)$，矛盾。
+常数分母的对数为 $O(m_0\log m_0)$；
+同一首项比较和插值外推给出次数界及全部最近整数的一致性。
+
+最后取 $m_0$ 个低 $O(\ell)$ 位互异的合法后缀，在其上加零并校正模 $q$。
+校正总长 $O(\ell^{23}\log\ell+\ell)<\ell^{25}$。
+如式 \eqref{eq:dyadic-extension} 的证明，取后缀长度
+$\lceil\log_\lambda m_0\rceil+O(1)$ 即使分母二进指数为 $O(m_0)$。
+对大于 $2^{\ell^{25}}$ 的素数用同一批节点便无分母；
+对其余奇素数取最小 $p^a>m_0$，则 $p^a\le 2^{\ell^{27}}$，
+上面的模 $qp^a$ 均匀性给出完整剩余系，用引理 \ref{lem:complete} 即可。
+\end{proof}
+
+\subsection{多尺度的递归与相容性}
+
+\begin{lemma}\label{lem:filter-rigidity}
+在定理 \ref{thm:filter} 的固定参数下，对每个充分大的整数 $d_0$，
+置 $L=\lceil d_0^\gamma\rceil$。
+设 $\deg P\le d_0$，$P$ 为实多项式，并且在 $S_L(c)$ 的每个点上
+距整数至多 $2^{-C_*d_0}$，$C_*$ 充分大。
+则最近整数恰是一个次数至多 $d_0$ 的有理多项式的值。
+该结论也允许在 $S_L(c)$ 上加入任意同余类 $c\bmod D$ 中、
+绝对值不超过 $32\cdot2^L$ 的整数，只要在新增点上也满足同一误差界。
+\end{lemma}
+\begin{proof}
+固定 $1-\gamma<\tau<\sigma<1$，取 $R=\lceil\ell^{32}\rceil$。
+位号从 $0$ 至 $L-1$。将这些位分成连续的长 $R$ 的段，末段可加长到不足 $2R$。
+从最低段起隔段保留，且总是保留最高段。
+在头尾各三分之一区间中，每个完整的不保留段都顺次分为尽可能多的
+长 $f=\lceil C_7\ell\rceil$ 的小段，舍去余位。
+中间三分之一区间同样处理，但小段长改为 $f'=\lceil C_7\ell^3\rceil$。
+对一个小段用 $j$ 表示从低端起第二位的位号。
+取 $C_7$ 充分大。于是若 $z$ 在引理 \ref{lem:filter-hermite}
+或 \ref{lem:filter-odd} 的对应多项式支撑中，
+$D2^j z$ 就是该小段内的合法串，且两端各留一位零。
+
+\proofstep{递归的参数。}
+若指定 $t$ 个小段全部为零，记所得的 $S_L(c)$ 子集为 $\Omega$。
+递归到这一步时设剩余次数上界为 $d$，最初 $t=0,\ d=d_0$。
+只在 $d\ge1$ 时继续，取
+\[
+ k=k(t)=\min\left(\lfloor d_0^\sigma\rfloor,\
+               \left\lfloor\frac{C_8d_0}{(t+1)\ell}\right\rfloor\right).
+\]
+每个递归分支都只新增一个全零小段，并将次数上界至少减少 $c_2 k$，
+其中 $c_2=\min(c_1,1/2)$。次数上界减至负数时直接处理零多项式。
+
+将固定的 $C_8$ 取得足够大，就能保证全程 $k\ge d_0^\tau$。
+事实上令 $T=\lfloor C_8d_0^{1-\tau}/(2\ell)\rfloor$，
+在 $0\le t<T$ 上将 $\sum c_2k(t)$ 中第二个分支的部分用调和级数估计，
+得到下界 $(c_2 C_8(\sigma-\tau)\log 2-o(1))d_0$，它可以大于 $d_0$。
+三个区间各自的小段数都 $\gg L/\ell^3\gg T$。
+取最低、最高的尚可选小段 $j_-,j_+$ 和中间区间任一可选小段 $j_0$。
+则
+\begin{equation}\label{eq:filter-budget}
+ R\le j_-,\,L-j_+\ll R+(t+1)\ell,\qquad
+ k(j_-+L-j_+)=O(d_0),\qquad k\ell^{40}=o(d_0).
+\end{equation}
+第一个上界因为跳过一个完整的不保留段，须已删去其中 $\lfloor R/f\rfloor$
+个小段。后两式只用 $k(t)$ 的两个上界。
+
+\proofstep{始终可用的实界与分母界。}
+在任意 $\Omega$ 上，次数至多 $d_0$ 的多项式 $F$ 有
+\begin{align}
+ \sup_{|z|\le64\cdot2^L}|F(z)|
+     &\le 2^{O(d_0)}\sup_{z\in\Omega}|F(z)|,\label{eq:filter-remez}\\
+ F(\Omega)\subseteq\Z\quad &\Longrightarrow\quad
+ F(c+D\Z)\subseteq 2^{-C_2d_0}\Z ,\label{eq:filter-dyad}
+\end{align}
+其中 $C_2$ 取整数。前式只用最高保留段中的前缀和最低保留段中的余数校正，
+照引理 \ref{lem:two-bounds} 的实插值证明即可。
+后式只需 $\Omega$ 中的 $S_R(c)$。
+取低 $O(\log d_0)$ 位互异的合法节点，控制二进分母如引理 \ref{lem:two-bounds}。
+对奇素数 $p$ 若它大于这些节点的最大差，则用同一组节点插值即可。
+其余奇素数取最小 $p^h>d_0$，
+在低 $R$ 位中由引理 \ref{lem:odd} 找到模 $D p^h$ 的所有代表，
+对 $(z-c)/D$ 用引理 \ref{lem:complete}，得奇素数处无分母。
+这就是推论 \ref{cor:dyadichigh} 开头的局部论证。
+以上两个界也适用于下一步的 $\Omega$。
+
+
+
+\proofstep{递归只使用精度代价较低的算子。}
+证明如下断言，在 $\Omega$ 上次数至多 $d$ 的实多项式 $P$
+距整数至多 $\epsilon=2^{-A_*d_0-B_*d}$ 时，
+最近整数是次数至多 $d$ 的有理多项式的值。
+对 $j=j_-,j_+$ 使用引理 \ref{lem:filter-hermite} 的同一族算子，
+对 $j=j_0$ 使用引理 \ref{lem:filter-odd}。
+记全部这些平移算子为
+\[
+ \mathcal F\ \in\
+ \{B_\alpha(\mathcal T_{D2^{j_-}}),\
+   B_\alpha(\mathcal T_{D2^{j_+}}),\
+   C_\alpha(\mathcal T_{D2^{j_0}})\}.
+\]
+零算子可以删去。每个算子降低次数 $r_{\mathcal F}\ge c_2 k$，
+所用整数系数的绝对值之和至多 $2^{C_9 k}$。
+先取 $B_*\ge C_9/c_2$，再取 $A_*$ 充分大。
+以下形如 $\epsilon\,2^{O(d_0)}$ 的界中常数不依赖这两个精度参数。
+$d=0$ 显然。对 $\mathcal F$ 所在的小段新置零，
+所得集合内每点的 $\mathcal F P$ 距整数至多
+$\epsilon 2^{C_9 k}\le 2^{-A_*d_0-B_*(d-r_{\mathcal F})}$，
+因为每次平移都是在全零小段中放入带两端保护零的合法串，且保持同余类。
+若 $d<r_{\mathcal F}$，取 $Q_{\mathcal F}=0$，
+否则由归纳假设取得最近整数多项式 $Q_{\mathcal F}$。
+由式 \eqref{eq:filter-remez}、\eqref{eq:filter-dyad} 得
+\begin{align}
+ \deg Q_{\mathcal F}&\le d-r_{\mathcal F},\qquad
+       Q_{\mathcal F}(c+D\Z)\subseteq 2^{-C_2d_0}\Z,\label{eq:filter-local}\\
+ \sup_{|z|\le64\cdot2^L}|\mathcal F P(z)-Q_{\mathcal F}(z)|
+       &\le\epsilon\,2^{O(d_0)} .\label{eq:filter-local-real}
+\end{align}
+负次数表示零多项式。
+
+\proofstep{同一个原函数。}
+对任意两个算子 $\mathcal F,\mathcal G$ 都有
+\[
+                       \mathcal F Q_{\mathcal G}=\mathcal G Q_{\mathcal F}.
+\]
+实际上 $\mathcal F,\mathcal G$ 交换，最大平移量不超过 $2^L$，
+故由式 \eqref{eq:filter-local-real} 两边在 $[0,2^L]$ 上
+相差至多 $\epsilon\,2^{O(d_0)}$。在 $d+1$ 个同余点上，
+这小于式 \eqref{eq:filter-local} 中公分母的倒数，故相等。
+取 $\mathcal F_0=B_0(\mathcal T_{D2^{j_-}})$，解
+$\mathcal F_0 Q=Q_{\mathcal F_0}$，其中 $Q$ 为至多 $d$ 次有理多项式。
+这是可解的，因为 $\mathcal F_0$ 是 $\partial^r$ 乘以导数的常数项非零的幂级数。
+于是 $\mathcal FQ-Q_{\mathcal F}$ 在 $\mathcal F_0$ 的核中，即次数小于 $r$。
+特别地，对任意非零步长 $b$，
+\begin{equation}\label{eq:filter-common}
+                   \Delta_b^r\mathcal FQ=\Delta_b^r Q_{\mathcal F}.
+\end{equation}
+下面会再给 $Q$ 加上次数小于 $2r$ 的多项式，
+但只在取得三个估计之后才这样改动。这三个估计只涉及阶数至少为 $2r$ 的差分。
+
+\proofstep{最高一段给出实界。}
+取 $H_+=D2^{j_+}$，在次数至多 $d_0$ 的多项式上用
+$[-32\cdot2^L,32\cdot2^L]$ 内的上确界范数。
+有 $\|\partial\|\ll d_0^3 2^{-L}$，例如展开为第一类切比雪夫多项式，
+在 $[-1,1]$ 上各展开系数至多为上确界的两倍，第 $i$ 项基函数的导数模至多 $i^2$。
+所以对 $Y=H_+\partial$，有 $\|Y\|\le 2^{-R/2}$，$\exp Y=\mathcal T_{H_+}$。
+由式 \eqref{eq:hermite-series} 得算子恒等式
+\[
+ \Delta_{H_+}^r=
+   \left(\frac{\exp Y-1}{Y}\right)^r U(Y)^{-1}
+                 \sum_\alpha b_\alpha Y^{e_\alpha} B_\alpha(\mathcal T_{H_+}).
+\]
+其中 $U(Y)^{-1}$ 和 $(\exp Y-1)/Y$ 范数都至多为二。
+再乘 $\Delta_{H_+}^r$，用式 \eqref{eq:filter-common} 对 $Q$ 代换，
+由式 \eqref{eq:filter-local-real} 和 $k\ell=o(d_0)$ 得
+\begin{equation}\label{eq:filter-realhigh}
+                        \|\Delta_{H_+}^{2r}(P-Q)\|\le\epsilon\,2^{O(d_0)} .
+\end{equation}
+
+\proofstep{最低一段给出二进界。}
+在 $\binom{(z-c)/D}i$ 基中，对有理多项式取系数二进绝对值的最大值为范数。
+此范数等于在 $c+D\Z$ 上的二进绝对值上确界，由前向差分公式即知。
+取 $\delta=\Delta_D$，则 $\|\delta\|_2\le1$，
+$D\partial=\log(1+\delta)$。现取 $Y=2^{j_-}\log(1+\delta)$，
+$\|Y\|_2\le 2^{-j_-}d_0\le 2^{-R/2}$。
+因此由引理 \ref{lem:filter-hermite}，$\|U(Y)^{-1}\|_2\le1$。
+有
+\[
+ \delta^r=2^{-rj_-}\left(\frac{\delta}{\log(1+\delta)}\right)^r U(Y)^{-1}
+                 \sum_\alpha b_\alpha Y^{e_\alpha} B_\alpha(\mathcal T_{D2^{j_-}}).
+\]
+$\log(1+x)/x$ 的第 $i$ 个系数的分母二进指数至多 $i$，
+常数项为一，所以负整数次幂也满足同一界。
+故上式中括号的 $r$ 次幂的算子范数至多 $2^{d_0}$。
+再乘 $\delta^r$，对 $Q$ 用式 \eqref{eq:filter-common}、
+\eqref{eq:filter-local}，由 $rj_-=O(d_0)$ 得
+\begin{equation}\label{eq:filter-low}
+                            \|\Delta_D^{2r}Q\|_2\le 2^{O(d_0)} .
+\end{equation}
+
+\proofstep{中间一段给出所有奇素数处的界。}
+置 $q=DW$，$m_0=S+2r$。
+在式 \eqref{eq:filter-ideal} 中取 $j=j_0$，
+代入 $X=\mathcal T_{D2^{j_0}}$。
+此时 $X^{W/2^{j_0}}=\mathcal T_q$，这是有限截断的对数、指数恒等式。
+先作用到 $\Delta_D^r Q$ 上，再用式 \eqref{eq:filter-common}。
+得到对每个奇素数 $p$，$H_0\Delta_q^S\Delta_D^r Q$ 在 $c+D\Z$ 上取值于
+$\Z_{(p)}$，因为式 \eqref{eq:filter-local} 的分母是二的幂，
+理想中的系数幂级数只涉及保持该数列的平移。
+又 $\Delta_q$ 是 $\Delta_D$ 与整系数平移算子的乘积，
+故 $H_0\Delta_q^{m_0}Q$ 在每个奇素数处都整。
+结合式 \eqref{eq:filter-low} 和 $\log H_0=o(d_0)$，得到某个正整数 $H_1$ 满足
+\begin{equation}\label{eq:filter-oddend}
+                   H_1\le 2^{O(d_0)},\qquad
+                   H_1\Delta_q^{m_0}Q(c+D\Z)\subseteq\Z .
+\end{equation}
+这里 $H_1$ 可以取为 $H_0$ 乘以足够大的 $2^{O(d_0)}$。
+
+
+\proofstep{恢复 $Q$ 的低次项。}
+若 $d<2r$，直接改取 $Q=P$。否则给 $Q$ 加上次数小于 $2r$ 的实多项式，
+使 $P-Q$ 在 $0,H_+,\ldots,(2r-1)H_+$ 上消失。
+两种情况下式 \eqref{eq:filter-realhigh}、\eqref{eq:filter-oddend} 均保持不变。
+令 $T_+=\lfloor 2^L/H_+\rfloor$。
+由最高保留段和式 \eqref{eq:filter-budget}，有
+\[
+                 T_+\gg d_0^2,\qquad 2r\log_2(T_++1)=O(d_0).
+\]
+当 $d\ge2r$，对式 \eqref{eq:filter-realhigh} 在这张网格上反复求和 $2r$ 次，
+每次至多损失 $T_++1$，故 $|P-Q|$ 在
+$i H_+$，$0\le i\le T_+$ 上至多为 $\epsilon\,2^{O(d_0)}$。
+可取 $i=\lfloor jT_+/d\rfloor$，$0\le j\le d$ 再作实插值。
+归一化后两点距离至少为相应下标差绝对值的 $1/(3d)$，
+分母中的 $j!(d-j)!$ 使拉格朗日基的绝对值之和在固定放大区间上至多 $2^{O(d)}$。
+因而总有
+\begin{equation}\label{eq:filter-real}
+              \sup_{|z|\le32\cdot2^L}|P(z)-Q(z)|\le\epsilon\,2^{O(d_0)} .
+\end{equation}
+
+\proofstep{处理最后的低次余项。}
+在 $c+D\Z$ 中的每一个模 $q$ 类上，
+把 $H_1Q$ 写成该等差数列上的整值多项式加一个小于 $m_0$ 次的实多项式 $P_0$。
+这是在该数列的牛顿基中分出次数至少为 $m_0$ 的项，
+这些项的系数由式 \eqref{eq:filter-oddend} 为整数。
+所以在 $\Omega$ 中属于这个类的点上，$P_0$ 距整数至多 $\epsilon\,2^{O(d_0)}$。
+注意 $\log_2 q=O(\ell^{23})$，$m_0=O(k\ell^4)$，$m_0R=o(d_0)$。
+
+取该类一个低 $R/3$ 位内的合法代表 $z_0$，由引理 \ref{lem:odd} 可行。
+在每一个保留段从低端偏移 $\lfloor R/2\rfloor$ 的位号 $h$ 放置
+引理 \ref{lem:filter-node} 中 $qt$ 的合法位串，得
+\[
+                         z_0+2^h qt\in\Omega\qquad(t\in\mathcal B).
+\]
+这些 $h$ 的相邻间距和首末端的空余长度都是 $O(R)$。
+由该引理，在第 $h$ 层，$P_0$ 的最近整数是小于 $m_0$ 次的
+有理多项式 $R_h(z)$ 的值，且 $R_h(z_0+2^h q x)$
+在整数 $x$ 上的分母整除 $2^{C_6m_0}$。
+这是因为 $\epsilon\,2^{O(d_0)}\le2^{-C_5m_0l}$，可将 $A_*$ 一次选得足够大。
+
+在后一层 $h'$ 的节点上，前一层多项式的分母仍整除 $2^{C_6m_0}$，
+而它与 $P_0$ 之差至多 $\epsilon\,2^{O(d_0)}$。
+这是因为归一化自变量为 $2^{h'-h}t$，绝对值至多 $2^{O(R)}$，
+以不同整数作插值损失至多 $2^{O(m_0R)}$。
+故 $R_h$ 在后一层也等于最近整数，$R_h=R_{h'}$。
+由最高层外推到整个 $[0,2^L]$，同样只有 $2^{O(m_0R)}$ 的损失。
+由最低层的二项式基公式，如式 \eqref{eq:dyadic-extension}，
+在 $z_0+q\Z$ 上分母整除
+$H_2=2^{(C_6+1+h_{\min})m_0}\le2^{O(d_0)}$，与模 $q$ 的类无关。
+综上，在 $[0,2^L]\cap(c+D\Z)$ 的每个点上，
+$P$ 距离 $(H_1H_2)^{-1}\Z$ 至多 $\epsilon\,2^{O(d_0)}$。
+
+\proofstep{结束递归。}
+在该等差数列的每个点上取最近的 $(H_1H_2)^{-1}\Z$ 中的数。
+其 $d+1$ 阶差分绝对值至多 $2^{d+1}\epsilon\,2^{O(d_0)}<(H_1H_2)^{-1}$，
+故恒为零。这些数是一个次数至多 $d$ 的有理多项式的值。
+在 $\Omega$ 上它们必等于原先的最近整数，归纳完成。
+全部比较只要求一次选定充分大的 $A_*$，
+因为传入归纳假设的误差至多为 $\epsilon 2^{C_9 k}$。
+最外层若有额外同余点，由式 \eqref{eq:filter-remez}、
+\eqref{eq:filter-dyad} 对所得多项式再作一次比较即可。
+\end{proof}
+
+
+\subsection{回到短关系和张量下界}
+
+\begin{proof}[定理 \ref{thm:filter} 的证明]
+对充分大的 $d=d_0$，沿用定理 \ref{thm:precise} 证明中的移动窗口，
+改取 $l=L=\lceil d^\gamma\rceil$。令 $\mathcal U$ 包含所有这些层、
+目标及至多 $d+1$ 个局部见证候选。它的大小至多 $O(n2^L+d)$，
+相邻层仍有至少 $d+1$ 个共同节点。
+若多项式在 $\mathcal U$ 上到整数的距离至多 $2^{-C_3d}$，
+由引理 \ref{lem:filter-rigidity} 逐层恢复有理多项式 $Q$，并在交集上拼合。
+用最高层的式 \eqref{eq:filter-remez}，在整个 $n$ 位区间上外推损失至多 $2^{O(d)}$。
+用最低层的式 \eqref{eq:filter-dyad}，在其自由变量 $z=c_0+Du$ 中，
+$2^{C_2d}Q(A+16(c_0+Du))$ 在整数 $u$ 上整值。
+所有额外点包括目标对应的 $u$ 均为整数或半整数，
+故如式 \eqref{eq:dyadic-extension} 的二项式基论证，
+$Q$ 在这些点上的分母整除 $2^{(C_2+2)d}$。
+所以最近整数也与 $Q$ 一致，只要 $C_3$ 足够大。
+
+再用引理 \ref{lem:dual} 和定理 \ref{thm:precise} 末尾的余项舍入，
+得到一范数至多 $2^{O(d)}|\mathcal U|^{5/2}=2^{O(d+\log n)}$ 的整数关系。
+固定目标系数，只对候选系数应用引理 \ref{lem:path} 末尾的子集和压缩，
+不改变任何矩或候选系数的绝对值之和，最终项数至多 $O((d+2)(1+nd+n))$。
+对推论 \ref{cor:dyadichigh}，在移动层中加入所需的局部节点，
+其数量仍在上述总数的常数倍以内。先舍入实插值解与二进插值解之差，
+再作同样压缩。由于关系基的一范数与数目都至多 $2^{O(d+\log n)}$，
+取分母指数 $O(d+\log n)$ 可使一范数只增加一。
+若取分母指数 $O(d)$ 则一范数上界为 $2^{O(d+\log n)}$。
+有限个小次数直接用定理 \ref{thm:precise} 及其推论。其余步骤不变。
+\end{proof}
+
+\begin{corollary}[超线性精度的同阶上下界]\label{cor:filter-degree}
+在推论 \ref{cor:precise} 的对角模型中，固定 $D$、取 $M=3^m$，
+设 $n$ 为 $205\cdot3^m$ 的位数，$m$ 为充分大的偶数。
+若相对误差至多 $2^{-T}$ 且 $T/\log n\to\infty$，
+则对每个固定 $a>1$ 都有
+\[
+                  d\gg_{D,a}\min(T,n^a) .
+\]
+在定理 \ref{thm:threshold} 的同一批指数上，若 $n\le T\le n^a$，
+则所需最小次数恰为 $\Theta_{D,a}(T)$。
+\end{corollary}
+\begin{proof}
+在 $0$ 和 $1/a$ 之间取 $\gamma$。
+若 $d<n^a$，则 $n\ge C_{D,\gamma}(d+2)^\gamma$ 最终成立。
+如式 \eqref{eq:precise-degree} 前的论证，精确判别不可能。
+故由定理 \ref{thm:filter} 有 $T\ll_{D,\gamma}d+\log n$，给出下界。
+上界仍用推论 \ref{cor:radix-short} 的构造，次数为 $O(n+T)$。
+\end{proof}
+
+下一节将说明，在分母为一时，一般共享指标乘积也能得到同样的下界。
+
+

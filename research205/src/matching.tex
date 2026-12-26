@@ -1,0 +1,122 @@
+\section{从合法前缀抽取对角张量，再作两误差比较}\label{sec:matching}
+
+上一节的结论能直接用于实近似。现在将它转为允许整除误差的
+算术张量几何下界。为此须在抽取很小的子张量时控制相对误差。
+以下给出同时适用于多个误差数组的随机限制。
+
+\begin{theorem}[随机对角限制]\label{thm:extract}
+固定 $k\ge2$ 和 $\alpha>0$。把 $F_n$ 的 $n$ 个指数位
+任意分给 $k$ 个点，每点至少分到 $\alpha n$ 个位置。
+存在 $b=b(k,\alpha)>0$ 及 $d=\lfloor 2^{bn}\rfloor$，
+使对充分大的 $n$ 存在各点坐标限制 $\mathcal R$ 的概率分布，满足
+\begin{align}
+ \mathcal R F_n&=D_d=\sum_{j=1}^{d}e_j^{\otimes k}
+              \quad\text{每次均成立},\label{eq:extract}\\
+ \frac{\mathbb E\|\mathcal R L\|_F^2}{d}
+           &\le(1+2^{-\Omega(n)})\frac{\|L\|_F^2}{|\mathcal L_n|}
+                  \quad\text{对任意同格式的 }L .\label{eq:extract-norm}
+\end{align}
+这里每一点只选出 $d$ 个不同的坐标并按次序编号，不作其他运算。
+分布可完全由 $F_n$ 和分组确定。
+\end{theorem}
+
+\begin{proof}
+令 $E=\mathcal L_n$，$N=|E|$。对于任意非空真点集 $S$，
+记 $x_S$ 为组合 $x$ 在这些点的坐标投影，
+\[
+              d_S(y)=\#\{x\in E:x_S=y\}.
+\]
+将 $E$ 按所有 $\lfloor\log_2 d_S(x_S)\rfloor$ 的取值同时分类。
+类数至多为 $(n+1)^{2^k}$。
+下文对某一类写 $D_S$ 为相应二次幂，
+则所有出现在此类中的 $x_S$ 所成的集合 $U_S$ 大小至多为 $N/D_S$。
+
+取把各点分为 $l\ge2$ 个非空组的任一分拆 $S_1,\ldots,S_l$。
+在 $S_1$ 与其余点之间展平，其两侧均至少有 $\alpha n$ 个输入位。
+由定理 \ref{thm:fourth} 有 $\|F_n\|_{\rm op}\le \sqrt N 2^{-\kappa n}$
+对充分大的 $n$ 成立，其中 $\kappa>0$ 一致。
+因此该类的大小不超过
+\[
+ |E\cap (U_{S_1}\times\cdots\times U_{S_l})|
+          \le \sqrt N\,2^{-\kappa n}\sqrt{\prod_{i=1}^l N/D_{S_i}} .
+\]
+去掉大小小于 $N2^{-\kappa n/(4k)}$ 的类后，剩余集合 $E'$ 有
+$(1-2^{-\Omega(n)})N$ 个元素。对其中的\emph{每个} $x$ 和上述每个分拆，
+\[
+                     \prod_{i=1}^l d_{S_i}(x_{S_i})
+                          \le 2^k N^{l-1}2^{-3\kappa n/2}.
+\]
+为控制\emph{不在 $E$ 中}的混合输入，下面从同一类内抽样。
+
+先从保留下来的类中按大小选一个类 $C$，再从其中有放回独立抽 $d$ 个元素。
+对于任意 $l$ 个不同样本编号，
+分别取其 $S_i$ 投影组成一个混合输入，所得分布在任意单个坐标上的概率至多为
+\[
+   \prod_{i=1}^l\frac{2D_{S_i}}{|C|}
+                \le 2^k N^{-1}2^{-\kappa n}.
+\]
+这个估计也适用于本来不在 $E$ 中的坐标，因为每一投影来自同一个类的相应
+$U_{S_i}$，而 $\prod_i D_{S_i}$ 的上界可用该类的任一代表求得。
+
+每个不全相同的 $k$ 元样本编号组确定一种这样的分拆。
+因此至少一个混合输入重回 $E$ 的概率至多为 $d^k2^k2^{-\kappa n}$。
+选 $0<b<\kappa/(2k)$，按没有这种情况的事件作条件化。
+每个点的 $d$ 个投影必互异，否则把一次重复的单点投影换入另一份样本，
+就得到回到 $E$ 的混合输入。于是按样本次序限制给出 \eqref{eq:extract}。
+
+条件化之前，每个同编号输入均匀分布于 $E'$，
+不同编号输入各有上面的逐点概率界。所以
+\[
+ \mathbb E\sum_{j_1,\ldots,j_k}
+ |L(x^{(j_1)}_1,\ldots,x^{(j_k)}_k)|^2
+            \le \left(\frac{d}{|E'|}
+                      +\frac{d^k 2^k2^{-\kappa n}}N\right)\|L\|_F^2 .
+\]
+条件化至多把右侧除以 $1-2^{-\Omega(n)}$，即得 \eqref{eq:extract-norm}。
+\end{proof}
+
+\begin{corollary}[一般分组的算术代价]\label{cor:extract-m}
+把上述 $k$ 点放在固定的不同平面位置 $S$。
+设
+\[
+ F_n=Z+G+L,\qquad HZ\text{ 为整数张量},\qquad
+ G\in M\Z^{\mathrm{format}},\qquad
+        \|L\|_F\le\epsilon\sqrt{|\mathcal L_n|},
+\]
+$H\ge1,M\ge2$ 为整数。$Z$ 为至多 $J$ 个共享指标乘积经各点线性变换后的和，
+最大代价为 $W$。
+\begin{enumerate}
+\item 若 $\epsilon\to0$，$\log H=o(\log M)$，则
+\[
+        W+\Delta(S)\log_2 J\ge \Delta(S)b n-o(n).
+\]
+\item 若 $\epsilon\le\epsilon_0<1$，对任意分母和模数都有
+\begin{equation}\label{eq:extract-lam}
+ W+\Lambda\log_2\left[J\left(1+\frac{\log H}{\log M}\right)\right]
+                    \ge \Lambda b n-O(\log(n+2)).
+\end{equation}
+这里允许任意共享指标时 $\Lambda=\Delta(S)$，
+仅允许导线时可以取第 \ref{sec:scalar} 节的 $\Lambda=\mathcal T(S)$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+对给定的 $L$，用 \eqref{eq:extract-norm} 选一次条件不劣于期望的限制，
+$G$ 和 $HZ$ 的整性原样保留，且每个映射只需在输出处删去若干行。
+所得目标为 $D_d$，相对实误差至多为 $(1+2^{-\Omega(n)})\epsilon$。
+第一项直接用 ATG 的平面两误差比较的整数格形式，即定理 \ref{thm:grid}。
+在此格式上 $K_L,K_G=O_S(n)$，选择求和项的代价至多为 $\Delta(S)\log_2 J$。
+在 $H$ 和 $M$ 均为二次幂时，也可对 $d$ 改取不超过它的最大二次幂，
+在抽取证明中用这个新样本数，直接应用式 \eqref{eq:atg} 的导线版本。
+第二项用较强的对角估计 \eqref{eq:finite-laminar}，
+将允许的固定误差上界略增至 $(1+\epsilon_0)/2$ 即可。
+\end{proof}
+
+\noindent\textbf{这条路线用掉了多少问题信息。}
+即使给每个局部块无限计算能力、允许和中各项用完全不同的网络，
+还允许使用模 $3^q$ 的任意大整数倍误差，只要
+$\log_2 J=o(n)$ 且 $\log H/\log M\le 2^{o(n)}$，
+全部候选指数的低位合法性这一张表仍须花费 $\Omega(n)$ 的共享指标代价。
+这给出了一种直接从指数位出发的 ATG 障碍，和第 \ref{sec:inverse} 节的逆元构造不同。
+若某项推理只需要一个指数的判定值，
+或者在逐步计算时不生成可供独立分组的整张表，便不必满足这一假设。

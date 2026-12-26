@@ -1,0 +1,351 @@
+\section{把次数上限提高到次线性}\label{sec:short}
+
+实误差由节点的几何分布决定，二进分母则受整数关系格的制约。
+本节分别处理两者。先给出结论，证明在本节末尾。
+
+\begin{theorem}[次线性次数的转移]\label{thm:nearlinear}
+设 $M_m=2^v D_m$，$v$ 固定，$D_m$ 是可任意指定的正奇数。
+设 $d_m\ge1$ 为整数，满足
+\begin{equation}\label{eq:linearcondition}
+ (1+\log_2 D_m)\left(d_m+\log_2(2+\log_2 D_m)\right)=o(n_m).
+\end{equation}
+对无穷多个偶数 $m$，有 $y_i\in\cC_m(M_m)$，$a_i\in 2^{-B_m}\Z$，使
+\[
+ f(X_m)=\sum_{i=1}^{J_m}a_i f(y_i)\quad(\deg f\le d_m),\quad
+ J_m=n_m^{O(1)},\quad \sum_i|a_i|=1+o(1),
+\]
+其中
+\[
+ B_m\ll_v \log n_m+(1+\log D_m)\left(d_m+\log(2+\log D_m)\right).
+\]
+如果 $q_m\gg n_m$ 且 $\log n_m=o(r_m)$，则定义 \ref{def:bridge}
+的构造不可能在这一次数范围内成立。固定模数时，可以取任意 $d_m=o(n_m)$。
+\end{theorem}
+
+\input{real}
+
+\subsection{在合法点上接近整数的多项式}
+下面的步骤借助一次降次，避开清理整个范德蒙德行列式的代价。
+固定正奇数 $Q$，写
+\[
+ u=1+\log_2 Q,\qquad b=\lceil\log_2 Q\rceil+5 .
+\]
+用引理 \ref{lem:dyadic} 的有符号二进制展开得 $U_0-W_0=Q$，
+两者均可写成\emph{最高位为零，最低位自由}的 $b$ 位合法串。
+因为差是奇数，不能让两个数的末位均为零。
+若要在整个区间的最低位留零，另在区间外加一位零，不占 $b$ 位。
+这个约定对递归是必要的。
+
+定义 $S_L(c)=\{z\in\cS_L:z\equiv c\bmod Q\}$，不限制首尾。
+以下取绝对常数 $C_4$ 充分大并记
+\[
+ L_0=C_4\big(u\log_2(2u)+\log_2(d+2)\big),\qquad L\ge bd+L_0.
+\]
+由引理 \ref{lem:odd}，使用 $\lceil C_4u\log_2(2u)/3\rceil$ 个连续位，
+两侧留零，足以校正任意奇模 $Q$ 的余数。
+这里及下文，固定范围内的小 $Q$ 可用第 \ref{sec:grow} 节的直接构造统一处理。
+所有 $d$ 以下的次数也使用同一 $L_0$。
+
+\begin{lemma}[两个取值界]\label{lem:two-bounds}
+对 $0\le k\le d$，$l\ge bk+L_0$ 和任一模 $Q$ 类 $c$，
+设 $P$ 是次数不超过 $k$ 的实多项式，则
+\begin{align}
+ \sup_{-64\cdot2^l\le z\le64\cdot2^l}|P(z)|
+ &\le \exp(C_5 k)\max_{w\in S_l(c)}|P(w)|.\label{eq:remez}
+\end{align}
+若 $P$ 在 $S_l(c)$ 上取整数值，则对任意 $t\in\Z$ 及整数 $a\ge0$ 有
+\begin{equation}\label{eq:dyadic-extension}
+ P(c+Qt/2^a)\in 2^{-C_6 k-(a+1)k}\Z .
+\end{equation}
+$C_5,C_6$ 是绝对常数，$C_6$ 可取整数。
+\end{lemma}
+\begin{proof}
+$k=0$ 显然。先取 $h=\lceil\log_\lambda(k+1)\rceil+C_7$，
+$C_7$ 是足够大的固定整数。选 $k+1$ 个不同的 $h$ 位合法前缀，
+靠近低端用预留的区域校正余数，使各节点除以 $2^l$ 后与相应的二进制小数相差
+至多 $2^{-h-3}$。可在前缀之后留三个零来做到这一点。
+归一化后的各点 $w_i$ 间距 $\gg2^{-h}$，
+对 $2^{-h}\le \rho\le1$，任意长 $\rho$ 的区间至多包含 $O(k\rho^s)$ 个点。
+按长度与 $\rho$ 相当的二进制前缀分组并用 \eqref{eq:trib} 即得。
+故 $\sum_{j\ne i}\log(1/|w_i-w_j|)\ll k$，
+这可按 $|w_i-w_j|\asymp2^{-r}$ 分组对 $O(k(r+1)2^{-rs})$ 求和。
+用拉格朗日公式且分子各因子至多为 $65$，即得 \eqref{eq:remez}。
+
+为证第二式，将所选 $h$ 位串改放到\emph{最低端}，用高端校正余数。
+对任一节点 $z_i$，分母的二进指数满足
+\[
+ \sum_{j\ne i}v_2(z_i-z_j)
+ \le\sum_{r=1}^{h} O(\lambda^{h-r})\ll k .
+\]
+这是因为低 $h$ 位互异，而固定末 $r$ 位后前面至多有 $O(\lambda^{h-r})$ 种填法。
+又可用 $k$ 个长 $b$ 的槽在 $U_0,W_0$ 间任意选取，上方留零并校正余数。
+故在变量 $(z-c)/Q$ 的二项式基上，引理 \ref{lem:dyadic} 的混合差分和贝祖论证
+同样适用。相邻两槽之间总有低槽最高位的分隔零，
+变动量在除以 $Q$ 后是二的幂。
+于是 $P(c+Qj)\in2^{-C_6 k}\Z$ 对所有整数 $j$ 成立。
+通过在 $j=0,\ldots,k$ 取前向差分，
+$2^{C_6 k}P(c+Qz)$ 是 $\binom zj$ 的整数线性组合。
+而 $\binom{t/2^a}j$ 的奇素数赋值都非负，
+例如将 $t/2^a$ 在每个奇素数处用普通非负整数逼近；
+其二进赋值至少为 $-aj-v_2(j!)\ge-(a+1)j$。得证。
+\end{proof}
+
+\begin{lemma}[近整数取值的刚性]\label{lem:rigidity}
+取 $0\le k\le d$，$l\ge bk+L_0$。若 $S$ 为同一模 $Q$ 类 $c$ 中的整数集，
+满足
+\[
+ S_l(c)\subseteq S\subseteq [-32\cdot 2^l,32\cdot 2^l],
+\]
+$P$ 是次数不超过 $k$ 的实多项式，在 $S$ 上距最近整数至多
+$\epsilon\le 2^{-C_8 l}$，则这些最近整数在 $S$ 上恰好是一个次数不超过 $k$
+的多项式的取值。这里 $C_8$ 是绝对常数。
+\end{lemma}
+\begin{proof}
+对 $k$ 归纳，常数情形显然。选模 $Q$ 类 $c'$ 满足 $2^b c'+W_0\equiv c\bmod Q$。
+对 $z\in S_{l-b}(c')$，$2^b z+U_0,2^b z+W_0$ 均在 $S_l(c)$ 中。
+于是
+\[
+ R(z)=P(2^b z+U_0)-P(2^b z+W_0)
+\]
+次数至多 $k-1$，且在这些点上距整数至多 $2\epsilon\le2^{-C_8(l-b)}$。
+归纳假设给出次数至多 $k-1$ 的多项式 $A(z)$，
+在 $S_{l-b}(c')$ 上为这些最近整数。由 \eqref{eq:remez}，
+\[
+ |R(z)-A(z)|\le 2\epsilon e^{C_5 k}
+ \qquad (|z|\le64\cdot2^{l-b}).
+\]
+
+取一个 $x_0\in S_l(c)$，令 $B$ 为满足
+\[
+ B(x+Q)-B(x)=A((x-W_0)/2^b),\qquad B(x_0)=\operatorname{round}(P(x_0))
+\]
+的至多 $k$ 次多项式。它存在，因为步长非零的前向差分把次数至多 $k$ 的空间
+满射到次数至多 $k-1$ 的空间，核为常数。
+若整数 $x\equiv c\bmod Q$，则 $(x-W_0)/2^b=c'+Qt/2^b$，$t\in\Z$。
+由 \eqref{eq:dyadic-extension}，沿公差 $Q$ 从 $x_0$ 累加得到
+\[
+ B(x)\in 2^{-(C_6+b+1)(k-1)}\Z .
+\]
+同时，在所需区间内逐步累加 $P-B$ 的差分，有
+\[
+ |P(x)-B(x)|\le \epsilon+ 2^{l+8}\epsilon e^{C_5 k}
+ \qquad (x\in S).
+\]
+这里所有中途的 $(x-W_0)/2^b$ 都在上述放大的区间内。
+由于 $bk\le l$，选取一次充分大的 $C_8$ 就使最后上界加 $\epsilon$
+严格小于 $2^{-(C_6+b+1)(k-1)}$。因此 $B(x)$ 与指定的最近整数相等。
+归纳中只将初始误差扩大二倍传给下一层。插值外推和差分累加的损失
+在每一层单独比较，彼此没有相乘。
+\end{proof}
+
+
+\subsection{从近整数刚性到短关系}
+对实向量空间用通常的欧氏范数。若 $\Lambda$ 是其满秩格，
+记 $\Lambda^*=\{y:\langle y,x\rangle\in\Z,\ x\in\Lambda\}$。
+
+\begin{lemma}[格的一个传递界]\label{lem:dual}
+设 $\Lambda$ 的秩为 $r\ge1$，且 $\Lambda^*$ 的非零向量长度至少为 $\rho$。
+则 $\Lambda$ 中长度至多 $C r/\rho$ 的向量实张成整个空间，$C$ 为绝对常数。
+\end{lemma}
+\begin{proof}
+给出所需粗界的证明。取 $t=10\sqrt r/\rho$。
+由高斯函数的周期化及傅里叶级数，对任一点 $z$ 有
+\[
+ \sum_{x\in\Lambda}e^{-\pi\|x-z\|^2/t^2}
+ =\frac{t^r}{\det\Lambda}\sum_{y\in\Lambda^*}
+ e^{-\pi t^2\|y\|^2} e(\langle y,z\rangle).
+\]
+等式可将左边在格基本域上逐项积分求系数得到。
+在 $j\rho\le\|y\|<(j+1)\rho$ 内，由半径 $\rho/2$ 的球互不交，
+格点至多 $(2j+3)^r$ 个。故右端和式的非零频项绝对值之和小于 $1/2$，
+$t$ 换为 $\sqrt2 t$ 时也成立。
+若 $z$ 到格的距离为 $R$，则左边至多为
+$e^{-\pi R^2/(2t^2)}$ 乘以参数 $\sqrt2 t$ 对应的和。
+比较上下界可知 $R\le C' r/\rho$。
+如果所有长度至多 $3C'r/\rho$ 的格点只张成一个真子空间，
+沿其正交方向取长度 $2C'r/\rho$ 的一点就与这个距离界矛盾。
+\end{proof}
+
+\begin{corollary}[合法取值列的短关系]\label{cor:shortbasis}
+在引理 \ref{lem:rigidity} 的 $S$ 上，列 $(1,z,\ldots,z^k)^{\mathsf T}$ 的全部实关系
+由 $\ell^1$ 范数不超过 $2^{O(l)}$ 的整数关系实张成，隐含常数绝对。
+\end{corollary}
+\begin{proof}
+记实关系空间为 $V$，$\Lambda=V\cap\Z^S$。
+它在 $V$ 中满秩，因为定义矩阵为整数矩阵。
+$\Lambda^*$ 恰为 $\Z^S$ 到 $V$ 的正交投影。
+一边由内积定义显然，另一边因为 $\Z^S/\Lambda$ 同构于取值矩阵的整数像，
+为自由阿贝尔群，所以 $\Lambda$ 上的整数线性泛函可延拓到 $\Z^S$ 上。
+
+若整数向量 $\mathbf b$ 到 $V$ 的投影长度小于 $2^{-C_8 l}$，
+则它距 $V^\perp$ 中某个向量的每个坐标都小于此数。
+$V^\perp$ 正是至多 $k$ 次多项式的取值空间。
+由引理 \ref{lem:rigidity} 知 $\mathbf b\in V^\perp$，即投影为零。
+应用引理 \ref{lem:dual}，注意 $\dim V\le |S|=O(2^l)$，
+从欧氏范数换成 $\ell^1$ 范数也只损失 $2^{O(l)}$。零空间情形无需论证。
+\end{proof}
+
+\subsection{精确舍入及少数节点的选取}
+\begin{lemma}[滑动区间]\label{lem:path}
+令 $\ell\asymp n$，$x\in[0,2^\ell)\cap\Z$，$Q$ 为正奇数，$d\ge1$，
+\[
+ A_*=\log_2 n+(1+\log_2 Q)(d+\log_2(2+\log_2 Q))=o(n).
+\]
+给定一个合法的 $\ell$ 位原串及常数 $C_9>0$。
+考虑首尾均为零且与 $x$ 模 $Q$ 同余的 $\ell$ 位合法整数 $z$。
+只允许修改原串两端各 $O_{C_9}(A_*)$ 位及任意一个长 $O_{C_9}(A_*)$ 的连续区间。
+能从中选出一组末层节点，具有以下性质。
+\begin{enumerate}
+ \item 对每个长 $\lceil C_9\log_2 n\rceil$、以零开头的合法串，
+ 都有一个末层节点以它开头，且 $z/2^\ell$ 距该串的二进制小数至多 $n^{-2C_9}$。
+ \item 若以末层节点对 $x$ 作精确的 $d$ 次实插值，
+ 则可在全部允许节点上得到同样精确的公式，系数属于 $2^{-B}\Z$，
+ $B=O_{C_9}(A_*)$，系数绝对值之和至多增加 $1/n$。
+ 若原系数的绝对值之和有界，则只需 $n^{O(1)}$ 项。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+把全串最高位、最低位都置零，写成 $z=2w$，其中 $w$ 有 $p=\ell-2$ 位。
+选择 $L=\lceil C_{10} A_*\rceil$ 满足 $L\ge bd+L_0$ 且足以实现下文的预留，
+$C_{10}$ 只依赖 $C_9$。在原串的这 $p$ 位中先把第 $p-L-1$ 位改零，
+位号从低到高为 $0,\ldots,p-1$。称所得中段为基串。
+
+\proofstep{各层和相邻两层。}
+取所有满足下列条件的 $r\in[0,p-L]$ 作起点。
+$r=0$ 或者基串的第 $r-1$ 位为零。
+它们包括最初和最后两个端点，相邻起点相差至多三，因为基串合法。
+每层允许改变第 $r,\ldots,r+L-1$ 位，并将第 $r+L$ 位（若存在）置零。
+其余中段保留基串。边界已有零，故区间内可以取整个 $S_L(c_r)$，
+其中唯一的余数 $c_r$ 由 $2w\equiv x\bmod Q$ 确定。
+
+对任意相邻两层 $r<r'$，最低 $r$ 位和第 $r'+L$ 位以上的部分完全相同。
+将 $w$ 减去共同低端再除以 $2^r$，并减去第一层在窗口以上的固定贡献，
+第一层恰变成 $S_L(c_r)$，第二层成为同余的整数，
+所有点绝对值至多 $2^{L+4}$。故由推论 \ref{cor:shortbasis}，
+两层联合的关系空间有一组 $\ell^1$ 范数至多 $2^{O(L)}$ 的整数基向量，
+这里基是指实线性基。仿射变换不影响关系空间。
+
+\proofstep{首层和末层。}
+首层 $w=V+u'$，$u'\in S_L(c_0)$，插值目标对应 $x/2-V=c_0+Qt/2$，
+其中 $t$ 为整数。此处需要允许半整数。
+引理 \ref{lem:two-bounds} 中 \eqref{eq:dyadic-extension} 的证明给出
+在 $S_L(c_0)$ 上对该点的系数为二进有理数的插值解，分母指数 $O(d)$。
+具体地，先在 $c_0+Qj$，$0\le j\le d$，用贝祖组合得到分母指数至多 $C_6d$ 的解，
+再用二项式差分公式代入 $j=t/2$，多损失至多 $2d$ 位。
+末层为每个指定前缀补零，再用末层窗口内靠低的预留位校正余数。
+取 $C_{10}$ 充分大使补零延伸至至少 $2C_9\log_2 n+2$ 位，
+从而有第 1 项。
+
+在每个中间层任取实插值解。把给定末层解和首层解的差写成相邻解之差的望远镜和。
+每项都是上述两层联合的实关系，故可用短整数基向量展开。
+全部层用到的基向量不超过 $O(n2^L)$ 个。
+照引理 \ref{lem:round} 的最后一步舍入展开系数，
+可使分母指数为 $O(L+\log n)$ 而绝对值之和至多增加 $1/n$，
+并且插值仍完全精确。
+
+\proofstep{压缩到多项式项数。}
+乘以 $2^B$ 后，把非零系数的符号记为 $\sigma_i$，
+绝对值记为正整数 $h_i$。若当前支撑大小为 $J$，给每列附加记录总绝对值的坐标，
+即考虑
+\[
+ b_i=(1,\sigma_i,\sigma_i z_i,\ldots,\sigma_i z_i^d)\in\Z^{d+2}.
+\]
+一切子集和至多有 $(2J\,2^{\ell d}+1)^{d+2}$ 种。
+因 $J\le2^\ell$（同值先合并），若 $J>C(d+2)(1+\ell d+\ell)$，
+就有两个不同子集的和相同。约去交集后，对一边的 $h_i$ 同减其最小值，
+对另一边同加该值。全部矩和总绝对值保持，至少删去一列。
+反复操作就得到 $n^{O(1)}$ 项。事实上这个压缩不要求原系数和有界。
+\end{proof}
+
+
+\begin{proof}[定理 \ref{thm:nearlinear} 的证明]
+可将 $v$ 增至至少 $9$。按式 \eqref{eq:core} 取 $P=2^{v-3}$，
+用推论 \ref{cor:real-strong} 给出的指数。
+对 $\ell,x,Q=D_m$ 使用引理 \ref{lem:path}，取 $C_9>C_2+2$，可用全零原串。
+将其中归一化的末层节点乘二，就覆盖了 $K$ 到距离 $n^{-C_2}$，
+因为每个 $y\in K$ 的一半都以零开头且合法。
+由推论 \ref{cor:real-strong} 得到所需实解，再精确舍入并作式 \eqref{eq:core} 的仿射换元即可。
+最后用引理 \ref{lem:transfer}。
+\end{proof}
+
+\begin{corollary}[改进联合测试中的模数预算]\label{cor:shortcombined}
+定理 \ref{thm:combined} 和推论 \ref{cor:combined} 中，
+式 \eqref{eq:budget-mod} 可放宽为式 \eqref{eq:linearcondition} 中取 $D_m=M$ 的条件，
+并将赋值测试中的 $k$ 增大为
+$\lfloor N/((d+\log_2 N)\log_2\log_2 N)\rfloor$。
+\end{corollary}
+\begin{proof}
+仍取 $d=N^{o(1)}$，故 $k=N^{1-o(1)}$，原证明中筛选指数的部分不变。
+乘上固定个奇素数的 $k$ 次幂后仍有 $A_*=o(n)$。
+在原证明的中段改用引理 \ref{lem:path}，以典型原串的该部分为原串。
+允许重填的仍只有两个端点区间及一个移动区间，长度均为 $o(n)$。
+在末层取 $C_9=20$，每个指定的 $w_i$ 后补零至规定长度，即得误差 $O(n^{-40})$ 的节点。
+原证明的实系数估计仍成立，最后用引理 \ref{lem:path} 舍入。
+\end{proof}
+
+\subsection{同一批真实指数上的线性门槛}
+\begin{theorem}[上下界在量级上相合]\label{thm:threshold}
+固定模数 $M$，固定 $Y$，$0<\eta<w(Y)$，
+令 $q_m\asymp n_m$，$\log n_m=o(r_m)$。存在无穷多个偶数 $m$，
+其乘积在一个预先固定的位置已有 $111$，而且沿这些指数同时有如下结论。
+\begin{enumerate}
+ \item 在定义 \ref{def:bridge} 的模型中，任何满足所需渐近条件的构造
+ 最终都必须有 $\deg T_m\ge c n_m$，$c>0$ 只依赖上述固定参数及 $q_m/n_m$ 的下界。
+ \item 存在该模型的构造，$\deg T_m=O_M(q_m)$，
+ 实误差为零，所有 $Z_y$ 都为零。
+\end{enumerate}
+在同一指数列上，对 $\log n_m\le d\le c' n_m$，$c'>0$ 足够小，
+以合法节点精确插值到 $d$ 次且要求系数绝对值之和为 $1+o(1)$，
+所需的二进分母指数为 $\Theta_M(d)$。
+\end{theorem}
+\begin{proof}
+增大 $M$ 的二次幂部分至 $2^v$，$v\ge9$。
+按 \eqref{eq:order}，在 $m=2Pj$，$P=2^{v-3}$ 中，
+恰有一个 $j\bmod8$ 使得
+\[
+ X_m\equiv205+7\cdot2^v\pmod{2^{v+3}}.
+\]
+写 $j=8i+j_0$。在引理 \ref{lem:hit} 中把 $\theta$ 换成 $8P\log_2 9$，
+把 $\beta$ 换成 $\log_2 205+j_0P\log_2 9$，仍然得到
+推论 \ref{cor:real-strong} 的全部结论。固定由此选出的指数列。
+
+引理 \ref{lem:path} 在固定模数时只需 $L=C_{10}O_M(d+\log n)$
+充分小于 $\ell$，例如 $L<\ell/3$ 就够。
+故它的结论对 $d\le c' n$ 仍成立，只须将 $c'$ 取得充分小。
+于是有 $B\le C_M(d+\log n)$ 的插值，项数为多项式，实系数绝对值之和为 $1+o(1)$。
+为使这种分母控制给出固定比例的次数下界，直接用 \cite{ATG} 定理 1.1 的有限形式。
+设沿无穷子列 $d\le c n$，$c\le c'$。
+按引理 \ref{lem:transfer} 合并之后，分母指数及模数指数分别为 $b+B,q-B$。
+记
+\[
+ \tau=\log_2\left(1+3\|L\|_F/\|Y\|_F^r\right)+\frac{b+B}{b+q},
+ \qquad H=\operatorname{diam}(S)\log_2 D_Y ,
+\]
+其中 $D_Y$ 是 $Y$ 的全部坐标数。取 $c$ 足够小，则 $q-B\ge1$ 且最终
+$\tau<\eta/(2(\eta+H))$。
+所引定理给出
+\[
+ (1-\tau)(w(Y)-\mathcal P(Z)/r)\le \tau H+\Delta(S)(\log_2 3)/r .
+\]
+另一方面 $\mathcal P(Z)\le r(w(Y)-\eta)+o(r)$。这两个不等式矛盾。
+若初始 $M$ 的二次幂部分较小，所用节点仍属于最初要求的集合，
+所以上述下界仍然适用。
+
+反向构造极短。令 $h=7\cdot2^v$，$F(z)=\binom zh$。
+由 $(1+T)^z\equiv\prod_{i:z_i=1}(1+T^{2^i})\pmod2$，
+$F(X_m)$ 为奇数，而每个合法 $y$ 的 $F(y)$ 均为偶数。
+取整数 $a$ 满足 $a F(X_m)^q\equiv1\bmod2^q$，令
+\[
+ T_m(z)=aF(z)^qY^{\otimes r}.
+\]
+它在目标点模 $2^q$ 等于 $Y^{\otimes r}$，在全部合法点模 $2^q$ 都为零。
+这就给出第 2 项，次数为 $hq$。
+最后，在任何二进分母为 $2^B$ 的插值公式中代入
+$F(z)^{\lfloor d/h\rfloor}$，左边是奇数，右边每一项的二进赋值至少为
+$\lfloor d/h\rfloor-B$。故 $B\ge\lfloor d/h\rfloor$，得到所述量级。
+\end{proof}
+
+这个定理特意选择可由局部检查直接排除的指数。
+它说明了这种证书即使面对已有直接证明的实例，也必须为整数变量的次数付出代价。
+若首个禁串位置随着 $m$ 远离两端，反向构造的次数上界不再统一。
+

@@ -1,0 +1,123 @@
+\section{完整乘积的典型性与一个证明方法的障碍}\label{sec:jetuse}
+
+本节的结果均以式 \eqref{eq:vojta} 为输入。
+先给出定理 \ref{thm:jet} 的直接后果。若每个合法 $Y$ 都允许从该定理的范围内
+选择一个矩阵和坐标界，且
+\[
+               A(Y)w=0,\qquad 0\ne w\in\Z^d,\qquad |w_i|\le M_i ,
+\]
+则对充分大的 $n$，至少有一套这样的选择同时满足
+\[
+ \forall |Z|\le2^n,\ Z\in\Z,\quad
+ \exists\,0\ne w'\in\Z^d,\quad
+        A(Z)w'=0,\quad |w'_i|\le2^{o(n)}M_i .
+\]
+这里对 $Z$ 不再另选矩阵，各个 $w'$ 可以不同。
+甚至只要求合法串中一个固定正比例子集有第一种短解，结论也成立。
+这是取式 \eqref{eq:jetcmp} 中 $\epsilon$ 缓慢趋零所得的。
+所以这一类构造无法借某个特殊的 $X_m$ 在每套选择中都具有
+正比例的对数间隔来排除合法性。
+若还强制短解具有某种给定数位模式、正性或非线性关系，本结论不直接适用。
+
+\subsection{所有逐次极小值的部分积}
+对式 \eqref{eq:jet-min} 的格，把第 $j$ 个逐次极小值记作 $\lambda_j(y)$，
+即取得 $j$ 个线性无关整数核向量所需的最大范数的最小可能值。
+若不足 $j$ 个则为正无穷。
+
+\begin{corollary}\label{cor:jetsucc}
+在定理 \ref{thm:jet} 的假设和同一概率意义下，同时对所有 $j$ 有
+\[
+         \prod_{i=1}^j\lambda_i(Y)\ge
+                           2^{-o(n)}\prod_{i=1}^j\lambda_i(Z).
+\]
+特别地，若记
+$N_A(y)=\#\{w\in\Z^d:A(y)w=0,\ |w_i|\le M_i\}$，则
+\[
+                        N_A(Y)\le 2^{o(n)} N_A(Z).
+\]
+\end{corollary}
+\begin{proof}
+在 $\bigwedge^j\Q^d$ 上要求与 $A$ 每一行的内乘均为零，
+所得矩阵仍在定理 \ref{thm:jet} 的许可范围内，新权重是对应坐标权重的积。
+该核恰是 $\bigwedge^j\ker A$，可补基直接核对。
+整数核是原整数核的外幂，因为原核为饱和子格。
+缩放后改用欧氏范数只差有界倍数。
+设 $L$ 为缩放后的格，实际秩为 $r$。按逐次极小值取独立向量
+$v_1,\ldots,v_r$，令 $B$ 的列为 $v_i/\lambda_i$。
+有 $\operatorname{covol}(L)\asymp_d\prod_{i\le r}\lambda_i$。
+具体地，沿这些向量的正交化单位方向分别取半径
+$\lambda_i/(3\sqrt d)$ 的区间，其直积在格商中单射。
+因为任一非零格向量若在第 $i$ 个方向最后有非零分量，
+则长度至少为 $\lambda_i$；相等极小值的情形可将相等的一组一起考虑。
+上界只需用所取向量的体积。
+因此 $v_i$ 所张子格的指数有界，$B$ 的最大、最小奇异值也有上下界。
+外幂中任一非零格向量在这些外积基下有一个系数绝对值至少为正常数，
+因为分母有界。这给出外幂最短长度与前 $j$ 个极小值之积的双向常数比较，
+从定理 \ref{thm:jet} 即得第一式。
+同一基下，单位球内点数与
+$\prod_{i\le r}\max(1,1/\lambda_i)$ 相差有界倍数，
+上界用坐标范围和有界分母，下界取足够小的整数系数箱。
+这个乘积是各前缀积倒数与一的最大值，故得第二式。
+\end{proof}
+
+\subsection{高位不再需要补上随机数字}
+
+\begin{theorem}[典型合法乘数的完整多窗口定理]\label{thm:jetfull}
+假设式 \eqref{eq:vojta}。给定 $A,d,\epsilon$，
+在 $\cS_n$ 上均匀取 $Y$。则以趋于一的概率，用 $Y$ 作乘数，
+定理 \ref{thm:window-capacity} 对全部 $a,b\le An$、
+所有所述输入、输出窗口及常数同时成立。
+还可以在任意给定的固定个数的 $o(n)$ 长区间内任意重填，
+要求对全部结果同时成立。
+\end{theorem}
+\begin{proof}
+取 $X'=205\cdot3^{m'}$ 使其位数在 $[n,n+2]$ 内，
+例如取第一个位数不小于 $n$ 的正整数指数。
+沿用第 \ref{sec:multiplier} 节中删去短输入段、合并输出段、
+拼接近整数的过程，取 $\delta=\min(1,\epsilon)/(5000(d+1))$。
+若式 \eqref{eq:input-off} 失败，就有非零整数向量
+$(h_i,b_j)$ 满足
+\begin{equation}\label{eq:jetrelation}
+             Y\sum_i 2^{P-q_i}h_i-\sum_j2^{e_j} b_j=0.
+\end{equation}
+其中第一组的位长上界为 $\ell_i+\delta n$，
+第二组的 $e_j$ 和位长上界取自该节的三类区间
+$[0,L_1+2\delta n]$、$[R_j,L_{j+1}+2\delta n]$、
+$[R_f,P+n+2\delta n]$。这次 $P$ 可以大于 $n$。
+将重填写成 $Y$ 加上有界项小高度整数与二次幂的乘积之和。
+式 \eqref{eq:jetrelation} 给出一个定理 \ref{thm:jet} 允许的单行矩阵；
+上面所有系数位长的二次幂就是 $M_i$。
+
+若发生于定理 \ref{thm:jet} 的高概率集合中，
+则也可在替换后的乘数为 $X'$ 时找到一个非零整数解，
+每个系数的位长上界至多再增 $\delta n$。
+为此将定理中的 $Z$ 取为 $X'$ 减去重填增量。
+但两组内部的间隙至少还有 $7\delta n$，
+故不存在只有一组有非零项的解。
+两组都有项时，照引理 \ref{lem:span} 后排除共振的证明，
+总长度的额外损失至多为 $(2d+3d+3)\delta n+O(1)$，
+严格小于保留下来的 $\epsilon n/2$ 余量。
+因此这种解对充分大的 $n$ 根本不存在。
+这就排除了式 \eqref{eq:input-off} 的失败，
+再用同节的平滑即可。这里不需对式 \eqref{eq:jetcmp} 的概率取多项式倍的并集，
+因为各段的移位本就可以在读到 $Y$ 后选取。
+\end{proof}
+
+\begin{corollary}[典型性、插值和多点代价同时达到]\label{cor:jetall}
+假设式 \eqref{eq:vojta}，定理 \ref{thm:combined} 中全部节点还可要求
+在任意固定的 $A,d,\epsilon$ 上满足定理 \ref{thm:jetfull} 的结论，
+相应地满足定理 \ref{thm:window-match}、\ref{thm:mult-rank}
+以及推论 \ref{cor:multflat}、\ref{cor:mult-ATG} 的结论。
+这里可以读取整个乘积。目标和候选的乘法张量可有任意固定的平面位置数，
+每个点可以拿到多段输入和输出。
+\end{corollary}
+\begin{proof}
+把选取原串时所用的高概率集合再交上定理 \ref{thm:jetfull} 的好集，
+如推论 \ref{cor:metricall} 那样用对角过程。
+其余推导仅用逐模式估计、整数乘法的分段结构和点集固定的条件。
+\end{proof}
+
+与第 \ref{sec:multfake} 节比较，这里可以同时保持真子块的根基估计
+和短整数解插值，而且相应原串的比例趋于一。
+那里不用式 \eqref{eq:vojta} 就有完整乘积的逐模式结果，
+并且保留 $205$ 乘平方的形式。两者在整串素因子分解方面的条件不同。

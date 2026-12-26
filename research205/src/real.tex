@@ -1,0 +1,199 @@
+\subsection{控制实误差的两级选点}
+为了把次数提到接近线性，还要越过引理 \ref{lem:real} 中 $1/Q$ 的近似精度。
+以下单独解决这一问题。取 $K\subset[0,1]$ 为所有无限合法二进制小数构成的紧集。
+按首个 $0$ 停止，把 $K$ 写成三张相似映射的像之并，三张映射分别为
+\[
+ x\longmapsto x/2,\qquad x\longmapsto (2+x)/4,\qquad x\longmapsto(6+x)/8.
+\]
+给这三个块独立地赋概率 $2^{-s},2^{-2s},2^{-3s}$，和为一，
+得到 $K$ 上的概率测度 $\mu$。在完整块处首次达到至少 $a$ 位的前缀全体记为
+$\mathcal A_a$，对其中的词 $A$ 记 $T_A z=b_A+r_Az$，
+$r_A=2^{-|A|}$，$b_A$ 是该二进制前缀对应的小数。
+则 $|A|\in[a,a+2]$，$T_A K$ 的质量为 $r_A^s$，条件分布是 $\mu$ 的相似像。
+相同长度尺度下的前缀区间内部不交，所以
+\begin{equation}\label{eq:frost}
+ \mu([x-\rho,x+\rho])\ll\rho^s\qquad(0<\rho\le1).
+\end{equation}
+
+\begin{lemma}[局部放大率的总和]\label{lem:envelope}
+令 $U(z)$ 为下列函数 $u$ 在 $z$ 处的上确界。它们在复圆盘 $|z|<10$ 上
+连续、次调和，$0\le u\le1$，且在 $K$ 上为零。设
+\[
+ c(A)=\sup_{|z|<10}U(T_A z).
+\]
+则对非空前缀有 $U(T_A z)\le c(A) U(z)$，并且
+\begin{equation}\label{eq:c-sum}
+ \sup_{a\ge1}\sum_{A\in\mathcal A_a}c(A)<\infty .
+\end{equation}
+此外存在绝对常数 $\alpha>0$ 使
+$U(z)\ll\operatorname{dist}(z,K)^\alpha$ 对 $\operatorname{dist}(z,K)\le1$ 成立。
+任意次数至多为 $d\ge1$，在 $K$ 上绝对值至多为一的多项式 $P$ 都满足
+\begin{equation}\label{eq:barrier}
+ \log^+ |P(z)|\le C d\,U(z)\quad(|z|<10),
+\end{equation}
+其中 $\log^+t=\max(0,\log t)$，并取 $\log^+0=0$。
+\end{lemma}
+\begin{proof}
+第一式把 $u\circ T_A$ 除以 $c(A)$ 即得，若 $c(A)=0$ 则直接成立。
+先证式 \eqref{eq:c-sum}。在一个固定层，每个前缀可各选一点及一个函数任意逼近
+$c(A)$，再对这有限个函数逐点取最大，仍满足全部要求。
+因此只需对同一个 $u$ 证明各个小盘上上确界的和有界。
+
+以下给出圆平均论证的细节。先用非负光滑核把 $u$ 平滑为 $u_\epsilon$，
+只在 $|z|<9$ 中使用，令 $\epsilon\to0$。卷积保持圆平均不等式，
+故 $\sigma_\epsilon=(2\pi)^{-1}\Delta u_\epsilon\,d\mathrm{area}$ 为正测度。
+由散度定理，圆平均减去中心值为
+\[
+ \frac1{2\pi}\int_0^{2\pi}u_\epsilon(y+Re^{it})\,dt-u_\epsilon(y)
+ =\int_{|w-y|<R}\log\frac R{|w-y|}\,d\sigma_\epsilon(w).
+\]
+这是将半径为 $t$ 的圆平均的导数 $\sigma_\epsilon(B(y,t))/t$ 积分所得。
+取 $y=0,R=8$ 得 $\sigma_\epsilon(B(0,5))\ll1$。
+
+对 $a\ge5$，$y\in T_A K$，$z\in T_A B(0,10)$，
+$B(z,r_A)\subset B(y,12r_A)$。非负性和次平均不等式给出
+\[
+ u_\epsilon(z)\le 144\left(u_\epsilon(y)+
+ \int_{|w-y|<12r_A}\log\frac{12r_A}{|w-y|}\,d\sigma_\epsilon(w)\right).
+\]
+这是先取小盘平均，再放大到大盘并用其边界圆平均控制所得。
+按 $(T_A)_*\mu$ 对 $y$ 积分，第一项随平滑尺度趋零而一致趋零。
+内层对数核的积分一致有界，由缩放后的 \eqref{eq:frost} 分环求和即可。
+于是右边至多为 $o(1)+C\sigma_\epsilon(B(b_A,14r_A))$。
+这些盘在同一层重叠次数有绝对上界，且在 $B(0,5)$ 内。
+对固定层加总后再令 $\epsilon\to0$，得 \eqref{eq:c-sum}，有限个浅层可直接放大常数。
+
+为证明一致的幂次界，取连续对数势 $V(z)=\int\log|z-y|\,d\mu(y)$。
+由式 \eqref{eq:frost}，负部积分一致有界，且在 $|z-y|<\rho$ 的贡献为
+$O(\rho^s(1+|\log \rho|))$，故确有连续性。取 $C_0>0$ 使 $C_0+V\ge0$。
+在半径为 $9$ 的盘内去掉 $K$，由次调和最大值原理，
+\[
+ u(z)\le \frac{C_0+V(z)}{C_0+\log 8}.
+\]
+因为 $V$ 在 $K$ 外调和，外边界上分子至少为分母。
+故 $|z|\le2$ 时 $U(z)\le\eta=(C_0+\log3)/(C_0+\log8)<1$。
+每个长至少 $4$ 位的完整前缀都有 $c(A)\le\eta$。
+取 $K$ 中的最近点，每次读至完整块首次达到至少 $4$ 位，每段至多 $6$ 位。
+将 $z$ 按这些相似变换逆推，只要 $2^{6j}\operatorname{dist}(z,K)\le1$，
+前 $j$ 步均在半径为 $2$ 的盘中，故 $U(z)\le\eta^j$。这给出所需的 $\alpha>0$。
+
+最后写 $P$ 为一次因子的乘积。对每个根 $\xi$ 和 $|z|\le10$，
+$\log|z-\xi|-\int\log|y-\xi|\,d\mu(y)$ 有统一常数上界，
+$|\xi|\le20$ 时用对数势下界，$|\xi|>20$ 时用三角不等式。
+加总且用 $\int\log|P|\,d\mu\le0$ 得 $\log^+|P|\le Cd$。
+将左边除以 $Cd$ 就是定义 $U$ 所允许的函数，从而得 \eqref{eq:barrier}。
+零多项式可直接处理。
+\end{proof}
+
+
+称 $A\in\mathcal A_a$ 为好词，若 $c(A)\le C_1 r_A^s$。
+由式 \eqref{eq:c-sum}，取固定且充分大的 $C_1$，则每层好词总质量至少为 $3/4$。
+函数 $F(y)=\log_2(1+y/2)$ 在 $[0,1]$ 上的导数有正下界，
+二阶导数绝对值也有正下界。
+
+\begin{lemma}[有两个独立筛选条件的首位逼近]\label{lem:hit}
+设 $\theta$ 无理，$Q$ 为其连分数收敛分母，$\beta$ 任意。
+对充分大的 $Q$，设 $a=\lfloor0.67\log_2 Q\rfloor$，
+$b=\lfloor0.48\log_2 Q\rfloor$，$\delta=Q^{-1.15}$。
+在 $\mathcal A_a$ 与 $\mathcal A_b$ 中分别保留总质量至少为 $3/4$ 的任意两组词。
+则有 $Q\le j<2Q$ 及以两个相继保留词 $A,B$ 开头的 $y\in K$ 使
+\[
+ \|\beta+j\theta-F(y)\|_{\R/\Z}<\delta/100 .
+\]
+可以同时要求 $y\ge1/16$。
+\end{lemma}
+
+\begin{proof}
+在第一组中再删去 $b_A<1/16$ 的词。它们的总质量至多为 $2^{-4s}$，
+因为前四位都为零。记剩余的两级限制测度为 $\mu_*$，不作归一化。
+它的质量有绝对正下界。以下统一写 $e(z)=\exp(2\pi i z)$。
+
+先对 $Q^{0.9}\le h\le Q^{1.155}$ 证明
+\begin{equation}
+ \left|\int e(hF(y))\,d\mu_*(y)\right|
+ \ll (h Q^{-0.67})^{1/2-s}+hQ^{-1.34}.
+ \label{eq:nonlinear}
+\end{equation}
+按第一词长度分至多三组，在一组中写 $y=b_A+r z$，
+$r\asymp Q^{-0.67}$，$z$ 的测度 $\nu\le\mu$ 只由第二组保留词决定。
+泰勒展开 $F(b_A+r z)$，二次余项造成 $O(hr^2)$ 的误差。
+其余部分在取绝对值后至多为
+\[
+ \sum_{A} r^s |\widehat\nu(hrF'(b_A))|,
+ \qquad \widehat\nu(\xi)=\int e(\xi z)\,d\nu(z).
+\]
+令 $T=hr$。由于 $Tr\ll1$，对每个单位区间，
+使 $T F'(b_A)$ 落入其中的 $A$ 的总质量为 $O(T^{-s})$，
+这是因为对应前缀区间都落在某个长 $O(T^{-1})$ 的区间内。
+另一方面，对任意固定 $C>0$ 有
+\begin{equation}
+ \sum_{|k|\le CT}\ \sup_{\xi\in[k,k+1]}|\widehat\nu(\xi)|^2\ll_C T^{1-s}.
+ \label{eq:sobolev}
+\end{equation}
+确实，单位区间上的上确界平方受函数及其导数的平方积分的常数倍控制，
+由微积分基本定理及柯西不等式即得。两者所需积分均可加高斯权重，
+例如
+\[
+ \int_{\R}e^{-\pi(\xi/T)^2}|\widehat\nu(\xi)|^2\,d\xi
+ =T\iint e^{-\pi T^2(x-y)^2}\,d\nu(x)\,d\nu(y)\ll T^{1-s}.
+\]
+最后一步用 \eqref{eq:frost}，导数的情形只需把测度乘以 $2\pi i z$。
+在前缀和上用加权柯西不等式及 \eqref{eq:sobolev}，便得 \eqref{eq:nonlinear}。
+
+再记 $D_h=Q^{-1}\sum_{Q\le j<2Q}e(hj\theta)$。
+由连分数最佳逼近性质，任意连续 $Q$ 个频率的 $h\theta\bmod1$
+两两距离至少为 $1/(2Q)$，因为上一收敛分母 $Q'$ 满足
+$\|Q'\theta\|>1/(Q+Q')$。因此由几何和公式
+\[
+ \sum_{1\le h\le H}|D_h|\ll (1+H/Q)\log Q .
+\]
+对于 $H<Q$，这些点距零也至少 $1/(2Q)$，而分子中的
+$|\sin(\pi Q h\theta)|\le\pi h/Q$，故上界可换成 $O((H/Q)\log Q)$。
+
+取非负光滑函数，积分为一，支撑在 $(-1/100,1/100)$ 内，
+缩放到尺度 $\delta$ 并周期化，记作 $\psi_\delta$。
+对 $j$ 取平均并对 $\mu_*$ 积分的
+$\psi_\delta(\beta+j\theta-F(y))$ 的零频项为 $\mu_*(K)$。
+其余各频率按绝对值加总为 $o(1)$。具体地，
+$|h|\le Q^{0.9}$ 用上面的改进几何和界。
+在余下的 $|h|\le Q^{1.155}$ 范围按 $|h|\asymp Q^t$ 分二倍区间，
+用 \eqref{eq:nonlinear}，两个幂指数分别为
+\[
+ (t-1)_+-(s-1/2)(t-0.67),\qquad
+ (t-1)_++t-1.34.
+\]
+在 $0.9\le t\le1.155$ 上两者均小于 $-0.02$。
+更高频率由 $|\widehat\psi_\delta(h)|\ll_J(1+\delta |h|)^{-J}$
+取 $J=500$ 直接求和。故所求平均为正，引理得证。
+\end{proof}
+
+\begin{corollary}[实系数绝对值之和]\label{cor:real-strong}
+对无穷多个 $m=2Pj$ 及式 \eqref{eq:core} 的核心变量 $x$，
+令 $t_*=2x/2^\ell$。有
+\begin{equation}\label{eq:goodtarget}
+ U(t_*)\ll_P n^{-1.15s},\qquad 1.15s>1.011 .
+\end{equation}
+存在绝对常数 $C_2$，使对任何 $d\le n$ 及覆盖 $K$ 到距离 $n^{-C_2}$ 的
+有限实节点集，都能以这些节点对 $t_*$ 做精确的 $d$ 次实插值，
+系数绝对值之和至多为 $1+O_P(n^{1-1.15s})$。
+\end{corollary}
+\begin{proof}
+用引理 \ref{lem:hit}，$\theta=P\log_2 9,\ \beta=\log_2 205$，两组都取好词。
+因 $y\ge1/16$ 且 $F(y)$ 一致远离 $1$，圆周上的近似不发生绕回。
+由 $n\asymp_P Q$ 和式 \eqref{eq:core}，
+\[
+ |t_*-y|\le 4\delta/100+O(2^{-\ell}) .
+\]
+此处 $r_A r_B\ge\delta/16$，故 $t_*\in T_A T_B B(0,10)$。
+两次使用引理 \ref{lem:envelope} 的缩放式，得到 \eqref{eq:goodtarget}。
+
+若 $\|P_0\|_K=1$，$\deg P_0\le n$，由幂次界及 \eqref{eq:barrier}，
+在 $K$ 的 $n^{-L}$ 邻域内有 $|P_0|\ll1$，其中 $L>1/\alpha$ 固定。
+柯西积分公式给出一半大小邻域内 $|P_0'|\ll n^L$。
+取 $C_2>L+3$，则节点上的最大绝对值至少为 $1-O(n^{-3})$。
+另一方面，$|P_0(t_*)|\le \exp(O_P(n^{1-1.15s}))$。
+故从节点取值到目标值的线性泛函，对最大值范数的算子范数满足要求。
+用有限维实 Hahn--Banach 延拓至全部节点值空间，其对偶范数即系数绝对值之和。
+\end{proof}
+
+

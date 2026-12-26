@@ -1,0 +1,166 @@
+\begingroup
+\linespread{1.075}\selectfont
+\section{不发生重叠时，一次、平方、五次方的分类}\label{sec:five}
+
+记 $u(z)=2^{-v_2(z)}z$ 为非零有理数的奇数部分。
+若正整数的奇数部分模八为七，它从最低非零位起就含 $111$。
+对二进整数也规定每个有限低端都合法时才称它合法。
+
+\begin{theorem}[只查八个系数]\label{thm:five}
+对任意 $z\in\Z_2$，
+\[
+    205\binom zj\quad(1\le j\le8)\quad\text{全部合法}
+          \qquad\Longleftrightarrow\qquad z\in\{0,1,2,5\}.
+\]
+\end{theorem}
+\begin{proof}
+记 $P_j(z)=205\binom zj$。它在 $\Z_2$ 上取二进整数值，
+可由非负整数稠密和连续性得到。若 $z-z'\in2^n\Z_2$，则
+\[
+            P_j(z)-P_j(z')\in 2^{\max(0,n-\lfloor\log_2 j\rfloor)}\Z_2 .
+\]
+这是因为范德蒙德恒等式中带 $\binom{z-z'}l$ 的项（$1\le l\le j$）
+含有因子 $(z-z')/l$，其余二项式系数都是二进整数。
+
+以下小计算的对象是上述八个值的共同低位条件。置 $S_0=\{0\}$。
+对 $1\le n\le39$，从 $S_{n-1}\cup(2^{n-1}+S_{n-1})$ 中取出
+所有 $x$，使每个 $P_j(x)$ 的低 $\max(0,n-\lfloor\log_2 j\rfloor)$ 位合法，
+得到 $S_n$。上式保证每个解模 $2^n$ 必在 $S_n$ 中。
+各层大小如下，最后一层模 $2^{36}$ 的像恰为 $\{0,1,2,5\}$。
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ n&\multicolumn{13}{c}{|S_n|\text{，从左到右}}\\\hline
+ 1\text{--}13 &2&4&7&11&15&20&24&31&30&30&28&24&28\\
+ 14\text{--}26&27&23&26&29&28&29&25&28&27&26&25&28&24\\
+ 27\text{--}39&23&25&27&24&23&24&22&22&23&24&24&23&20
+\end{array}
+\]
+可直接用下列 Python 代码复核，全部是整数运算。
+\begin{small}
+\begin{verbatim}
+from math import comb
+def ok(t):
+    return (t & (t >> 1) & (t >> 2)) == 0
+S = [0]
+for n in range(1, 40):
+    S = [x for y in S for x in (y, y + 2**(n-1))
+         if all(ok(205*comb(x,j) % 2**max(0,n+1-j.bit_length()))
+                for j in range(1,9))]
+assert {x % 2**36 for x in S} == {0, 1, 2, 5}
+\end{verbatim}
+\end{small}
+对这四个 $a$，$P_j(a)$ 的值均合法，且小于 $2^{12}$。
+直接微分 $P_j(T)=205\prod_{i=0}^{j-1}(T-i)/j!$ 得
+$-3\le v_2(P'_j(a))\le0$，奇数部分如下。
+\[
+\begin{array}{c|rrrrrrrr}
+ u(P'_j(a))\bmod8 &j=1&2&3&4&5&6&7&8\\\hline
+ a=0 &5&3&7&3&1&1&3&3\\
+ 1&5&5&1&7&7&3&7&3\\
+ 2&5&7&7&1&3&5&5&7\\
+ 5&5&5&1&3&3&7&7&1
+\end{array}
+\]
+每行包含所有四个奇剩余类。若 $z=a+2^V t$，$V\ge36$、$t$ 为奇单位，
+取一个 $j$ 使 $u(P'_j(a))t\equiv7\bmod8$。因 $v_2(j!)\le7$，
+\[
+             P_j(z)=P_j(a)+2^V t P'_j(a)+O(2^{2V-7})\quad\text{在 }\Z_2\text{ 中}.
+\]
+中间一项从位号 $V+v_2(P'_j(a))$ 开始的三位都是一，
+另外两项都不影响它们。这就排除了四个点之外的全部二进整数。
+\end{proof}
+
+\begin{corollary}[真实幂的一个整类检验]\label{cor:five}
+设 $a\ge1$ 且 $2^h>205\max_{0\le j\le8}\binom aj$。
+若 $a\notin\{1,2,5\}$，任何满足 $W\equiv 1+2^h\bmod 2^{9h}$ 的正整数
+都使 $205 W^a$ 含有 $111$。特别地对每个 $a,h$ 这给出一条
+$m=at$ 的无穷等差数列，只须取 $W=3^t$。
+\end{corollary}
+\begin{proof}
+$205W^a$ 的低 $9h$ 位内有九个互不重叠的 $h$ 位块，
+第 $j$ 块为 $205\binom aj$，$0\le j\le8$。直接用定理。
+因 $h\ge8$，$1+2^h\equiv1\bmod8$，式 \eqref{eq:order} 保证存在相应的偶数 $t$。
+\end{proof}
+
+即使只取 $W=1+2^h$，对任意固定 $a\ge1$ 和全部充分大的 $h$，
+$205W^a$ 合法也恰好等价于 $a=1,2,5$。反向只要查这三行的全部系数，
+并让 $h$ 比各系数的位数至少多一。
+
+\subsection{把每个非零位换成任意大小的一块}
+
+再考虑 $W=\sum_{j=1}^d A_j2^{b_j}$，其中 $A_j$ 为正奇数，$b_1=0$，
+其余 $b_j$ 为正整数。将 $205W^a$ 展开为
+\begin{equation}\label{eq:five-poly}
+ \sum_{\nu_1+\cdots+\nu_d=a}
+   2^{\sum b_j\nu_j}\cdot205
+   \binom a{\nu_1,\ldots,\nu_d}\prod_j A_j^{\nu_j}.
+\end{equation}
+称这些项互不重叠，若每一项从其最低非零位至最高非零位的区间与其他项不交。
+不允许不同多重集的项先合并。
+
+\begin{theorem}[任意块的限制]\label{thm:five-many}
+假设 $d\ge3$，$W\equiv1$ 或 $3\bmod8$，式 \eqref{eq:five-poly} 中
+各项互不重叠。若 $205W^a$ 全串合法，则 $a\in\{1,2,5\}$。
+此外 $a\ge21$ 时，即使只有两块，把 $205$ 换成任意正整数，
+并取消 $W\bmod 8$ 的要求，也必然含 $111$。
+\end{theorem}
+\begin{proof}
+先陈述大次数使用的事实。每当 $a\ge21$，对每个奇数 $r$，有
+\begin{equation}\label{eq:five-all}
+        \{ u(\tbinom ai)r^i\bmod 8:0\le i\le a\}=\{1,3,5,7\}.
+\end{equation}
+对于 $21\le a<128$，直接用下面的有限检验。
+若 $a\ge128$，写 $a=2^h A+b$，$128\le A<256$，$0\le b<2^h$。
+取 $i=2^h j$，$j$ 为四的倍数，则 $r^i\equiv1$ 且
+\[
+                   u(\tbinom ai)\equiv u(\tbinom Aj)\pmod8 .
+\]
+事实上 $u(v!)\bmod8$ 等于 $u(\lfloor v/2\rfloor!)$ 乘上不超过 $v$ 的奇数之积，
+后者模八以八为周期。剥去前 $h$ 层时，分子和分母中
+$a$ 和 $a-i$ 对应的自变量每次相差八的倍数，$i$ 对应者也是八的倍数。
+故额外的奇数积都消掉，得证。对 $128\le A<256$，仅用四的倍数 $j$
+便能取遍四个奇剩余类。这两个有限计算如下。
+\begin{small}
+\begin{verbatim}
+R = {1, 3, 5, 7}
+def u(n):
+    return n // (n & -n)
+for a in range(21, 128):
+    for r in R:
+        assert {u(comb(a,i))*r**i % 8 for i in range(a+1)} == R
+for a in range(128, 256):
+    assert {u(comb(a,i)) % 8 for i in range(0,a+1,4)} == R
+\end{verbatim}
+\end{small}
+只取两块，用 $r\equiv A_2/A_1\bmod8$，再乘任意固定奇数部分，
+总有一项的奇数部分为七。于是 $a\ge21$ 已证。
+式 \eqref{eq:five-all} 中不能把二十一改为二十，例如 $a=20,r=5$ 时缺三。
+
+对其余次数，只看前三块。先说明 $A_1\equiv W\bmod8$ 在这里是否成立。
+若 $b_j<3$，则 $b_j$ 只能是一或二。全取第一块的项 $205A_1^a$ 占据
+位号零至至少七。在只改取一次第 $j$ 块的项中，
+最低位号是 $b_j+v_2(a)\le 2+4=6$，于是发生重叠，矛盾。
+故 $A_1\equiv W\bmod8$。下面的检验穷尽 $3\le a\le20$，
+取不到奇数部分三的情形只剩 $a=5$（要在乘 $205$ 之前检查三）。
+\begin{small}
+\begin{verbatim}
+def possible(a,x,y,z):
+    return all(u(comb(a,i)*comb(a-i,j))*x**i*y**j*z**(a-i-j)%8 != 3
+               for i in range(a+1) for j in range(a-i+1))
+assert [(a,x,y,z) for a in range(3,21) for x in (1,3)
+        for y in R for z in R if possible(a,x,y,z)] == [(5,1,1,1)]
+\end{verbatim}
+\end{small}
+这是 $18\cdot2\cdot4^2$ 个测试，每个至多 $231$ 项。
+对排除的次数，乘上 $205\equiv5\bmod8$ 即得一项最低三个有效位为 $111$。
+由于项间没有重叠，该处不受其他项影响。
+\end{proof}
+
+三个次数确实都能出现。取 $A_j=1$，$b_j$ 为足够分散的位置，
+使不同的 $a$ 项多重集之和彼此至少相距二十。例如将 $b_j$ 依次取成
+$0,20,20(a+1),20(a+1)^2,\ldots$。
+$a=5$ 时多项式系数去除二的幂只可能为 $1,5,15$，
+而 $205,1025,3075$ 全部合法。\ifdefined\binonly\else
+第 \ref{sec:powerfake} 节还将同时控制这些数的算术张量几何性质。\fi
+这个定理只排除严格不重叠的展开，真正的 $3^m$ 并无这样的保证。
+\par\endgroup

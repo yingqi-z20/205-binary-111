@@ -1,0 +1,113 @@
+\section{分母位数与导线代价的精确渐近关系}\label{sec:price}
+
+为什么第 \ref{sec:scalar} 节要控制分母的位数？本节对 ATG 中的全共享对角目标
+给出一个阈值定理。两种误差同时存在时，足够大的分母本身就能使秩一张量
+通过比较。这个结论也划定了将 ATG 的近似不等式用于原题时的一个边界。
+
+沿用 $k$ 个固定点的记号，$k\ge2$。定义 $\Lambda=\mathcal T(S)$
+表示只允许导线乘积，$\Lambda=\Delta(S)$ 表示允许任意共享指标的乘积。
+每项都允许各点独立的复线性变换。设目标为 $D_N$，要求
+\begin{equation}\label{eq:price-model}
+ D_N=Z+G+L,\qquad HZ\in\Z^{N^k},\quad
+ G\in M\Z^{N^k},\qquad\|L\|_F\le\epsilon\sqrt N ,
+\end{equation}
+$M\ge2,H\ge1$ 为整数，$Z$ 是至多 $J$ 项之和，各项代价至多 $W$。
+
+\begin{theorem}[对角目标的代价曲线]\label{thm:price}
+\begin{enumerate}
+ \item 若 $0\le\epsilon<1$，则对任意大于一的 $M$ 的因子 $m_0$，
+ \begin{equation}\label{eq:logcost}
+    J\,2^{W/\Lambda}\log(Hm_0)\gg_k (1-\epsilon)^4 N.
+ \end{equation}
+ \item 设 $\log M=N^{o(1)}$，$\alpha,\beta\ge0$ 固定。
+ 允许 $\log H\le N^{\alpha+o(1)}$ 及 $J\le N^{\beta+o(1)}$，
+ 要求 $\epsilon\to0$。则最佳的渐近代价系数恰为
+ \[
+ \boxed{\quad\frac{W}{\Lambda\log_2 N}
+          = (1-\alpha-\beta)_+ +o(1)\quad}
+ \]
+ 即所有构造的下极限不小于右侧的常数，且存在达到它的构造。
+ 上界可要求 $\epsilon\le N^{-A}$，其中 $A>0$ 是任意预定常数。
+ 对于 $M$ 有固定小素因子的情形，第 1 项的下界不要求 $\log M=N^{o(1)}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{有限下界。}
+取 $a=\lfloor m_0/2\rfloor$，$\theta=a/m_0\in[1/3,1/2]$。
+在引理 \ref{lem:boxdiag} 中对整数张量 $A=aHZ$ 用模数 $K=Hm_0$。
+于是 $A/K$ 逐项模一等于 $\theta(D_N-L)$，
+由三角不等式有
+\[
+ D(A)^{1/2}\ge\theta(1-\epsilon)\sqrt N,\qquad
+ E(A)^{1/2}\le\theta\epsilon\sqrt N .
+\]
+在 \eqref{eq:boxdiag} 中取 $q=c_k(1-\epsilon)^2$，
+其中 $c_k>0$ 足够小，就可吸收非对角项，得到
+$\operatorname{pr}_{\Q}(HZ)\log K\gg_k (1-\epsilon)^4N$。
+再用 \eqref{eq:prcheap} 即证 \eqref{eq:logcost}，
+取对数便给出第 2 项的下界。
+
+\proofstep{基本构造，整除与小量分别放在指数的两侧。}
+对任意 $2\le D\le N$，有 $D$ 个不同非负整数 $b_i\le D\,2^{O_k(\sqrt{\log D})}$
+满足
+\begin{equation}\label{eq:label-code}
+ b_{i_1}+\cdots+b_{i_{k-1}}=(k-1)b_{i_k}
+ \quad\Longrightarrow\quad i_1=\cdots=i_k .
+\end{equation}
+用第 \ref{sec:inverse} 节中的贝伦德球面法即可。
+明确地，取 $h=\lceil\sqrt{\log_2 D}\rceil+3$，
+用 $h$ 维、每坐标 $0,\ldots,B-1$ 的整数格，
+选平方范数相同的一层，至少有 $B^h/(1+hB^2)$ 个点。
+取 $B=\lceil(2hD)^{1/(h-2)}\rceil$ 即够。
+以 $kB$ 为底读取向量，等式无进位，球面的严格凸性给出 \eqref{eq:label-code}，
+且 $(kB)^h\le D\,2^{O_k(\sqrt{\log D})}$。
+取 $D=1$ 时直接用 $b_1=0$。
+
+取 $B_0$ 为 $M$ 的一个正倍数，满足
+$N^{A+k+2}\le B_0<N^{A+k+2}+M$，
+令
+\[
+ U_{i_1,\ldots,i_k}
+   =B_0^{\,b_{i_1}+\cdots+b_{i_{k-1}}-(k-1)b_{i_k}}.
+\]
+这是秩一张量，所有对角元均为一。非对角指数必非零。
+正指数的坐标是 $M$ 的整数倍，负指数的坐标绝对值至多为 $1/B_0$。
+故它可逼近 $D_D$，所用公分母为
+$B_0^{(k-1)\max b_i}$，其位数至多 $D\,N^{o(1)}$。
+在 $D=1$ 时分母为一。
+
+\proofstep{将其余代价分配给共享指标及求和项。}
+置 $a_0=\min(\alpha,1)$，
+$b_0=\min(\beta,1-a_0)$，
+$D=\lceil N^{a_0}\rceil$，
+$J_0=\lceil N^{b_0}\rceil$，
+$R=\lceil N/(DJ_0)\rceil$。
+用 $J_0$ 个互不相交的对角区间，每项在自己的区间上放 $D_R\otimes U$，
+在其余位置填零。先在维数 $J_0 RD$ 上构造，再在每一点限制到前 $N$ 个坐标。
+目标对角线全部保留，公分母不变，非零的实误差不超过 $1/B_0$，
+故全体实误差的范数至多为 $N^{k/2}/B_0$。
+每一项只须支付精确产生 $D_R$ 的代价，因 $U$ 为秩一。
+
+允许任意共享指标时，$D_R$ 只需 $\Delta(S)\log_2 R$。
+若只允许导线，使用 Vrana 与 Christandl 的渐近次秩定理 \cite{VC}。
+对每条边给定非负整数 $n_{ij}$ 个二元导线，
+其乘积的 $t$ 次张量幂可以经局部线性变换给出
+$2^{ct-o(t)}$ 阶对角张量，$c$ 是该多重图最小割的边数。
+在 \eqref{eq:cutprice} 中取有理最优解（约束矩阵为有理数，可取最优顶点），
+统一清分母得到这些 $n_{ij}$。最优解的最小割恰为一，
+否则还能等比例缩小。因此导线代价除以 $c$ 恰为 $\mathcal T(S)$。
+对任意固定 $\delta>0$，取 $t=\lceil (1+\delta)\log_2 R/c\rceil$，
+当 $R$ 充分大时便可再限制到 $D_R$。令 $\delta$ 逐渐减小，
+所需代价至多为 $\mathcal T(S)\log_2 R+o(\log R)$。
+若 $R$ 有界，沿任意生成树复制即可，代价为 $O_S(1)$。
+这给出第 2 项的上界。
+\end{proof}
+
+\noindent\textbf{代回原题。}
+例如 $M=3^m$，$N=2^r$，$\log m=o(r)$，
+若某种消去多数位的算法产生了位数为 $2^{\alpha r+o(r)}$ 的公分母，
+允许的求和项数为 $2^{o(r)}$，则任何只看式 \eqref{eq:price-model}
+的对角比较都不能强制超过 $(1-\alpha)_+\Lambda r+o(r)$ 的代价。
+这只适用于停止在该近似恒等式的证明。若还用到各项的处处取值或整数来源，
+则可以有进一步的限制。第 \ref{sec:scalar} 节的标量化所保留的正是多个输入间的线性关系。

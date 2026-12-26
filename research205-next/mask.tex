@@ -1,0 +1,461 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={梅森数乘积的余数覆盖与分区取样},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 二进制禁串与奇模数}
+\fancyhead[R]{\small\color{muted}覆盖与分区取样}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lb}{\log_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}[1]{[#1]_2}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\NAF}{\operatorname{NAF}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\hbin}{\mathrm H}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}梅森数乘积的余数覆盖与分区取样}\par
+\vspace{4pt}
+{\large\color{pine}固定数目的乘积只需对数长度，分区取样仍可高度集中}
+\end{center}
+
+称不含 $111$ 的二进制字为合法，允许在高端补零。
+在研究 $205\cdot3^m$ 时，若想用同余和插值把它与所有合法数分开，
+一个基础问题是，合法字要多长才能给出一个奇模数的全部余数。
+对一般奇数 $q$，此前的重复分段取样给出
+$O(\log q\log\log q)$ 位的充分长度。下文对一族模数去掉对数的迭代因子，
+再对同一族模数证明一项关于取样的限制。
+所有证明均为初等论证。
+
+\section{两个结论}
+
+\begin{theorem}[固定可用位置的覆盖]\label{thm:cover}
+对任意 $d\ge1$ 和整数 $p_1,\ldots,p_d\ge2$，令
+\[
+             q=\prod_{i=1}^d(2^{p_i}-1),\qquad P=\sum_i p_i .
+\]
+存在只依赖这些指数的一组非负位号 $S$，两两相距至少二，且
+\begin{equation}\label{eq:positive}
+         \max S<4^{d+1} P,\qquad
+        \left\{\sum_{j\in S}\epsilon_j2^j\bmod q:
+                          \epsilon_j\in\{0,1\}\right\}=\Z/q\Z .
+\end{equation}
+不要求因子互素，允许重复。给定目标余数，可以逐个因子直接构造这些比特。
+\end{theorem}
+
+因此当 $d$ 固定时，所需位数为 $O_d(\log q)$。
+所得字甚至没有两个相邻的一。对 $q$ 的每个约数，同一组位置仍可用，
+不过长度界按原来的 $P$ 计算。例如 $2^r+1$ 也是 $2^{2r}-1$ 的约数。
+
+\step{允许的取样方法}
+固定正整数 $d,B$，将 $n$ 位从低到高划分成至多 $d$ 个连续区段。
+每段可自行选块长 $1\le b\le B$，从该段的某个位置起，连续划出尽可能多的
+完整 $b$ 位块，两端各允许余下少于 $b$ 位。该段内的完整块用同一概率分布，
+各段的块长、分布和对齐方式都可以不同。
+假设所有完整块相互独立，每段的块分布在 $2^b$ 种可能值中至少漏掉一种。
+零散位置的取值任意，甚至可以依赖全部完整块。
+
+这个漏值条件很弱。若 $b\ge3$，单块合法已保证漏值。
+$b=1,2$ 时，若一个长段的独立拼接保证合法，也必有漏值，
+否则可以连续取到全一块。短到只有一两个块的段可以并入零散位置，
+下文的证明也允许每段两端留出任意固定数目的零散位置。
+
+\begin{theorem}[共同的稀少余数集]\label{thm:rare}
+固定 $d,B$。存在正整数 $D$，对任意固定整数 $A\ge1$，
+令 $s$ 沿 $B!$ 的倍数趋于无穷，取
+\begin{equation}\label{eq:mod}
+            q_s=\prod_{j=1}^d(2^{s+jD}-1),\qquad n=A s .
+\end{equation}
+存在常数 $c>0$ 和余数集 $E_s\subseteq\Z/q_s\Z$，
+使对所有充分大的 $s$ 同时有
+\begin{equation}\label{eq:negative}
+      |E_s|\le e^{-cn}q_s,\qquad
+       \Prob(X\bmod q_s\in E_s)\ge1-e^{-cn}.
+\end{equation}
+这里 $X$ 为任意上述取样方法生成的 $n$ 位数。
+给出 $q_s,E_s$ 后再选分段、对齐、概率分布，甚至对所有方法任意混合，仍然成立。
+常数 $c$ 可依赖 $d,B,A$。
+\end{theorem}
+
+例如，取 $A>4^{d+1}d$，再令 $s$ 充分大。由定理 \ref{thm:cover}，
+\emph{同一个} $q_s$ 的每个余数已有 $n$ 位合法代表。
+但即使把这个固定的 $A$ 再增大任意倍，定理 \ref{thm:rare} 的取样仍把几乎全部概率
+放在指数小比例的余数上。两项结论并不冲突。一项只要求代表存在，
+另一项控制所列方法生成各代表的概率。
+
+\section{覆盖的构造}
+\subsection{带符号的展开}
+任一正整数 $U$ 可写成
+\[
+                     U=\sum_{e\in L}\sigma_e2^e,\qquad \sigma_e=\pm1
+\]
+且 $L$ 中没有相邻位置。由低到高，偶数取零位，奇数取使剩余值被四整除的正负一，
+然后除以二继续即可。所得项数不超过 $U$ 的任一带符号展开的项数，这里也允许原展开有重复位。
+
+为核对最小性，令 $f(u)$ 为最少项数。
+合并同位的相同符号、消去相反符号，不会增加项数，故
+\[
+           f(2u)=f(u),\qquad f(2u+1)=1+\min(f(u),f(u+1)).
+\]
+又 $|f(u+1)-f(u)|\le1$。所以相邻的两个非负整数中，
+偶数的 $f$ 值总不超过奇数的 $f$ 值，代入上式就证明了贪心选择的最优性。
+若最大位号为 $e_0$，其余项绝对值总和小于 $2^{e_0}/3$，
+故 $U<2^h$ 时 $e_0\le h$。$U=1$ 时最大位号为零。
+
+\subsection{把可能冲突的位分开}
+\begin{proof}[定理 \ref{thm:cover} 的证明]
+记 $Q_0=1,\ Q_i=\prod_{l\le i}(2^{p_l}-1)$，$P_i=\sum_{l\le i}p_l$。
+对于第 $i$ 步，先把 $Q_{i-1}$ 写成上述不相邻展开。
+把乘积直接展开至多有 $2^{i-1}$ 项，故
+\[
+          Q_{i-1}=\sum_{e\in L_i}\sigma_e2^e,\qquad
+                 |L_i|\le 2^{i-1},\qquad \max L_i\le P_{i-1}.
+\]
+要用 $Q_{i-1}$ 乘以任意一个 $p_i$ 位数。
+在 $0,\ldots,p_i-1$ 上作图，若不同的 $j,j'$ 有
+\[
+                      |(j+e)-(j'+e')|\le1
+                              \quad(e,e'\in L_i),
+\]
+就连边。每个顶点的度至多 $3|L_i|^2$，
+故能贪心分成至多 $3\cdot4^{i-1}+1$ 个颜色类 $V_{i,c}$。
+同色内的全部 $j+e$ 互不相同且互不相邻。
+同一 $j$ 的情形由不相邻展开保证。
+
+将每个颜色类占用的整段位置整体平移 $h_{i,c}$ 位，
+使 $h_{i,c}$ 为 $p_i$ 的非负整数倍。
+按顺序放置这些段，段长取 $P_i$，相邻两段之间至少留一位空位。
+每次取满足条件的最小平移量，每段连同前面所需空位总共至多用
+$P_i+p_i\le2P_i$ 位。因而全部位置的长度至多
+\[
+            2P\sum_{i=1}^d(3\cdot4^{i-1}+1)
+                       =2P(4^d-1+d)\le4^{d+1}P .
+\]
+它们的并即为 $S$，准确地说只把实际用到的 $h_{i,c}+j+e$ 放入 $S$。
+
+\step{逐个校正}
+对每个 $i,j$ 引入比特 $y_{i,j}$。
+在位置 $h_{i,c}+j+e$ 处，$\sigma_e=1$ 时写 $y_{i,j}$，
+$\sigma_e=-1$ 时写 $1-y_{i,j}$。这样得到的实际非负整数为
+\begin{equation}\label{eq:adjust}
+        X=C+\sum_{i=1}^d Q_{i-1}\sum_c 2^{h_{i,c}}
+                              \sum_{j\in V_{i,c}} y_{i,j}2^j ,
+\end{equation}
+其中 $C$ 只是在所有负号位置写一得到的固定偏移量。
+令 $X_{i-1}$ 是取到第 $i-1$ 项的部分和，包含 $C$。
+若已使 $X_{i-1}\equiv r\bmod Q_{i-1}$，则取 $p_i$ 位数
+\[
+          \sum_{j<p_i}y_{i,j}2^j
+            \equiv (r-X_{i-1})/Q_{i-1}\pmod{2^{p_i}-1}.
+\]
+因为 $2^{h_{i,c}}\equiv1\bmod(2^{p_i}-1)$，加入第 $i$ 项就使
+$X_i\equiv r\bmod Q_i$。这里用的是整数整除，
+即使前面各因子与当前因子有公共素因子也没有问题。
+\end{proof}
+
+\step{几个小模数}
+随附程序 \texttt{mask\_cover.py} 直接构造带符号位置、着色、错开各段并执行
+\eqref{eq:adjust}。例如 $p_1=p_2=3$ 时要模 $49$ 给出所有余数，
+共同的素因子七不需要单独处理。程序中的小例子只作核对。
+
+\section{单个区段的非零傅里叶系数}
+记 $e(x)=\exp(2\pi\mathrm i x)$。
+令 $\mu$ 是 $\{0,\ldots,2^b-1\}$ 上的概率分布，支撑漏掉至少一个点。
+对于整数 $r\in[0,b)$，令
+\[
+       \phi_\mu(x)=\sum_z\mu(z)e(zx),\qquad
+       \Psi_{\mu,r}(m)=\prod_{\ell\ge0}
+                    \phi_\mu\!\left(\frac{m}{2^{r+\ell b}}\right)
+                    \quad(m\in\Z).
+\]
+它对应读到某一块内偏移 $r$ 的位置时，左侧小数所用的全部较低位。
+$r=0$ 时首个因子恒为一。固定 $m$ 后，此积关于 $\mu$ 连续，
+因为 $|1-\phi_\mu(x)|\le2\pi\,2^b |x|$，
+尾部一致可和。积为零的充要条件是某个因子为零。
+
+\begin{lemma}[一整类都不消失的频率]\label{lem:cylinder}
+固定 $B\ge b$，取 $H=2^B+1$。
+存在整数 $0\le v<b$ 和奇数 $1\le u<2^H$，使每个正整数 $m$ 满足
+\begin{equation}\label{eq:cyl}
+            v_2(m)\equiv v\pmod b,\qquad
+            m/2^{v_2(m)}\equiv u\pmod {2^H}
+          \quad\Longrightarrow\quad \Psi_{\mu,r}(m)\ne0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+先取一个使 $\Psi_{\mu,r}(m)\ne0$ 的正整数。
+这样的 $m$ 一定存在。事实上，若 $Z_\ell$ 独立同分布为 $\mu$，
+则 $\sum_{\ell\ge0}Z_\ell/2^{r+\ell b}$ 模一的分布为奇异测度。
+前 $k$ 个块至多有 $(2^b-1)^k$ 种，余下的实区间长度为 $O_b(2^{-kb})$，
+故支撑为零测集。其傅里叶系数正是 $\Psi_{\mu,r}(m)$，
+若非零频率的系数都为零，三角多项式一致稠密将迫使该测度为均匀测度。
+
+固定这个 $m$ 的赋值模 $b$ 的类 $v$。多项式
+$\sum_z\mu(z)X^z$ 至多有 $2^b-1$ 个根。
+只有形如 $e(t/2^h)$，$h\ge1$、$t$ 奇的根才能造成某个因子为零。
+对于赋值类 $v$，这样的根在 $h+v\equiv r\bmod b$ 时
+恰好禁止奇数部分模 $2^h$ 取 $t$，其余时候没有限制。
+这是因为 $h+v_2(m)\ge1$，只要同余成立它就属于 $r+b\Z_{\ge0}$。
+
+这些被禁止的低位类不能盖住所有奇数。取包含于补集的最短低位类，
+长度为 $a$。从最低位的一开始，在其后的每一级，
+未走的另一分支都必须碰到某个被禁止类，否则可在上一级就停下。
+这些分支碰到的被禁止类两两不同，因为一个低位类若包含两个分支上的点，
+也必包含所选类中的点。故 $a-1\le2^b-1$。把它补到 $H$ 位就得所需的 $u$。
+\end{proof}
+
+下一步要让许多不同的傅里叶系数同时非零。
+如果只用单一模数 $2^s-1$，合并所有间隔 $s$ 的位以后，
+同一个整数频率必须在各个区段中反复使用。不同区段的好频率可能不相容。
+下节用略微不同的指数，令每一组位置的最低若干有效位由自己的区段决定。
+
+\section{选择同一个模数和有限组频率}
+取一个固定的正整数 $D$，为 $2B!$ 的倍数，且
+\[
+                          D/2> H+2B .
+\]
+这是定理 \ref{thm:rare} 中使用的 $D$，与 $A$ 和概率分布无关。
+下文 $s$ 为 $B!$ 的倍数，$n=A s$，并以 $L=B!$ 表示公共对齐长度。
+
+\subsection{把观测位置放入区段内部}
+取整数平移参数 $t$ 在 $[s/4,3s/4]$ 内变化。考虑 $A$ 个位置
+\[
+                         \ell s-t,\qquad 1\le\ell\le A .
+\]
+存在长至少 $\beta s$ 的子区间，使所有这些位置与每条分段边界的距离
+均至少 $\beta s$，其中可取 $\beta=1/(20(d+1))$。
+因为每条内部边界随 $t$ 变化至多与一个位置相遇或相距小于 $\beta s$，
+删去相应的长至多 $2\beta s$ 的区间，余下至多 $d$ 个区间，总长仍大于 $s/3$。
+两端 $0,n$ 已自动留出足够距离。
+
+固定这样一个区间，并按位号递增给各段编号 $1,\ldots,d$，不足可在末尾补空段。
+位置 $\ell s-t$ 所在段 $j(\ell)$ 与 $t$ 无关，且 $j(\ell)$ 单调不减。
+以后只取 $L\mid t$。在第 $i$ 段中，位置
+\begin{equation}\label{eq:positions}
+                m_\ell=\ell(s+dD)-t,\qquad j(\ell)=i ,
+\end{equation}
+仍在同一段内且离边界至少 $\beta s/2$，只要 $s$ 充分大。
+相对于该段的块起点，$m_\ell$ 模该段块长 $b_i$ 的偏移 $r_i$
+也只依赖该段，与 $\ell,t$ 无关。
+
+\subsection{让不同频率的最低位服从不同要求}
+对每段用引理 \ref{lem:cylinder} 取 $v_j,u_j$，不用的段可任取。
+记 $a_j=\#\{\ell:j(\ell)\le j\}$，$a_0=0$。
+取 $0\le\tau_1<B$ 与 $v_1$ 模 $b_1$ 同余。
+依次选取 $\tau_{j+1}$ 使
+\begin{equation}\label{eq:slopes}
+       \tau_{j+1}\equiv v_{j+1}\pmod {b_{j+1}},\qquad
+       0\le\tau_{j+1}-\tau_j-D(a_j+1/2)< B .
+\end{equation}
+记
+\[
+          c_j=2^{\tau_j}u_j,\qquad
+          N_\ell=\sum_{j=1}^d c_j\,2^{\ell(d-j)D}.
+\]
+当 $a_{i-1}<\ell\le a_i$ 时，和式中第 $i$ 项的二进赋值是唯一最小值，
+比其他项的二进赋值至少小 $H$。事实上，相邻两项赋值之差为
+$\tau_{j+1}-\tau_j-\ell D$，由 \eqref{eq:slopes}，
+在 $j<i$ 时小于 $-H$，在 $j\ge i$ 时大于 $H$。
+因 $b_i\mid D$，这给出
+\[
+           v_2(N_\ell)\equiv v_i\bmod b_i,\qquad
+           N_\ell/2^{v_2(N_\ell)}\equiv u_i\bmod 2^H .
+\]
+所以对于第 $i$ 段使用的概率分布 $\mu_i$，所需的每一个因子均非零。
+
+\step{统一正下界}
+由构造，全部可能的 $\boldsymbol c=(c_1,\ldots,c_d)$ 落在只依赖
+$d,B,A$ 的固定有限集 $\cS$ 内。例如可取
+$1\le c_j\le2^{H+d((A+1)D+B)}$ 的全部正整数向量。
+于是存在 $\gamma>0$，使每种分段和分布下总可选 $\boldsymbol c\in\cS$，满足
+\begin{equation}\label{eq:common}
+        \left|\prod_{\ell=1}^A
+               \Psi_{\mu_{j(\ell)},r_{j(\ell)}}(N_\ell)\right|\ge\gamma .
+\end{equation}
+理由是固定各 $b_i,r_i$ 和 $j(\ell)$ 后，漏值概率分布的参数空间是有限个闭面的并的乘积，
+因而紧致。左端对 $\boldsymbol c\in\cS$ 取最大值是处处正的连续函数。
+再对有限多种离散参数取最小值即可。
+这里先用有限集保证一致性，未把非零值直接当作统一下界。
+
+\subsection{将各组频率合为一个模特征}
+对所有 $\boldsymbol c\in\cS$ 令
+\[
+                  h_{\boldsymbol c}=q_s\sum_{j=1}^d\frac{c_j}{2^{s+jD}-1}\in\Z .
+\]
+几何级数展开给出，对 $0\le X<2^n$ 及 $s/4\le t\le3s/4$，
+\begin{equation}\label{eq:resonance}
+           \frac{2^t h_{\boldsymbol c}}{q_s}X
+              =\sum_{\ell=1}^A\frac{N_\ell X}{2^{m_\ell}}+O_{d,B,A}(2^{-s/4}) .
+\end{equation}
+这可逐项核对，$N_\ell/2^{m_\ell}=\sum_j c_j2^{t-\ell(s+jD)}$。
+尾项从 $\ell=A+1$ 开始，而 $X<2^{As}$。
+特别地，所有 $N_\ell$ 都有只依赖 $d,B,A$ 的上界。
+
+\section{集中在同一个稀少集合上}
+\begin{proof}[定理 \ref{thm:rare} 的证明]
+\step{取样时指数和偏大}
+固定刚才选出的 $\boldsymbol c$。在 \eqref{eq:resonance} 的每个 $m_\ell$ 处，
+只保留位号从 $m_\ell-W$ 到 $m_\ell-1$ 的 $W$ 位，记
+\[
+           Z_t=e\!\left(\sum_{\ell=1}^A
+                  N_\ell\sum_{i=m_\ell-W}^{m_\ell-1}X_i2^{i-m_\ell}\right)
+\]
+其中 $X_i$ 为 $X$ 的第 $i$ 位。位号不小于 $m_\ell$ 的位只贡献整数。
+截去低位的相位误差不超过 $2^{-W}\sum_\ell N_\ell$。
+取充分大的固定 $W$ 后，所有充分大的 $s$ 均满足
+\begin{align}
+       |e(2^t h_{\boldsymbol c} X/q_s)-Z_t|&\le \gamma/8,
+               \label{eq:trunc}\\
+       |\Exp Z_t|&\ge 7\gamma/8 . \label{eq:expect}
+\end{align}
+第一式由 \eqref{eq:resonance} 和 $e$ 的利普希茨性即得。
+第二式是因为不同 $\ell$ 涉及的块彼此独立，向每个窗口的低端
+独立续写无限多个同分布块，期望恰好成为 \eqref{eq:common} 中的乘积，
+续写造成的误差仍至多 $2\pi\,2^{-W}\sum_\ell N_\ell$。
+在必要处把窗口内最末一个块的截去部分也续回即可。
+在选定的 $t$ 区间内，这些 $Z_t$ 的期望都相同，复相位也一致。
+
+取固定的 $L$ 的倍数 $L_0>W+2B$，只用 $L_0$ 的倍数 $t$。
+记 $I$ 为所选区间中这些 $t$ 的集合。则 $|I|\ge c_0 s$，
+例如可取 $c_0=\beta/(2L_0)$。
+若 $\ell$ 相同，不同 $t$ 的窗口相距足以避免共用任何完整块。
+若 $\ell$ 不同，间隔至少 $s/2$ 减去一个固定常数，仍无共用块。
+因此所有 $Z_t$ 相互独立。定义
+\[
+               F_{\boldsymbol c,I}(y)
+                  =\frac1{|I|}\sum_{t\in I}e(2^t h_{\boldsymbol c}y/q_s).
+\]
+对 $\sum Z_t$ 沿共同期望方向的实投影用有界独立变量的指数矩估计，
+再用 \eqref{eq:trunc}、\eqref{eq:expect} 可知
+\begin{equation}\label{eq:large}
+          \Prob\big(|F_{\boldsymbol c,I}(X)|\ge\gamma/2\big)
+                                     \ge1-\exp(-c_1s)
+\end{equation}
+其中 $c_1>0$ 只依赖 $d,B,A$。
+
+\step{均匀余数时指数和偏大极罕见}
+令 $Y$ 在模 $q_s$ 的全部余数中均匀取值。
+对任意 $\boldsymbol c\in\cS$ 及 $[s/4,3s/4]$ 中任意一段连续的 $L_0$ 倍数 $I$，
+只要 $|I|\ge c_0s$，就有
+\begin{equation}\label{eq:small}
+              \Prob\big(|F_{\boldsymbol c,I}(Y)|\ge\gamma/2\big)
+                                        \le 4\exp(-c_2s).
+\end{equation}
+事实上，任取 $\epsilon_t\in\{-1,0,1\}$ 不全为零，
+$\sum\epsilon_t2^t$ 是非零整数，且
+\[
+          0<\left|\frac{h_{\boldsymbol c}}{q_s}\sum_{t\in I}\epsilon_t2^t\right|
+                         \ll_{d,B,A} 2^{-s/4}<1 .
+\]
+由特征正交性，对任意方向的实投影
+$V_t=\operatorname{Re}(e(\theta)e(2^t h_{\boldsymbol c}Y/q_s))$ 有
+$\Exp\prod_{t\in I}(1+z V_t)=1$。因为展开中任何非常数项的频率都非零模 $q_s$。
+对 $0<z\le1/2$，由 $\log(1+y)\ge y-y^2$（$|y|\le1/2$），
+\[
+             \Exp\exp\left(z\sum_{t\in I} V_t\right)\le\exp(z^2 |I|).
+\]
+取正负实轴与正负虚轴的四个投影。若模长至少 $\gamma/2$，
+至少一个投影的平均值不小于 $\gamma/4$。取 $z=\gamma/8$ 即得 \eqref{eq:small}。
+
+\step{先固定稀少集}
+让 $E_s$ 是所有上述 $\boldsymbol c,I$ 的检验中，至少一项达到 $\gamma/2$ 的余数全体。
+检验个数至多为 $O_{d,B,A}(s^2)$。由 \eqref{eq:small}，均匀概率指数小。
+由 \eqref{eq:large}，任何允许的取样方法都以指数接近一的概率落在 $E_s$ 中。
+后一个概率下界对任意混合仍成立。最后用 $n=As$ 改写指数即得 \eqref{eq:negative}。
+\end{proof}
+
+\section{后果与边界}
+\step{对傅里叶取样判据的限制}
+记模 $q_s$ 的输出分布为 $\nu$，其傅里叶系数为
+$\widehat\nu(h)=\sum_y\nu(y)e(hy/q_s)$。
+即使对取样方法作混合，由正交关系和柯西不等式仍有
+\[
+    \sum_{0<h<q_s}|\widehat\nu(h)|
+      \ge\sum_{0<h<q_s}|\widehat\nu(h)|^2
+      =q_s\sum_y\nu(y)^2-1
+      \ge (1-e^{-cn})^2 e^{cn}-1 .
+\]
+故要求第一项小于一来保证全部余数出现，在这类分布下必定失败。
+第二项甚至也以指数速度增长。
+
+\step{允许固定每种块的精确个数}
+在每个区段先规定各 $b$ 位块的个数，至少有一种块的个数为零，
+再在所有满足这些个数的排列中均匀取样，各段独立。
+定理 \ref{thm:rare} 仍成立，稀少集不变，常数 $c$ 可略减。
+事实上，先按给定频率独立取样，再条件于恰好出现这些个数。
+在有 $m$ 块的一段中，这一事件的概率至少是 $(m+1)^{-2^b}$。
+指定的计数向量是最大概率的一项，从任一别的正概率向量出发，
+将超额类别中的一块移给欠额类别，按多项式分布公式概率不会减小。
+而全部计数向量至多 $(m+1)^{2^b}$ 个。故条件化只付出多项式因子。
+
+\step{允许部分相关性}
+令 $\rho$ 是定理中的取样分布或其混合，
+$\nu$ 为另一种在同样长的字上的分布。若相对熵
+$D(\nu\Vert\rho)=o(n)$，则 $\nu$ 仍以趋于一的概率落在同一 $E_s$ 上。
+由对事件 $\{X\bmod q_s\notin E_s\}$ 与其补集分别合并概率，
+设该事件在 $\nu$ 下的概率为 $p$，便有
+\[
+                 D(\nu\Vert\rho)\ge p c n-\log 2 .
+\]
+反过来，若想把模 $q_s$ 的分布做到与均匀分布的全变差距离为 $o(1)$，
+相对于这里每一种混合分布都要有至少 $cn-o(n)$ 的相对熵。
+
+\step{对原题的意义}
+固定一个奇模数时，定理 \ref{thm:cover} 给出了许多族中避免 $111$ 的完整剩余系。
+例如对任意 $q$ 为固定个梅森数的乘积，给定合法的首尾字和模 $q$ 的任意余数，
+在两侧各隔一位零，留足定理中的长度，就能补出符合要求的合法字。
+这是因为位移的乘数是二的幂，在奇模数下可逆。
+
+定理 \ref{thm:rare} 只限制指定的取样法，并不排除别的有利分布。
+尤其是，它没有把每段中每一块都允许使用不同概率分布的情况包括在内。
+定理 \ref{thm:cover} 的长度常数随因子数改变，
+不能通过将 $3^m$ 写成 $m$ 个 $2^2-1$ 相乘而得到关于 $m$ 的线性长度界。
+两定理均未决定 $205\cdot3^m$ 自身是否可能合法。
+\end{document}

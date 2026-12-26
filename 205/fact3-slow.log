@@ -1,0 +1,9 @@
+mode=F terms=1 fast=0 level0=1,8 level1=12,30 best=30 gaps=1:7 exact=12 seconds=0.000
+mode=B terms=1 fast=0 level0=1,17 level1=20,49 best=49 gaps=1:5 exact=21 seconds=0.000
+mode=C terms=1 fast=0 level0=1,17 level1=20,60 best=60 gaps=1:15 exact=20 seconds=0.000
+mode=F terms=2 fast=0 level0=2,9 level1=44,61 level2=390,92 best=92 gaps=1:8,1:28 exact=436 seconds=0.017
+mode=B terms=2 fast=0 level0=2,2 level1=44,35 level2=275,81 best=81 gaps=-1:0,1:26 exact=321 seconds=0.007
+mode=C terms=2 fast=0 level0=2,2 level1=44,18 level2=257,67 best=67 gaps=1:0,1:17 exact=292 seconds=0.006
+mode=F terms=3 fast=0 level0=4,35 level1=218,106 level2=5222,144 level3=60026,211 best=211 gaps=1:86,-1:100,1:10 exact=65470 seconds=7.939
+mode=B terms=3 fast=0 level0=4,35 level1=299,64 level2=7803,125 level3=89038,163 best=163 gaps=1:7,-1:87,1:22 exact=97144 seconds=7.063
+mode=C terms=3 fast=0 level0=4,35 level1=299,64 level2=7625,135 level3=88420,218 best=218 gaps=1:37,-1:20,1:121 exact=96348 seconds=7.181

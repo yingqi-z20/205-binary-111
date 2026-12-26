@@ -1,0 +1,290 @@
+\section{同时读取一个乘数的多个正幂和逆幂}\label{sec:power}
+
+有一种增强乘法检验的方法。既然知道 $X_m=205\cdot3^m$，
+不妨对同一个随机输入，同时观察乘 $3^m$、乘 $3^{2m}$ 以及乘 $3^m$ 的模逆元后的结果。
+若 $m$ 被 $j$ 整除，还能把 $3^{m/j}$ 本身和它的其他幂一并加入。
+只知道单个乘数的结论还不够。即使两行各自均匀，两行合在一起也可能带有很强的依赖。
+本节给出全部联合投影的主项，下一节给出满足同一公式的合法幂次构造。
+
+\subsection{计算联合信息量的有限公式}
+
+令 $W$ 为正奇数，$k=\lfloor\log_2 W\rfloor\to\infty$，
+$B\le Ak$，其中 $A$ 固定。令 $u$ 在模 $2^B$ 的全部剩余类上均匀分布。
+给定有界个整数 $j$，可正、可负、可为零，且 $|j|$ 有界。每行的值为
+\begin{equation}\label{eq:power-rows}
+        Y_j=(c_j W^j u+C_j)\bmod 2^B .
+\end{equation}
+其中 $c_j$ 为固定奇整数，可取 $205$，$C_j$ 是任意整数。
+负幂在模 $2^B$ 下计算。把每一行减去同一个指数，即把 $j$ 换成 $j-j_0$，
+只相当于对均匀输入作一次置换，故以下通常可令所有指数非负。
+
+给定 $d$ 个窗口，第 $i$ 个在第 $j_i$ 行读位号 $[p_i,q_i)$，
+长 $\ell_i=q_i-p_i>0$。同一行中的窗口不交。
+对非空窗口集 $S$，定义
+\begin{align}
+ j_S&=\min_{i\in S}j_i,\qquad Q_S=\max_{i\in S}q_i,\notag\\
+ P_S&=\min_{i\in S}\{p_i-(j_i-j_S)k\},\qquad
+             f(S)=Q_S-\max(0,P_S),\label{eq:power-f}\\
+ r(\mathcal I)&=\min_{\pi}\sum_{S\in\pi} f(S).\label{eq:power-r}
+\end{align}
+最后一式把所给的窗口族 $\mathcal I$ 分成若干非空组，取所有分法的最小值。
+空族取零。直观上，在第 $j_S$ 行对应的底数上，从高到低读 $f(S)$ 位，
+便能确定这组窗口的值，至多还要处理每行的常数个进位。
+把相距较远或相关很弱的窗口分开计算有时更便宜。
+
+\begin{theorem}[同时读取多次乘法]\label{thm:power}
+设 $W=3^\tau$，$\tau$ 遍历正整数，$d$ 固定。记 $Y[\mathcal I]$ 为读到的联合值。
+\begin{enumerate}
+ \item 若给定 $\epsilon>0$，对非空的 $S$ 均有
+ \begin{align}
+              \sum_{i\in S}\ell_i+\epsilon k &\le Q_S,\notag\\
+              \sum_{i\in S}\ell_i+\epsilon k &\le Q_S-P_S
+                           \qquad (|S|\ge2),\label{eq:power-strict}
+ \end{align}
+ 其中第二行只在至少两个窗口时要求，则对每个指定模式 $z$ 一致有
+ \begin{equation}\label{eq:power-uniform}
+      \Pr(Y[\mathcal I]=z)=2^{-\sum_i\ell_i}(1+O(2^{-c k}))
+ \end{equation}
+ 其中 $c>0$ 依赖固定参数。
+ \item 不要求任何余量时，令 $r=r(\mathcal I)$，则
+ \begin{equation}\label{eq:power-entropy}
+        \log_2|\operatorname{supp}Y[\mathcal I]|\le r+O(1),\qquad
+        -\log_2\max_z\Pr(Y[\mathcal I]=z)\ge r-o(k).
+ \end{equation}
+ 因而最小熵、香农熵和支撑大小的对数均为 $r+o(k)$。
+ \item 设 $\mathcal F$ 是另一些不交窗口，与 $\mathcal I$ 也不交，数目仍有界。
+ 把 $Y[\mathcal F]$ 固定为任一概率至少为 $2^{-r(\mathcal F)-o(k)}$ 的值。
+ 式 \eqref{eq:power-entropy} 对条件分布仍成立，主项改为
+ $r(\mathcal I\cup\mathcal F)-r(\mathcal F)$，第一项也允许 $o(k)$ 误差。
+ 当 $\mathcal F$ 只在同一行取位时，这包括该行的所有指定模式。
+\end{enumerate}
+估计对所给范围内各窗口的端点和 $C_j$ 一致。定理对
+第 \ref{sec:powerfake} 节将构造的 $W$ 也全部成立。
+\end{theorem}
+
+例如 $B=3k$，在第 $0,1,2$ 行都读 $[k,2k)$。
+三个单独窗口各有 $k$ 位信息，任意两个合起来有 $2k+o(k)$ 位，
+三者合起来仍只有 $2k+o(k)$ 位。此时三窗口的 $P_S=-k$，$Q_S=2k$。
+若在每行都读 $[2k,3k)$，则三者合起来有 $3k+o(k)$ 位。
+同一组行，向高位移动改变了联合容量。
+
+\subsection{一个只用到短整数关系的条件}
+
+以下条件用来分离组合问题和算术问题。
+对任意固定的整数 $s\ge2$，考虑关系
+\[
+      \sum_{i=1}^s 2^{e_i} W^{\nu_i} h_i=0,\qquad
+      0\le e_i,L_i=O(k),\quad 1\le |h_i|\le 2^{L_i},
+                  \quad 0\le\nu_i=O(1) .
+\]
+$e_i,\nu_i,h_i$ 为整数。对其中的指标集 $S$，写
+\[
+ \mathcal L(S)=\max_{i\in S}(e_i+\nu_i k+L_i)
+                  -\min_{i\in S}e_i-k\min_{i\in S}\nu_i-\sum_{i\in S}L_i .
+\]
+所需条件是，对每一组这样的关系，总有至少两个下标组成的集合 $S$ 满足
+\begin{equation}\label{eq:power-span}
+                         \mathcal L(S)\le o(k).
+\end{equation}
+并不要求这个子集自身的和为零。条件的一致性含义是，
+给定参数上界，$\min_{|S|\ge2}\mathcal L(S)/k$ 的上极限至多为零。
+
+\begin{lemma}\label{lem:powerST}
+$W=3^\tau$ 满足式 \eqref{eq:power-span}。
+\end{lemma}
+\begin{proof}
+若有违反此式的无限子列，在进一步子列上选有固定有理线性关系的极小子族 $S$。
+提去共同的最小 $W$ 幂。余下至少一项的 $W$ 指数为零。
+按引理 \ref{lem:span} 的证明，在实处、二进处、三进处分别删去
+绝对值最大的项、$e_i$ 最小的项、$W$ 指数为零的项。
+该证明适用于任意有界非负指数，因为
+$W^{\nu_i}3^{-\tau \nu_i}=1$。具体地，先用 $L'_i=\log_2|h_i|$，
+三个处的乘积至多为 $2^{-\mathcal L'(S)+O(1)}$，
+其中 $\mathcal L'$ 按 $L'_i$ 计算。由子空间定理 \eqref{eq:ST}
+及极小性有 $\mathcal L'(S)\le o(k)$。增大 $L'_i$ 只能让差值不增，即证。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:power} 第 1 项]
+令 $j_i$ 全部非负。取 $\delta<\epsilon/(10d+10)$。
+对整数频率 $|a_i|\le 2^{\ell_i+\delta k}$，若它们不全为零，必有
+\begin{equation}\label{eq:power-phase}
+                   \sum_i c_{j_i}a_i W^{j_i}2^{-q_i}\notin\Z .
+\end{equation}
+否则乘以 $2^B$，把所得的另一边记为 $2^B h$，$h\in\Z$，删去零项。
+左边用 $e_i=B-q_i,\nu_i=j_i,L_i=\ell_i+\delta k+O(1)$。
+对任意含至少两项的左边子族 $S$，
+\[
+             \mathcal L(S)\ge Q_S-P_S-\sum_{i\in S}L_i ,
+\]
+由第二个余量条件知它不可能满足式 \eqref{eq:power-span}。
+若 $h\ne0$，则 $|h|\le 2^{O(k)}$。
+对含右边这一项和非空左边子族 $S$ 的集合，
+最大端点至少为 $B+\log_2|h|$，最小幂次为零，
+故其 $\mathcal L$ 至少是 $Q_S-\sum_{i\in S}L_i$，
+第一个余量条件又给出矛盾。单独一项不能给出关系，故式 \eqref{eq:power-phase} 成立。
+
+和第 \ref{sec:multiplier} 节一样，对每个圆周区间
+用相对宽度 $2^{-\delta k/4}$ 的光滑上下界，
+截断到上述频率范围，尾和可对任意固定 $C$ 控制为 $O_C(2^{-Ck})$。
+平均时因分母整除 $2^B$，式 \eqref{eq:power-phase} 使每个非零频率严格消失。
+只剩零频率，给出式 \eqref{eq:power-uniform}。
+\end{proof}
+
+
+\subsection{从任意窗口中取出可独立读的部分}
+
+\begin{lemma}[逐位选取与最小分组]\label{lem:power-matroid}
+将 $\mathcal I$ 的每个比特分成一个单独的窗口，仍以式 \eqref{eq:power-f}
+对其中任意非空位集计算 $f$。可取出 $r(\mathcal I)$ 个位置，使任意非空选中位集
+$A'$ 都满足 $|A'|\le f(A')$。这些位置能取成 $O_d(1)$ 个连续段的并。
+\end{lemma}
+\begin{proof}
+若在一行内相邻两个比特分属两组，将两组合并不增加总代价。
+这是因为对非空组 $A$ 写其区间为 $[\max(0,P_A),Q_A)$，
+合并后区间的左端可能往左多伸出，故需要核对幂次不同的情形。
+先不作零截断，记 $x$ 为位号、$j$ 为所属行，则
+\[
+ Q_A-P_A=\max_A(x+1)+\max_A(jk-x)+\max_A(-jk).
+\]
+两组各自取值之和减去并组取值，等于三组最大值分别取较小者后相加。
+若相邻位号为 $x,x+1$，所在行为 $j$，
+该差至少为 $(x+1)+(jk-x-1)-jk=0$。
+若其中一组原有 $P\le0$，则并组也有 $P\le0$。
+此时只需验证另一组的长度足以覆盖两个右端之差（在另一组右端更大时）。
+这是因为另一组起点不大于第一组右端。两组都截断时更直接。
+故逐位分组的最小值与整窗口分组的最小值相等。
+
+$f$ 随集合扩大不减，在有公共元素的两集合上次模，即
+$f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$。
+事实上 $Q$ 是最大值，$P$ 是两个最小值之和，前者次模、后者超模。
+$P$ 还随集合扩大而不增，故 $\max(0,P)$ 仍超模。
+直接看，若有一个 $P$ 是负数，$P(A\cup B)$ 也非正，
+其余一项取正部后不超过 $P(A\cap B)$ 的正部。
+
+按给定次序逐位考虑，凡是不破坏 $|A'|\le f(A')$ 的就取。
+等价地，若已选位集为 $J$，要求对所有非空位集 $A$ 有
+$|A\cap J|\le f(A)$，这里用了单调性。
+称其中等号成立的集合为紧集。不能加入某位，必因有一个紧集包含它，
+因为所有数值都是整数。已选位的单点集也是紧集。
+两个相交紧集的并仍为紧集，由次模性即得。
+于是完成后全体位置可分成互不相交的紧集，
+其总代价等于已选位数。反向任何分法均给出已选位数的上界，故取到最小值。
+这一论证也适用于处理过程中所有已经读过的位。
+
+最后逐个窗口按位号递增读。在一个窗口内，
+已读位数增加至 $t$ 时，此前读完的窗口和当前长 $t$ 的初段
+一共也至多 $d$ 段。对每一分法，唯一可能随 $t>0$ 改变的量是
+含当前初段那组的右端 $Q_S$，它是常数与斜率一的仿射函数的最大值，
+或只有后一项。故这些分法的最小值只有 $O_d(1)$ 段斜率为零或一的部分。
+由任一时刻已选位数等于该最小值，选中的位置就组成 $O_d(1)$ 段。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:power} 第 2、3 项]
+对一组 $S$，用 $W^{j_S}u\bmod 2^B$ 的
+$[\max(0,P_S),Q_S)$ 位计算各窗口。高位对各输出没有影响。
+对每一行 $j$，被丢弃的低位乘 $c_jW^{j-j_S}$ 后的绝对值
+小于该行最小读出位的权重乘一个固定常数，因为 $2^k\le W<2^{k+1}$。
+比较时把 $C_j$ 算入已知部分。故这行从那个最低位起的整段
+只有 $O(1)$ 种可能，包括最低位出现借位的情形。
+若原本 $P_S\le0$，则没有低位被丢掉。
+所以支撑大小至多为 $2^{f(S)+O(1)}$，取最小总代价得上界。
+
+为证下界，取引理 \ref{lem:power-matroid} 给出的连续段。
+令 $v=\lceil\delta k\rceil$，在每段左右各删 $v$ 位，长不及 $2v+1$ 的整段删去。
+对保留下来的任一段族 $S$，看它们各自缩短前的整个段。
+其总长度不超过缩短前的 $f(S)$。现总长度减少了 $2v|S|$，
+而 $Q_S$ 只减少 $v$，$P_S$ 增加 $v$。
+所以第一条余量至少为 $v$，第二条在 $|S|\ge2$ 时至少为 $2v$。
+对这组读数用第 1 项，未保留的位完全不加要求，
+即得最大概率至多为 $2^{-r(\mathcal I)+O_d(v)}(1+o(1))$。
+若全部删去也满足此界。令 $\delta$ 任意小即证第 2 项。
+
+对第 3 项，概率上界由联合事件的上界除以给定事件的概率得到。
+支撑上界用式 \eqref{eq:flat-conditional} 的证明，
+把每段整数分别作一个坐标。完整记录 $E$ 的大小为 $2^B$，
+并且 $|E+E|=O_d(2^B)$，这里常数还允许依赖行数。
+给定两次输入之和模 $2^B$，每一行对应的两次输出之和模 $2^B$ 就已确定。
+这个和决定每段的未进位和，至多还需为每个边界指定一位进位，
+完整记录中把未读的段也列入。可补一行输入，用于保证记录的单射性。
+所以每个非空条件支撑大小至多为
+$O_d(1)|\operatorname{pr}_{\mathcal I\cup\mathcal F}E|/
+|\operatorname{pr}_{\mathcal F}E|$。用第 2 项即可。
+单行上因 $c_j W^j$ 是单位，取值均匀，这时 $r(\mathcal F)$ 等于总位数。
+\end{proof}
+
+不能在不同输入行同时任意指定许多位后忽略纤维大小。
+例如设 $W$ 有 $k+1$ 位，$B=3k$。
+在第零行固定 $0\le u<2^k$，在第一行固定
+$Wu+2^{2k}-1$ 的高 $k$ 位全为零。
+这迫使 $u=0$，尽管两条各自都是很普通的区间条件。
+
+\subsection{同时代入普通谱与两误差比较}
+
+记 $\mathcal T$ 为式 \eqref{eq:power-rows} 的联合记录张量，
+要求保留至少一个完整行，可把输入本身算作一个完整行。
+其余行允许各自只留低端的初段，包括整行。
+在这些读出中分配连续段给固定平面点集，每个位只分配一次。
+张量仅在所有行来自同一输入时为一。
+对点集子集 $A'$，记这些点所持的窗口为 $\mathcal I_{A'}$。
+令 $R(A')=r(\mathcal I_{A'})$。把式 \eqref{eq:flat-psi}
+中的 $h(A')$ 换成 $R(A')$，所得的数记为 $\mathcal P$。
+
+\begin{corollary}[联合张量定价]\label{cor:power-ATG}
+在定理 \ref{thm:power} 的假设下，
+对上述张量有以下结论。段数和点数仍固定。
+\begin{enumerate}
+ \item 在任意切分 $A'$ 的矩阵中，任何域的精确秩的二进制对数，以及实数域上的
+ 稳定秩的二进制对数，都是
+ \[
+                 R(A')+R((A')^c)-B+o(k).
+ \]
+ \item 对有理、实、复数域上任一普通平面几何谱泛函，
+ $\mathcal H(\mathcal T)=\mathcal P+o(k)$。
+ \item 对任意整数 $M\ge2$、整数 $H=2^{o(k)}$、固定 $0\le\epsilon<1$，
+ \[
+ \inf\left\{\mathsf H(Z):
+   \ \mathcal T=Z+G+L,\quad HZ\text{ 整},\
+    G\in M\Z^{\mathrm{format}},\ \|L\|_F\le\epsilon\,2^{B/2}\right\}
+                    =\mathcal P+o(k).
+ \]
+ 若 $\epsilon=0$，$H$ 大小不限。对 $M=3^m$ 且 $B=O(m)$，
+ 式 \eqref{eq:modenergy-error} 的有限损失也适用。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+用一个完整行 $v$ 的取值编号，其余各行均为
+$v$ 的一个仿射函数模相应的二次幂，系数能任取整数代表。
+这使得支撑是式 \eqref{eq:modenergy-E} 型的加法条件，群为各模群直积。
+其大小 $N=2^B$，倍增常数是 $2^{O(d)}$，$d$ 计入全部分段。
+于是每个切分有式 \eqref{eq:mult-rank} 证明中的互不相交全一矩形分解。
+记两侧的实际投影大小为 $n_1,n_2$。每个矩形两边长至多为
+$2^{O(d)}N/n_2,2^{O(d)}N/n_1$，由式 \eqref{eq:flat-conditional} 可见。
+这给出稳定秩下界 $2^{-O(d)}n_1n_2/N$。
+
+为证反向的秩上界，用两侧在对称差值箱内使其群值为零的字母数 $f_1,f_2$。
+每个全一矩形的边长也至多为 $f_1,f_2$，
+故 $f_1\ge N/n_2,\ f_2\ge N/n_1$。
+对每个矩形任选一对坐标，分别加上这些零值字母。
+所得坐标全不同，因为原来的群标号仍在。扩大后的每段箱长至多为原来三倍，
+满足加法条件的坐标数为 $2^{O(d)}N$。
+事实上完整行各段先任取，得到 $2^{O(d)}2^B$ 种可能，
+其他行的整值模对应模数都确定，逐段由低到高至多有常数种选法。
+所以矩形数至多为 $2^{O(d)}N/(f_1 f_2)$，得证第 1 项。
+
+最后，字符可在完整行上逐段分解。
+在两次记录间逐段作减法，给定常数平移，再猜测并核实边界进位，
+如定理 \ref{thm:multflat} 的证明，至多有 $2^{O(d)}$ 种分支。
+完整行在模 $2^B$ 下取差，其他行的模数都整除 $2^B$。
+故引理 \ref{lem:flat-group} 适用。
+由定理 \ref{thm:power} 有 $h(A')=R(A')+o(k)$，这就给出第 2 项。
+推论 \ref{cor:multgrid} 给第 3 项下界，上界取 $Z=\mathcal T$。
+有限损失的断言由支撑的加法关系及 $b_0=O(d)$ 得到。
+\end{proof}
+
+这也能处理短输入 $0\le u<2^a$、$a<B$，以初始输入行全部保留为条件。
+在计算投影大小时，将输入的 $[a,B)$ 作为已知窗口，
+各个 $R(A')$ 换成相应的条件主项，总信息由 $B$ 换成 $a$。
+事实上第 3 项的条件熵公式（定理 \ref{thm:power}）已经给出所有投影的大小。
+倍增和扩大箱估计中，输入段只需按 $a$ 位计数。
+相减时另记录输入差是否要加 $2^a$，在各输出行分别加上由此确定的补偿即可。
+

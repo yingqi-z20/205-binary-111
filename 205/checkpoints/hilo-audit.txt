@@ -1,0 +1,20 @@
+All 2^20 leading decisions and totals OK (125, 2632, 49356, 28644, 6, 0, 136, 1610976)
+Boundary and quadratic checks in extend.cpp 43475 7473
+hilo-114688.log parameters, initial counts and recorded example OK
+hilo-229376.log parameters, initial counts and recorded example OK
+hilo-98304.log parameters, initial counts and recorded example OK
+hilo-163840.log parameters, initial counts and recorded example OK
+hilo-147456.log parameters, initial counts and recorded example OK
+hilo-131072.log parameters, initial counts and recorded example OK
+hilo-49152.log parameters, initial counts and recorded example OK
+hilo-196608.log parameters, initial counts and recorded example OK
+hilo-245760.log parameters, initial counts and recorded example OK
+hilo-65536.log parameters, initial counts and recorded example OK
+hilo-212992.log parameters, initial counts and recorded example OK
+hilo-81920.log parameters, initial counts and recorded example OK
+hilo-16384.log parameters, initial counts and recorded example OK
+hilo-32768.log parameters, initial counts and recorded example OK
+hilo-0.log parameters, initial counts and recorded example OK
+hilo-180224.log parameters, initial counts and recorded example OK
+all batches {'seeds': 55403, 'rows': 67681576758, 'both': 6427984995536, 'medium': 822979265008, 'no128': 28851229612, 'no192': 135471230, 'no512': 0}
+retained maximum, first m 412 6002868422175862

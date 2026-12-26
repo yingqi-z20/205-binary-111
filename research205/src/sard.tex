@@ -1,0 +1,257 @@
+\section{三进赋值与分块多项式表示的秩}\label{sec:sard}
+
+设 $m$ 为偶数，取 $q=3^m$。在与 $X_m$ 同位数、模 $8\cdot205$ 同余的合法数 $y$ 上，
+一种可能的排除法是作如下表示
+\begin{equation}\label{eq:sard-target}
+ A_1(y)^2+A_2(y)^2+3A_3(y)^2+3A_4(y)^2
+            \equiv U(y)y\pmod q .
+\end{equation}
+这里各量为三进整数，$U$ 为三进单位，可以取 $U=1$。
+若还能证明四个坐标不会同时被 $3^{m/2}$ 整除，就能排除 $y=X_m$。
+这是因为任意两个三进整数 $a,b$ 满足
+$v_3(a^2+b^2)=2\min(v_3(a),v_3(b))$，
+而式 \eqref{eq:sard-target} 左边的两组非零项有奇偶不同的赋值。
+
+本节证明，单是给出式 \eqref{eq:sard-target}，就需要跨越中间切口的秩至少为
+$\Omega(n/\log n)$。更一般地，可以把式中的二次型换成任何固定的、次数至少二的三进各向异性齐次型。
+证明不需要指数取平均，不使用 ATG 预印本。关键是下面的定量结论，
+它涉及任意素数处的近似临界值。为便于辨清定理的范围，先独立给出证明。
+
+\subsection{有界微分与剩余类数}
+
+在本节中，$p$ 是素数，$|p|_p=p^{-1}$，$\Z_p$、$\Q_p$ 分别表示 $p$ 进整数环与数域。
+记 $d$ 为关于全部参数的形式微分。
+\begin{theorem}[微分恒等式限制取值]\label{thm:diff}
+设 $\mathbf z$ 有 $r\ge1$ 个变量。在 $\Q_p(\mathbf z)$ 中给定有限多个有理函数
+$f,g_j,a_j$。将它们与 $1,z_1,\ldots,z_r$ 一起写成公分母形式，
+所有分子和公分母的总次数均至多为 $D\ge1$。若有恒等式
+\begin{equation}\label{eq:diff}
+             df=p^h\sum_j a_j\,dg_j,\qquad h\in\Z_{\ge1},
+\end{equation}
+则在公分母非零、以上函数与各变量均取值于 $\Z_p$ 的点上，有
+\[
+       \#\{ f\bmod p^h\}\le pD^{2r}.
+\]
+该界与辅助函数个数、系数高度及 $h$ 无关。
+\end{theorem}
+
+取任意 $F\in\Q_p[\mathbf z]$，次数至多 $D$，令
+$g_j=z_j$，$a_j=p^{-h}\partial_j F$，立即得到
+\begin{equation}\label{eq:sard}
+ \#\left\{F(\mathbf z)\bmod p^h:
+ \mathbf z\in\Z_p^r,\ F(\mathbf z)\in\Z_p,\ 
+ \nabla F(\mathbf z)\in p^h\Z_p^r\right\}\le pD^{2r}.
+\end{equation}
+例如 $p=3$ 时，$F=\sum_{j=1}^r3^{j-1}(3z_j^2-2z_j^3)$ 在 $\{0,1\}^r$
+上有 $2^r$ 个临界值，模 $3^r$ 仍互异，所以次数固定时一般需要关于维数的指数依赖。
+
+\begin{lemma}[导数在有限扩张中的损失]\label{lem:derive}
+设 $K$ 为特征零完备离散赋值域，$p$ 是一致化元，$|p|=1/p$。
+设 $\partial$ 为 $K$ 的导子，将整数环映入自身。
+在次数为 $b$ 的有限扩张 $L/K$ 上取导子的唯一延拓。
+对任何 $u\in\mathcal O_L$ 都有
+\[
+                    |\partial u|<p^{1+v_p(b)} .
+\]
+\end{lemma}
+\begin{proof}
+用离散赋值环的有限可分扩张性质 \cite{DVR}，
+$\mathcal O_L$ 在 $\mathcal O_K$ 上有限自由。取基 $e_i$ 和迹对偶基 $e_i^*$。
+若 $v$ 在迹对偶格内且 $|v|\ge p^{1+v_p(b)}$，
+则 $v^{-1}p^{-1-v_p(b)}\in\mathcal O_L$。
+与 $v$ 配对后的迹为 $b p^{-1-v_p(b)}$，不整，矛盾。
+所以每个 $|e_i^*|<p^{1+v_p(b)}$。
+
+写 $u e_i=\sum_j c_{ij}e_j$，$c_{ij}\in\mathcal O_K$。
+迹配对给出 $\sum_i c_{ij}e_i^*=u e_j^*$，
+并且 $\sum_i e_i e_i^*=1$，后式可与任意 $x\in L$ 作迹配对，
+两边都是乘以 $x$ 的迹。对乘法表求导，乘 $e_i^*$ 并对 $i$ 求和，
+所有 $\partial e_j$ 项相消，得到
+\[
+              \partial u=\sum_{i,j} e_i^* e_j\,\partial c_{ij}.
+\]
+非阿基米德三角不等式即证结论。此处没有假设剩余域完美。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:diff} 的证明]
+把 $1,z_i,g_j,a_j,f$ 统记为 $\mathcal G$，置 $L_0=\Q_p(\mathbf z)$，
+$B=D^r$，$b_0=1+\lfloor\log_p B\rfloor$。
+若 $h\le b_0$，直接用 $p^h\le pB$，以下设 $k=h-b_0>0$。
+
+\proofstep{为每个取到的球找一个赋值。}
+对取到的每个模 $p^k$ 类选代表 $c$，令 $T=(f-c)/p^k$。
+环 $A=\Z_p[\mathcal G,T]\subset L_0$ 在一个所给点可代入 $\Z_p$，
+故 $pA\ne A$。取包含 $p$ 的极小素理想 $\mathfrak q$，即在 $pA$ 上极小。
+主理想定理给出其高度为一。由维数公式 \cite{dimension}，
+$\operatorname{Frac}(A/\mathfrak q)$ 在 $\mathbb F_p$ 上的超越次数是 $r$。
+这里 $\Z_p$ 是诺特离散赋值环，因而为普遍悬链环，
+$A$ 是其上的有限型整域，分式域为 $L_0$。
+取支配 $A_{\mathfrak q}$ 的 $L_0$ 的赋值环 \cite{dimension}。
+其剩余域包含上述分式域，$\mathcal G,T$ 各项都整。
+
+从 $\mathcal G,T$ 中选 $r$ 个剩余像代数无关的函数 $t_1,\ldots,t_r$。
+它们本身代数无关，且在 $\Q_p(\mathbf t)$ 上刚得到的是高斯赋值，
+即多项式的范数等于最大系数范数。将系数归一化再取剩余像即可看出这一点。
+扩张次数满足
+\begin{equation}\label{eq:deg-measure}
+             [L_0:\Q_p(\mathbf t)]\le D^r .
+\end{equation}
+事实上取 $b$ 个在 $\Q_p(\mathbf t)$ 上线性无关的 $\mathbf z$ 多项式，
+设最大次数为 $a$。将它们分别乘以所有总次数至多 $M$ 的 $\mathbf t$ 单项式，
+所得函数在 $\Q_p$ 上线性无关。乘公分母的 $M$ 次幂后维数给出
+$b\binom{M+r}r\le\binom{a+DM+r}r$。令 $M\to\infty$。
+任意有限组有理函数可先统一清分母，故得式 \eqref{eq:deg-measure}。
+特别地所取赋值是高斯离散赋值的有限扩张，可按 $|p|=1/p$ 使用绝对值。
+
+\proofstep{缩放后的值不能贡献超越次数。}
+若 $T$ 的剩余像超越，可令 $t_1=T$。
+在 $\Q_p(\mathbf t)$ 上取 $\partial/\partial t_1$，
+它不增大高斯范数，由商法则对有理函数也成立，所以延拓到完备化。
+$L_0$ 在所取赋值处的完备化是其次数不超过 $B$ 的有限扩张。
+由引理 \ref{lem:derive}，每个 $|\partial g_j|<p^{b_0}$。
+但 $\partial f=p^k$，与
+$|\partial f|\le p^{-h}\max_j|\partial g_j|<p^{-k}$ 矛盾。
+故 $\mathcal G$ 本身的剩余像已有超越次数 $r$。
+
+\proofstep{对所有球选同一个投影。}
+给每个类保留一个上述赋值。引入一组新不定元 $u_{ij}$，
+将每个赋值按新不定元的高斯赋值延拓。
+若 $\mathcal G=\{G_1,\ldots,G_l\}$，取共同的
+$t_i=\sum_{j=1}^l u_{ij} G_j$，$1\le i\le r$。
+在每个赋值下，这些 $t_i$ 的剩余像在 $\mathbb F_p(\mathbf u)$ 上代数无关。
+确实，在任意有限次数内，其单项式的线性无关可用某个非零子式检验。
+把系数矩阵专门化为选取原来 $r$ 个独立剩余像的坐标投影，
+可以找到这样的子式，故对不定系数仍然非零。
+于是所有赋值在 $\Q_p(\mathbf u,\mathbf t)$ 上均为同一高斯赋值。
+式 \eqref{eq:deg-measure} 的维数证明对基域 $\Q_p(\mathbf u)$ 仍然成立，
+而离散赋值在有限可分扩张中的延拓数至多为扩张次数 \cite{DVR}。
+不同的 $c\bmod p^k$ 不能有相同的延拓，因为 $|f-c|\le p^{-k}$。
+因此至多取到 $B$ 个模 $p^k$ 类，每类至多分出 $p^{b_0}\le pB$ 个模 $p^h$ 类。
+\end{proof}
+
+
+\subsection{分别编码两半的多项式}
+
+\begin{theorem}[交叉取值与对角偏导数]\label{thm:sardgrid}
+取 $z_i\in\Z_p^{r_1},w_i\in\Z_p^{r_2}$，指标 $i$ 遍历任意非空有限集。
+设 $F(z,w),K(z,w),x(z)$ 的次数至多 $D\ge1$，系数在 $\Q_p$ 中。
+假设 $x(z_i)$ 都是 $p$ 进整数，$K(z_i,w_i)$ 都是单位，且
+\begin{align}
+  F(z_i,w_j)&\in p^h\Z_p\qquad\text{对所有 }i,j,\label{eq:offdiag}\\
+  \left(\partial_{z_\nu}F-K\,\partial_{z_\nu}x\right)(z_i,w_i)&\in p^h\Z_p
+       \qquad\text{对所有 }i,\nu .\label{eq:diag}
+\end{align}
+则
+\[
+       \#\{x(z_i)\bmod p^h\}\le p(2D)^{2(r_1+r_2)}.
+\]
+若 $K=1$，可将 $2D$ 改为 $D$。
+\end{theorem}
+\begin{proof}
+先把 $p^{-h}F$ 写成 $\sum_j A_j(z)B_j(w)$，
+使各 $A_j(z_i),B_j(w_i)$ 均整。这里不要求这些多项式的系数整。
+
+为证明有这样的写法，记 $b(w)$ 为全部次数不超过 $D$ 的单项式列向量，
+$p^{-h}F(z,w)=L(z)b(w)$。取 $\sum_i\Z_p b(w_i)$ 的一组 $\Z_p$ 基，
+扩充成整个空间的 $\Q_p$ 基。由于式 \eqref{eq:offdiag}，
+$L(z_i)$ 作用在第一组基向量上时取值整。把后补的每个基向量乘以足够高次的 $p$，
+也可使全部 $L(z_i)$ 作用其上时取值整。将最后的基矩阵记作 $M$。
+取 $A$ 为 $L(z)M$ 的坐标，$B$ 为 $M^{-1}b(w)$ 的坐标即得，
+两边的次数均未超过 $D$。
+
+取 $E_\nu=p^{-h}(\partial_{z_\nu}F-K\,\partial_{z_\nu}x)$。
+先仅对 $z$ 求偏导数，再将结果写成关于全部变量的一次微分恒等式，
+\[
+             dx=p^h\left(\sum_j\frac{B_j}{K}\,d A_j
+                             -\sum_\nu\frac{E_\nu}{K}\,dz_\nu\right).
+\]
+右边 $dA_j$ 和 $dx$ 不涉及 $dw$，因为 $A_j,x$ 只依赖 $z$。
+所有列出的函数在配对点 $(z_i,w_i)$ 上整。
+用公分母 $K$ 时分子和分母次数均不超过 $2D$，
+其中 $K\,\partial_{z_\nu}x$ 的次数至多为 $2D-1$。
+若 $K=1$ 则次数界为 $D$。应用定理 \ref{thm:diff} 即可。
+\end{proof}
+
+\begin{corollary}[各向异性表示的秩]\label{cor:sardrank}
+设 $\Phi\in\Z_p[T_1,\ldots,T_l]$ 为固定的 $d$ 次齐次型，$d\ge2$，
+在 $\Q_p$ 上只有零向量是其零点。置
+\[
+ c=\max\{v_p(\Phi(u)):u\in\Z_p^l,\ \min_j v_p(u_j)=0\},
+\]
+由紧性知 $c$ 有限。给定 $H>c$，令 $h=\lfloor (d-1)(H-c)/d\rfloor$，
+且 $h\ge1$。取 $p$ 进整数 $x_i,y_i$，$x_i+y_i\equiv0\bmod p^H$。
+若一批整矩阵 $A_1,\ldots,A_l,U$ 满足 $U_{ii}$ 是单位且
+\begin{equation}\label{eq:form-grid}
+      \Phi((A_\nu)_{ij}:\ 1\le\nu\le l)
+               \equiv U_{ij}(x_i+y_j)\pmod{p^H}
+\end{equation}
+对全部 $i,j$ 成立，则以 $R$ 表示这些矩阵在 $\Q_p$ 上的秩之和，有
+\begin{equation}\label{eq:form-rank}
+    \log_p\#\{x_i\bmod p^h\}\le 1+4(R+1)\log_p(4d).
+\end{equation}
+这里也允许直接在 $\Z/p^H\Z$ 上给出因子分解，
+把秩换成各分解的内维数。
+\end{corollary}
+\begin{proof}
+秩为 $b$ 的整矩阵可分解为内维数 $b$ 的两个整矩阵的乘积，
+取各列生成的 $\Z_p$ 模的基即可。模 $p^H$ 的分解可分别提升其因子。
+于是可以把每个矩阵写成关于两组向量的双线性式。
+把所有左向量排在一起并加上 $x_i$，得到 $z_i$，
+右向量和 $y_j$ 组成 $w_j$，两组维数各为 $R+1$。
+记相应的双线性式为 $a_\nu,u$，另两个坐标为 $x,y$。
+在定理 \ref{thm:sardgrid} 中取
+\[
+       F=\Phi(a_1,\ldots,a_l)-u(x+y),\qquad K=-u,\qquad D=2d .
+\]
+式 \eqref{eq:offdiag} 已有更高精度 $H$。在配对点，$\Phi$ 的值被 $p^H$ 整除，
+所以每个 $a_\nu$ 的赋值至少为 $(H-c)/d$。
+每个偏导数 $\partial_\nu\Phi$ 的次数为 $d-1$ 且齐次。
+因此 $\partial_z\Phi(a)$ 的各项均被 $p^h$ 整除。
+$(x+y)\partial_z u$ 也被 $p^H$ 整除，这就给出式 \eqref{eq:diag}。
+代入维数即得式 \eqref{eq:form-rank}。
+\end{proof}
+
+\subsection{代入本题}
+
+\begin{theorem}[对所有充分长的候选集]\label{thm:sardbinary}
+设 $n=n_m$，$m$ 为充分大的偶数。把每个 $n$ 位整数 $Y$ 从中间一分为二，
+低半长度 $k=\lfloor n/2\rfloor$。在每个合法且 $Y\equiv X_m\bmod 8\cdot205$
+的这样的数上，要求
+\[
+      \Phi(A_1(Y),\ldots,A_l(Y))\equiv U(Y)Y\pmod {3^m},
+      \qquad U(Y)\in\Z_3^\times,\quad A_\nu(Y)\in\Z_3 .
+\]
+$\Phi$ 为推论 \ref{cor:sardrank} 中取 $p=3$ 的任意固定型。
+将 $A_\nu,U$ 分别表示成若干个高半函数与低半函数乘积的和，
+取值可在 $\Q_3$ 中，只需总和在候选上整。若全部这些和一共使用 $R$ 项，则
+\[
+                  R\gg_{\Phi} n/\log n .
+\]
+结论也适用于模 $3^m$ 的整系数分解。因而在中间切口传递一个长度为 $b$ 的向量、
+最后用线性读出的矩阵乘积表示，若通道数 $l+1$ 固定，也要有 $b\gg_\Phi n/\log n$。
+\end{theorem}
+\begin{proof}
+取 $H=\lfloor .7n/\log_2 n\rfloor$，有 $H<m$。
+按定理 \ref{thm:optimal}，每一半的内部都可覆盖模 $205\cdot3^H$ 的全部剩余类。
+具体地，模数的二进制长度 $b$ 满足
+$b\log_2 b=(.7\log_2 3+o(1))n$，
+而 $.7\log_2 3/C_*<1/2$。剩余空间足以在高半的高端固定 $10$，
+低端固定 $0$，在低半的高端固定 $0$，低端固定 $0101$，
+未用位置补零。固定端点仅使内部值作模奇数的可逆仿射变换。
+
+对每个 $0\le i<3^H$，选择这样的高半值 $a_i$ 和低半值 $b_i$，
+写 $x_i=2^k a_i,y_i=b_i$，要求
+\[
+       x_i\equiv i,\quad y_i\equiv-i\bmod 3^H,\qquad
+       x_i\equiv y_i\equiv0\bmod205 .
+\]
+所有交叉拼接 $x_i+y_j$ 均为候选。将给定表示限制在这个方阵上，
+各矩阵的秩不超过所用项数。推论 \ref{cor:sardrank} 左边为
+$h=(1-1/d)H+O_\Phi(1)$，由式 \eqref{eq:form-rank} 得证。
+\end{proof}
+
+特别地，式 \eqref{eq:sard-target} 所用的二次型可取 $c=1$。
+以上障碍约束的是表示本身，还没要求证明表示中的某个坐标赋值小。
+它并未禁止有大量项的表示，也没有限制一般的非线性计算。
+下界中按秩而非其对数计量，这一点与定理 \ref{thm:inverse} 的代价单位不同。
+

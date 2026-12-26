@@ -1,0 +1,86 @@
+\subsection{从频率界回到真实指数}\label{sec:joint}
+\begin{proof}[定理 \ref{thm:count} 的证明]
+令 $L=\log_2 N$，$\rho=1-\theta_0$，$\sigma=1-2\kappa$。
+定义归一化的扭曲平均
+\[
+ S(\beta)=\frac1{N p_K}\sum_{t\in I}g_K(t)e(t\beta).
+\]
+写开 $g_K$ 的傅里叶级数。每个频率 $\xi$ 的归一化几何和
+至多为 $\min(1,1/(2N\|\xi+\beta\|_{\mathbb T}))$，分母为零时按一处理。
+
+\proofstep{大分母。}
+当 $j>L$，以 $-2^j\beta$ 为中心，先取距离 $\le H_0=2^j/N$ 的整数 $l$，
+然后按距离逐次加倍，模 $2^j$ 环绕时拆成两段。
+距离为 $O(2^b H_0)$ 的第 $b$ 组按式 \eqref{eq:gavg} 估计，几何和权重为 $O(2^{-b})$。
+对 $b$ 和 $j$ 求和，大分母各项的总绝对贡献一致地为
+\begin{equation}
+ \ll_\epsilon (1+L)\frac{2^{\rho K}}N+
+        \left(\frac{2^{(\sigma+2\epsilon)K}}N\right)^{1/2}.
+ \label{eq:large}
+\end{equation}
+当 $\beta=0$，$1\le j\le L$ 时 $l$ 为奇数，按 \eqref{eq:gpoint}
+和调和级数求和，总贡献 $\ll(1+L)N^{-\delta}$。零频率给出一。
+由 $0.8791<s<0.8792$ 和 $\alpha=0.3324$ 有
+$\rho<0.72666,\ \sigma<0.71912$，两者均严格小于 $8/11$。
+取 $\epsilon$ 充分小，由 \eqref{eq:large} 得 \eqref{eq:low}。
+
+\proofstep{首位旋转。}
+现在取 $K=\lfloor1.362L\rfloor$，$h=\lfloor0.018L\rfloor$，
+$\theta=\log_2 9$。我们将证明
+\begin{equation}
+ \sup_{|a|\le N^{0.01804},\ a\in\Z}
+ |S(a\theta)-1_{a=0}|\ll N^{-0.01020}.
+ \label{eq:twist}
+\end{equation}
+在 \eqref{eq:large} 中取 $\epsilon=10^{-5}$ 即够，因为
+$1-1.362\cdot0.72666>0.01020$，
+$(1-1.362(0.71912+0.00002))/2>0.01020$。
+对 $0.08 L\le j\le L$，单层格点间距为 $2^{-j}\ge N^{-1}$，
+所以几何和权重总和 $O(1+L)$，乘以 \eqref{eq:gpoint} 后也足够，
+因 $0.08\delta>0.015$。
+
+只需考虑 $a\ne0$ 且 $0\le j<0.08L$，这里把平凡频率计为 $j=0$。
+Wu 和 Wang 的定理 1 \cite{WuWang}，取常数项为零，给出
+$\|k\theta\|_{\mathbb T}\gg |k|^{-5}$（$k$ 为非零整数）。
+具体地把最近整数记为 $l$，对 $2k\log 3-l\log 2$ 使用其线性形式下界。
+$4.1163051+\epsilon<5$，有限小值由无理性吸收。于是
+\[
+ \|a\theta+l/2^j\|_{\mathbb T}
+ \ge 2^{-j}\|2^j a\theta\|_{\mathbb T}
+ \gg N^{-0.08-5(0.08+0.01804)} .
+\]
+归一化傅里叶系数至多为一，频率个数 $O(N^{0.08})$，
+故这些项之和也满足 \eqref{eq:twist}。
+
+\proofstep{上下夹逼。}
+在圆周上把 $J_h$ 的每个组成区间向两端扩大或缩小
+$\Delta=N^{-0.01802}$，取并集。分别与支撑在 $[-\Delta,\Delta]$
+的非负、积分为一的光滑核卷积，得到 $P_+\ge1_{J_h}\ge P_-$。
+这里可取一个固定光滑紧支撑核的伸缩。
+两个函数的平均值都为 $p'_h+O(\lambda^h\Delta)=(1+o(1))p'_h$，
+且 $0\le P_\pm\le1$。
+截到 $|a|\le N^{0.01804}$，余下傅里叶系数绝对值之和为 $O(N^{-2})$，
+因为对任意固定 $A$，核的变换为 $O_A((1+|a|\Delta)^{-A})$，
+取足够大的 $A$ 后求和即可。对保留的系数用帕塞瓦尔和柯西不等式，
+\[
+ \sum_{|a|\le N^{0.01804}}|\widehat P_\pm(a)|
+ \ll (N^{0.01804}p'_h)^{1/2}.
+\]
+除以 $p'_h$ 后右边为 $O(N^{0.00902+0.009(1-s)})$，
+指数小于 $0.01011$。因此 \eqref{eq:twist} 使全部非零频率的贡献为 $o(p'_h)$。
+平移 $\log_2 205$ 只影响相位，故夹逼给出 \eqref{eq:joint}。
+最后，全部数位合法必通过两个窗口，且奇数 $m$ 已排除，
+取任意连续 $N$ 个 $m$ 中的偶数部分即得 \eqref{eq:gamma}。
+\end{proof}
+
+\begin{remark}[窗口计数不是孤立点的判据]
+仅用 \eqref{eq:low} 可得，设 $k=\lfloor(11/8)\log_2 N\rfloor$。
+每个长 $N$ 的区间中约有 $N^{1-(11/8)(1-s)}$ 量级的 $t$，
+在最低 $k$ 位看不到 $111$，且同一结论可对 $k+3$ 和 $k-3$ 使用，
+因为上述指数不等式均为严格不等式。反过来，
+只要按该上界加一把指数区间分成等长小段，至少一段没有通过者。
+更精确地，用 \eqref{eq:joint}，每个足够长的区间都含一个长
+$\gg N^{1-\gamma}$ 的子区间，里面每个指数都能在所给的两端窗口中找到 $111$。
+奇数 $m$ 也自动满足。
+\end{remark}
+

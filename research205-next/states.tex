@@ -1,0 +1,855 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={合法数的商与双向自动机的精确计数},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 长除法与有限图}
+\fancyhead[R]{\small\color{muted}双向自动机的精确计数}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\R}{\mathbb R}
+\newcommand{\pmark}{\mathcal P}
+\newcommand{\al}{\alpha}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Av}{\mathbb E}
+\newcommand{\lbl}{\operatorname{lab}}
+\newcommand{\edges}{\operatorname{cnt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\freq}{\operatorname{freq}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ctag}[1]{\textup{(#1)}}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}合法数的商与双向自动机的精确计数}\par
+\vspace{4pt}
+{\large\color{pine}从任一位置向两侧看，仍无法建立乘九归纳不变量}
+\end{center}
+\smallskip
+称不含连续三个 $1$ 的二进制字或非负整数\emph{合法}。记
+\[
+ P_j=205\cdot9^j,\qquad n_j=|\bbin(P_j)|,\qquad
+ \lambda^3=\lambda^2+\lambda+1,\quad \lambda>1,\qquad
+ \alpha=\log_2\lambda,\quad\delta=1-\alpha.
+\]
+长 $n$ 的合法字有 $\asymp\lambda^n$ 个，按首次出现的零分成 $0,10,110$ 三类即可得递推。
+奇数指数时 $205\cdot3^m\equiv7\bmod8$，剩下的正是 $P_j$，$j\ge1$。
+
+\section{允许记录哪些信息}
+对一个标准二进制字 $x_1\cdots x_n$，用有限状态集 $S,T$ 和固定的初值 $s_0,t_n$，
+从左右两端分别计算
+\[
+ s_i=F_{x_i}(s_{i-1}),\qquad t_{i-1}=G_{x_i}(t_i).
+\]
+允许保存两台机器的末状态和下列\emph{全部精确整数}。
+\[
+ N_{s,e,t}(x)=\#\{1\le i\le n:(s_{i-1},x_i,t_i)=(s,e,t)\}.
+\]
+例如可统计某个位是 $1$、左边的 $1$ 的总数是奇数、右边首次出现 $00$ 的距离为
+$3$ 的倍数的所有位置。更一般地，在每个位置单独作标记，统计标记后的整个字满足
+任意固定正则条件的位置数，都可以这样实现。左机读前缀，右机保存后缀诱导的完整状态变换即可。
+有限多组统计量、固定模数的余数和正则判断可以用直积一起保存。
+
+这严格超出了固定长度子串计数与正则判断的组合。例如在固定首尾之间拼接许多等长字块
+$0^k10^{k+1}$ 或 $0^{k+1}10^k$，固定部分与字块间留足零。
+全部不超过 $k$ 的子串计数均不变，奇数位置的 $1$ 的数目却可取任意多种值，
+有限种附加状态不能将它们一一分开。
+
+\begin{theorem}[有最优数量级的归纳障碍]\label{th:main}
+固定上述机器和 $0\le\theta\le1/20$，记 $b_j=\lfloor\theta\log_2 j\rfloor$。
+设每个充分大 $j$ 都有一个 $n_j$ 位整数集 $D_j$，满足以下条件。
+\begin{enumerate}[label=\ctag{\roman*}]
+ \item $P_j\in D_j$。成员资格可以是 $j$、最高和最低各 $b_j$ 位、
+ 两个末状态及全部 $N_{s,e,t}$ 的任意函数。
+ \item 若 $x\in D_j$ 与 $P_j$ 两端相同，且 $9x$ 与 $P_{j+1}$ 位数、两端都相同，
+ 则 $9x\in D_{j+1}$。两端各按所在下标的 $b$ 值比较。
+\end{enumerate}
+对任意固定 $\eta>0$，每个充分大的 $[N,2N)$ 中都有
+\begin{equation}\label{eq:many}
+             \gg_\eta N^{\,1-2\theta\delta}
+\end{equation}
+个 $i$ 满足
+\begin{equation}\label{eq:witness}
+ \#\{y\in D_i:y\text{ 合法且两端与 }P_i\text{ 相同}\}
+               \ \ge\ 2^{(\alpha-\eta)n_i}.
+\end{equation}
+反过来，区间内连 $P_i$ 的两端都合法的 $i$ 也至多有 $O(N^{1-2\theta\delta})$ 个。
+常数允许依赖机器和 $\theta$。
+\end{theorem}
+
+所以 $\theta=0$ 时能取得正的下密度，$\theta=1/32$ 时下标数的指数是
+$1-\delta/16=0.992446\ldots$。式 \eqref{eq:witness} 中的指数可以任意接近全部合法字的增长率。
+这使上述信息无法证明 $P_j$ 永不合法。实际的 $P_i$ 是否在 \eqref{eq:witness} 所数的集合中
+仍是另一个问题。
+
+\step{证明思路。}
+先证明一个不涉及 $205$ 的结论。当 $R$ 是足够大的奇数时，
+把合法数除以 $R$，商的两侧状态计数可精确实现公平独立比特的平稳流附近的全部整数流，
+只须处理切口和首尾。核心是第 \ref{sec:osc} 节的振幅估计。
+两个合法字之差足以在模 $R$ 下给出任意平移，长除法得到的两段商却只在末端附近有明显差别。
+若存在分离计数的线性不等式，这会迫使一个有非零方差的鞅只有过小的波动。
+然后用合法字的很多独立选择得到数量下界。最后，从真实轨道出发，通过保持全部计数的重排和乘九，
+把计数移到上述邻域，并保证走过的每一步都能使用 \ctag{ii}。
+
+\section{两端读取所对应的图}\label{sec:graph}
+取顶点 $(s,t)\in S\times T$，每条边写成
+\[
+        (s,G_e(t))\ \xrightarrow{\ e\ }\ (F_e(s),t),\qquad e\in\{0,1\}.
+\]
+边恰由 $(s,e,t)$ 编号。给定字、路径开头的左状态和结尾的右状态，路径唯一确定。
+特别地，给定完整的起终顶点和字，至多有一条路径。下文称此性质为\emph{无歧义}。
+固定两端初值时，替换任一子路径，只要保留起终顶点与各边次数，
+就保留了整字的两次运行结果及全部统计量。
+
+\subsection{固定切口的标记字}
+对任一字 $v$，记 $F_v$ 为从左到右的作用，$G_v$ 为从右到左的作用。
+取一个非空字 $w$，使两个作用的像都最小，且两个作用都幂等。
+可先拼接各自最小像的字，再取一个共同的足够大幂。记
+\[
+        l=|w|\ge3,\qquad D=2^l,\qquad
+        I=F_w(S)\times G_w(T).
+\]
+在 $w|w$ 的切口，状态必属于 $I$。从 $I$ 到 $I$ 读任何字 $w v w$，
+其路径在 $I$ 上给出一个置换。事实上正向左状态的作用、反向右状态的作用
+都不能再减小各自的像，故都是置换，后者取逆即可。
+读 $w$ 本身给出恒等。所有这些置换生成的群把 $I$ 分成若干轨道 $O$。
+
+同一轨道上的点在同一个强连通分量中，因为每个逆置换都可用正幂实现。
+反之，两个 $I$ 中的点若可用一条路径连接，在两端各补 $w$ 就知道它们同轨。
+记含 $O$ 的分量为 $\HH$。任意被两个不交的 $w|w$ 切口夹住的子路径均处于某个这样的分量中。
+这些分量都有全部字作为路径标号，因为可在任意字两端补 $w$。
+以下先固定一个 $\HH$，写 $d=|O|$，$M_v$ 为分量内标号 $v$ 的路径矩阵，
+行是起点，列是终点。于是 $M_{u v}=M_uM_v$，每个矩阵元都是零或一。
+记 $B$ 为 $M_w$ 在 $O$ 上的列，$C$ 为相应的行。则
+\begin{equation}\label{eq:matrix}
+ M_w=B C,\qquad C B=1_d,\qquad C M_v B\ \text{为置换矩阵}.
+\end{equation}
+这里 $1_d$ 表示单位矩阵。确实 $M_w=M_{ww}$，切口的中间状态恰在 $O$ 中，
+且连接分量内两点的路径不会离开分量。
+
+\subsection{把置换的不确定性分离出来}
+定义有限图 $\FF$。顶点是一对矩阵类
+\[
+       (\overline U,\overline V),\qquad
+       U=C M_u,\quad V=M_v B,
+\]
+横线在前一项表示忽略行的置换，在后一项表示忽略列的置换。
+两个字 $u,v$ 可以独立选。边为
+\[
+ (\overline U,\overline V)\xrightarrow{\ e\ }(\overline {U'},\overline {V'})
+ \quad\Longleftrightarrow\quad
+ \overline{U'}=\overline{U M_e},\qquad
+ \overline V=\overline{M_e V'} .
+\]
+此图仍无歧义。$w$ 把左侧矩阵类重置到 $\overline C$，把右侧矩阵类重置到 $\overline B$。
+图强连通，因为从右分量为 $\overline{M_v B}$ 的顶点到左分量为 $\overline{C M_u}$ 的顶点
+可用 $v w u$ 连接。任意字都可以读出。
+
+由 \eqref{eq:matrix}，$UV$ 总是置换矩阵。对每一行，矩阵乘法通过唯一的
+$\HH$ 状态产生那个一，不同行经过的状态互异，否则会产生额外的一。
+这给每个 $\FF$ 顶点附上 $d$ 个 $\HH$ 状态，与代表元的选择无关。
+对一条边用 $U M_e V'$ 作相同展开，就在两端的 $d$ 个状态间给出一一对应的 $d$ 条边。
+拼接时它们自动配对。因此每条 $\FF$ 路径都提升为 $d$ 条 $\HH$ 路径。
+在 $(\overline C,\overline B)$ 上所附的正是 $O$。
+给 $\HH$ 的每条边一个实权 $f$，记 $d$ 条提升边的平均权为 $\bar f$。
+对路径也用 $f$ 或 $\bar f$ 表示各边之和。
+
+\subsection{平稳流与公平比特}
+下文对 $\HH,\FF$ 都使用以下事实。有限强连通无歧义图若能读出每个二进制字，
+其邻接矩阵的佩龙根是 $2$，因为长 $a$ 路径总数介于 $2^a$ 和顶点数的平方乘 $2^a$ 之间。
+取正的左、右佩龙向量 $u,v$，归一化 $u v=1$。在顶点 $i$ 处对每条到 $j$ 的边
+使用概率 $v_j/(2v_i)$，平稳顶点概率为 $u_i v_i$。
+记平稳边概率向量为 $\pi$，必要时加图名作下标。
+指定一条长 $a$ 路径的平稳概率为 $u_i v_j 2^{-a}\asymp 2^{-a}$。
+
+平稳过程读出的标号是独立公平比特。事实上每个长 $a$ 字的概率至多 $C_0 2^{-a}$，
+故标号过程对公平比特测度有有界密度。对任一固定字的出现频率应用公平比特的大数定律，
+再用平稳性取期望即得该字的概率。反过来，随机取长 $a$ 的公平比特，
+以趋于一的概率，\emph{每条}读出该字的路径边频率都趋近 $\pi$。
+因为有坏路径的字的比例至多是平稳马氏链有坏路径的概率乘一个常数，
+而有限不可约马氏链的大数定律适用，允许有周期。
+因此从平稳的 $\FF$ 路径均匀选一个提升，所得平稳边分布就是 $\pi_{\HH}$。
+特别地
+\begin{equation}\label{eq:av}
+      \langle\bar f,\pi_{\FF}\rangle=\langle f,\pi_{\HH}\rangle .
+\end{equation}
+若两条 $\FF$ 路径读出相同的字，除去最先和最后一个 $w$ 以内的两端外，
+路径完全一致。这是左右重置的直接结果。对公平比特，这两段长度之和的期望有常数上界，
+因为可以只检查互不相交的长 $l$ 字段。没有 $w$ 时计入整段。
+
+\section{合法被除数与切口之间的连接}\label{sec:join}
+固定充分大的奇整数 $R$，置 $L=\lceil\log_2 R\rceil$。
+常数可以依赖固定的图，以后写 $O_R$ 时才额外允许依赖 $R$。
+从余数 $r\in[0,R)$ 开始读长 $k$ 的被除数字 $a$，商字 $v$ 补足 $k$ 位，
+末余数 $r'$ 由
+\begin{equation}\label{eq:div}
+               2^k r+[a]=R[v]+r',\qquad 0\le r'<R
+\end{equation}
+唯一给出，方括号表示二进制字的值。把长除法与 $\HH$ 同时运行，另记被除数末端连续一的个数
+$c=0,1,2$，禁止下一步出现 $111$。所得有限图的顶点为 $(r,c,z)$，$z$ 是 $\HH$ 状态。
+边权与计数只取自相应的商边，即 $\HH$ 中读出商位的边。
+
+\begin{lemma}[两种余数调节]\label{lem:res}
+\begin{enumerate}[label=\ctag{\alph*}]
+ \item 任意两余数可用首尾都是零的合法被除数字连接。凡长度至少 $C_1 L^2$ 都可以。
+ \item 每个 $|a|<R$ 的整数都是两个长 $L+2$、各自无相邻一的二进制字之差。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+对 \ctag{a}，在中间的偶数位号上放独立公平比特，其余全零。
+对任意 $0<h<R$，所得模 $R$ 分布的第 $h$ 个傅里叶系数模长为
+$\prod_j|\cos(\pi 4^j h/R)|$，乘积取一段连续的 $j$。
+任意连续 $L+1$ 项中至少一项的相位 $4^j h/R$ 到整数的距离不小于 $1/8$，
+否则从至少 $1/R$ 起每步乘四，不能一直小于 $1/8$。因而足够大常数乘 $L^2$ 位
+就使所有非零频率的模长之和小于一。由傅里叶反演，每个余数都可实现。
+对 \ctag{b}，不断将偶数除二，将奇数先减去使之被四整除的 $1$ 或 $-1$ 再除二。
+所得带符号二进位不相邻，绝对值每步至多从 $x$ 变成 $(x+1)/2$，
+至多 $L+2$ 步结束。把正负位分开即得。
+\end{proof}
+
+定义
+\[
+ E=\{0\le r<R:\ \lfloor D r/R\rfloor=[w],\quad R[w]+r\equiv0\bmod D\}.
+\]
+这是长 $R/D$ 的区间内一个模 $D$ 的类，故非空。
+从 $r\in E$ 读 $l$ 个零，商为 $w$。反过来，以 $l$ 个零结束并到达 $r\in E$，
+末 $l$ 个商位也必为 $w$，由 \eqref{eq:div} 模 $D$ 可见。
+
+称 $(r,0,i)$ 为\emph{指定切口}，其中 $r\in E,\ i\in O$。
+两余数在 $E$ 中的路径，如果被除数字合法，首尾各有 $l$ 个零，长至少 $2l$，
+称为\emph{连接段}。其商字必为 $w u w$，所以在 $O$ 上给出置换。
+每个起始切口都有相应的提升。
+\begin{lemma}[切口的连通与同商路径]\label{lem:connect}
+对所有足够大的奇数 $R$，有以下三条性质。
+\begin{enumerate}[label=\ctag{\alph*}]
+ \item 从给定的 $r_0\in E$ 到任意 $r,r'\in E$，有长度相同且商字完全相同的两条连接段，
+ 长度为 $O(L^2)$。
+ \item 任意预先固定的有限组字 $w u w$，都能作为某些连接段的商字出现。
+ \item 任意两个指定切口都可用长 $O(L^2)$ 的连接段相连，包括指定两个 $\HH$ 状态。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+对 \ctag{a}，用引理 \ref{lem:res}\ctag{b} 表示 $(r-r')/D$，并在两字后各添 $l$ 个零，
+得长 $k$ 的合法字 $a,a'$，其差为 $r-r'$。
+取 $0\le z<2^k$ 使 $R z+r-[a]\equiv0\bmod 2^k$。于是
+\[
+       s=\frac{Rz+r-[a]}{2^k}=\frac{Rz+r'-[a']}{2^k}
+\]
+是 $[0,R)$ 中的整数，因分子大于 $-2^k$ 且小于 $R2^k$。
+从 $s$ 开始读两字，商都是 $z$。在两条路径前接同一段，先从 $r_0$ 读 $l$ 个零，
+再用引理 \ref{lem:res}\ctag{a} 连接到 $s$ 即可。
+
+对 \ctag{b}，给定 $v=w u w$，在 $r/R$ 的二进小数以 $v w$ 开头的区间内，
+取 $r\equiv -R[w]\bmod D$。$R$ 充分大时必能办到。
+输入 $|v|$ 个零，商为 $v$。末余数满足 $E$ 的区间条件和同余条件。
+
+对 \ctag{c}，选出有限多个 $w u w$ 实现 $O$ 上传递的置换群的生成元，
+使用 \ctag{b}。固定一个起点，令 $A_r(j)\subset O$ 为至多使用 $j$ 条短连接段
+到达 $r$ 时可有的末状态，这里允许所有长不超过 $C_2 L^2$ 的连接段，
+其中 $C_2$ 足以包含 \ctag{a}、\ctag{b} 和任意两余数之间的一条连接段。
+从 $j=1$ 起这些集合非空，且
+\[
+        \min_r |A_r(j+1)|\ge\max_r |A_r(j)|.
+\]
+若在某一步全部集合不再增加，则大小都相同。
+由 \ctag{a}，从同一余数出发的两个相同商字的像充满两端的集合，
+所以集合本身也相同。由 \ctag{b}，共同集合在传递群下不变，只能是 $O$。
+达到稳定所需的步数有仅依赖 $d$ 的上界，因为最大大小若连续三步相同，
+后两步各集合即相同。短连接段的串接仍是一条连接段。
+\end{proof}
+
+所有指定切口因而处于同一强连通分量，记为 $\GG$。
+以下计数的投影是把 $\GG$ 的每条边记作相应 $\HH$ 边的单位向量。
+
+\section{计数的格与锥}\label{sec:geometric}
+记 $V$ 为 $\HH$ 上实循环流空间，即每点流入等于流出。记 $\Lambda_R$ 为
+$\GG$ 的闭路投影计数生成的整数格，$\CC_R$ 为这些向量生成的非负实锥。
+简单环已经足以生成二者。对向量 $z$ 记 $\|z\|_1$ 为绝对值和，
+$\Sigma z$ 为坐标和。写 $\pi=\pi_{\HH}$。
+\begin{theorem}[完整整数格与定量内点]\label{th:flow}
+对每个充分大的奇数 $R$，
+\begin{align}
+  \Lambda_R&=V\cap\Z^{\,\mathrm{Edges}(\HH)},\label{eq:lattice}\\
+  \{z\in V:\Sigma z=1,\ \|z-\pi\|_1\le L^{-4}\}
+             &\subseteq\CC_R .\label{eq:cone}
+\end{align}
+\end{theorem}
+先证 \eqref{eq:lattice}。取各边单位向量在整数向量群模 $\Lambda_R$ 中的像为权。
+任一 $\GG$ 闭路权为零，所以各边权都是顶点势之差。
+势可取从固定点到该点的路径权，接相同返回路径即证明定义无关性。
+在指定切口上，势只取决于 $i\in O$，与 $r$ 无关。事实上用引理 \ref{lem:connect}\ctag{a}
+的两条同商路径，选同一起始状态使商的置换落在所需 $i$，两路在 $\HH$ 中完全相同。
+
+固定 $i\in O$。对每条 $\HH$ 简单环 $\gamma$，从 $i$ 走到环上一点再返回，
+在中间走一遍 $\gamma$ 或不走，前后各补一段标号为 $w$ 的 $i$ 处回路。
+由引理 \ref{lem:connect}\ctag{b}，这有限多条字均能用连接段实现，$\HH$ 路径因无歧义而相同。
+每条路径的权都是零，作差即得 $\gamma$ 的权为零。
+任意整数循环流都是简单环的整数线性组合，因为可以先加上一个足够大的正整数循环流，
+再把两者各自拆成简单环。这证明了 \eqref{eq:lattice}。
+
+\subsection{将权归一化}
+在上述任一强连通图 $\HH$ 或 $\FF$ 上，对平稳均值为零的实边权 $f$，
+可以加一个顶点势之差，使每个起点处各出边的条件均值都是零。
+事实上设 $P$ 为平稳链的转移矩阵，$a$ 为原来的条件均值向量，
+则 $(1-P)u=a$ 有解，因为 $a$ 对平稳分布的均值为零，且特征值一的右特征空间只有常数。
+加上 $u(\text{终点})-u(\text{起点})$ 即可。称这样的权为\emph{中心化权}。
+两种归一化后的中心化权若只相差势之差，则完全相同。
+
+若 \eqref{eq:cone} 失败，分离一个锥外的点，可得实边权对 $\CC_R$ 非负而在该点上为负。
+减去其在 $\pi$ 下的均值，再作中心化并除以最大绝对值，得到 $\HH$ 上的中心化权 $f$，
+$\|f\|_\infty=1$，使每条 $\GG$ 闭路 $\Gamma$ 都满足
+\begin{equation}\label{eq:almost}
+                 f(\Gamma)\ge-\epsilon |\Gamma|,\qquad \epsilon=L^{-4}.
+\end{equation}
+确实，减去的均值非负且小于中心化后范数乘 $L^{-4}$，
+因为待分离的点与 $\pi$ 的差是总和为零的循环流。
+本节以下排除 \eqref{eq:almost}。按 \eqref{eq:av}，$\bar f$ 也有平稳均值零。
+将它在 $\FF$ 上中心化，写成
+\begin{equation}\label{eq:scale}
+       \bar f = a g+\text{势之差},\qquad a\ge0.
+\end{equation}
+当 $a>0$ 时 $g$ 为中心化权且 $\|g\|_\infty=1$，当 $a=0$ 时第一项取零。
+
+\section{两种平移与鞅的振幅}\label{sec:osc}
+\begin{lemma}\label{lem:osc}
+若 \eqref{eq:almost} 成立，则对充分大的 $R$ 必有 $a<L\epsilon$。
+\end{lemma}
+\begin{proof}
+假设 $a\ge L\epsilon$，置 $\rho=\epsilon/a\le1/L$。
+下面的所有误差界对满足 \eqref{eq:scale} 的 $g$ 一致。
+
+\step{给绝大多数余数指定唯一的读入状态。}
+在只读零的长除法中，余数按置换 $r\mapsto 2r\bmod R$ 移动。
+取 $p=\lceil C_3\log_2 L\rceil$。称 $r$ 为好余数，如果到达它之前的 $p$ 步和
+离开它之后的 $p$ 步，商中各自都完整包含 $ww$。坏余数比例为 $O(L^{-8})$。
+实际上，从均匀余数出发读零，长 $p$ 的商是 $r/R$ 的前 $p$ 个小数位，
+与公平字的总变差距离为 $O(2^p/R)$。公平字可在独立的 $2l$ 位槽中寻找 $ww$，
+选 $C_3$ 足够大即可。过去的 $p$ 步同理，因为起始余数仍均匀。
+
+给好余数 $r$ 附上计数器 $c=0$ 和 $\FF$ 顶点 $z_r$。
+左分量由过去 $p$ 个商位确定，右分量由未来 $p$ 个商位确定，
+因为两边都有重置字。在好余数之间使用任意长至少 $2p$、首尾各有 $p$ 个零的合法被除数字。
+这给出从 $z_r$ 到 $z_{r'}$ 的唯一 $\FF$ 路径，记其 $g$ 权为 $S(r,v)$，
+其中 $v$ 表示\emph{被除数字}。确实首 $p$ 步是确定的零步，
+末 $p$ 步倒推也是确定的零步，故两端要求相容。
+
+这种路径串成闭路时，在 $\FF$ 上的 $\bar f$ 总权至少为 $-\epsilon$ 乘总长度。
+为证此事，把 $d$ 条提升按末端置换的循环拼起来。
+在每一处零步中的 $w|w$ 切口，余数属于 $E$，计数器为零，提升状态在 $O$ 中，
+故各条闭路都在 $\GG$ 内。由 \eqref{eq:almost} 取平均即可。
+据 \eqref{eq:scale}，这些路径以 $S(r,v)+\rho |v|$ 为代价时没有负闭路。
+于是好余数上存在势函数 $h$ 满足
+\begin{equation}\label{eq:h}
+       h(r')-h(r)\le S(r,v)+\rho |v| .
+\end{equation}
+可以用从基点出发的路径代价下确界，固定返回路径给出下界。
+按引理 \ref{lem:res}\ctag{a} 在两端零步之间补连接，每对好余数都能用 $O(L^2)$ 步相连。
+故可取 $|h|\ll L^2$，并在坏余数上定义 $h=0$。
+
+\step{把商的权与公平字比较。}
+取 $k=L+O(p)$，固定上述形式的被除数字 $v$，由均匀的 $r$ 出发。
+写 $r_v=2^k r+[v]\bmod R$，它仍然均匀。若任一端坏，把 $S(r,v)$ 定义为零。
+令 $m=L-\lceil 10\log_2 L\rceil$。前 $m$ 位商是
+\[
+       \left\lfloor 2^m\frac rR+
+        \frac{\lfloor [v]/2^{k-m}\rfloor}{R}\right\rfloor .
+\]
+它与长 $m$ 公平字的总变差距离为 $O(2^m/R)=O(L^{-10})$，
+因为每个值所对应的余数个数与 $R/2^m$ 相差至多一。
+
+令 $M_m$ 为平稳 $\FF$ 链上 $m$ 步的 $g$ 权和。可以先耦合前 $m$ 个标号，
+再按平稳链的条件分布选择其路径。相同标号下两条路径的差别仅在靠近两端的重置字以外，
+这些位置的期望数有常数上界。标号不相同或有坏端点时损失 $O(L)$，
+其余 $k-m$ 步损失 $O(p)$。因此可在同一概率空间上做到
+\begin{equation}\label{eq:mean}
+             \Av|S(r,v)-M_m|\ll p,\qquad |\Av S(r,v)|\ll p .
+\end{equation}
+这里 $M_m$ 均值为零。若同时给定两个等长的 $v,v'$，相应前 $m$ 位商
+只在占比 $O(2^m/R)$ 的 $r$ 上可能不同，因为偏移至多 $2^m/R$，
+且无偏移时小数部分在 $R$ 点网格上均匀。故可直接比较这两条路径，得到
+\begin{equation}\label{eq:compare}
+              \Av|S(r,v)-S(r,v')|\ll p .
+\end{equation}
+
+\step{任意平移下的势差。}
+设 $Z_v=h(r_v)-h(r)$。它均值为零。由 \eqref{eq:h}，
+$Z_v-S(r,v)$ 的正部期望至多 $\rho k+O(L^2L^{-8})=O(1)$。
+再由 \eqref{eq:mean} 控制其均值，得
+\[
+              \Av|Z_v-S(r,v)|\ll p.
+\]
+于是 \eqref{eq:compare} 给出 $\Av|h(r_v)-h(r_{v'})|\ll p$。
+任意 $u\bmod R$ 都可作 $[v]-[v']\bmod R$，这里固定 $k=L+2+2p$。
+只须取 $2^{-p}u\bmod R$ 的绝对值小于 $R$ 的代表，应用引理 \ref{lem:res}\ctag{b}，
+再在两端各补 $p$ 个零。
+由于 $r_{v'}$ 均匀，这说明
+\[
+       R^{-1}\sum_{r\bmod R}|h(r+u)-h(r)|\ll p\qquad\text{对所有 }u .
+\]
+对 $u$ 取平均再用三角不等式，得 $\Av|h(r)-\Av h|\ll p$，
+从而 $\Av|Z_v|\ll p$。再用 \eqref{eq:mean} 即得 $\Av|M_m|\ll p$。
+
+\step{方差矛盾。}
+$M_m$ 的每个增量 $X_j$ 在给定过去后均值为零，且 $|X_j|\le1$。
+某条边上 $|g|=1$，平稳概率有只依赖图的正下界，
+所以 $\Av M_m^2=m\Av X_1^2\gg m$。又有 $\Av M_m^4\ll m^2$。
+确实展开 $(M_{j-1}+X_j)^4$，含 $X_j$ 一次的项期望为零，
+四阶矩每步增加至多 $6\Av M_{j-1}^2+4\Av|M_{j-1}|+1=O(j)$。
+由赫尔德不等式
+\[
+       \Av|M_m|\ge
+          \frac{(\Av M_m^2)^{3/2}}{(\Av M_m^4)^{1/2}}\gg\sqrt m ,
+\]
+与 $p=O(\log L)$ 矛盾。
+\end{proof}
+
+\subsection{从平均权回到每一条提升}
+\begin{proof}[定理 \ref{th:flow} 中式 \eqref{eq:cone} 的证明收尾]
+在指定切口上以所有连接段及其提升为边，照 \eqref{eq:almost}
+对 $f+\epsilon$ 取势 $H$，每条边的代价减势差称为余量，均非负。
+对任意从指定切口回到自身的连接段，长度记为 $k$。
+其商字在 $\FF$ 上从 $(\overline C,\overline B)$ 回到自身。
+全部 $d$ 条提升的 $f$ 权之和由 \eqref{eq:scale} 至多为 $d a k$。
+其中一条是指定的闭路，其余按置换循环拼成闭路，权和至少为 $-(d-1)\epsilon k$。
+故这条指定闭路的 $f+\epsilon$ 代价至多为 $d(a+\epsilon)k$。
+给任何长 $O(L^2)$ 的连接段接上引理 \ref{lem:connect}\ctag{c} 的返回路径，
+由引理 \ref{lem:osc} 可知该段余量至多为 $O(L^3\epsilon)$。
+
+现在重复整数格证明中的两个比较。先用同商连接段知
+$H(r,0,i)$ 随 $r\in E$ 的变化只有 $O(L^3\epsilon)$。
+再用加一圈或不加一圈的有限组商字知，对每条 $\HH$ 简单环 $\gamma$，
+\[
+                              |f(\gamma)|\ll L^3\epsilon .
+\]
+中心化权构成固定的有限维空间，所有简单环的权和在其上共同确定该权。
+因为全部环权为零的权是势之差，而中心化的势之差恒为零。
+由有限维范数等价，$1=\|f\|_\infty\ll L^3\epsilon=L^{-1}$，矛盾。
+\end{proof}
+
+\section{实现全部整数计数并保留增长率}\label{sec:growth}
+取固定的 $0<\eta<\alpha$。对 $\HH$ 中任一路径的计数向量 $c$，记 $n=\Sigma c$。
+\begin{theorem}[长除法的精确实现]\label{th:many}
+对每个充分大的奇数 $R$，存在 $\tau>0$。
+取起终切口 $(r,0,i),(r',0,i')$ 任意。若 $c$ 是 $\HH$ 中从 $i$ 到 $i'$ 的某条路径的计数，
+$n$ 充分大且
+\[
+                        \|c/n-\pi\|_1<\tau ,
+\]
+则有至少 $2^{(\alpha-\eta)n}$ 个不同的合法被除数字，
+长度 $n$，长除法从指定切口到指定切口，商路径的计数恰为 $c$。
+\end{theorem}
+\begin{proof}
+\step{先说明如何补足计数。}
+设 $\mathcal M$ 为 $\GG$ 的简单环投影计数 $v_1,\ldots,v_h$ 的非负整数和集。
+存在固定的 $b\in\mathcal M$ 使
+\begin{equation}\label{eq:semigroup}
+                b+(\Lambda_R\cap\CC_R)\subseteq\mathcal M.
+\end{equation}
+确实，把表示中的非负实系数向下取整，余数在有界集
+$\sum_j[0,1]v_j$ 与整数格的交集中，只有有限种。把每一种写成 $v_j$ 的整数线性组合，
+再选同一个 $b$ 抵消全部负系数即可。
+固定任一对切口，取一条走过 $\GG$ 每个顶点的连接路径，计数为 $c_0$。
+只要剩余目标 $c'$ 具有正确的顶点流入流出差、
+总长足够大且归一化后距 $\pi$ 小于 $L^{-4}/2$，
+就有 $c'-c_0-b\in\Lambda_R\cap\CC_R$，
+因为减去固定向量后是整数循环流，可用定理 \ref{th:flow}。
+由 \eqref{eq:semigroup}，可在固定路径上插入简单环，恰得计数 $c'$。
+
+\step{构造计数非常接近平稳流的许多闭路。}
+固定一个基准切口 $(r_*,0,i_*)$。给长 $K$ 的任一首尾为零的合法字 $U$，
+对每个余数 $s\bmod R$，构造从 $r_*$ 回到 $r_*$ 的连接段，
+使中间读 $U$ 时起始余数为 $s$。这只须在两端用引理 \ref{lem:res}\ctag{a} 作等长连接，
+并在段首段尾各放 $l$ 个零。全部额外长度为 $O(L^2)$，与 $U$ 的内容无关。
+对每个 $s$ 取全部 $d$ 条提升。每条的前后再用短连接段
+接到基准切口，成为 $\GG$ 闭路，额外长度仍为 $O(L^2)$。
+
+把这 $R d$ 条闭路按固定次序串接。说明无论 $U$ 是什么，其总计数除以总长度后都与 $\pi$ 相距
+\begin{equation}\label{eq:typ}
+                 O(L^{-8}+L^2/K).
+\end{equation}
+事实上对 $U$ 内任一位置，若 $s$ 均匀，读入该位置前的余数仍均匀。
+去掉两端各 $p$ 位，考虑中心位及其左右各 $p$ 位的商字。
+如式 \eqref{eq:mean} 前的取整公式，这段字的分布与公平字相差 $O(2^{2p+1}/R)$。
+只要左右两块各含 $w$，其 $\FF$ 中心边就已确定。
+失败概率为 $O(L^{-8})$，可以在取 $C_3$ 时一并保证。
+平均全部 $d$ 个提升之后，中心边的期望计数向量就与平稳的 $\FF$ 链作同样提升的结果
+相差 $O(L^{-8})$。后者等于 $\pi$。加回两端和连接段即得 \eqref{eq:typ}。
+
+对固定 $R$ 让 $K$ 足够大。按上述 $R d$ 条闭路\emph{各自}的计数向量，
+把所有 $U$ 分组。组数至多 $K^{O_R(1)}$，所以某组至少有
+$\lambda^K/K^{O_R(1)}$ 个字。
+在这个组内，给 $R d$ 条闭路\emph{分别独立}选择 $U$，
+总计数向量 $c_*$ 不变，仍满足 \eqref{eq:typ}。
+为确保可直接读回每条闭路中的 $U$，分组时也记入前后连接的长度，仍只有多项式多组。
+因此得到长 $K_*=\Sigma c_*$ 的闭路，具有至少
+$2^{(\alpha-\eta/4)K_*}$ 个不同被除数字。这里用了
+$K_*=R d(K+O(L^2))$。
+
+\step{把自由段和补足段合在一起。}
+选固定的 $0<\xi<\eta/8$。先令 $R$ 充分大，再取 $K$ 充分大，使
+$\|c_*/K_*-\pi\|_1<\xi L^{-4}/10$。
+在起始切口与基准切口之间先接一条固定路径，然后串接
+$\lfloor (1-\xi)n/K_*\rfloor$ 份上述闭路。
+置 $\tau=\xi L^{-4}/10$。扣除这些计数后还剩长度 $\xi n+O_R(1)$，
+归一化误差小于 $L^{-4}/2$，且顶点流入流出差恰对应从基准切口到指定终点。
+用第一步补足即可。每份闭路独立选择，得到的被除数字个数至少为所述下界。
+\end{proof}
+
+定理 \ref{th:many} 对所有充分大的奇除数成立。它允许商的每条边计数都指定到个位，
+所要求的邻域半径依赖除数。以下固定一个充分大的 $R=9^{s_0}$。
+
+\section{不改变判据的两种重排}\label{sec:mix}
+考虑长 $n$ 的整个字，首尾各预留 $b'=o(n)$ 位，不改动。
+中段是一条 $\HH$ 路径。每次重排保留中段的起终顶点与所有边数。
+在以后的应用中，每个需要重排的时刻，两端的预留区各有 $ww$，
+从而中段确实在某个完整分量 $\HH$ 内。乘九后分量可以改变。
+
+固定一个字 $W$，使图中每条标号为 $W$ 且在完整分量内的路径，都经过该分量的每条边。
+这样的字存在，由第 \ref{sec:graph} 节对公平字的结论及分量个数有限即得。
+下述两条引理的常数都可对全部完整分量统一选取。
+
+\begin{lemma}[把少数出现放大到正比例]\label{lem:amp}
+存在固定正整数 $T_0,B_0$ 和 $c_1>0$。
+设中段最小边数为 $f\ge B_0$。可以重排中段，使乘以 $G=9^{T_0}$ 后，
+新字去掉两端各 $b'$ 位的中段内，含有至少 $\min(2f,c_1n)$ 个互不重叠的 $W$。
+\end{lemma}
+\begin{proof}
+每个分量的每条简单环 $\gamma$ 都有同起终点的一段替换回路，
+长度是环长 $d_0$ 的倍数，所读字不同于同长度的周期字。
+事实上取一个标号不是该周期延拓前缀的回路，再重复 $d_0$ 次即可。
+这样的回路存在，因为可从环上一点走到任意路径的起点并走回，
+而该分量有任意多种长字，不能全是同一周期串的子串。
+预先为每条环固定这种替换。设每次替换耗费至多 $C_4$ 条非原环的边，
+$C_4\ge1$，在替换字的最低位为第 $j$ 位时，数值改变量为 $\Delta 2^j$，$\Delta\ne0$。
+
+在重复的 $\gamma$ 中放一次替换。记 $H=2^{d_0}-1$，
+替换前从第 $j$ 位往上数一个周期的值为 $A$。在上面有 $u$ 个完整周期，
+在下面有 $v$ 个，则替换前的整数 $x_0$ 满足
+\[
+       x_0/2^j=2^{u d_0}(a+A/H)+e,\qquad a\in\Z,\quad |e|\le2^{-v d_0}.
+\]
+因为整数部分的重复块之和为 $A(2^{u d_0}-1)/H$，小数部分与 $A/H$ 的距离不超过
+$2^{-v d_0}$。若 $u d_0\ge h,\ G2^{-v d_0}<1$，
+替换后乘积从位号 $j$ 起的 $h$ 位便等于
+\begin{equation}\label{eq:perturb}
+      \Delta G-r/H+e'\pmod{2^h},\qquad r=G A\bmod H,\quad e'\in\{-1,0,1\}.
+\end{equation}
+这里 $0\le r<H$，奇分母按模逆解释。确实主项小数部分为 $r/H$，
+取整最多再改变一。
+
+可以选定 $h,G$，使所有上述有限种情形都包含至少 $100C_4$ 个不交的 $W$。
+先把 $T_0$ 限制在固定的无限等差数列上，使各 $G\bmod H$ 不变，利用有限环中幂序列的最终周期性即可。
+又有
+\begin{equation}\label{eq:lte}
+                   v_2(9^k-1)=3+v_2(k)\qquad(k\ge1),
+\end{equation}
+由奇数次幂与反复平方直接得到。所以 $G\bmod2^h$ 在固定低位以上仍能等概率取遍所有位。
+对每种 \eqref{eq:perturb} 只多损失固定的 $v_2(\Delta)$ 位。
+在余下的位上取互不相交的 $|W|$ 位槽，失败比例随 $h$ 增大趋零。
+取一个同时成功的 $T_0$，再选足够多的上下周期，
+使考察的窗口和回路两端都相隔至少 $|W|+\lceil\log_2 G\rceil+2$ 位。
+所得长回路长度有固定上界 $C_5$。
+
+把原路径拆成简单路径及简单环的多重集，某条简单环至少有 $c_2 n$ 份，
+其中 $c_2>0$ 只依赖图。预留
+\[
+        J=\left\lfloor\min\{f/(4C_4),\,c_2 n/(4C_5)\}\right\rfloor
+\]
+条对应的长回路。扣除它们后每条边仍有正数份，度差不变。
+在剩余有向多重图上取欧拉迹，经过指定点时插回这些长回路。
+每次替换的保证不依赖该段以外的位，故共有 $100 C_4 J$ 个不交的 $W$。
+选取足够大的 $B_0$ 与足够小的 $c_1$ 即得结论。
+\end{proof}
+
+\begin{lemma}[把正比例移到平稳流附近]\label{lem:mix}
+固定 $\varepsilon,\tau_0>0$。若中段每条边数至少 $\varepsilon n$，
+则可重排中段，使乘以某个固定的 $G=9^t$ 后，
+新字在其完整分量内的长 $n-o(n)$ 的中段，其边频率距该分量的 $\pi$ 小于 $\tau_0$。
+这里要求新中段确实在一个完整分量内，$t$ 可统一选取。
+\end{lemma}
+\begin{proof}
+\step{只需让乘积中的定长字接近均匀。}
+取足够大的固定 $k$。由第 \ref{sec:graph} 节，除了任意小比例的 $k$ 位字外，
+每个字的所有路径在所在完整分量内，边频率与相应 $\pi$ 相距小于 $\tau_0/4$。
+如果新字重叠计算的 $k$ 位字频率与均匀分布的距离充分小，
+则把新中段内全部 $k$ 位窗口的边频率平均即可。
+每条内部边被算了 $k$ 次，首尾损失 $O(k)+o(n)$，故结论成立。
+
+\step{用长除法以外的一次乘法混合。}
+给原中段补一条固定有界长的返回路径，取归一化边频率 $\mu$，
+按每个顶点的各出边相对频数作为转移概率，得平稳马氏链，平稳边概率就是 $\mu$。
+每一条边的转移概率至少为 $\varepsilon/2$。将无限标号看作二进制小数 $Z$。
+给定有限多个非零整数 $h$，可以同时使 $|\Av\exp(2\pi\mathrm i hGZ)|$ 一致地任意小。
+
+为说明这一点，从每个顶点 $s$ 各选两条等长、同终点、标号不同的路径，
+可用统一长度 $d_1$。确实从每个起点出发的长 $d_1$ 路径数随 $d_1$ 趋于无穷，
+同终点的路径若不同，标号必不同。两字值之差记为 $\Delta_s\ne0$。
+对每个 $h$，可选任意多处彼此间隔至少 $d_1$ 的末位位置 $j$，
+并统一选择 $G=9^t$，使
+\[
+                 \|h\Delta_s G/2^j\|_{\T}\ge c_3>0\qquad\text{对每个 }s .
+\]
+具体地，先选非二进分点 $x$ 使所有有限个 $h\Delta_s x$ 都不是整数，
+取一个小的二进区间，在其上这些量到整数的距离都有正下界。
+只需让 $G/2^j$ 的小数部分反复进入这个区间，按 \eqref{eq:lte}
+在互不相交的高位段上指定比特即可。
+
+在以这些 $j$ 为末位的长 $d_1$ 步上，把各条路径的概率乘相位，
+按起点和终点组成矩阵。每一行至少有两项在同一列内相加，
+每项原概率不低于 $(\varepsilon/2)^{d_1}$，相位差有固定下界。
+故每一行绝对值和至多为固定的 $\rho_0<1$。
+别的各步矩阵行绝对值和至多为一。将矩阵相乘、再令截断长度趋于无穷即可。
+
+用连续函数从上下逼近 $k$ 位字对应的二进区间的示性函数，
+再用有限三角多项式一致逼近，便可选固定的 $G$ 使 $\{GZ\}$ 的 $k$ 位分布任意接近均匀，
+且落在全部边界的某个固定小邻域内的概率任意小。
+取固定 $a$ 足够大，使 $G2^{-a}$ 小于该邻域半径。
+于是在长度 $a$ 的标号中，除去总概率任意小的一批，
+后面无论接什么，乘积相应的 $k$ 位都已确定。
+这里用到从输入某位开始的二进小数乘 $G$ 后取小数部分，
+给出乘积从同一位号开始的小数，位号自最低位起算。
+
+\step{把概率流改为原有的整数边数。}
+以 $\HH$ 的长 $a-1$ 路径为顶点、长 $a$ 路径为边。平稳的 $a$ 步路径概率构成循环流，
+可表示成有限个简单环的非负实组合。
+乘 $(1-\zeta)n$ 后把系数向下取整，其中 $\zeta>0$ 为充分小的固定数。
+每种环的这些份数连续写在一起，投影到原图，以有界长路径连接并返回固定顶点。
+在连续重复的每种环内部，$a$ 步统计至多损失 $O(a)$ 个窗口。
+因此各原边使用数为 $(1-\zeta)n\mu+O_a(1)$，而原有数为 $n\mu+o(n)$。
+减去该闭路后各边都还有正数份，用欧拉迹走完其余部分并在经过指定点时插入闭路。
+遗留部分占比至多 $\zeta+o(1)$，乘法新增位数有界，所以乘积的 $k$ 位频率满足第一步的要求。
+\end{proof}
+
+\section{选取真实轨道的首尾}\label{sec:ends}
+记 $Y_*=P_i$ 为目标轨道终点。以下固定 $R=9^{s_0}$ 充分大，使定理 \ref{th:many} 对所有完整分量都适用，
+其中用 $\eta/2$ 取代 $\eta$。不妨设 $0<\eta<\alpha$。
+将各分量所得 $\tau$ 取最小值，用 $\tau_0=\tau/3,\ \varepsilon=c_1/3$ 选择引理
+\ref{lem:mix} 的 $t$。记
+\[
+    A=\lceil 2\log_2 N\rceil,\qquad J=A T_0+t+s_0,\qquad
+    b=\lfloor\theta\log_2(2N)\rfloor,\qquad q=b+C_6 ,
+\]
+其中 $C_6$ 是稍后选的足够大常数。另取
+\[
+      b''=\lfloor 0.0505\log_2 N\rfloor,\qquad
+      b'=\lfloor 0.051\log_2 N\rfloor .
+\]
+在区间 $N\le i<2N$ 中选终点，起点为 $j=i-J$。这段轨道上每一步要核对的端长至多为 $b$。
+固定 $r_*\in E$，对高、低两端分别要求如下。
+
+\subsection{对真实终点的切口要求}
+\begin{enumerate}[label=\ctag{\alph*}]
+ \item 最高 $q$ 位是首位为一的合法字，末 $l$ 位为零，值模 $R$ 为 $r_*$。
+ 随后的 $l$ 位都是零。
+ \item 最低 $q$ 位为合法字 $Y_f$，其最高 $l$ 位为零，满足
+ \[
+       [Y_f]\equiv5\bmod8,\qquad [Y_f]\equiv -2^q r_*\pmod R .
+ \]
+ 在它之上紧挨的 $l$ 位都是零。
+\end{enumerate}
+两类各有 $\asymp_R\lambda^q$ 种选择，常数与 $C_6$ 无关。
+确实各留一个首尾补零的固定长度区间，应用引理 \ref{lem:res}\ctag{a} 调整模 $R$ 的值，
+最低端可规定为 $0101$，其余自由段任取合法字。
+
+若 $Y$ 是 $R$ 的倍数且两端满足这些要求，
+在最高 $q$ 位之后和最低 $q$ 位之前切开。
+长除法两处的余数都是 $r_*$，后一处用 $R\mid Y$ 和 $2^q$ 可逆得到。
+每个切口的前后都有 $l$ 个零，所以商在两处都读作 $w|w$，
+且计数器都是零。只要 $q>L+2l$，在删除商的前导零之后这些标记仍然完整。
+
+\subsection{用同余选出低端}
+先定最低 $q+l$ 位。再自由选取直至最低 $b'$ 位，使从 $j$ 到 $i$ 的每个 $P_h$
+在最低 $b'$ 位内都含有 $ww$。条件于最低 $q+l$ 位，向上补的比特在每个时刻均匀，
+因为相差一个奇数乘法或其模逆。按不交槽检查，坏比例至多
+$O((J+1)\exp(-c(b'-q-l)))=o(1)$。
+再在起点 $P_j$ 的这段低位上方紧接 $B_0$ 份 $W$。
+由 \eqref{eq:lte}，$P_j$ 模 $2^a$ 随 $j$ 恰遍历模八为五的所有剩余类，
+周期为 $2^{a-3}$，这里 $a\ge3$。
+故得到互不相交、同公差 $D_1\asymp 2^{b'}$ 的等差数列，
+在完整周期中所占比例为
+\begin{equation}\label{eq:lowselect}
+                  \asymp_R \lambda^q 2^{-q}\asymp_R2^{-\delta q}.
+\end{equation}
+这里以及下文的隐常数可以依赖预先固定的图与引理常数。
+
+\subsection{对数圆周上的高端}
+令 $\beta=\log_2 9$。对数坐标 $x=\log_2 P_i\bmod 1$ 决定 $P_i$ 的标准高位。
+固定最高 $a$ 位相当于一个长 $\asymp2^{-a}$ 的区间，因尾数到对数的导数有上下界。
+条件 \ctag{a} 给出 $\asymp_R\lambda^q$ 个长 $\asymp_R2^{-q}$ 的区间，
+总长 $\asymp_R2^{-\delta q}$，记并集为 $U$。
+每个较早时刻 $h$ 的相应坐标为 $x-(i-h)\beta$。在 $U$ 上额外要求以下三点。
+
+\step{预留高端有标记。}
+每个时刻最高 $b''$ 位内都要出现 $ww$。
+在 $U$ 的每个小区间上平移到该时刻后，所及的长 $q+l$ 前缀只有 $O(1)$ 种。
+在其下直至第 $b''$ 位，完全不出现 $ww$ 的延拓比例为
+$O(\exp(-c(b''-q-l)))$。由长度比较，这一删除在全部 $J+1$ 个时刻合计只占 $U$ 的 $o(1)$。
+
+\step{前面重排的误差余量。}
+每个时刻的坐标距所有最高 $b''$ 位区间的分界点都须大于
+$(\log_2 N)^3 2^{-b'}$，圆周的零也算分界。
+在 $U$ 的每个小区间中及其相邻的同长度范围内，每个时刻有
+$O_R(2^{b''-q})$ 个这样的点。因此删除比例为
+$O_R((J+1)(\log_2 N)^3 2^{b''-b'})=o(1)$。
+
+\step{最后重排的误差余量。}
+仅在最后 $s_0+1$ 个时刻，额外要求距最高 $\max(b,1)$ 位分界点大于
+$C_7 2^{-q}$，其中 $C_7$ 是只依赖 $R$ 的足够大常数。
+虽然 $b$ 与 $q$ 只差常数，这一删除仍可控制。因为 $U$ 可被
+$O(\lambda^b)$ 个长 $O(2^{-b})$ 的区间覆盖，只看最初的合法前缀即可。
+每个区间附近的这类分界点只有 $O_R(1)$ 个，故总损失为
+\[
+    O_R(\lambda^b 2^{-q})=O_R(\lambda^{-C_6}2^{-\delta q}).
+\]
+先固定 $C_7$，再取 $C_6$ 充分大，即可保留 $U$ 的固定正比例。
+
+\subsection{对所有充分大的区间计数}
+所余集合是 $O_R((J+1)2^{b''})$ 个区间的并，因为每个时刻上述删除只涉及
+$O_R(2^{b''})$ 个边界。以下给出足够的等分布误差，避免对 $N$ 取子列。
+
+用 Rhin 关于 $1,\log 2,\log 3$ 的线性形式下界
+（可核对 \href{https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf}{J. Siefken 文中命题 31}）。
+取常数项零，在 $\log 3$ 前取 $2k$，在 $\log 2$ 前取与 $k\beta$ 最近的整数的相反数，
+原定理中 $7.616$ 的指数放宽为 $8$，即得
+\begin{equation}\label{eq:rhin}
+                         \|k\beta\|_{\T}\gg k^{-8}\quad(k\ge1).
+\end{equation}
+在每条低端等差数列上，旋转步长为 $D_1\beta$，样本数 $M\asymp N^{0.949}$。
+由狄利克雷逼近取既约分数 $a_0/q_0$，使
+\[
+   q_0\le N^{0.89},\qquad |D_1\beta-a_0/q_0|\ll q_0^{-1}N^{-0.89}.
+\]
+由 \eqref{eq:rhin} 得 $q_0\gg N^{0.89/8}/D_1\gg N^{0.06025}$。
+每 $q_0$ 项与等距网格相差 $O(N^{-0.89})$，最后不足一组直接舍去，
+所以单区间的比例误差为 $O(q_0^{-1}+q_0/M+N^{-0.89})=O(N^{-0.059})$。
+乘以上述区间数，仍为 $O_R((1+\log N)N^{-0.0085})=o(2^{-\delta q})$，
+这里 $\delta<0.121$。与 \eqref{eq:lowselect} 合并后，满足全部要求的终点有
+$\gg N2^{-2\delta q}\gg N^{1-2\theta\delta}$ 个。
+
+若只限制 $P_i$ 本身两端合法，两端各取 $\lfloor\theta\log_2 N\rfloor$ 位就足以给出上界。
+低位可以继续自由提升到 $b'$ 位再分别计数，高端全部合法前缀的区间并长度为
+$O(2^{-\delta b})$，区间数为 $O(\lambda^b)$。
+同样的单区间误差适用，故总数至多 $O(N^{1-2\theta\delta})$，包括 $\theta=0$ 的情形。
+
+\section{完成归纳障碍的证明}
+\begin{proof}[定理 \ref{th:main} 的证明收尾]
+取满足第 \ref{sec:ends} 节全部要求的 $i$，从 $P_j\in D_j$ 开始。
+先做 $A$ 轮，每轮用引理 \ref{lem:amp} 重排，接着连续乘九 $T_0$ 次。
+然后按引理 \ref{lem:mix} 重排并连续乘九 $t$ 次。每次重排都保持两端各 $b'$ 位。
+现在验证这些步骤可以逐一进行。
+
+\step{沿途核对。}
+一次重排对数变化为 $O(2^{-b'})$，同时保留模 $2^{b'}$ 的值。
+乘九时与真实轨道的对数差不变，低位同余也保持。
+因而迄今对数误差至多 $O((1+A)2^{-b'})$。由第二项误差余量，
+每一步都具有真实位数和真实的最高 $b''$ 位，最低 $b'$ 位也正确。
+特别地，前后预留区都有 $ww$，故中段属于某一完整分量。
+重排由 \ctag{i} 保留成员资格，乘九由 \ctag{ii} 保留成员资格。
+起点中段内的 $B_0$ 份 $W$ 保证每条边至少有 $B_0$ 份。
+每轮后，新的 $W$ 使中段的最小边数至少翻倍或达到旧字长的 $c_1$ 倍。
+因各字长均为 $\asymp N$，总共只增加 $O(\log N)$ 位，
+$A$ 轮之后最小边数至少为当时字长的 $c_1/3$ 倍。
+故最后的混合引理确实适用。
+
+\step{在两个真实切口之间精确替换。}
+此时下标为 $i-s_0$，记当前数为 $x$。考虑 $Y=Rx$。
+按此前的误差估计，$Y$ 的位数、最高和最低 $q+l$ 位与 $P_i$ 相同。
+将 $Y$ 除以 $R$，在第 \ref{sec:ends} 节的两个切口分别得到 $(r_*,0,i_1),(r_*,0,i_2)$，
+其中 $i_1,i_2$ 属于同一轨道 $O$。
+这里被替换的原中段可以不合法，仍可计算长除法的商字和两端余数。
+商字中该段的路径属于包含先前中段的同一完整分量，
+因它也夹在两个标记切口之间，且包含先前中段。
+两次中段的边计数只相差 $O(\log N)$ 项，所以归一化误差小于 $\tau$。
+
+应用定理 \ref{th:many}，可将被除数字的中段替换为至少
+\[
+               2^{(\alpha-\eta/2)(n_i-2q)}\ge 2^{(\alpha-\eta)n_i}
+\]
+个不同的合法字。高端以零结束，中段的末计数器也为零，因此整体合法。
+长除法保留了两处余数和商的起终状态，所以新数 $Y'$ 可被 $R$ 整除，
+商 $x'=Y'/R$ 保留未替换两段的商字、两台机器的末状态和完整边计数，
+商的前导零也没有变化。
+
+\step{最后 $s_0$ 步。}
+还需核对 $x'$ 的首尾位数。
+$Y'$ 和 $Y$ 最高 $q$ 位相同，故 $x'$ 与 $x$ 的对数差为 $O(2^{-q})$，
+常数与 $C_6$ 无关。同时 $x'\equiv x\bmod2^q$，因为 $R$ 是奇数。
+取第 \ref{sec:ends} 节的 $C_7$ 足够大，最后一项误差余量保证
+$x'$ 及其随后每次乘九的结果都与真实轨道同位数且匹配指定的两端。
+由 \ctag{i} 得 $x'\in D_{i-s_0}$，再连续用 \ctag{ii} 得到 $Y'\in D_i$。
+结合下标计数得证。
+\end{proof}
+
+\section{同时检查多个未来乘积}
+\begin{corollary}
+固定任意有限多个正整数 $a_1,\ldots,a_h$。在 $x,a_1x,\ldots,a_hx$ 的二进制表示中，
+以最低位对齐，左侧补零至 $|\bbin(x)|+C$ 位，其中 $2^C>\max a_i$。
+把每一列看成一个字母。允许对整个列字作正则判断，
+并精确统计其中有多少列在被单独标记后使整个列字满足某个正则条件。
+这样的判断与统计可以同时使用任意固定有限多种。
+
+若正整数集合 $D_*$ 的成员资格由这些数据及字长任意决定，$D_*$ 含有某个 $P_j$，
+且 $9D_*\subseteq D_*$，则
+\[
+ \lim_{n\to\infty}\frac1n\log_2\#\{x<2^n:x\in D_*,\ x\text{ 合法}\}=\alpha .
+\]
+\end{corollary}
+\begin{proof}
+每个乘法从右至左用有界进位核对即可。于是带标记的输入字满足指定条件，
+等价于存在一组输出轨道，使进位关系和整列条件同时成立。
+有限自动机可猜出这些轨道再核对，故投影后仍是正则条件。
+补出的固定 $C$ 列若有标记，逐列作正则测试即可。由第 1 节的构造，
+这些数据可纳入定理 \ref{th:main}，取 $\theta=0$。
+
+其证明也适用于 $[(1-\xi)N,N)$，其中 $0<\xi<1$ 固定。
+只须把区间计数中的样本数乘一个常数，起点仍为 $\asymp N$，
+所有误差估计不变。取 $D_i$ 为 $D_*$ 在 $n_i$ 位的部分，令 $N$ 为使 $n_N\ge n$ 的最小下标。
+该区间内至少有一个 $i$ 满足式 \eqref{eq:witness}，且 $n_i\ge(1-\xi)n-O(1)$。
+令 $\xi,\eta$ 分别趋零即得下界。上界由全部合法字的数量给出。
+\end{proof}
+
+特别地，可以预先检查任意固定多步 $x,3x,9x,\ldots,3^h x$ 的联合统计量。
+即使当前判据知道哪几步有 $111$、每一步各有多少处，以及多步之间满足正则位置关系的次数，
+它若从某个偶数指数开始对乘九封闭，就必须接纳具有上述增长率的合法整数。
+
+\smallskip\hrule\smallskip
+{\small\color{muted}本文延续此前研究稿关于短串计数的重排思路。新增内容包括双侧状态的置换分解、
+对所有大奇除数的定量流锥、精确计数下的增长率与首尾筛选同阶的下标界。
+定理不涵盖读取过程中用计数器当前值来改变转移的机器。}
+\end{document}

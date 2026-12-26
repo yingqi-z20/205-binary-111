@@ -1,0 +1,189 @@
+\subsection{要用的加性矩}
+沿用第 \ref{sec:add} 节的矩阵 $F_b$，定义
+$G_b(i)=\sup_{0\le x\le1}\|F_b(i+x)\|_{\mathrm{op}}$，
+设 $G_0=1$。把 $i$ 从低到高拆成若干段，
+$G_b(i)$ 至多为各段相应的 $G$ 之积。
+这是因为矩阵乘积中较低的位只在每一段中产生 $[0,1]$ 内的平移。
+同时有 $G_b\ll 2^{bs}$。下文对 $b\le L$ 使用
+\begin{equation}\label{eq:qmoments}
+ \mathbf E_{i\bmod 2^b}G_b(i)^z\ll\mathfrak L\,2^{b H(z)},\quad
+ H(1)=\alpha_1,\quad H(p)=p\eta,\quad H(2)=s,\quad H(4)=2.5202 .
+\end{equation}
+$2\le z\le4$ 时也使用 $H(2),H(4)$ 的线性插值。
+
+\proofstep{核查 \eqref{eq:qmoments}。}
+先不取上确界。在整数点上二次矩是正交关系。
+四次矩至多是四个合法串满足 $x+y-z-w\equiv0\bmod 2^b$ 的个数。
+用四个读入状态加一个进位 $\{-1,0,1\}$，共 $243$ 个状态。
+若读入的四位为 $i_1,\ldots,i_4$，进位由 $c$ 变成
+$(c+i_1+i_2-i_3-i_4)/2$，只保留其为整数且各状态合法的边。
+写 $T$ 为计入重数的转移矩阵。随附脚本核对
+$1000 T^{25}\mathbf1\le5736 T^{24}\mathbf1$，
+故由非负性迭代即可，$\log_2 5.736<2.5202$。
+
+对于 $z=1$ 和 $z=p$，用第 \ref{sec:add} 节同样的矩阵形式，
+取 $n_0$ 个区间，对每个区间的参数 $t$ 用
+$A=M(\exp(\pi\mathrm i t)),\ B=M(-\exp(\pi\mathrm i t))$。
+证书给出正定厄米矩阵 $Q_i$ 和正权重 $\rho_1+\rho_2=1$，满足
+\[
+ \rho_1^{1-2/z} A^* Q_{\lfloor i/2\rfloor}A+
+ \rho_2^{1-2/z} B^* Q_{\lfloor(i+n_0)/2\rfloor} B
+ \preceq C_z Q_i.
+\]
+对两个新范数的 $z$ 次幂之和，用权重 $\rho_i$ 对凹函数 $x^{z/2}$ 作延森估计。
+除以二后平均收缩倍率至多为 $C_z^{z/2}/2<2^{H(z)}$。
+迭代后对三列分别用该结论即可。参数如下。
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+$z$ & $n_0$ & $C_z$ & 相位方框的半边长 & 证书文件\\
+\midrule
+$1$     & $8192$ & $6.312$ & $1/5000$ & \texttt{moment1.txt}\\
+$13/8$  & $16384$ & $4.0554$ & $1/10000$ & \texttt{moment138.txt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+格式同第 \ref{sec:add} 节，但整数的统一倍率为 $10^8$。
+\texttt{moment\_certificate.py} 采用相同的泰勒中心和四角检验，
+将 $\rho_i^{1-2/z}$ 向上舍入至 $10^{-9}$ 的倍数，舍入用整数幂比较完成。
+对非整数点，以 $2^b$ 个整数采样作三角插值，
+平移在 $[0,1]$ 内时插值核绝对值由
+$C/(1+\operatorname{dist}(i,2^b\Z))$ 控制，其一范数为 $O(1+b)$。
+故取上确界后用卷积不等式，只会产生 $\mathfrak L$ 因子。
+
+\subsection{按斜率筛选后的乘法特征}
+对奇数 $z\bmod Q$，记 $w=C^{-1}z\bmod Q$。在 $Z(a,h)=z$ 的条件下，
+$h\equiv wa\bmod Q$，故对每个 $a$ 只有至多一个可能的 $h\in I'$。
+用非负多项式在模 $Q$ 意义下上界 $I'$ 的指示函数。
+若 $c_*$ 是 $I'$ 的中点，取
+\[
+ \Phi(u)=\frac{3}{P^2}
+     \left|\sum_{i=0}^{P-1}e(i(u-c_*)/Q)\right|^2 .
+\]
+则 $\Phi\ge1$ 于 $I'$，它的频率为 $l/Q,\ |l|<P$，
+系数绝对值至多为 $3/P$。在模 $M$ 的单位群上取测度
+\[
+ \mu_z=\frac P{Q^s}\sum_{a\in\mathcal A}\Phi(wa)\,\delta_{a\bmod M}.
+\]
+这里 $\delta_x$ 为点质量。对特征 $\psi$ 用
+$\widehat\mu_z(\psi)=\int\overline{\psi}\,d\mu_z$，定义
+\[
+ \mathcal H(z)=\sum_{t=0}^{m'}2^{\nu t}
+   \max_{\operatorname{cond}\psi=2^t}|\widehat\mu_z(\psi)|,
+\]
+空处取零，$t=0$ 的项就是测度的总质量。
+
+\begin{lemma}[带权斜率平均]\label{lem:qweighted}
+在 \eqref{eq:qparameters} 的参数下，有
+\begin{equation}\label{eq:weighted}
+ \frac1Q\sum_{z\bmod Q,\ z\ {\text{奇}}}
+      G_k(z)^p\mathcal H(z) \ll\mathfrak L\, Q^{p\eta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\proofstep{先固定导子。}
+导子 $2^t$ 的本原特征，在合法的低 $t$ 位上即使乘以任意实加性相位，
+特征和绝对值也为 $O(2^{(s-\delta)t})$。
+式 \eqref{eq:point} 的证明原样适用。
+分成两半以后，上半的傅里叶变量只多了一个实平移，
+所以二次矩的正交计算完全不变。
+$t$ 有界时用常数吸收。把 $a$ 在 $t$ 处分开。若给定低端长度 $u_0>t$，则改在 $u_0$ 处分开，
+最低的 $u_0$ 位只有一种选择。为简化下标，在这种情形下以下把 $t$ 换成 $u_0$，
+所有上界仍成立，因为左边原来的权重 $2^{\nu t}$ 至多为 $2^{\nu u_0}$。
+这样一来，
+对高 $k-t$ 位只剩下加性相位。由 $\Phi$ 的展开，
+\begin{equation}\label{eq:qchar}
+ 2^{\nu t}\max_{\operatorname{cond}\psi=2^t}|\widehat\mu_z(\psi)|
+ \ll 2^{-(\alpha_1-1/4)t}
+   \sum_{|l|<P}\frac{G_{k-t}(lw\bmod 2^{k-t})}{2^{s(k-t)}} .
+\end{equation}
+$l=0$ 的项已由 \eqref{eq:qmoments} 处理。
+
+\proofstep{将其余频率分成两段再加尾段。}
+按符号与二进赋值分组，写 $l=\pm2^v u$，
+$u$ 为正奇数，$u<2^b$，$b=j-v\ge1$。
+设 $B=2^b$，$w'=\pm w$。最低 $v$ 位为零可用平凡上界消去。
+剩余的 $k-t-v$ 位从低到高拆成两个长 $b$ 的段和尾段
+\[
+ f=k-t-v-2b=3d-t+2e_0+v\ge0 .
+\]
+注意 $t\le 2d+\lfloor e_0/2\rfloor$。
+记 $(u w')_i$ 为第 $i$ 段整数，$i=0,1$，尾段记为 $(u w')_2$。
+令 $g_a=2^{-sa}G_a$。
+这组的和至多为常数乘
+\[
+ \sum_{u<B,\ u\ {\text{奇}}}
+ \bigg(\prod_{i=0}^1 g_b((uw')_i)\bigg)g_f((uw')_2).
+\]
+
+\proofstep{尾段提供额外衰减。}
+在 $G_k(z)^p$ 上也按从低到高 $b,b,f,t+v$ 的长度分段上界。
+固定 $z$ 的低 $2b$ 位及 $u$，
+当接下来的 $f$ 位遍历时，$(uw')_2$ 是这些位的置换，
+因为 $u$ 和 $C$ 都是奇数。对这段取均值，
+用指数 $(p+1)/p,p+1$ 的赫尔德不等式及 \eqref{eq:qmoments}，
+得
+\[
+ \mathbf E_{y\bmod 2^f}G_f(y)^p g_f(\sigma(y))
+ \ll\mathfrak L\,2^{f(H(p+1)-s)}
+ \le\mathfrak L\,2^{fp\eta-0.12 f}.
+\]
+$\sigma$ 为相应的置换，且
+$H(p+1)=(11s+5\cdot2.5202)/16$。
+最高的 $t+v$ 位直接平均。
+所以在付出 $\mathfrak L Q^{p\eta}2^{-0.12 f}$ 后，
+剩下的是在 $z$ 的低 $2b$ 位上对两段乘积求和作带权平均，
+其中每个长 $b$ 的段的单点权重为
+\[
+ 2^{-(1+p\eta)b}G_b(y)^p .
+\]
+它的总质量 $\ll\mathfrak L$。
+更一般地，若其中连续 $a$ 位在给定较低位后只允许一种选择，
+把这些位的 $G$ 换成平凡上界，其余分段平均，
+总质量至多为 $\mathfrak L 2^{-\tau a}$，其中
+\[
+ \tau=1-p(s-\eta)>0.212.
+\]
+这个估计同样适用于有界个不交区间，$a$ 改成总长度即可。
+允许的位可以依赖已经选定的所有低位。证明时按从高到低的次序求和，
+每次用对低位一致的上界。
+
+\proofstep{第二段中可能出现的重复。}
+记 $D_1$ 为固定 $z$ 时 $u\mapsto(uw')_1$ 的最大重数。
+$u\mapsto(uw')_0$ 为单射，故由柯西不等式，
+\[
+ \sum_{u<B,\ u\ {\text{奇}}}\prod_{i=0}^1 g_b((uw')_i)
+ \le D_1^{1/2}\sum_{y<B}g_b(y)^2
+ \ll\mathfrak L D_1^{1/2} 2^{(1-s)b}.
+\]
+
+按 $2^{a_1}\le D_1<2^{a_1+1}$ 分组，$0\le a_1\le b$。
+若 $D_1$ 大于绝对常数，对 $\theta=w'/B^2$，$X=B$，$\epsilon=1/B$
+使用 \eqref{eq:qline}，得
+\[
+ 1\le q_1\ll B/2^{a_1},\quad
+ q_1 w'\equiv b_1\bmod B^2,\quad
+ |b_1|\ll B/2^{a_1}.
+\]
+这里 $b_1\ne0$，因为 $q_1<B^2$ 且 $w'$ 为奇数。
+按 $h_1=v_2(q_1)$ 再分组，两边除以 $2^{h_1}$ 后，
+由前面的有理数唯一性，给定 $w'$ 的最低
+$2b-2a_1-2h_1+O(1)$ 位，就确定了其模 $2^{2b-h_1}$ 的值。
+这也适用于 $z$。因此两段中至少有 $2a_1+h_1-O(1)$ 位
+已由更低的位确定，权重总量至多为 $\mathfrak L\,2^{-2\tau a_1}$。
+$D_1$ 有界时可直接使用总质量界。
+
+\proofstep{合并各项。}
+由 $\tau>0.212$，
+$1-s+1/2-2\tau<0.197$，
+故两个低段的总损失至多为 $\mathfrak L\,2^{0.197 b}$。
+在 \eqref{eq:qchar} 中，全部指数比较归结为
+\[
+ 0.197 b-(\alpha_1-1/4)t-0.12 f
+ \le 0.197d-0.0793t-0.12(3d-t)+O(1)
+ \le -0.081d+O(1).
+\]
+所有分组和导子层数均为 $L$ 的多项式量级，
+加回 $l=0$ 项即得 \eqref{eq:weighted}。
+\end{proof}

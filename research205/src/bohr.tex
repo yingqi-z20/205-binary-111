@@ -1,0 +1,272 @@
+\section{用完整模数的少数几个频率检验}\label{sec:bohr}
+
+本节讨论直接取模 $X=X_m=205\cdot3^m$ 的方法，仍记 $n=n_m$。
+一个整数频率 $a$ 检查 $ay/X$ 到最近整数的距离，记为 $\|ay/X\|_{\mathbb T}$。
+例如 $a=205u$ 时，就是以 $u$ 检查模 $3^m$ 的剩余类。
+有限多个检验要求同时通过，所容许的误差可以是任意预先指定的正常数。
+以下限制的是频率的算术表示。若不限制，恰好两个频率就能读出已经知道的违规位置。
+
+取不含 $3$ 的有限素数集 $\mathcal P$，令 $b_*$ 表示正整数 $b$ 去掉
+$\mathcal P$ 中所有素因子后的部分。给定常数 $A\ge1,\,0\le\theta<1$。
+以下允许的频率是至多 $D$ 项 $\pm b$ 的和，其中
+\begin{equation}\label{eq:bohr-term}
+          b\le 2^{n+A n^\theta},\qquad
+          \log_2 b_*\le A(1+\log_2 b)^\theta .
+\end{equation}
+特别可以任取位号在 $[0,n]$ 中的固定个数的二次幂作有符号和
+（这里指 $2$ 的幂，取 $2\in\mathcal P$）。
+也可以同时允许其他固定素数的任意非负次幂参与乘积，只排除 $3$，
+而且还留出了式 \eqref{eq:bohr-term} 中的任意因子。
+频率可依赖于完整的 $X$，无需预先指定。
+
+\begin{theorem}[少数几个算术受限的频率]\label{thm:bohr}
+固定上述所有参数以及正整数 $k,M,L$ 和 $0<\delta<1/2$。
+存在一个下密度为正的正偶数集合 $\mathcal E$ 及常数 $c>0$，使得
+对每个 $m\in\mathcal E$，$X$ 本身含有 $111$，但对任意 $k$ 个允许的频率
+$a_1,\ldots,a_k$，至少有 $c\,2^{sn}$ 个合法 $n$ 位正整数 $y$ 满足
+\begin{align}
+ &\text{$y$ 和 $X$ 的最高、最低各 $L$ 位相同},\qquad y\equiv X\bmod M,\notag\\
+ &\max_{1\le j\le k}\|a_j y/X\|_{\mathbb T}<\delta .\label{eq:bohr-tests}
+\end{align}
+$y$ 的集合可以依赖于所选择的频率。
+\end{theorem}
+
+\begin{proof}[任意频率时的对照]
+设 $X$ 不合法，取从低到高第一个完整的 $111$，令 $j$ 为读到它所需的位数。
+则 $\{X/2^j\}\in[7/8,15/16]$，因为这个三位段再低一位必为零或已越界。
+任意合法 $y$ 满足 $\{y/2^j\}\le6/7$，
+所以 $\|(y-X)/2^j\|_{\mathbb T}\ge1/56$。
+取 $a_1=1$ 和距 $X/2^j$ 最近的整数 $a_2$，令 $\delta=1/200$。
+由 $2^{n-1}\le y\le(6/7)2^n$ 可知 $1/2<y/X\le12/7$，
+所以第一项检验保证 $|y/X-1|<\delta$。此时第二项检验给出
+$\|(y-X)/2^j\|_{\mathbb T}<\delta+\delta/2$，矛盾。
+由此可见频率限制的必要性。
+\end{proof}
+
+\subsection{几乎只用固定素因子的和}
+
+下文有限处集 $S$ 含实处及 $2,3,5,41$ 和 $\mathcal P$。
+对非零整数 $z$ 写
+$B_S(z)=\sum_{p\notin S}v_p(z)\log_2 p$。
+记有理数的对数高度为 $h(a/b)=\log_2\max(|a|,|b|)$，其中已约分。
+
+\begin{lemma}\label{lem:bohr-sum}
+设非零整数 $z_1,\ldots,z_d$ 的项数有界，$B=\sum_i B_S(z_i)$。
+\begin{enumerate}
+\item 若 $\sum z_i=0$ 且没有非空真零子和，则
+$h(z_i/z_j)\ll_{S,d}1+B$。
+\item 若没有任何非空零子和，$T=\log_2\max_i|z_i|\to\infty$，
+$B=o(T)$，则 $\log_2|\sum_i z_i|=T+o(T)$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+对第一项按 $d$ 归纳，$d=2$ 显然。
+若结论失败，除去最大公因数后，最大绝对值 $H$ 满足
+$1+B=o(\log H)$，这里可取失败序列的一个子列，$B$ 仍用约分前的上界。
+在和为零的超平面上用前 $d-1$ 坐标作参数。
+每个 $v\in S$ 处去掉一个 $|z_i|_v$ 最大的坐标，余下为独立型。
+去掉的方式可取定，所有保留的型的绝对值之积至多 $2^B/H$，
+因为原始整数向量在每个有限处的最大范数均为一。
+由式 \eqref{eq:ST} 得到与原方程独立的固定有理关系。
+从后一个关系减去原方程的倍数，使至少一个系数为零，清分母，取最小零子和。
+用归纳假设知其中某两项满足 $h(z_i/z_j)\ll1+B$，
+因为固定系数只使 $B$ 增加常数。
+
+把原式的这两项合并，$z_i+z_j\ne0$，
+它与各原项 $z_i,z_j$ 的比值高度均为 $O(1+B)$。
+因此新式的 $B$ 仍为 $O(1+B)$，且合并后仍无非空真零子和。
+再用归纳假设及高度的三角不等式即得到所有比值的界，矛盾。
+这是沿假设界的比值趋于无穷的子列作的反证，故不要求有效的常数。
+
+第二项也按项数归纳。若和小于 $2^{(1-\epsilon)T}$，
+在实处用和替换一个绝对值最大的项，在其余各处用坐标型。
+乘积至多 $2^{B-\epsilon T}$。
+由式 \eqref{eq:ST} 有固定非平凡关系。取其中最小零子和，用第一项，
+再合并相应的两项。合并后仍无零子和，$B=o(T)$，
+最大对数大小仍为 $T+o(T)$。这与归纳假设矛盾。
+\end{proof}
+
+\subsection{大傅里叶系数会产生怎样的有理逼近}
+
+固定 $A_0\ge1$，预留最低的 $A_0$ 位。在最高的 $K$ 位再接一位零。
+让中间 $\ell=n-K-1-A_0$ 位在 $\cS_\ell$ 上均匀取值。
+给定奇数 $Q\ge1$ 与 $\eta>0$，考虑事件
+\begin{equation}\label{eq:bohr-large}
+  |U|\ge 2^{2K},\qquad
+  \left|\frac1{\#\cS_\ell}\sum_{v\in\cS_\ell}
+       e\big(2^{A_0}(U/X+c/Q)v\big)\right|\ge\eta ,
+\end{equation}
+其中 $0\le c<Q$，$U$ 为 $k$ 个允许频率的整系数线性组合，
+组合的系数取自某个固定有限集。记 $x_m=X/2^n\in[1/2,1)$。
+所有常数可依赖已固定的参数。我们可以假定 $K$ 足够大，
+随后固定 $K$，使 $n$ 趋于无穷。
+
+\begin{lemma}\label{lem:bohr-close}
+若式 \eqref{eq:bohr-large} 成立，令 $T=\lfloor\log_2 |U|\rfloor$。
+当 $n$ 充分大时，$2K\le T<n/2$，且存在非零整数 $V$ 满足
+\begin{equation}\label{eq:bohr-close}
+    |Q U-x_m V|\le 2Q\,2^K,\qquad |V|\asymp 2^T .
+\end{equation}
+$V$ 是有界个 $2$ 的幂的有符号和，各位号在 $[0,T+O(1)]$。
+把 $U$ 中的零子和删去后，各项大小至多 $2^{2T}$。
+每个 $T$ 上，可能的 $(U,V)$ 对数至多为
+\begin{equation}\label{eq:bohr-options}
+                   2^{O((1+T)^\theta+\log(2+T))}.
+\end{equation}
+除了 $n$ 的充分大起点外，这些常数均可不依赖 $K$。
+\end{lemma}
+\begin{proof}
+由引理 \ref{lem:odd} 的三个矩阵一组的估计，
+$2^{A_0}(U/X+c/Q)$ 的小数点后头 $\ell$ 位只有有界次相邻变化。
+这是对任意实频率成立的，若能终止则取补零展开。
+记整数部分为 $j$，头 $\ell$ 位读成整数 $E$。
+每段连续一都可用两个二次幂之差表示，所以 $E$ 是有界项的有符号和。
+取
+\[
+ V=Q\,2^{K+1} E+(Qj-2^{A_0}c)2^{n-A_0},
+\]
+立即得到式 \eqref{eq:bohr-close}。此时只知道 $|j|\le2^{O(1+n^\theta)}$。
+
+若 $T\ge n/2$ 沿一个序列成立，考察
+\[
+                  2^n Q U-X V .
+\]
+按 $U$ 的给定各项、$E$ 的有符号和及 $V$ 的最后一项展开，
+去掉两边各自的零子和。所有项的 $B_S$ 总和是 $O(1+n^\theta)=o(n)$。
+左边各项的三进赋值至多 $O(1+n^\theta)$，
+右边各项的三进赋值至少为 $m$。
+由引理 \ref{lem:bohr-sum} 第 1 项，不可能有横跨两边的最小零子和。
+最大项至少有 $2^{3n/2-O(1)}$，故同一引理第 2 项给出
+绝对值至少 $2^{3n/2-o(n)}$，而式 \eqref{eq:bohr-close}
+给出的上界为 $2Q\,2^{n+K}$，矛盾。
+
+因此 $T<n/2$，$j$ 有界。$V$ 可用有界个有符号二次幂表示。
+将重复的同号幂合并、异号幂抵消后，若最高位号为 $d$，共有 $R$ 项，
+则 $|V|\ge2^{d-R+1}$，得到所需位号界。
+对删去零子和的 $U$，若其中最大项为 $2^{T'}$，
+各项的 $B_S$ 总和为 $O(1+(T')^\theta)$。
+由引理 \ref{lem:bohr-sum} 第 2 项，对充分大的 $K$ 有 $T'\le2T$。
+因此每项只需任取一个不超过 $2^{O(1+T^\theta)}$ 的整数，
+再给 $\mathcal P$ 中每个素数选 $O(1+T)$ 种指数及一个有界系数。
+与 $V$ 的位号选择相乘，即得式 \eqref{eq:bohr-options}。
+\end{proof}
+
+\subsection{比较相邻的异常指数}
+
+固定 $K$。称一个指数在尺度 $P$ 上异常，若有式 \eqref{eq:bohr-large}
+中的某组选择且 $P\le T<2P$。
+只考虑引理 \ref{lem:bohr-close} 已适用的大指数。
+
+\begin{lemma}\label{lem:bohr-gap}
+当 $P$ 充分大时，任意两个在尺度 $P$ 上异常的指数 $m,m'$，若
+$|m-m'|\le P$，则 $|m-m'|\ll 1+P^\theta$。因而
+\begin{equation}\label{eq:bohr-tail}
+ \lim_{R\to\infty}\limsup_{N\to\infty}\frac1N
+ \#\{m\le N:\text{式 \eqref{eq:bohr-large} 对某个 $T\ge R$ 成立}\}=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+交换两个指数使 $m'\ge m$。给与 $m'$ 相关的量加撇，
+有 $x_{m'}/x_m=3^{m'-m}2^{n-n'}$。
+由式 \eqref{eq:bohr-close} 直接相消，得
+\begin{equation}\label{eq:bohr-pair}
+        |3^{m'-m} U V'-2^{n'-n} U' V|
+             \ll 2^{n'-n+K+\max(T,T')}.
+\end{equation}
+两边分开时，各绝对值都与 $2^{n'-n+T+T'}$ 同阶。
+用引理 \ref{lem:bohr-close} 的表示把两边展开、各自消去零子和。
+最大项的对数至少为 $n'-n+T+T'-O(1)$，至多为 $O(P)$，
+且 $B=O(1+P^\theta)$。由引理 \ref{lem:bohr-sum} 第 2 项，
+必须出现一个横跨两边的最小零子和。否则损失应为 $o(P)$，
+实际损失至少 $P-K-O(1)$。取零子和中分属两边的各一项，
+第一项在 $3$ 处的赋值至少为 $m'-m$，第二项的赋值至多
+$O(1+P^\theta)$，因为 $V$ 用二次幂展开，$U'$ 各项满足
+式 \eqref{eq:bohr-term} 的因子限制。
+由引理 \ref{lem:bohr-sum} 第 1 项，赋值之差的绝对值也至多为
+$O(1+P^\theta)$，得到第一个结论。
+
+现在取 $P$ 为二的幂，将 $[1,N]$ 按长度 $P$ 分段，
+每段至多 $O(1+P^\theta)$ 个这样的指数。
+又 $P\le O(N)$，所以对 $P\ge R/2$ 求和，除以 $N$ 后的上极限
+为 $O(R^{\theta-1})$，证毕。
+\end{proof}
+
+\subsection{挑选指数和高位长度}
+
+\begin{proof}[定理 \ref{thm:bohr} 的证明]
+把 $L$ 增大至至少为 $10$ 且 $2^L$ 被 $M$ 的二次幂部分整除。
+记 $Q$ 为 $M$ 的奇数部分。固定一条偶数指数的等差数列，使
+$X\bmod2^{L+3}=205+7\cdot2^L$。由式 \eqref{eq:order} 这样的数列存在。
+因此最低 $L$ 位合法，而 $X$ 本身必不合法。取 $A_0=L+1$，
+以后构造的 $y$ 保持最低 $L$ 位不变并在其上加一个零。
+
+在 $k$ 维圆环上用函数
+\[
+        \Phi(\mathbf t)=\prod_{j=1}^k(1-\|t_j\|_{\mathbb T}/\delta)_+ .
+\]
+其傅里叶系数均非负，总和为一，常数项为 $\delta^k$。
+这由各因子是两个区间示性函数的卷积除以 $\delta$ 即得。
+令 $\eta=\delta^k/(16Q)$。在某个固定有限整数方箱
+$\mathcal H\subset\Z^k$ 之外的系数之和小于 $\eta$，
+并令 $\mathbf0\in\mathcal H$。
+引理 \ref{lem:bohr-close}、\ref{lem:bohr-gap} 中用的整系数向量
+取自 $\mathcal H$。
+
+令 $K_1\ge L$ 足够大，取
+\[
+          K_{i+1}=3K_i,\qquad 1\le i<J,\qquad J=|\mathcal H|+1.
+\]
+在上述等差数列中再要求 $X$ 的最高 $K_J$ 位合法。
+此集合 $\mathcal B$ 有正自然密度。
+事实上 $x_m=2^{\{\log_2 205+m\log_2 3\}-1}$ 在等差数列上的极限分布
+有密度 $1/(x\log 2)$，由无理旋转的等分布即得。
+对 $\mathcal B$ 上的相对极限分布 $\mu$，
+任一长度 $2^{-u}$ 的区间 $I$ 都有
+\begin{equation}\label{eq:bohr-frost}
+                     \mu(I)\ll 2^{-su}\qquad(u\ge0),
+\end{equation}
+常数不依赖 $K_J$。若 $u\le K_J$，覆盖该区间所需的
+$\lfloor u\rfloor$ 位前缀有界，每个最多有 $O(\lambda^{K_J-\lfloor u\rfloor})$
+个合法延长，而全部以一开头的合法字有 $\asymp\lambda^{K_J}$ 个。
+若 $u>K_J$，用密度上界 $O(2^{(1-s)K_J})$ 即可。
+
+对每个 $K_i$，删去存在任一式 \eqref{eq:bohr-large} 的指数。
+对固定的 $T\ge2K_i$，引理 \ref{lem:bohr-close}
+把 $x_m$ 限在至多式 \eqref{eq:bohr-options} 那么多个区间中，
+区间长 $O(2^{K_i-T})$。由式 \eqref{eq:bohr-frost}，
+总共删去的指数在 $\mathcal B$ 中的相对上密度至多
+\[
+       \sum_{i=1}^J\sum_{T\ge2K_i}
+       2^{O((1+T)^\theta+\log(2+T))-s(T-K_i)} .
+\]
+这里先只加到固定上限 $R$，
+再由式 \eqref{eq:bohr-tail} 使其余部分的上密度趋于零；
+$\mathcal B$ 的密度在这一步已经固定为正。
+当 $K_1$ 足够大时，所写级数小于一半。因此余下的指数集具有正下密度。
+还可删去有限多个小指数。
+
+现在对余下的任一 $m$ 和任给的 $a_j$，
+在 $J$ 个互不相交的区间 $(2^{K_i-5},2^{2K_i})$ 中，
+至少有一个不含任一 $|U|=|\sum h_j a_j|$，$\mathbf h\in\mathcal H$。
+取相应的 $K=K_i$。构造 $y$ 时保持最高 $K$ 位不变，
+其下加一个零，在前述低段与此高段之间均匀填入合法的 $\ell$ 位。
+所有这些 $y$ 合法，且 $|y/X-1|\le2^{1-K}$。
+记 $J_0=\mathbf1_{y\equiv X\bmod Q}$。
+由引理 \ref{lem:odd}，$\mathbb E J_0\ge1/(2Q)$。
+
+若 $|U|\le2^{K-5}$，则 $\Re e(Uy/X)\ge0$，这是因为 $U$ 是整数。
+若 $|U|\ge2^{2K}$，把 $J_0$ 展为模 $Q$ 的加性特征，
+由已排除式 \eqref{eq:bohr-large} 得
+$|\mathbb E J_0 e(Uy/X)|\le\eta$。故
+\[
+ \mathbb E\,J_0\Phi(a_1 y/X,\ldots,a_k y/X)
+                \ \ge\ \delta^k/(2Q)-2\eta>0 .
+\]
+满足全部检验的比例至少为右边的常数。
+因 $K$ 来自固定的有限列表，$\#\cS_\ell\gg2^{sn}$，定理得证。
+\end{proof}
+
+证明中的两个量词有实际作用。频率可看过指数再选，
+而式 \eqref{eq:bohr-tail} 比较的是不同指数各自最不利的选择。
+相反，所需的模距离若随 $m$ 变得任意小，结论就不再由本证明保证。
+例如只检验 $a=1$，误差小于 $1/X$ 就迫使 $y=X$。

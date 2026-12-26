@@ -1,0 +1,577 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={连续指数中指定字型总次数的显式渐近下界},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 乘法与长字块}
+\fancyhead[R]{\small\color{muted}字型总次数的收敛速度}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\s}{\sigma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal A}
+\newcommand{\kt}{\kappa}
+\newcommand{\length}{\mathcal L}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\lb}{\log_2}
+\renewcommand{\refname}{参考文献}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vz}{\boldsymbol z}
+\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\htt}{\mathfrak h}
+\newcommand{\Err}{\mathfrak E}
+\newcommand{\Cstar}{C_{\rm word}}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{26}\selectfont\bfseries\color{navy}连续指数中指定字型总次数的显式渐近下界}\par
+\vspace{4pt}
+{\large\color{pine}例外尺度的个数、局部三角形数目和跨尺度求和}
+\end{center}
+
+令 $w$ 为固定非空二进制字，用 $c_{N,w}(x)$ 表示在正整数 $x$ 的标准二进制字中，
+完全落在最低 $N$ 位以内的 $w$ 的出现次数。不补前导零，允许重叠。
+下面的界对起点一致。$\log$ 表示自然对数，$\lb$ 表示以二为底的对数。
+
+\section{结论}
+\begin{theorem}\label{thm:main}
+固定奇数 $b\ge3$ 和 $w$。对任意正奇数 $M$，当 $N$ 充分大时，一致地有
+\begin{equation}\label{eq:asymp}
+      \sum_{0\le t<N} c_{N,w}(M b^t)
+           \ \gg_{b,w}\
+           N^{\,2-C\,\frac{\log\log\log N}{\log\log N}}
+\end{equation}
+其中 $C$ 为绝对常数。特别地，对 $b=3,\ w=111$，任意 $N\ge64$，
+任取整数 $k\ge40$，令 $K=2^k$，均有
+\begin{equation}\label{eq:explicit}
+      \sum_{0\le t<N}c_{N,111}(M3^t)
+       \ \ge\ \frac{N^2}{12000}\,
+             2^{-10000(\lb N)/K-\,2^{600Kk}} .
+\end{equation}
+\end{theorem}
+
+取 $M=205\cdot3^m$，起始指数 $m\ge0$ 可以任取。令 $E_N=N^{1-C_1\log\log\log N/\log\log N}$，其中 $C_1$ 为充分大的绝对常数。
+当 $N$ 充分大时，每个这样的区间里，至少 $E_N$ 行各有至少 $E_N$ 次出现。
+事实上以平均数的一半为门槛，只靠低于门槛的行至多贡献总数的一半，
+而每行贡献不超过 $N$。
+以上仍允许某一行完全没有 $111$，也没有证明固定正比例的总次数下界。
+
+此前的斜线同时逼近论证对每个固定 $\epsilon>0$ 给出 $\gg_\epsilon N^{2-\epsilon}$，
+所用子空间定理不给出从哪个尺度起可以使用。
+这里改用 Evertse 与 Ferretti 的区间定理 \cite{ef}。
+即使不知道每个例外区间的位置，仍能控制它们一共影响多少个二进尺度。
+式 \eqref{eq:explicit} 旨在使损失完全可核查，双指数常数很大，
+在常见数值范围内仍应使用此前的初等下界。
+
+\step{证明思路}
+把接近整数的格点归入同向直角三角形。对边长在 $[a,2a)$ 的三角形，
+不相交只能保证每个边长 $Ka$ 的方框中有 $O(K^2)$ 个起点。
+下文证明，除至多 $2^{500Kk}$ 个尺度 $a=2^j$ 外，
+每个这样的方框中只有 $O(K)$ 个起点。随后对未覆盖面积取对数，
+先用几何方法得到增长率上界，再把全部局部节省同时代回，得到每个尺度平均 $O(1/K)$ 的损失。
+
+\section{区间定理和局部逼近}
+先给出与总次数估计分别成立的局部结论。置 $\s=\lb b$。
+\begin{lemma}[例外尺度数目]\label{lem:scales}
+给定 $K=2^k,\ k\ge40$。除至多 $2^{500Kk}$ 个非负整数 $j$ 外，
+在每个尺度 $a=2^j$ 都有如下性质。给定任意实数 $x$，
+满足下式的非负整数对 $(t,u)$ 少于 $16K$ 个，
+\begin{equation}\label{eq:near}
+ \begin{gathered}
+            0\le p=\s t\le Ka,\qquad 0\le u\le Ka,\\
+    |b^t2^u x-m|\le 2^{-a},\qquad
+                   m\in\Z,\quad 2\nmid m,\quad b\nmid m .
+ \end{gathered}
+\end{equation}
+例外尺度集可依赖 $b,K$，但同时适用于所有 $x$。
+\end{lemma}
+
+\subsection{所用的定量子空间定理}
+只述 \cite[第 2 节，定理 2.3，命题 17.5]{ef} 在有理数域上的以下特例。
+令 $d\ge2$，对各处 $v$ 给出 $d$ 个线性无关的有理线性形式 $L_i^{(v)}$
+和权 $c_{iv}$。每处的形式系数行列式为 $\pm1$。
+只使用坐标 $X_i$ 或坐标差 $X_i-X_j$，所有形式合计至多 $2d$ 种。
+除有限个处外，形式取坐标，权均为零。设
+\[
+                  \sum_i c_{iv}=0,\qquad \sum_v\max_i c_{iv}\le1 .
+\]
+对有理向量 $\vz\ne0$ 和 $Q\ge1$ 令
+\[
+            \cH_Q(\vz)=\prod_v\max_i |L_i^{(v)}(\vz)|_v Q^{-c_{iv}},
+\]
+其中素数 $p$ 的绝对值取 $|p|_p=1/p$。对每个子空间 $V\subseteq\ovQ^d$ 令
+\[
+       w(V)=\sum_v\min_D\sum_{i\in D}c_{iv}.
+\]
+每处独立取最小值，$D$ 取使相应形式限制到 $V$ 上构成对偶空间基的指标集。
+
+存在一个在 $\Q$ 上定义的真子空间 $T$，满足 $w(T)\ge0$。
+这是因为原定理式 (2.21) 的最大化中可取零空间。
+将 $T$ 的普吕克坐标化为互素整数后，每个的绝对值至多
+\begin{equation}\label{eq:height}
+                                2^{\,2^{10d}} .
+\end{equation}
+这里已大幅放宽命题 17.5 的界，每个所用形式的欧氏高度至多 $\sqrt2$。
+对于 $0<\delta\le1$，所有使某个 $\vz\notin T$ 满足
+$\cH_Q(\vz)\le Q^{-\delta}$ 的 $Q$ 均在下列区间内，
+\begin{equation}\label{eq:intervals}
+  [1,d^{1/\delta}]\ \cup\
+  \bigcup_{\ell=1}^{m_0}[Q_\ell,Q_\ell^{\omega}],\qquad
+ \begin{cases}
+ m_0\le 10^5\, 2^{2d}d^{10}\delta^{-2}\log(6d/\delta),\\
+ \omega=\delta^{-1}\log(6d).
+ \end{cases}
+\end{equation}
+在原定理中取 $R=2d$。形式系数组成的任意方阵子式均为 $0,\pm1$，
+可按只有一个非零元的行展开，若每行都有一正一负则行和为零。
+故该定理的两个行列式因子 $H_{\cL},\Delta_{\cL}$ 都是一。
+
+\subsection{两条子空间链}
+以下给出如何检查例外子空间。这个引理是长常值段容量判据中
+按三种权选基的特殊情形，为便于独立核查，给出证明。
+\begin{lemma}\label{lem:flag}
+设向量 $v_i$ 张成一个有限维空间，每个有非负权 $P_i,U_i$，令
+$H_i=P_i+U_i+1/2$。若对每个实数 $z$，
+\[
+                  \{v_i:P_i\le z<P_i+1/2\}
+\]
+按指标计线性无关，则
+\begin{equation}\label{eq:flag}
+     \max_D\sum_{i\in D}H_i-\min_D\sum_{i\in D}P_i-\min_D\sum_{i\in D}U_i
+                      \ge d/2 ,
+\end{equation}
+其中 $d$ 是向量个数，三次分别从这些向量中选基。
+\end{lemma}
+\begin{proof}
+按 $H$ 降序和 $U$ 升序分别取张成空间，得到两条递增子空间链。
+取同时适合两链的基 $e_j$，即各级均由某些 $e_j$ 张成。
+具体地，对两链各级 $F_i,G_l$，在 $F_i\cap G_l$ 内补足
+$(F_{i-1}\cap G_l)+(F_i\cap G_{l-1})$ 的基，
+从小到大依次进行即可，因两个加数的交为 $F_{i-1}\cap G_{l-1}$。
+
+记 $e_j$ 首次进入两链时的权为 $\widehat H_j,\widehat U_j$。
+按权贪心选基给出
+$\sum_j\widehat H_j=\max_D\sum_D H_i$，
+$\sum_j\widehat U_j=\min_D\sum_D U_i$。
+向量 $v_i$ 展开中出现的基向量必须满足
+$\widehat H_j\ge H_i,\ \widehat U_j\le U_i$。
+令 $V_z$ 由 $P_i\le z$ 的向量张成，令 $W_z$ 由
+$\widehat H_j-\widehat U_j>z$ 的基向量张成。
+因 $P_i>z$ 的向量全在 $W_z$，故 $V_z+W_z$ 为全空间。
+假设中的独立向量全在二者的交内，故
+\[
+           \#\{i:P_i\le z<P_i+1/2\}
+             \le\dim V_z-\#\{j:\widehat H_j-\widehat U_j\le z\}.
+\]
+$\dim V_z$ 是按 $P$ 升序贪心选出的基中权至多为 $z$ 的向量数。
+在包含所有跳点的区间积分，即得 \eqref{eq:flag}。
+\end{proof}
+
+\subsection{统一控制所有方框和实参数}
+\begin{proof}[引理 \ref{lem:scales} 的证明]
+令 $d=16K$，假设有 $d$ 对满足条件的互异指标 $(t_i,u_i)$。
+只须处理 $j\ge12d$，其余先算作例外。
+写 $p_i=\s t_i$，$p_*=\max p_i=\s t_*$，$u_*=\max u_i$，$W=p_*+u_*$。
+
+把 $x$ 减去偶整数化到 $[0,2)$，同时相应地改动 $m_i$。
+这样所有 $m_i$ 仍为奇数，且当 $t_i>0$ 时仍有 $b\nmid m_i$。
+在比较两个不同的 $t_i$ 时只需较大者满足这个条件。
+
+令
+\[
+             Z_i=b^{t_*-t_i}2^{u_*-u_i}m_i,\qquad
+          P_i=\frac{\lceil16p_i/a\rceil}{16},\quad
+          U_i=\frac{\lceil16u_i/a\rceil}{16},\quad H_i=P_i+U_i+1/2 .
+\]
+则 $|Z_i|\le3\cdot2^W$，且
+\[
+         |Z_i-b^{t_*}2^{u_*}x|\le 2^{W-p_i-u_i-a}\le2^{W-a H_i}.
+\]
+重新编号，使 $H_1=H=\max H_i\le2K+1/2$。
+
+\step{构造权}
+在实处取形式 $X_1$ 和 $X_i-X_1$（$i\ge2$），原始权分别为 $0,-H_i$。
+在二处取坐标，原始权 $U_i$。
+在每个素数 $\ell\mid b$ 处取坐标，原始权
+$\beta_\ell P_i$，其中 $\beta_\ell=v_\ell(b)\lb(\ell)/\s$，故 $\sum\beta_\ell=1$。
+其余处取坐标，原始权为零。把各处原始权减去该处的平均数，
+再除以 $8K$ 得 $c_{iv}$。各处最大权之和至多
+$(H+K+K)/(8K)<1$，所需的归一化成立。
+
+取 $Q=2^{8Ka}$。先不减平均数，实处的最大加权绝对值至多 $3\cdot2^W$，
+二处至多 $2^{-u_*}$，$\ell\mid b$ 各处的乘积至多 $2^{-p_*}$。
+这里用的是 $v_2(Z_i)=u_*-u_i$ 和 $v_\ell(Z_i)\ge(t_*-t_i)v_\ell(b)$。
+原始权全部加总为
+\[
+                   H-\sum H_i+\sum P_i+\sum U_i=H-d/2 .
+\]
+故减平均数后，$\vz=(Z_1,\ldots,Z_d)$ 满足
+\begin{equation}\label{eq:small}
+           \cH_Q(\vz)\le 3\cdot2^{a(H-d/2)/d}\le 2^{-a/8}=Q^{-1/(64K)}.
+\end{equation}
+
+\step{证明 $\vz$ 不在例外子空间}
+反设 $\vz\in T$，令 $v_i=X_i|_T$。这些向量张成 $T^*$。
+若 $P_i,P_l$ 落入同一个长 $1/2$ 的半开区间，则
+$|p_i-p_l|<9a/16$。此时必有
+\begin{equation}\label{eq:apart}
+                            |u_i-u_l|>a/4\qquad(i\ne l).
+\end{equation}
+否则，把两整数逼近乘上相应的 $b$ 和二的幂，使所逼近的实数都变为
+$b^{\max(t_i,t_l)}2^{\max(u_i,u_l)} x$。
+两个误差都至多 $2^{-3a/16}$，故得到两个相等整数。
+由二进赋值可知 $u_i=u_l$。若 $t_i\ne t_l$，
+较大指数对应的整数便被 $b$ 整除，仍矛盾。
+
+这些下标所对应的 $v_i$ 必线性无关。若相关，取一个极小相关组，
+可用绝对值不超过 $2^{2^{10d}}$ 的非零整数给出其线性关系。
+事实上，删去其中一个向量，把其余向量扩成指标基，
+再用克拉默法则展开删去的向量，系数的共同分母和分子都是
+\eqref{eq:height} 中的普吕克坐标。在 $\vz$ 上代入该关系，
+由于 \eqref{eq:apart} 及 $a=2^j\ge 2^{12d}$，各非零项的二进赋值
+$v_2(Z_i)=u_*-u_i$ 加上系数赋值后仍互不相同，无法相消。
+
+故可用引理 \ref{lem:flag}。设 $f=\dim T$。在实处先取最大化 $\sum H_i$ 的指标基。
+其中的坐标改用 $X_1$ 和差 $X_i-X_1$ 后，能从这些形式中
+选出 $f$ 个在 $T$ 上独立的形式，原始权和至多 $H-\max_D\sum_D H_i$。
+具体地，若基含 $1$ 就直接换基。若不含 $1$，
+取该基对应的全部坐标差再加 $X_1$，这 $f+1$ 个形式必张成，
+删去一个冗余形式至多损失 $H$。有限处分别按 $P,U$ 最小化。
+所以
+\[
+          8K w(T)
+         \le H-\max_D\sum_D H_i+\min_D\sum_D P_i+\min_D\sum_D U_i
+                         -\frac{f}{d}(H-d/2)
+         \le (1-f/d)(H-d/2)<0 .
+\]
+这与 $w(T)\ge0$ 矛盾。
+
+\step{数尺度}
+不同 $a,x$ 和不同整数对都可以使用 \eqref{eq:intervals}，
+只要按离散化后的 $(P_i,U_i)$ 分组。
+权的方案数至多 $(16K+1)^{2d}$。同一方案中取
+$\delta=1/(64K)$，$Q=2^{8K2^j}$。
+每个区间 $[Q_\ell,Q_\ell^\omega]$ 至多容纳 $2+\lb\omega$ 个整数 $j$，
+首段 $[1,d^{1/\delta}]$ 至多容纳 $2+\lb(\delta^{-1}\lb d)$ 个。
+加上最初略去的小尺度，例外数至多
+\[
+          12d+(16K+1)^{2d}
+                \big(2+\lb(\delta^{-1}\lb d)+m_0(2+\lb\omega)\big)
+             \le 2^{500Kk}.
+\]
+最后一个宽松不等式例如可由
+$\lb(16K+1)\le k+5,\ m_0\le2^{4d},\ \omega\le K^3$ 得到。
+\end{proof}
+
+\section{从轨道到同向三角形}
+\subsection{起点、边长与格点}
+令 $T$ 为正整数，$B=2^J$，$J\ge1$，$L=\s T\ge2B$，$A$ 为任意正奇数。
+在矩形 $[0,L]\times[-B,0]$ 的网格上考察
+\[
+     (x,y)=(\s t,-i),\qquad
+     d(t,i)=\norm{A b^t/2^i},\qquad 0\le t<T,\quad 1\le i\le B ,
+\]
+其中 $\norm{\cdot}$ 是到最近整数的距离。置 $\eta=1/(2b)$。
+称 $d(t,i)<\eta$ 的点为近点。从近点向右或向上一步，
+只要仍在网格内，距离就精确乘以 $b$ 或 $2$。
+
+从任一近点出发，只要左边或下边的邻点也是近点，就退一步，
+直到不能再退。终点唯一。若两个方向都可退，
+令 $z$ 是左下角的分数，则 $\norm{2z},\norm{bz}<\eta$。
+前者迫使 $z$ 离整数或半整数不到 $\eta/2$。
+若靠近非整数的半整数，由 $b$ 为奇数便有 $\norm{bz}>1/4$，矛盾。
+故左下角仍为近点，归纳可知终点唯一。
+
+称这些终点为起点，记为 $(x_\ell,y_\ell)=(\s t_\ell,-i_\ell)$，以它为直角顶点作三角形
+\[
+      \Delta_\ell=(x_\ell,y_\ell)+\{(u,v):u,v\ge0,\ u+v\le a_\ell\},
+            \qquad a_\ell=\lb(\eta/d(t_\ell,i_\ell)).
+\]
+由分子为奇数，$0<a_\ell<i_\ell\le B$。
+网格中满足 $u,v\ge0,\ u+v<a_\ell$ 的点恰为归到此起点的近点。
+若两个三角形内部相交，取两个直角顶点各坐标的较大者，
+所得点是原网格的点，且会同时归到两个不同起点，不可能。
+因此完整三角形的内部两两不交，包括伸出右边界的部分。
+
+对 $h\ge0$，把各边长减到 $(a_\ell-h)_+$，保持直角顶点固定，
+记原矩形中剩余未覆盖面积的两倍为 $D(h)$。
+每个 $d(t,i)\le \eta\,2^{-1-\s-1}=1/(8b^2)$ 的点都在近点三角形内，
+其右上紧邻的 $\s\times1$ 小矩形在 $h=1$ 时仍全部被覆盖。
+这些小矩形按网格划分整个观察区域，故
+\begin{equation}\label{eq:grid}
+      \#\{(t,i):d(t,i)>1/(8b^2)\}\ \ge\ \frac{D(1)}{2\s}.
+\end{equation}
+
+若 $t_\ell>0$ 且 $i_\ell<B$，该起点的最近整数既是奇数，又不被 $b$ 整除。
+否则向下除以二或向左除以 $b$ 可再退一步。
+这些起点将用引理 \ref{lem:scales} 控制。两条边界上的起点另算。
+
+\subsection{控制面积在相邻尺度上的增长}
+先回顾同向三角形的一个几何估计。对 $0<h\le B$ 有
+\begin{equation}\label{eq:baseline}
+                    4D(h/2)\ge 3D(h)-2Bh .
+\end{equation}
+为证此式，在每个直角顶点处放置图形
+\[
+     \cH_a(h)=\{(u,v):-h\le u,v,u+v\le a-h\},\qquad a=a_\ell .
+\]
+若两个新图形的内部相交，直角顶点之差 $(p,q)$ 必满足
+$-a'<p,q,p+q<a$，其中 $a,a'$ 为原边长。
+于是 $p_++q_+=\max(0,p,q,p+q)<a$，类似地 $(-p)_++(-q)_+<a'$，
+违背原三角形内部不相交。新图形的两倍面积为
+\[
+                      G_h(a)=(2a-h)_+^2-3(a-h)_+^2 .
+\]
+这是把两坐标都加 $h$ 后，在边长 $a$ 的正方形中保留坐标和在 $[h,a+h]$ 内部分的结果。
+
+写 $s_\ell=(x_\ell+a_\ell-L)_+$。在右边界外，
+新图形的两倍面积为 $(s_\ell^2-h^2)_+\le G_h(s_\ell)$。
+事实上原局部横坐标 $u>L-x_\ell\ge0$ 时，竖截长为 $a_\ell-u$，
+积分到 $a_\ell-h$ 即得。所有新图形在 $x\le L$ 的部分
+位于 $[-h,L]\times[-B-h,-h]$ 内，故
+\[
+                 \sum_\ell \big(G_h(a_\ell)-G_h(s_\ell)\big)\le 2(L+h)B.
+\]
+由
+\[
+         2LB-D(h)=\sum_\ell\big((a_\ell-h)_+^2-(s_\ell-h)_+^2\big)
+\]
+立即得到 \eqref{eq:baseline}。
+
+为避免下文反复处理截断，定义
+\[
+     U(h)=D(h)-2Bh,\qquad
+     F(h)=D(0)+\sum_\ell\big(a_\ell^2-(a_\ell-h)_+^2\big).
+\]
+则 $U(h)\le(4/3)U(h/2)$。$U(B)=2B(L-B)\ge 2B^2$，
+故对 $1\le h\le B$ 的二次幂有 $U(h)\ge 2Bh$。
+各截线长之和 $\sum s_\ell\le B$，因此
+\[
+         D(h)\le F(h)\le D(h)+2Bh,\qquad U(h)\le F(h)\le3U(h).
+\]
+记 $F_i=F(2^i)$，$i\ge0$，超过 $J$ 后恒取 $F_J$。
+这给出三个以后要用的估计，
+\begin{equation}\label{eq:smooth}
+           F_0\le 2D(1),\qquad F_J\ge 2LB,\qquad
+           1\le \frac{F_j}{F_i}\le3(4/3)^{j-i}\quad(0\le i\le j).
+\end{equation}
+
+\section{对数求和与损失的吸收}
+\subsection{非例外尺度上的面积}
+对 $0\le j<J$ 令
+\[
+         m_j=\sum_{2^j\le a_\ell<2^{j+1}} a_\ell^2,\qquad
+                         \mu_j=\frac{m_j}{F_j}.
+\]
+对所有 $j$ 都有 $\mu_j\le2$，因为 $F_j$ 中每个这样的面积项
+$a_\ell^2-(a_\ell-2^j)^2$ 至少为 $a_\ell^2/2$。
+称 $j$ 为好尺度，若它不是引理 \ref{lem:scales} 中的例外且 $j+k\le J$。
+下面证明
+\begin{equation}\label{eq:local}
+                          m_j\le \frac{80}K F_{j+k+2}
+                          \qquad (j\text{ 为好尺度}).
+\end{equation}
+
+记 $a=2^j,\ H=Ka$。将矩形按边长 $H$ 的方框分割，左下对齐，
+只在右边界可能伸出矩形。使用半开方框计起点。
+每个方框中满足 $a\le a_\ell<2a$ 的内部起点少于 $16K$ 个。
+事实上，在此框内将最小横纵格点坐标对应的公因子取入 $x$，
+则这些点的原分数均为 $b^t2^u x$，其中 $0\le \s t,u\le H$。
+由于它们是起点，最近整数满足 \eqref{eq:near} 的两项不整除限制，
+且误差至多 $\eta 2^{-a}$。用引理 \ref{lem:scales} 即得。
+左边界或下边界上每条边至多另有 $K+1$ 个起点，因同一直线上相邻起点相距至少 $a$。
+因此每个方框至多有 $20K$ 个。
+
+只数含有此类起点的方框。将每个原三角形在局部坐标中缩成
+\[
+                      u,v\ge H,\qquad u+v\le a_\ell-2H .
+\]
+其边长为 $(a_\ell-4H)_+$。若方框碰到某个缩后图形的内部，
+则框中起点也在该原三角形内部，矛盾。因此这些方框总面积至多
+\[
+             \frac12 D(0)+\frac12\sum_\ell
+              \big(a_\ell^2-(a_\ell-4H)_+^2\big)+BH
+                    \le F(4H).
+\]
+右端多出的 $BH$ 来自右边界的方框，最后使用 $F(4H)\ge F(H)\ge2BH$。
+每框至多贡献 $20K(2a)^2$，除以框面积 $H^2$ 就是 \eqref{eq:local}。
+
+\subsection{消去右端的更大尺度}
+由 $F$ 的定义，
+\[
+       F_{i+1}-F_i\le 2\sum_{j\ge i}^{J-1}2^{i-j}m_j .
+\]
+确实，每个边长至少 $2^i$ 的三角形至多增加 $2\cdot2^i a_\ell$。
+将此式除以 $F_i$，再用 \eqref{eq:smooth}，得到
+\begin{equation}\label{eq:log}
+    Z:=\log(F_J/F_0)\le
+    6\sum_{0\le i\le j<J}(2/3)^{j-i}\mu_j
+        \le18\sum_{j<J}\mu_j .
+\end{equation}
+
+对好尺度令 $z_j=\log(F_{j+k+2}/F_j)$。
+仅由 \eqref{eq:smooth} 估计 $e^{z_j}$ 会损失 $K$ 的一部分幂次。
+这里将其写为常数项与正增量之和，
+\[
+          e^{z_j}\le 1+ e^{z_j}z_j\le1+3(4/3)^{k+2}z_j,\qquad
+          \sum_{0\le j<J}z_j\le (k+2)Z .
+\]
+最后一式将 $z_j$ 的定义用于所有 $j$ 后按相邻增量求和，
+每个增量最多算 $k+2$ 次。
+坏尺度至多 $2^{500Kk}+k$ 个。代 \eqref{eq:local} 入 \eqref{eq:log}，
+\[
+          Z\le \frac{1440 J}{K}+36(2^{500Kk}+k)
+                      +7680(k+2)(2/3)^k Z .
+\]
+$k\ge40$ 时末项系数小于 $1/2$，移项得
+\begin{equation}\label{eq:rate}
+               \lb(F_J/F_0)\le 10000J/K+2^{600Kk}.
+\end{equation}
+结合 \eqref{eq:smooth} 和 \eqref{eq:grid}，已对所有正奇数 $A$ 证明
+\begin{equation}\label{eq:far}
+  \#\{(t,i):\norm{A b^t/2^i}>1/(8b^2)\}
+           \ge \frac{TB}{2}\cdot 2^{-10000J/K-2^{600Kk}} .
+\end{equation}
+这里没有对 $\log A$ 做任何限制。
+
+\section{从远离整数到指定二进制字}
+\begin{proof}[定理 \ref{thm:main} 的证明]
+\step{任意字型的有限覆盖}
+用圆周上的 Furstenberg 拓扑结论，以下重述所需论证，参见 \cite{yu}。
+若真闭集 $E\subset\R/\Z$ 满足 $2E,bE\subseteq E$，则 $E$ 有限。
+
+先注意，同时在乘 $2^r,b^r$ 下向前不变的闭集若有聚点零，就必为整圆。
+这是因为 $\lb b$ 无理，故对任意 $\epsilon>0$，
+$\{i\log(2^r)+j\log(b^r):i,j\ge0\}$ 在足够大的实数上是 $\epsilon$ 稠密的。
+只要先选有限个 $j$ 使其模 $\log(2^r)$ 的余数足够稠密，再加非负整数倍的 $\log(2^r)$ 即可。
+将趋零的同号点放大并取极限，就得整个圆。
+若 $E$ 有有理聚点，先乘二和 $b$ 的适当幂使其分母与 $2b$ 互素，
+有限对一保证仍为聚点。再取 $r$ 使二者的 $r$ 次幂都固定它，
+平移到零即可。
+
+若 $E$ 无限而聚点全无理，聚点集 $E'$ 非空、闭，仍向前不变。
+取与 $2b$ 互素的任意大素数 $p$ 和使 $2^r,b^r$ 都模 $p$ 为一的 $r$。
+集合
+\[
+                  E_j=\bigcap_{i=0}^j(E'-i/p)
+\]
+在乘 $2^r,b^r$ 下向前不变。它非空时含无理点，故无限，
+差集 $E_j-E_j$ 有聚点零，因而为整圆。这保证 $E_j$ 含相差 $1/p$ 的两点，
+即 $E_{j+1}$ 非空。由归纳，$E'$ 含某个平移过的整组 $p$ 等分点，
+与 $E$ 为真闭集矛盾。
+
+令 $I$ 为二进小数以 $1w$ 开头的区间内部。
+对所有 $u,v\ge0$ 都满足 $2^u b^v z\bmod1\notin I$ 的点组成真闭集，
+由上面结论为有限集，反复倍增可知全为有理数。
+取分母公倍数 $C=2^e C'$，$C'$ 为奇数。紧集
+$\{z:\norm{Cz}\ge1/(8b^2)\}$ 与该有限集不交，故存在固定 $R$，
+该紧集中的任意点均可取 $u,v\ge0,\ u+v\le R$ 使 $2^ub^vz\bmod1\in I$。
+
+用 $T=N-R$，取 $B=2^J$ 为不超过 $N/4$ 的最大二次幂，$A=C'M$。
+当 $N$ 充分大时 $L\ge2B$，且 $B+e\le N$。
+对 \eqref{eq:far} 的每个点取 $z=Mb^t/2^{i+e}$，于是
+\[
+                 \frac{Mb^{t+v}}{2^{i+e-u}}\bmod1\in I.
+\]
+这给出标准字中一次 $1w$，且在最低 $N$ 位内。
+前置一保证未用高位补零。给定这处出现和 $u,v$ 可恢复 $t,i$，
+故重数至多为 $\binom{R+2}2$。
+
+\step{三连一的显式常数}
+$b=3,w=111$ 时不用前置一，取 $I=(7/8,1)$。
+可用 $C=695520=2^5\cdot21735$，$R=25$。
+以下为前期有限覆盖证书的复算规则。在 $[0,1]$ 令
+\[
+  E_0=[0,7/8]\cup\{1\},\qquad
+  E_{j+1}=E_j\cap(2^{-1}E_j)\cap(3^{-1}E_j),
+\]
+其中逆像按圆周倍乘取，端点 $0,1$ 均保留。
+若旧公分母为 $D$，则新公分母取 $6D$。
+每个整数端点区间 $[l,r]$ 在乘 $f\in\{1,2,3\}$ 的逆像中贡献
+$[6(l+hD)/f,6(r+hD)/f]$，$0\le h<f$。三张表依次取交，合并相邻或重叠的闭区间，
+这里相邻指共端点。第 $25$ 步有 $835$ 个区间，$D=8\cdot6^{25}$。
+对每个 $[l,r]$ 取 $z_0=\lfloor Cl/D+1/2\rfloor$，复算得到
+\[
+          \max_{[l,r]}\frac{\max(|Cl-z_0D|,|Cr-z_0D|)}D
+              =\frac{111895}{1549681956}<1/72 .
+\]
+故 $\norm{Cz}>1/72$ 保证有一步进入 $I$。
+$N\ge64$ 时 $T=N-25\ge N/2,\ N/8<B\le N/4$，
+由 \eqref{eq:far} 及 $32\binom{27}2<12000$ 即得 \eqref{eq:explicit}。
+
+\step{选择参数}
+当 $J$ 充分大，取 $K=2^k$ 为不超过
+$\lb J/(2400\lb\lb J)$ 的最大二次幂。则 $k\ge40$，
+$2^{600Kk}\le J^{1/4}$，且
+$J/K=O(J\log\log J/\log J)$。
+代入 \eqref{eq:far} 后再用上述有限覆盖即得 \eqref{eq:asymp}。
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ef}
+J.-H. Evertse and R. G. Ferretti.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}
+{\emph{A further improvement of the Quantitative Subspace Theorem}}.
+Annals of Mathematics 177 (2013), 513--590.
+\bibitem{yu}
+Han Yu.
+\href{https://math-hanyu.github.io/fu_1.pdf}
+{\emph{A note on Furstenberg's $\times 2,\times 3$ theorem with an elementary and short proof}}.
+\end{thebibliography}
+\end{document}

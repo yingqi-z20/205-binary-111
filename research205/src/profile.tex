@@ -1,0 +1,175 @@
+\section{较长的固定低段与两次保距}\label{sec:profile}
+
+在上节统一上界之外，若对固定段的长度有一定了解，还能得到更大的连续窗口。
+这一节只用初等计数、正交性和二次相位，不需要数值矩证书。
+
+\begin{theorem}[固定段长度与可检验窗口]\label{thm:ap-profile}
+沿用定理 \ref{thm:uniform} 的记号，令 $a_0=w/L_0$。
+对参数 $u>0$，定义
+\[
+   \Psi(u,a_0)=u-(s-\tfrac12)(1+a_0)+s(a_0-u)_+ .
+\]
+若存在固定 $\varepsilon>0$ 使
+\[
+ u\ge\varepsilon,\qquad u\le (1+a_0)/2-\varepsilon,\qquad
+ \Psi(u,a_0)\le-\varepsilon ,
+\]
+那么式 \eqref{eq:uniform} 可改用
+$K=\lfloor(1+u)L_0\rfloor+O(1)$，
+相对误差为 $O_\varepsilon(N^{-c(\varepsilon)})$，
+其中 $c(\varepsilon)>0$。例如
+\begin{itemize}
+ \item 当 $0.32\le a_0\le0.63$，可取 $K=\lfloor1.5 L_0\rfloor$。
+ \item 当 $0.609\le a_0\le0.6105$，可取 $K=\lfloor1.61 L_0\rfloor$。
+\end{itemize}
+令 $a_*'=(s-1/2)/(3/2-s)=0.61068\ldots$，则在 $a_0\to a_*'$ 时，
+每个固定的 $0<u<a_*'$ 都适用。
+\end{theorem}
+
+这给出了一组可保证的窗口长度，未断言更长的窗口一定不行。
+结合定理 \ref{thm:highstep}，在 $w\ge0.32\log_2 N$ 时，
+全部数字合法的下标数一致为 $O(N^{(3s-1)/2})$。
+
+\subsection{斜率逼近的分母为偶数时}
+沿用式 \eqref{eq:qcollision} 的 $a,H_a,\theta_a,V_a$，
+用 $M=2^{\lfloor r/2\rfloor}$，$E=2^v$。此处 $a$ 是低段整数，
+与比值 $a_0$ 无关。记该式第三步中的最大命中数为 $D=D(a)$。
+
+\begin{lemma}\label{lem:evenden}
+若 $D$ 大于某一绝对常数，取式 \eqref{eq:qline} 中的既约分数 $c/q$，
+\[
+             1\le q\ll M/D,\qquad |q\theta_a-c|\ll1/(MD).
+\]
+若 $q$ 偶，则对这个固定的 $a$，每个 $E<M$ 对应的
+\eqref{eq:qcollision} 中合法数对数至多为 $O(R^s)$，
+没有 $D$ 因子。
+\end{lemma}
+\begin{proof}
+写 $b-b'=El$，$l$ 为正奇数，$x=b\bmod M,\ x'=b'\bmod M$。
+缩写 $V=V_a,\ H=H_a,\ \theta=\theta_a$，取 $m'=\log_2 M$。
+有整数 $d$ 满足
+\begin{equation}\label{eq:two-derivatives}
+ |d+\theta l|\le1/E,\qquad d\equiv l(V(b+b')+H)\pmod{2R/E}.
+\end{equation}
+
+\proofstep{先省下低位的选择。}
+将式 \eqref{eq:two-derivatives} 乘以 $q$，利用 $l\le 2M^2/E$，得
+\[
+ \left| l\{q(V(x+x')+H)+c\}\right|_{M/E}
+                   \ll M/(ED) ,
+\]
+其中 $|z|_P=\min_{j\in\Z}|z-jP|$。
+事实上 $l\bmod(M/E)$ 由 $x,x'$ 确定，先得到 $|qd+cl|\ll M/(ED)$，
+再对 $M/E$ 取模即可。大括号中的整数是奇数，$l$ 也为奇数，
+而 $M/E\ge2$，故有解就必须 $D\ll M/E$。
+
+固定 $x$，写 $x'=x-E j$，则 $j$ 取遍一个长 $M/E$ 的整数区间中的部分值。
+上述左端是以下多项式的模距离：
+\[
+ j\big(q(V(2x-Ej)+H)+c\big).
+\]
+这个多项式保持二进距离，因两值之差是输入差的奇数倍。
+给定 $j$ 的低 $\max(0,\lceil\log_2(M/(ED))\rceil)$ 位后，
+模 $M/E$ 的输出在所要求的短区间中只有有界种可能，
+故 $x'$ 也只有有界种可能。给定 $j$ 的这些低位等价于
+给定 $x'$ 在已知的低 $v$ 位之上相应数目的位。
+只计合法选择，$(x,x')$ 的可能数至多
+\[
+                 O\big(M^s(M/(ED))^s\big).
+\]
+
+\proofstep{再控制高位的选择。}
+对固定的 $x,x'$，$l,d$ 各自在模 $M/E$ 下取值固定。
+写 $l=l_0+(M/E)i,\ d=d_0+(M/E)j'$。
+可能的 $i$ 在一个长至多 $2M+1$ 的整数区间内，
+且 $|j'+\theta i+\beta|\le1/M$，$\beta$ 固定。
+若两组解之差为 $(\delta i,\delta j')$，则
+\[
+ |q\delta j'+c\delta i|\le 2q/M+|\delta i|\,|q\theta-c|\ll1/D.
+\]
+故该整数为零。由于 $(q,c)=1$，任两组解之差等于 $(q,-c)$ 的整数倍。
+以一组解为起点，用整数 $t$ 参数化。$t$ 的跨度至多 $D$ 的常数倍，
+因为两个解之间每个中间格点仍满足同一个区间及弧限制，已计入最大命中数 $D$。
+此处只要求中间格点满足旋转限制。
+
+设两组解标为 $1,2$，$\Delta=t_1-t_2$。
+从同余式 $d\equiv l(2Vb-VE l+H)\bmod 2R/E$ 相减，得到
+\[
+ 2V l_1(b_1-b_2)\equiv
+ -\frac ME\Delta\left[c+q\{2Vb_2+H-VE(l_1+l_2)\}\right]\pmod{2R/E}.
+\]
+方括号又是奇数。因 $M\mid b_1-b_2$，且 $E<M$，可知 $2E\mid\Delta$。
+先固定一组可行解的参数 $t_0$，写 $t=t_0+2E z$。
+约去 $2M$ 后，任意两解都满足
+\[
+    \frac{b_1-b_2}{M}\equiv
+              \text{某个奇数}\cdot (z_1-z_2)\pmod{R/(ME)} .
+\]
+于是 $z$ 只在长 $O(1+D/E)$ 的区间内，$b$ 在 $x$ 之上的若干位
+可确定 $z$ 模相应二次幂的值，直至模 $R/(ME)$。
+因 $D\ll M/E$，可以选这个模数的一个二次幂约数，
+与 $1+D/E$ 同阶。数合法补法，$z$ 至多有 $O((1+D/E)^s)$ 种。
+每个 $z$ 固定 $l,d$，由 \eqref{eq:two-derivatives}，
+$b\bmod(R/E)$ 已定，剩余至多有 $O(E^s)$ 种合法补法。
+
+最后把两次计数相乘得
+\[
+ \ll M^s (M/(ED))^s (1+D/E)^s E^s\ll R^s .
+\]
+这里两次使用的奇数因子均来自 $q$ 偶而 $c$ 奇。
+\end{proof}
+
+\subsection{放宽原始均方对前缀的限制}
+\begin{lemma}\label{lem:prefix-l2}
+在式 \eqref{eq:uniformsecond} 中，只要 $w\le k$、$r<k$，
+且 $s(k-w)\ge(1-s)r$，同样的上界就成立。
+\end{lemma}
+\begin{proof}
+$R$ 有界时结论直接成立。大 $E$ 的证明和原先一样，
+只需所写的最后一个条件。小 $E$ 时，$D$ 有界或引理 \ref{lem:evenden}
+适用的 $a$ 都已经有逐个的上界。
+余下的 $a$ 按 $D$ 的二倍区间分组，取上面使用的既约奇分母 $q$。
+对 $a$ 作有理重构，此时 $h'=0$。
+若 $k-2\log_2 D+O(1)\ge w$，该组占比至多 $O(D^{-2s})$，
+足以抵消原证明的 $D$。否则低 $w$ 位已能确定 $a$ 直至最高有界个位以外，
+该组占比至多 $O(2^{-s(k-w)})$。
+在这个组上，对每个 $a$ 不要求 $b,b'$ 合法，按差计数，
+至多有 $R/E$ 个差，每个有 $O(E)$ 种补法。
+故一层对均方的贡献 $\ll R\,2^{-s(k-w)}\le R^s$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:ap-profile} 的证明]
+由假设及 $s(a_0-u)_+\ge s(a_0-u)$ 得
+\[
+     (1-s)u + a_0/2 \le s-1/2-\varepsilon .
+\]
+特别地 $a_0\le2s-1-2\varepsilon$。
+按式 \eqref{eq:uniformchar} 分层。
+$J\le(1-\varepsilon)L_0$ 的几何和估计有幂节省。
+对 $(1-\varepsilon)L_0<J\le L_0$ 仍然在中点分开，
+节省指数除以 $L_0$ 后至少为
+$(s-1/2)(1-\varepsilon)/2-a_0/4+O(1/L_0)$，
+由所写的 $a_0$ 上界可知有正余量。
+
+对 $L_0<J\le K$，取
+\[
+          k=\lfloor(L_0+w)/2\rfloor,\qquad r=J+w-2k .
+\]
+此时 $r\le uL_0+O(1)$，$r<k$，
+且 $s(k-w)\ge (1-s)r$，最后一点也可由
+$s(1-a_0)/2-(1-s)u\ge (1-s)(1+a_0)/2+\varepsilon$
+看出。故引理 \ref{lem:prefix-l2} 适用。
+对固定 $z$，若 $r\ge w$，仍有 $B_0 d_z\ll (Q/R)^\xi$，
+若 $r<w$，因 $h\bmod W$ 已定，至多一个 $h$，故合起来有
+\[
+        B_0 d_z\ll (Q/R)^\xi\,2^{s(w-r)_+}.
+\]
+在式 \eqref{eq:uniformshort} 的左端用和第 \ref{sec:uniform} 节同样的原始柯西估计，
+所得上界为
+\[
+       \lesssim 2^{\,r/2-(s-1/2)k+s(w-r)_+/2}
+       \lesssim 2^{L_0\Psi(u,a_0)/2}.
+\]
+这里指数关于 $r$ 递增，且 $2^J/N\le R$。逐层合并即证。
+所有数值例子由代入端点直接得到。
+\end{proof}

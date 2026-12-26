@@ -1,0 +1,288 @@
+\section{利用进位排除大部分非对角碰撞}\label{sec:alias}
+
+在式 \eqref{eq:qsecond} 的估计中，对角线本身就有 $R^s$ 量级。
+这一节证明，若把它删掉，则剩下部分在这个尺度上有严格的幂次节省。
+更一般地，允许把比较的目标从零改成任意\emph{固定}的圆周点。
+这使得我们能在保留一小段频率数字的情形下使用均方。
+以下的结论不使用第 \ref{sec:dualphase} 节的高斯和变换。
+
+\begin{theorem}[固定偏移的非对角均方计数]\label{thm:alias}
+令 $Q=2^k,\ R=2^r$，$r\le k-1$，$0\le w< k$ 且 $s(k-w)\ge r/2$。
+设 $\mathcal A$ 由奇数 $0<a<Q$ 组成，最低 $w$ 位固定，其余 $k-w$ 位合法。
+令 $\sigma$ 是模 $Q/2$ 的奇数剩余类上的置换，在每个较低二次幂模数上也诱导置换。
+取 $\theta_a=\sigma(a)/(Q/2)$，用最小非负代表，
+任取整数 $H_a$ 和奇数 $V_a$，写
+\[
+   f_a(b)=\frac{V_a b^2+(H_a+\theta_a)b}{2R}.
+\]
+则对一切 $\zeta\in\R/\Z$ 一致地有
+\begin{equation}\label{eq:alias}
+ \frac{1}{2^{s(k-w)}}\sum_{a\in\mathcal A}
+ \#\left\{b,b'\in\cS_r:b\ne b',\
+  \|f_a(b)-f_a(b')-\zeta\|_{\mathbb T}\le\frac1{2R}\right\}
+          \ll (1+k)^{C_0} R^{s-0.02138}.
+\end{equation}
+$C_0$ 为绝对常数。若把 $1/(2R)$ 换成 $c/R$，隐常数可以依赖固定的 $c$。
+\end{theorem}
+
+\noindent\textbf{应用。}
+取 $u\le0.02138 r$，在长 $R$ 的区间 $I'$ 内，对每个 $a$ 可任意指定
+$h\equiv j_a\bmod 2^u$。设 $|c_a(b)|\le1$。
+则
+\begin{equation}\label{eq:alias-second}
+ \frac{1}{2^{s(k-w)}}\sum_{a\in\mathcal A}
+ \frac{2^u}R\sum_{\substack{h\in I'\\h\equiv j_a\bmod 2^u}}
+ \left|\sum_{b\in\cS_r}c_a(b)e(h f_a(b))\right|^2
+                 \ll (1+k)^{C_0}R^s .
+\end{equation}
+事实上，对 $(h-j_a)/2^u$ 使用式 \eqref{eq:qcollision} 前的非负上界。
+对角线贡献为 $O(R^s)$，非对角线只须合计 $\zeta=i/2^u$ 的 $2^u$ 种估计。
+剩余类 $j_a$ 的选择只改变一个绝对值为一的因子。
+相同论证对每个 $a$ 单独选取 $I'$ 也成立。
+注意式 \eqref{eq:alias} 本身没有把关于 $\zeta$ 的上确界放在 $a$ 的求和以内。
+
+\subsection{从近平行条带到两个同余式}
+
+置 $l=\lfloor r/2\rfloor,\ M=2^l,\ h_0=\lfloor l/2\rfloor,\ L=2^{h_0}$，
+则 $R=M^2$ 或 $2M^2$，$L\asymp R^{1/4}$。
+下文只须处理 $h_0\ge1$。记 $d=b-b'=E d_1$，$E=2^v$，$d_1$ 为非零奇数。
+式 \eqref{eq:alias} 中出现的数对满足
+\begin{equation}\label{eq:alias-strip}
+          |\theta_a d-q-2R\zeta|\le1,\qquad
+ q\equiv -H_a d-V_a(b^2-b'^2)\pmod {2R}
+\end{equation}
+对某个整数 $q$ 成立。
+
+\proofstep{大赋值。}
+若 $v\ge h_0$，对每个固定 $d_1$，由 $E\mid q$ 可知
+$\|\theta_a d_1-2R\zeta/E\|_{\mathbb T}\le1/E$。
+故 $\sigma(a)d_1\bmod (Q/2)$ 落在总长度 $O(Q/E)$ 的有界个区间内。
+如式 \eqref{eq:qcollision} 后的第二步，$a$ 至多有
+$O(2^{s(k-w-v)_+})$ 种。给定 $a,d$，$q$ 只有有界种可能，
+$b\bmod(R/E)$ 也只有有界种可能，合法补法至多为 $O(E^s)$。
+该层贡献因而至多为
+\[
+   \ll (R/E) E^s 2^{-s\min(v,k-w)}
+      \ll R/L+R2^{-s(k-w)}\ll R^{3/4}.
+\]
+在这一步固定 $\zeta$ 很重要。
+
+\proofstep{条带的格基。}
+以下 $v<h_0$。在平面上考虑共面积一的格
+\[
+       (d,q)\longmapsto (d/M,\ M(\theta_a d-q)),\qquad (d,q)\in\Z^2 .
+\]
+设最短非零向量长为 $\mu_a$，$D_a=\max(1,1/\mu_a)$。
+取一个格基，其原像是整数矩阵 $B\in{\rm SL}_2(\Z)$ 的两列，
+变换后的长度分别为 $O(1/D_a)$ 和 $O(D_a)$。
+这是因为最短向量本原，补齐基后可沿最短向量减去整倍数，
+使平行分量的绝对值不超过 $\mu_a/2$，正交分量长为 $1/\mu_a$。
+最短性还给出 $\mu_a=O(1)$。
+由行列式为一的绝对值，
+若 $(d,q)^{\mathsf T}=B(X,Y)^{\mathsf T}$ 满足 \eqref{eq:alias-strip} 且 $|d|<R$，
+则 $X,Y$ 分别落在长为 $O(M D_a),O(M/D_a)$ 的两个区间内，区间中心可以任意。
+
+还将用到
+\begin{equation}\label{eq:alias-basis}
+             2^{-s(k-w)}\sum_{a\in\mathcal A}D_a\ll(1+k)^2 .
+\end{equation}
+确实，$D_a\ge D>2$ 时，有 $1\le t\ll M/D$，
+$|t\sigma(a)-b_0 Q/2|\ll Q/(MD)$。
+如第 \ref{sec:qsecond} 节末，设 $j=v_2(t)$，
+给定 $a$ 最低 $k-1-2j-2\log_2 D+O(1)$ 位，
+就决定其模 $2^{k-1-j}$ 的值。
+这是由分母 $\ll M/(2^jD)$、分子 $\ll Q/(2^jMD)$ 的有理数唯一性得到的。
+分子非零，因 $\sigma(a)$ 是奇数。
+若所需位数至少是 $w$，归一化个数 $\ll D^{-2s}2^{-sj}$。
+否则用固定低位，归一化个数 $\ll2^{s(j-(k-w))}$，
+与 $D$ 相乘为 $O(1)$，因为 $D2^j\ll M$ 且 $s(k-w)\ge r/2$。
+按 $j$ 及 $D$ 的二倍区间求和即可。
+
+\proofstep{两个模 $M$ 的条件。}
+固定 $a$，以下省略 $H_a,V_a$ 下标。设
+\[
+ P(x)=B^{-1}\binom{x}{-Hx-Vx^2},\qquad
+ W(x)=\lfloor P(x)/M\rfloor,\qquad P_2=B^{-1}\binom{0}{-V},
+\]
+向量的下取整按分量进行。写 $b=x+My,\ b'=x'+My'$，$0\le x,x'<M$。
+由式 \eqref{eq:alias-strip} 得
+\[
+ \binom XY\equiv P(x)-P(x')+M\big(yP'(x)-y'P'(x')\big)\pmod{M^2}.
+\]
+故 $\binom XY$ 恰等于 $P(x)\bmod M$ 与 $P(x')\bmod M$ 的代表之差再加上 $Me$，
+其中 $e$ 只在一个大小 $O(D_a)$、不依赖于 $x,x'$ 的整数向量集合内取值，
+由 $X,Y$ 的区间长度即得。对每个这样的 $e$，
+\begin{equation}\label{eq:alias-carry}
+             yP'(x)-y'P'(x')\equiv e-W(x)+W(x')\pmod M .
+\end{equation}
+因 $\det(P'(x),P'(x'))=2V(x-x')$，给定 $x,x'$ 后，
+$y\bmod (M/(2E))$ 至多有一种选择，$y'\bmod M$ 随之确定到有界种选择。
+后一句用到 $P'(x')$ 至少有一个奇分量。
+合法的 $y$ 至多有 $O(E^s)$ 种，因为 $0\le y<2M$。
+若无解则贡献为零。以下要证明，有足够多的 $x,x'$ 会迫使
+$y$ 的最低 $h_0-v$ 位不合法。
+
+\subsection{进位给出的双线性项}
+
+将 $x=x_0+(M/L)t$，$0\le x_0<M/L,\ 0\le t<L$。
+放宽接缝限制，只要求 $x_0,t,x'$ 各自合法，且 $v_2(x_0-x')=v$。
+对给定的 $x_0$ 令 $A=P'(x_0)$，则
+$P'(x')=A+2(x'-x_0)P_2$，$P'(x)\equiv A\bmod 2L$，
+因为 $L^2\mid M$ 且 $P'$ 的线性项有因子二。
+在式 \eqref{eq:alias-carry} 右边记 $U=e-W(x)+W(x')$。
+与 $P'(x')$ 作行列式，得到
+\[
+       2V(x_0-x')y\equiv
+       \det(U,A)+2(x'-x_0)\det(U,P_2)\pmod{2L}.
+\]
+置
+\[
+  D(t)=\det(A,W(x)),\quad G(x')=\det(e+W(x'),A),\quad
+  \beta(x')=\big(V(x_0-x')/E\big)^{-1}\bmod (L/E).
+\]
+此处 $G$ 仅表示一个整数函数。
+由 $2E\mid D(t)+G(x')$，把两组输入分别按
+$D(t)\bmod 2E$ 与 $-G(x')\bmod2E$ 分类，只允许同类配对。
+在每一类中有
+\begin{equation}\label{eq:alias-bilinear}
+        y\equiv T(t)\beta(x')+f(t)+g_1(x')\pmod{L/E},\qquad
+        T(t)=\lfloor D(t)/(2E)\rfloor .
+\end{equation}
+事实上 $(D+G)/(2E)=T+\lceil G/(2E)\rceil$，
+余下的 $-\det(U,P_2)/V$ 在模 $L/E$ 下也是两个单变量函数之和。
+我们保留分类后式 \eqref{eq:alias-bilinear} 属于 $\cS_{h_0-v}$ 的限制，
+放弃式 \eqref{eq:alias-carry} 其余的可解性条件。
+
+
+\begin{lemma}[进位的二次矩]\label{lem:carry-fibres}
+固定 $x_0$。对 $0\le j\le h_0-v$，
+同类且 $T(t)\equiv T(t')\bmod 2^j$ 的合法有序对数至多为
+\[
+                     O\big(L^{1+s}/(E2^j)^s\big).
+\]
+在 $x'$ 一侧，任一 $\beta(x')\bmod2^j$ 的纤维大小至多为
+$O((M/(E2^j))^s)$。
+\end{lemma}
+\begin{proof}
+$\beta$ 的结论来自给定 $x'$ 的低 $j+v$ 位后合法串的补法数。
+在同类中，$T(t)\bmod 2^j$ 相同意味着 $D(t)\bmod U$ 相同，
+其中 $U=2E\,2^j\le2L$。
+写 $a_0=M/L^2\in\{1,2\}$。展开 $P$ 后得到
+\[
+ W(x)=\left\lfloor\frac{P(x_0)}M+\frac{A t}L\right\rfloor+a_0 P_2 t^2.
+\]
+固定 $\Delta=t-t'\ne0$，两个下取整向量之差的每一个分量
+只能取 $\lfloor A_i\Delta/L\rfloor$ 或这个数加一。
+于是 $\det(A,P_2)=-V$ 给出
+\[
+                   a_0 V\Delta(2t'+\Delta)\bmod U
+\]
+至多有四种可能值。若 $i=v_2(\Delta)$，则 $t'$ 的低
+$(\log_2 U-i-2)_+$ 位只有有界种选择。
+所以对应数对个数至多为
+\[
+ \ll \sum_{0\le i<h_0}(L/2^i)(L2^i/U)^s \ll L^{1+s}/U^s .
+\]
+对角线的 $O(L^s)$ 也满足这个界。这一步若把 $\Delta$ 的重数直接取最大值，
+便会失去二次项给出的限制。
+\end{proof}
+
+\subsection{只检测部分数字以控制傅里叶损失}
+
+\begin{proof}[定理 \ref{thm:alias} 的证明收尾]
+固定 $a,e,x_0,v$。
+在 $t,x'$ 两侧分别有 $O(L^s), O((M/E)^s)$ 个选择，记两界的乘积尺度为
+$N_0=L^s(M/E)^s$。记 $\xi=1-s$，$h'=h_0-v$。
+用 $Y(t,x')$ 表示式 \eqref{eq:alias-bilinear} 右端在模 $2^{h'}$ 下的值。
+对任一频率 $i/2^j$（$1\le j\le h'$ 时 $i$ 奇，$j=0$ 时取零），有
+\begin{equation}\label{eq:alias-exp}
+ \frac1{N_0}\left|\sum_{\text{同类 }t,x'}e\big(iY(t,x')/2^j\big)\right|
+ \ll \min\big(1,L^{\xi/2} E^{-s/2}2^{-(s-1/2)j}\big).
+\end{equation}
+单变量相位可并入两个权重。每类内按 $T,\beta$ 模 $2^j$ 的值分别归并。
+傅里叶矩阵 $(e(iab/2^j))_{a,b\bmod 2^j}$ 的算子范数为 $2^{j/2}$。
+将这些矩阵按各类直和，范数不变。
+由引理 \ref{lem:carry-fibres}，两侧权重二范数的平方分别至多为常数乘
+\[
+             L^{1+s}(E2^j)^{-s},\qquad (M/E)^{2s}2^{-sj}.
+\]
+乘积开方再乘 $2^{j/2}$，即得式 \eqref{eq:alias-exp}。
+
+令 $b_*=\lfloor0.708 h_0\rfloor$，$b_*'=\min(b_*,h')$，$d_*=h'-b_*'$。
+只检测 $Y$ 在 $[d_*,h')$ 的 $b_*'$ 位是否合法。
+对此指示函数作模 $2^{h'}$ 的傅里叶展开，系数按除以 $2^{h'}$ 归一化。
+零频率系数为 $O(2^{-\xi b_*'})$。
+分母恰为 $2^j$ 的非零频率，仅在 $d_*<j\le h'$ 时出现，
+其系数绝对值之和至多为
+\begin{equation}\label{eq:alias-l1}
+   \ll (1+k)^{C_0} 2^{-\xi(h'-j)} 2^{\alpha_1(j-d_*)},
+                  \qquad \alpha_1=0.3293 .
+\end{equation}
+确实，先按位号 $j$ 处的合法状态分组。最高 $h'-j$ 位合法补法
+给出第一个二的幂因子。中间 $j-d_*$ 位用式 \eqref{eq:qmoments} 的一阶矩。
+最低 $d_*$ 位为自由数字，其归一化和是
+$2^{-d_*}\sum_{0\le t<2^{d_*}}e(it/2^j)$，
+对 $i$ 在每个固定的模 $2^{j-d_*}$ 类内取绝对值求和均为 $O(1+d_*)$，
+由几何和与调和级数即得。故式 \eqref{eq:alias-l1} 成立。
+
+把式 \eqref{eq:alias-exp} 与各频率系数相乘。
+零频率的相对贡献至多为
+\[
+   \ll 2^{-\xi b_*'}\min(1,2^{\xi h_0/2-sv/2})\ll 2^{-\xi b_*}.
+\]
+当 $b_*'=h'<b_*$ 时，第二个界用
+$\xi(h_0-v)-\xi h_0/2+sv/2\ge \xi b_*$，
+由 $v>0.292 h_0$ 可验。
+非零频率方面，$\xi+\alpha_1-s+1/2>0$，
+故忽略多对数后最坏的一层为 $j=h'$，其相对贡献至多为常数乘
+\[
+ 2^{\alpha_1 b_*'+\xi h_0/2-sv/2-(s-1/2)(h_0-v)}
+   \le 2^{-\xi b_*}.
+\]
+这一步用 $1.5s-1>0.708(\alpha_1+\xi)$。
+
+最后每对 $x,x'$ 计入 $O(E^s)$ 种补法。$x_0$ 有 $O((M/L)^s)$ 种，
+用式 \eqref{eq:alias-basis} 控制 $e$ 的平均个数。
+再求和 $v$，小赋值区总贡献至多为
+\[
+ \ll (1+k)^{C_0} E^s N_0(M/L)^s 2^{-\xi b_*}
+      \ll (1+k)^{C_0}R^{s-0.02138}.
+\]
+这里 $E^s N_0$ 与 $v$ 无关，且 $0.708\xi/4>0.02138$。
+大赋值部分为 $O((1+k)R^{3/4})$，亦满足所需估计。
+有界倍数的目标弧可用有界个原长度的弧覆盖。证毕。
+\end{proof}
+
+也可令 $h$ 只取长 $R/2^u$ 的任意区间，而不指定同余类，
+式 \eqref{eq:alias-second} 中相应归一化的结论仍成立。
+此时需要控制的是 $2^u$ 倍长的连续弧。
+若各 $a$ 采用不同的 $h$ 区间，傅里叶支撑仍相同。
+
+\subsection{允许随斜率移动的偏移与加权均方}
+
+\begin{corollary}\label{cor:alias-shift}
+式 \eqref{eq:alias} 中也可把偏移换成
+$\zeta_a=\zeta+i\sigma(a)/2^u$，其中 $0\le u\le k-1$，$i$ 是任意固定整数。
+若又有 $u\le r$，置 $U=2^u$，$W$ 为模 $U$ 的任意非负函数，
+$\widehat W$ 是除以 $U$ 归一化的傅里叶变换。沿用式 \eqref{eq:alias-second} 中的记号，
+\begin{align}
+ &\frac{1}{2^{s(k-w)}R}\sum_{a\in\mathcal A}\sum_{h\in I'}
+ W(h\sigma(a))\left|\sum_{b\in\cS_r}c_a(b)e(hf_a(b))\right|^2
+ \notag\\[-2pt]
+ &\hspace{28mm}\ll (1+k)^{C_0}R^s
+       \left(\widehat W(0)+R^{-0.02138}\sum_{i\bmod U}|\widehat W(i)|\right).
+ \label{eq:alias-weight}
+\end{align}
+\end{corollary}
+\begin{proof}
+小赋值区固定 $a$ 之后，式 \eqref{eq:alias-strip} 的条带位置可以任意。
+大赋值区有
+\[
+ \theta_a d_1-2R\zeta_a/E
+       =\theta_a\big(d_1-iQR/(E\,2^u)\big)-2R\zeta/E .
+\]
+括号内仍是固定奇数。故原证明每一步仍适用。
+现在用式 \eqref{eq:qcollision} 前的非负上界，再展开 $W$ 和平方。
+在 $b=b'$ 时，由于 $\sigma(a)$ 奇，支撑条件只保留 $i=0$。
+在 $b\ne b'$ 时，每个频率都可用前述带移动偏移的估计，即得结论。
+\end{proof}

@@ -1,0 +1,9 @@
+(2,) modulus 3 bits 6 all residues verified
+(3, 3) modulus 49 bits 36 all residues verified
+(2, 4, 6) modulus 2835 bits 144 all residues verified
+(3, 3, 5) modulus 1519 bits 111 all residues verified
+(2, 2, 2, 2, 2) modulus 243 bits 76 all residues verified
+(5, 4, 3, 2) modulus 9765 bits 112 all residues verified
+(83, 89, 97, 103) mask bits 9123 spot checks verified
+(91, 91, 91, 91) mask bits 5369 spot checks verified
+(2, 3, 4, 5, 6, 7, 8, 9) mask bits 1222 spot checks verified

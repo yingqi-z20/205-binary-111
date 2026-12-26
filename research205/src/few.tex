@@ -1,0 +1,282 @@
+\section{单项式个数与次数的迭代对数}\label{sec:few}
+
+只限制次数会漏掉容易写下的高次多项式，例如只用几次幂运算便写成的
+$z^{3^a}$。本节允许任意挑选指数，不要求指数集合向下封闭。
+我们给出一个二选一的结论。要在少量单项式下避开同样的三进插值障碍，
+一般需要把指数写成高度随位数增长的幂塔。
+另一方面，如果完全放开次数，那么所需的单项式个数确实可以降到线性，
+而且能给出精确的最小值。
+
+约定 $v=v_3$，$v(0)=+\infty$。定义
+\[
+ U_0=1,\quad U_{i+1}=3^{U_i},\qquad
+ \log_3^* D=\min\{i\ge0:D\le U_i\}\qquad(D\ge0).
+\]
+设 $\mathcal A\subset\Z$ 是有限集，称其覆盖深度至少为 $L$，
+若它模 $3^L$ 包含全部剩余类。$\mathcal A$ 不必包含零。
+
+\begin{theorem}[稀疏多项式的三进延拓]\label{thm:few}
+设 $\mathcal A$ 的覆盖深度至少为 $L\ge1$，
+$f\in\Q[z]$ 有 $t>0$ 个非零单项式，次数为 $D$。
+若对某个 $x\in\Z$ 有
+\[
+               v(f(x))<\min_{y\in\mathcal A} v(f(y)),
+\]
+则
+\begin{equation}\label{eq:few}
+               7t\,3^{\min\{v(x),\log_3^*(D/t)\}}\ge3^L .
+\end{equation}
+若 $v(x)=k<L$，还有不涉及次数的界 $t>3^{L-k-1}$。
+\end{theorem}
+
+\subsection{一个三进单位球中的外推}
+
+\begin{lemma}\label{lem:unitfew}
+固定 $j<L$，整数 $a$。取 $t\le3^{L-j-1}$ 个不同的非负整数
+$e_i\le D$ 及 $c_i\in\Q$。设
+\[
+                 v\left(\sum_i c_i y^{e_i}\right)\ge a
+ \quad\text{对全部 }y\in\mathcal A,\ y/3^j\equiv u_0\bmod3
+\]
+成立，此处取 $v(y)=j$ 且 $u_0\in\{1,-1\}$。
+则同样不等式对所有 $y\in 3^j(u_0+3\Z_3)$ 成立，且有
+\begin{align}
+ a-v(c_i)-j e_i &\le
+        \sum_{h\ne i}\big(1+v(e_i-e_h)\big)\notag\\
+      &\le t\left(3+\log_3\max\{1,D/t\}\right).\label{eq:unitfew}
+\end{align}
+\end{lemma}
+\begin{proof}
+写 $\lambda_i=4^{e_i}$，$d_i=c_i3^{j e_i}u_0^{e_i}$。
+对非零整数 $b$ 有 $v(4^b-1)=1+v(b)$，
+这是由 $4\equiv1\bmod3$ 及每立方一次赋值恰升一得到的。
+所以 $4^z$ 在 $z\bmod 3^l$ 变化时恰好走遍模 $3^{l+1}$ 余一于三的单位，
+取逆极限给出 $\Z_3$ 到 $1+3\Z_3$ 的双射。
+把 $y$ 写成 $3^j u_0 4^z$，则
+\[
+       \sum_i d_i\lambda_i^z
+       =\sum_{r\ge0} b_r\binom zr,\qquad
+       b_r=\sum_i d_i(\lambda_i-1)^r .
+\]
+二项式系数在 $\Z_3$ 取整，由非负整数逼近可见，级数一致收敛。
+
+序列 $b_r$ 满足特征多项式为 $\prod_i(T-(\lambda_i-1))$ 的递推。
+其 $T^{t-i}$ 的系数被 $3^i$ 整除。故若前 $t$ 项的最小赋值为有限的 $b$，
+以后的项全有赋值至少 $b+1$；若前 $t$ 项为零，则全为零。
+令 $l=L-j-1$。按覆盖假设，对 $0\le h<t$ 可选出 $z_h\equiv h\bmod3^l$
+的样本。因 $r<t\le3^l$，有 $\binom{z_h}r\equiv\binom hr\bmod3$，
+对整数用 $(1+T)^{3^l}\equiv1+T^{3^l}$，再取极限即可。
+因此这些样本在前 $t$ 个二项式基上的矩阵模三可逆。
+若 $b<a$，除以 $3^b$ 后取模三会迫使每个 $b_r/3^b$ 在 $r<t$ 时都为零模三，
+矛盾。故所有 $b_r$ 的赋值至少为 $a$，证明了延拓。
+
+取 $z=0,\ldots,t-1$，用整系数多项式 $\prod_{h\ne i}(T-\lambda_h)$
+的各项系数将这些式子线性组合。只余下 $d_i\prod_{h\ne i}(\lambda_i-\lambda_h)$，
+于是得到第一行的界。对于每个 $r\ge1$，其他指数中与 $e_i$ 模 $3^r$ 相同的
+至多有 $\min(t-1,\lfloor D/3^r\rfloor)$ 个。至
+$\lfloor\log_3\max(1,D/t)\rfloor$ 为止按 $t$ 计，
+其后用几何级数求和至多为 $3t/2$，证毕。
+\end{proof}
+
+\subsection{向更深处移动时，高次项自动消失}
+
+\begin{proof}[定理 \ref{thm:few} 的证明]
+若 $k=v(x)<L$，按 $x/3^k$ 的符号选取模三单位类。
+引理 \ref{lem:unitfew} 的外推立刻给出 $t>3^{L-k-1}$。
+故只需证 $7t\,3^r\ge3^L$，其中 $r=\log_3^*(D/t)$。
+
+取整数 $a$ 使 $v(f(x))<a\le\min_{y\in\mathcal A}v(f(y))$。
+次数低于 $3^L$ 时不可能有此严格缺口。
+事实上在 $0,\ldots,D$ 每类模 $3^L$ 各取一个样本，
+用二项式基插值，如在前一引理中所证，矩阵在 $\Z_3$ 上可逆。
+这就处理了 $r=0$ 的情形。
+
+假设 $r\ge1$ 且 $7t<3^{L-r}$。由单位类结论可设 $k\ge r$。
+令 $f(z)=\sum_i c_i z^{e_i}$，置
+\[
+       W_j=\max_i\{a-v(c_i)-j e_i\},\qquad w_j=W_j/t.
+\]
+这些量随 $j$ 不增，对 $j\le r$ 有 $W_j\ge1$，否则每项在 $x$ 处均已符合赋值要求。
+第零层用引理 \ref{lem:unitfew} 得 $w_0\le 3+\log_3(D/t)$。
+在第 $j$ 层，$1\le j<r$，凡是 $e_i\ge W_{j-1}$ 的项，
+在 $3^j\Z_3$ 上都可直接忽略，因为
+$a-v(c_i)-j e_i\le W_{j-1}-e_i\le0$。
+保留下来的项数至多为 $t$，其最大指数小于 $W_{j-1}$。
+再用引理及其末段的计数（所有计数仍以 $t$ 为上界），得
+\begin{equation}\label{eq:few-iterate}
+          w_j\le 3+\log_3\max\{1,w_{j-1}\}.
+\end{equation}
+所用各层的可用样本数均至少为 $3^{L-r}>t$。
+
+由 $D/t\le U_r$ 归纳得 $w_j\le U_{r-1-j}+6$，
+因为对 $u\ge1$ 有 $3+\log_3(u+6)\le6+\log_3 u$。
+所以 $W_{r-1}\le7t$。现在在 $3^r\Z_3$ 上，
+可把 $f$ 截断到次数严格小于 $7t$，模 $3^a$ 的各取值不变。
+将自变量写为 $3^r z$，剩下的样本模 $3^{L-r}$ 仍然完全。
+因 $7t<3^{L-r}$，按证明开头的普通插值，$z=x/3^r$ 处也满足赋值要求，
+矛盾。
+\end{proof}
+
+
+\subsection{完全不限制次数时的精确答案}
+
+\begin{theorem}[每个赋值层增加一项]\label{thm:tower}
+设 $0\notin\mathcal A$，$\mathcal A\ne\varnothing$，
+$H=\max_{y\in\mathcal A}v(y)<v(x)$。取任意整数 $a\ge1$。
+在所有满足
+\begin{equation}\label{eq:tower}
+         f(x)=1,\qquad f(y)\in3^a\Z_{(3)}\quad(y\in\mathcal A)
+\end{equation}
+的有理多项式中，非零单项式的最少个数恰为
+\[
+                     1+\#\{v(y):y\in\mathcal A\}.
+\]
+若改为要求 $f(x)\in1+3^a\Z$ 且 $f(\mathcal A)\subset3^a\Z$，
+最少个数不变。
+\end{theorem}
+
+\begin{proof}
+若 $f(z)=\sum_{j=1}^t c_j z^{e_j}$，各项非零，指数各异，
+考察折线 $u\mapsto \min_j(v(c_j)+e_j u)$。在每个 $k=v(y)$ 处，
+最小值至多为零，因为 $k<v(x)$ 且在 $x$ 处的值是单位。
+若最小值只有一项取得，$v(f(y))$ 就等于此值，不可能至少为 $a$。
+故每个这样的 $k$ 都是折点。斜率只会严格下降，至多有 $t-1$ 个折点。
+
+反向把不同的层排成 $H\ge k_1>\cdots>k_s\ge0$。
+令 $e_0=0,c_0=1$，依次置
+\begin{equation}\label{eq:tower-iterate}
+ \begin{split}
+   M_i&=a+H e_{i-1},\qquad e_i=e_{i-1}+2\cdot3^{M_i},\\
+   c_i&=-3^{-k_i e_i}\sum_{j<i}c_j 3^{k_i e_j}.
+ \end{split}
+\end{equation}
+记 $g(z)=\sum_{i=0}^s c_i z^{e_i}$。由归纳
+\[
+       v(c_i)\ge-k_i e_i-(H-k_i)e_{i-1}\ge-H e_i.
+\]
+因此当 $v(z)\ge k_i+1$ 时，
+$v(c_i z^{e_i})\ge e_i-H e_{i-1}\ge a$。
+在 $z=3^{k_i}u$ 且 $u$ 为三进单位时，前 $i+1$ 项的和为
+\[
+          \sum_{j<i} c_j 3^{k_i e_j}(u^{e_j}-u^{e_i}).
+\]
+对 $j<i$，差 $e_i-e_j$ 被 $2\cdot 3^{a+H e_j}$ 整除，
+故单位的两次幂之差的赋值至少为 $a+H e_j$。
+这使各项均有赋值至少 $a$，后面的各项也一样。
+于是 $g(x)\equiv1\bmod 3^a$ 且各样本处均为零模 $3^a$。
+取 $f=g/g(x)$ 即可。
+
+若要求普通整数取值，取所有指定取值的公共正分母，再乘以该分母模 $3^a$ 的逆元的
+正整数代表。用这个乘积整体缩放 $f$，不会改变项数。
+\end{proof}
+
+这种构造没有要求各层中只有一个样本。它同时消去整个单位球。
+例如 $H=1$，样本恰有两层时，只需三个单项式。
+这不意味着所用指数或系数可以用很少的普通二进制位写下。
+
+\begin{corollary}[幂塔每层可换取约三倍项数]\label{cor:tower}
+设 $H<v(x)$ 如定理 \ref{thm:tower}。对任意 $0\le r\le H+1$，
+可做到式 \eqref{eq:tower}，且
+\begin{align}
+ t&\le(r+1)\big(1+a(3^{H+1-r}-1)\big),\notag\\
+ \log_3^*D&\le r+\log_3^*(a+H+2)+O(1).\label{eq:tower-bound}
+\end{align}
+若 $\mathcal A$ 覆盖深度为 $L$ 且 $H=L$，
+该上界与定理 \ref{thm:few} 在
+$\log_3 t+\log_3^*D$ 上相差至多 $O(\log(a+L+2))$。
+\end{corollary}
+\begin{proof}
+令 $Q=3^{H+1-r}$，取
+\[
+ P(z)=\left(\prod_{j=1}^{Q-1}\left(1-\frac{z}{3^r j}\right)\right)^a ,
+       \qquad d=a(Q-1).
+\]
+对 $v(z)\ge H+1$，$P(z)$ 是三进单位。若 $r\le v(z)\le H$，
+记 $w=z/3^r$，则 $Q\nmid w$。对每个 $1\le i\le H+1-r$，
+$1\le j<Q$ 中与 $w$ 模 $3^i$ 同余的个数至少等于其中被 $3^i$ 整除的个数，
+且在最后一级严格更多。更高层分母无贡献，所以 $v(P(z))\ge a$。
+$Q=1$ 时中间范围为空，取空积为一。
+
+对于 $v(z)<r$ 有 $v(P(z))\ge-(H+1)d$。
+将式 \eqref{eq:tower-iterate} 用于层 $r-1,\ldots,0$，精度换成
+$A=a+(H+1)d$。以 $P g$ 除以它在 $x$ 处的单位值，即满足条件。
+项数上界由展开乘积得到。
+
+为核对次数，令 $B=A+H+d+10$。式 \eqref{eq:tower-iterate} 给出
+$e_i\le3^{B(e_{i-1}+1)}$。若 $U_l\ge 100 B^2$ 且
+$2B(e_{i-1}+d+1)\le U_l$，则 $e_i\le 3^{U_l/2}$，从而
+$2B(e_i+d+1)\le U_{l+1}$。
+从 $l=\log_3^*(100B^2)$ 出发可归纳。因
+$B\le 3^{O(a+H+2)}$，即得式 \eqref{eq:tower-bound}。
+\end{proof}
+
+
+\subsection{在 ATG 判别中代入实际整数}
+
+写 $X=X_m$，$m$ 为正偶数，$n=n_m$，令
+\[
+ \mathcal A=\{y\in\cS_n:y\ge 2^{n-1},\quad y\equiv X\bmod (8\cdot205)\}.
+\]
+考虑第 \ref{sec:radix} 节实误差为零、整除误差为 $3^m\Z$ 的判别。
+允许根据 $m$ 选任意整数 $b$，只给出 $t$ 个特征
+$(z-b)^{e_i}$，不同指数非负，最大为 $D$。
+记 $T$ 为任意实张量线性读出。令 $\mathcal R$ 为候选特征向量的有理秩。
+
+\begin{corollary}[稀疏读出的障碍]\label{cor:fewATG}
+取任意固定 $c<C_*$，其中 $C_*>3.15$ 见定理 \ref{thm:optimal}。
+对充分大的 $m$，若读出满足目标式和候选式，且
+\[
+             W+\Delta(S)\log_2(J\max(1,\mathcal R))<r w(Y),
+\]
+则
+\begin{equation}\label{eq:fewATG}
+ \log_2 t+\log_2(3)\min\{v_3(X-b),\log_3^*(D/t)\}
+                          \ \ge\ c n/\log_2 n.
+\end{equation}
+特别地，次数至多为固定高度的幂塔（底层参数为 $n^{O(1)}$）时，
+即使任意挑选指数和中心，$t>2^{3.15 n/\log_2 n}$。
+如果 $3\nmid b$，则这个项数下界对任意次数成立。
+\end{corollary}
+\begin{proof}
+在中间的 $n-6$ 位放任意合法串，首尾分隔和低三位如定理 \ref{thm:manyvar}。
+固定 $c<c'<C_*$，取 $L=\lfloor c'n/(\log_2 n\log_2 3)\rfloor$。
+定理 \ref{thm:optimal} 对模数 $205\cdot3^L$ 给出所有余数。
+配合中国剩余定理可见 $\mathcal A-b$ 覆盖深度至少为 $L$。
+由定理 \ref{thm:localglobal}，代价严格不等式迫使存在有理标量读出，
+它在 $X$ 处取模 $3^m$ 余一的整数，在 $\mathcal A$ 处取 $3^m$ 的整数倍。
+写成变量 $z-b$ 的多项式，用定理 \ref{thm:few} 即得。
+这里可直接用给定的 $t,D$ 作上界：引理 \ref{lem:unitfew} 及
+式 \eqref{eq:few-iterate} 的证明自始就可把项数、最大指数替换为这两个上界，
+即使标量化后有些系数为零。
+\end{proof}
+
+例如若 $r\gg n$、$J=2^{o(r)}$、$\log t=o(r)$，
+则任何固定正比例的代价缺口都满足该推论的价格条件。
+对带其他严格加法关系的目标，还可把右边的 $rw(Y)$
+改成定理 \ref{thm:modenergy} 的 $\Psi(E;x)-C_x b_0$。
+只须在定理 \ref{thm:localglobal} 的证明中对同一模三提升使用该定理。
+
+若 $b=0$ 且 $X\notin\mathcal A$，则
+$\max_{y\in\mathcal A}v_3(y)<m$，因为 $205\mid y$，同位数的正倍数只可能是 $X$。
+故在任意次数下，最小所需特征数恰为
+\[
+                       1+\#\{v_3(y):y\in\mathcal A\}\ \le\ m+1
+\]
+（仍要求推论中的严格价格缺口，允许维度 $r$ 足够大）。
+充分性直接用定理 \ref{thm:tower} 给出的标量读出乘目标张量，令 $Z_y=0$。
+必要性由同一定理的下界和定理 \ref{thm:localglobal} 给出。
+这一构造的前提正是已经知道 $X$ 不在候选中，不能据此反推原命题。
+
+\proofstep{多个块的情形。}
+设候选包含 $\prod_i\mathcal A_i$，每个 $\mathcal A_i$ 的覆盖深度至少为 $L_i$。
+对变量 $z_i-b_i$ 允许的非负指数集合大小为 $t_i$，最大值为 $D_i$，
+可任意选取其中一些多变量单项式。若对所有 $i$ 都有
+\[
+       7t_i\,3^{\min\{v_3(x_i-b_i),\log_3^*(D_i/t_i)\}}<3^{L_i},
+\]
+则任何有理线性组合在候选上模 $3^m$ 为零时，在目标也一定为零：
+固定其他坐标，按变量依次应用定理 \ref{thm:few} 即得。
+所以同样受到代价下界约束。这次 $\mathcal R$ 只需按实际用到的单项式数估计，
+不必补齐任何更低次单项式。对每个块的候选可用
+定理 \ref{thm:manyvar} 的首尾约定和定理 \ref{thm:optimal} 求得 $L_i$。
+

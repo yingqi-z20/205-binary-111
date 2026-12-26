@@ -1,0 +1,226 @@
+\section{从截断高度不等式到连续块的素因子}\label{sec:radical}
+
+本节以 OpenAI 预印本 \emph{Vojta's conjecture and strong Bombieri--Lang}
+\cite{Vojta} 的定理 A 为输入。为标明逻辑依赖，本节在这一输入下陈述。
+只需有理点的定性版本，不需要它声称的可计算性。
+对非零整数 $a$ 写 $\operatorname{rad}(a)=\prod_{p\mid a}p$，
+约定 $\operatorname{rad}(\pm1)=1$。
+当有多段数字时，必须处理定理 A 中的代数例外集。
+只对两项相加套用 $abc$ 无法直接处理任意内部块。
+
+\begin{theorem}[每个真子块的根基]\label{thm:rad}
+固定 $\epsilon>0$。一致地对所有长度 $b-a\ge\epsilon n$ 的真子块，
+$B_{a,b}\ne0$ 且
+\[
+ \log_2\operatorname{rad}(B_{a,b})=b-a+o(n).
+\]
+更一般地，在定理 \ref{thm:cuts} 的切口假设下，补上 $k_0=0,k_{d+1}=n$，
+记 $B_i=B_{k_i,k_{i+1}}$，$0\le i\le d$。则
+\begin{equation}\label{eq:joint-rad}
+ \log_2\operatorname{rad}\left(\prod_{i=0}^d B_i\right)=n+o(n).
+\end{equation}
+因此各块内部的重复素因子和不同块间的共同素因子合计只损失 $o(n)$ 比特。
+\end{theorem}
+
+\begin{proof}
+这里以及后文的高度都取以二为底的对数。
+所引用的定理 A 说，对于光滑射影簇 $V$、约化正规交叉除子 $D$、
+大线丛 $A$、固定有限处集 $S$ 和任意有理数 $\delta>0$，
+在一个真闭子集外，有理点 $P$ 满足
+\begin{equation}\label{eq:vojta}
+ h_{K_V+D}(P)\le N^{(1)}_S(D,P)+\delta h_A(P)+O_\delta(1).
+\end{equation}
+这里 $N^{(1)}_S$ 在 $S$ 外按约化后落在 $D$ 上的素数求 $\log_2 p$ 之和，
+每个素数只计一次。可把有限多个坏约化素数放进 $S$。
+若序列最终避开每个固定真闭子集且 $h_A(P)=O(n)$，
+令 $\delta$ 趋零就可把最后两项合写为 $o(n)$。
+
+在 $\mathbb P^d$ 中取点
+\[
+ P=[B_0:2^{k_1}B_1:\cdots:2^{k_d}B_d].
+\]
+记齐次坐标为 $A_0,\ldots,A_d$。它们的和为 $X$。
+令 $z_0=0,\ z_{d+1}=1$，则 $A_i/X=z_{i+1}-z_i$。
+定理 \ref{thm:cuts} 表明，这些点最终避开每个固定真闭子集，
+因为在坐标和非零的仿射图中，$z_i$ 就是一组仿射坐标。
+特别地，所有块最终非零。
+
+取 $D$ 为 $d+1$ 个坐标超平面和坐标和为零的超平面之并。
+它们处于一般位置，构成约化正规交叉除子，$K_V+D$ 等价于一个超平面。
+以上整数坐标的公因子 $g$ 整除 $X$，又整除 $B_0=Xz_1$。
+由式 \eqref{eq:weight} 在 $3$ 处的结论，$v_3(B_0)=o(n)$。
+故 $\log_2 g=o(n)$，从而 $h(P)=n+o(n)$。
+取 $S$ 包含 $\infty,2,3,5,41$，应用式 \eqref{eq:vojta} 得
+\[
+ n-o(n)\le N^{(1)}_S(D,P)
+ \le\log_2\operatorname{rad}\left(\prod_i B_i\right)
+ \le\sum_i\log_2 B_i\le n.
+\]
+每块都不能单独损失正比例的位数。
+
+对任意真子块，取其严格在 $0,n$ 之间的端点为切口，至少有一个切口。
+若第一项结论不一致成立，取失败子列，使切口数恒定且相对位置收敛。
+若有两个切口，两极限之差至少为 $\epsilon$。故必能应用上面的结论，矛盾。
+\end{proof}
+
+\begin{remark}
+去掉最高一位或最低一位后的块也包括在定理内。
+不能把真子块改为整串，因 $\operatorname{rad}(X_m)=615$。
+相反，若 $B$ 是长度为 $\ell\ge\epsilon n$ 的真子块，写 $B=u v^2$，
+其中 $u$ 无平方因子，则 $\log_2 v=o(n)$，
+因为 $v\mid B/\operatorname{rad}(B)$。
+\end{remark}
+
+\subsection{固定多项式的推广}
+下面的强化给出切口方法可达到的另一种结论。
+这次要求每块的长度都占正比例，但不要求各比例之间满足任何无理性条件。
+
+\begin{theorem}[分块的多项式值]\label{thm:poly-rad}
+固定 $d\ge1$ 和 $\epsilon>0$，把 $X_m$ 从低到高分成 $d+1$ 段，
+长度 $\ell_i=k_{i+1}-k_i\ge\epsilon n$，整数值为 $B_i$。
+对任意固定的非零多项式 $F\in\Z[Y_0,\ldots,Y_d]$，令
+\[
+ M_F=\max_{Y^\alpha\text{ 在 } F\text{ 中出现}}\sum_i\alpha_i\ell_i .
+\]
+则 $F(\mathbf B)\ne0$，$\log_2|F(\mathbf B)|=M_F+o(n)$，
+并且对每个固定素数 $p$ 有 $v_p(F(\mathbf B))=o(n)$。
+这三项只用到定理 \ref{thm:cuts}。若另用式 \eqref{eq:vojta}，
+且 $F$ 在有理数上无重因子，则
+\begin{equation}\label{eq:poly-rad}
+ \log_2\operatorname{rad}(F(\mathbf B))=M_F+o(n).
+\end{equation}
+这些估计均对所选分法一致。非零断言都指充分大的 $m$。
+\end{theorem}
+
+例如把整数按任意这样的切口分成两块 $A,B$。
+取 $F=Y_0Y_1(Y_0-Y_1)(Y_0+Y_1)$，
+便同时控制 $A,B,A-B,A+B$ 的重复素因子及共享素因子。
+等长时也一样。若只想排除 $A=B$，定理 \ref{thm:rep} 已经足够。
+
+\begin{proof}[先证大小和各固定素数的赋值]
+若有失败子列，进一步取子列使所有 $k_i/n$ 收敛为 $t_i$，且
+对每个 $\mathbf a\in\Z^d$，$\sum a_i k_i$ 或者恒定，或者绝对值趋于无穷。
+这是对可数个整数序列依次抽取后取对角子列得到的，
+其中恒定允许删去有限首项。
+恒定的关系构成饱和子格，即 $q\mathbf a$ 属于它且 $q\ne0$ 时 $\mathbf a$ 也属于它。
+用整数可逆换基，可把 $(k_i)$ 写为
+$k_i=c_i+\sum_{j=1}^r a_{ij}h_j$，其中 $c_i,a_{ij}$ 固定，$h_j=O(n)$ 是整数，
+且任何非零整数线性组合 $\sum b_jh_j$ 的绝对值趋于无穷。
+记 $U_j=2^{h_j}$，$L_i=2^{k_i}=2^{c_i}\prod_j U_j^{a_{ij}}$，$L_0=1$。
+$X$ 和 $U_j$ 的不同劳伦单项式之比不会在无限子列上恒定，
+因为 $3$ 处赋值先分出 $X$ 的次数，剩下的由 $h_j$ 的选取保证。
+
+在形式变量 $X,U_j,Z_i$ 中作代换
+\begin{equation}\label{eq:block-change}
+ Y_i=XL_i^{-1}(Z_{i+1}-Z_i),\qquad Z_0=0,\quad Z_{d+1}=1 .
+\end{equation}
+代入实际数值得 $Y_i=B_i$。收集相同的 $X,U_j$ 劳伦单项式，
+可用定理 \ref{thm:cuts}。下面逐处计算式 \eqref{eq:weight} 中最大的那一个量，
+以避免把形式展开中的抵消忽略掉。
+
+在实处，$Z_{i+1}$ 严格支配 $Z_i$。所以每个 $Y_i$ 的主项为
+$XL_i^{-1}Z_{i+1}$，对数大小为 $\ell_i+o(n)$。
+不同的 $Y^\alpha$ 给出的这种主项两两不同，
+因为 $Z_1,\ldots,Z_d$ 的指数给出 $\alpha_0,\ldots,\alpha_{d-1}$，
+而 $X$ 的次数给出总次数。故最大值为 $M_F+o(n)$。
+
+在二进处置 $W_i=Z_i-1$。$Y_0$ 的主项为 $X$，其余 $Y_i$ 的主项为
+$-XL_i^{-1}W_i$，它们均有零权重，且同样不会在不同单项式间抵消。
+在三进处用 $V_i=XZ_i$，$1\le i\le d$。
+$V_i$ 和 $U_j$ 权重为零，$X$ 的权重为负对数大小对应的正数。
+保留权重为零的项，相当于在 $V_i$ 均为自由变量时令 $X=0$。
+此时 $Y_1,\ldots,Y_d$ 在 $\Q(U_1,\ldots,U_r)$ 上仍为自由变量，
+而 $Y_0=-\sum_{i=1}^d L_iY_i$。这个代换不可能消掉非零的 $F$，
+因为 $\sum_{i=1}^d L_iY_i$ 是关于 $U_j$ 的非恒定劳伦多项式，
+在 $\Q(Y_1,\ldots,Y_d)$ 上超越。这里用到了 $k_1\to\infty$。
+在其他固定素数处所有形式变量权重为零，而式 \eqref{eq:block-change}
+在固定 $U_j$ 的函数域上可逆，逆式为
+$X=\sum L_iY_i$ 和 $Z_i=X^{-1}\sum_{j<i}L_jY_j$。
+故代入后多项式不恒为零。由式 \eqref{eq:weight} 得到各断言。
+\end{proof}
+
+
+以下给出从基本除子推广到其他约化除子的步骤。这样做是为了处理新加入的
+多项式零点可能与原超平面交得不横截，甚至本身奇异的情形。
+
+\begin{lemma}[再加入一个约化除子]\label{lem:snc}
+设 $V$ 光滑射影，$D_0$ 为约化正规交叉除子，有理点列 $P$ 最终避开每个固定真闭子集，
+一个固定充足高度为 $O(n)$。记 $N_S$ 为带重数的有限处计数，设
+\[
+ N_S(D_0,P)\le h_{K_V+D_0}(P)+o(n).
+\]
+若接受式 \eqref{eq:vojta}，对任何固定的约化有效除子 $D_1$ 都有
+\[
+ N_S((D_0\cup D_1)_{\mathrm{red}},P)
+ -N_S^{(1)}((D_0\cup D_1)_{\mathrm{red}},P)=o(n)
+\]
+（允许事先把有限个坏约化素数加入 $S$）。
+\end{lemma}
+\begin{proof}
+先删去 $D_1$ 与 $D_0$ 的共同分支。下文使用高度的加性与拉回性质 \cite{Heights}。
+对有效除子 $E$，在支撑外 $h_E\ge N_S(E,\cdot)-O(1)$，
+因为余下的有限多个局部高度有下界。
+在 $S$ 外，可在固定整模型上把每个素数的局部贡献定义为沿有理点截面拉回除子的重数乘
+$\log_2 p$，故加性和拉回在这些素数上逐项成立。
+
+取 $D_0+D_1$ 的射影对数解消 $\pi\colon V'\to V$ \cite{Kollar}，
+设 $P'$ 为 $P$ 的提升。点列在 $V'$ 也最终避开每个固定真闭集，
+充足高度仍为 $O(n)$，因为有理逆映射的射影坐标由固定次数的多项式给出。
+写 $D'_0=(\pi^*D_0)_{\rm red}$，$D'_1$ 为 $D_1$ 的严格变换。则
+\[
+ K_{V'}+D'_0=\pi^*(K_V+D_0)+A
+\]
+中 $A$ 为有效例外除子。确实，局部用正规交叉坐标写对数体积形式，
+其中若干个因子是 $dx_i/x_i$，其余是 $dx_j$。
+沿任一例外素除子选局部参数 $z$，拉回前一种因子只会出现
+$c\,dz/z$ 加正则形式，楔积至多含一个 $dz/z$。不在 $D'_0$ 上的除子则无此极点。
+这就证明了有效性。若例外素除子 $E$ 在 $\pi^*D_0$ 中的重数为 $0$ 或 $1$，
+则 $A$ 在 $E$ 处的系数至少为一，因为解消映射的雅可比行列式沿 $E$ 为零。
+
+式 \eqref{eq:vojta} 用于 $D'_0$ 得
+\[
+ h_{K_V+D_0}(P)+h_A(P')
+ \le N_S^{(1)}(D_0,P)+o(n)\le N_S(D_0,P)+o(n).
+\]
+这里用到约化后落在拉回支撑上与落在原支撑上等价。
+由假设 $h_A(P')=o(n)$ 且 $N_S(D_0,P)-N_S^{(1)}(D_0,P)=o(n)$。
+因此每个例外素除子 $E$ 都满足 $N_S(E,P')=o(n)$。
+若它在 $\pi^*D_0$ 中重数至多一，用 $A$ 控制。
+若重数至少二，则它在每个素数处的重数贡献不超过 $D_0$ 的带重数与截断计数之差。
+
+现在把式 \eqref{eq:vojta} 用于正规交叉除子 $D'_0+D'_1$。
+右端的截断计数不超过原支撑并集的截断计数。
+左端用 $h_A\ge-O(1)$ 和
+\[
+ h_{D'_1}(P')\ge N_S(D'_1,P')-O(1)=N_S(D_1,P)-o(n),
+\]
+最后一步因为 $\pi^*D_1-D'_1$ 只含例外除子。
+结合假设即得所求。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:poly-rad} 的根基部分]
+沿前面选取的子列，在
+$V=\mathbb P^d\times(\mathbb P^1)^{r+1}$ 上考虑点
+$(P,X,U_1,\ldots,U_r)$。$P$ 如定理 \ref{thm:rad} 的证明。
+定理 \ref{thm:cuts} 表明它们最终避开每个固定真闭子集，
+因为在坐标和非零、其余变量非零有限的仿射图上，
+每个固定方程都可写成 $X,U_j$ 的劳伦单项式乘以 $\mathbf z$ 的多项式之和。
+各坐标高度为 $O(n)$。
+
+取 $D_0$ 为原来的 $d+2$ 个超平面及所有 $\mathbb P^1$ 因子上的零与无穷大。
+每个 $\mathbb P^1$ 的这两个点与其典范类相消。于是
+$h_{K_V+D_0}=n+o(n)$，而 $N_S(D_0)\le\sum_i\log_2 B_i\le n$。
+在上面的仿射图上，式 \eqref{eq:block-change} 与保留 $U_j$ 一起，
+给出到坐标 $(Y_0,\ldots,Y_d,U_1,\ldots,U_r)$ 的开集同构，
+只需 $U_j\ne0$ 且 $\sum_i L_iY_i\ne0$。因此无重因子多项式 $F$ 的零除子
+在此图上是约化的，取其闭包为 $D_1$。
+
+在 $S$ 外 $X,U_j$ 均为单位，点的约化留在这张图内。
+除去有限个坏素数，$D_1$ 的带重数局部贡献恰是
+$v_p(F(\mathbf B))\log_2 p$。因 $D_1$ 是约化并集的子除子，
+它的带重数与截断计数之差也由引理 \ref{lem:snc} 控制为 $o(n)$。
+已证的固定素数估计控制 $S$ 内的有限素数，
+再用整数 $F(\mathbf B)$ 的素因子分解即得式 \eqref{eq:poly-rad}。
+每条假想的失败子列都可如上处理，所以结论一致成立。
+\end{proof}
+

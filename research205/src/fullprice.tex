@@ -1,0 +1,157 @@
+\section{模数、分母与实精度的统一界}\label{sec:fullprice}
+
+整数 $H\ge1$ 是公分母，整数 $M\ge2$ 是整除模数。
+令 $D_N=\sum_{i=1}^N e_i^{\otimes k}$ 是全共享指标。
+本节再次使用两种误差，并且允许目标被任意不被 $M$ 整除的整数 $a$ 放大，
+实误差仍以原目标 $\sqrt N$ 归一化。当前阶数 $k\ge2$ 固定。
+
+\begin{theorem}[对角目标的三个参数]\label{thm:fullprice}
+若
+\begin{equation}\label{eq:full-in}
+ aD_N=Z+G+L,\qquad HZ\text{ 为整数张量},\quad
+ G\in M\Z^{N^k},\quad
+ \|L\|_F\le\epsilon\sqrt N,\quad M\nmid a ,
+\end{equation}
+且 $0\le\epsilon\le\epsilon_0<1$，则
+\begin{equation}\label{eq:full-out}
+ \boxed{\quad
+ \operatorname{pr}_{\C} Z\left(1+\frac{\log H}{\log(M/\epsilon)}\right)
+              \gg_{k,\epsilon_0} N .
+ \quad}
+\end{equation}
+$\epsilon=0$ 时括号取一，且有精确下界
+$\operatorname{pr}_{\C}Z\ge N$。
+对 $a=1$，式 \eqref{eq:full-out} 的左侧因子在分拆秩意义下可达到常数倍精度。
+这里指可以选择不超过给定位数预算的公分母，不要求事先给定其素因子。
+\end{theorem}
+
+这个下界不限制 $M,H,|a|$ 彼此之间或相对于 $N$ 的大小。
+证明的三个环节分别处理小模数、大模数和很高的实精度。
+
+\subsection{三个下界}
+
+\begin{lemma}[精确模对角]\label{lem:exactdiag}
+若整数张量 $U$ 约化到某个素域后是非零标量乘 $D_N$，
+则 $c(U)\ge N$。特别地 $c(aD_N-G)\ge N$。
+\end{lemma}
+\begin{proof}
+把收缩所得的 $N$ 个坐标视作 $dN$ 个变量的齐次多项式，$d=k-1$。
+在每个总次数层上，它们生成的理想的齐次部分由它们与相应次数单项式的乘积张成。
+系数矩阵的秩在模素数约化后不能增加，所以在复数域上商环的希尔伯特函数
+逐项不超过在素域上的值。
+约化后的理想由 $N$ 个变量互不相交的单项式
+$\prod_{j=1}^d x_{j,i}$ 生成。每个保留的单项式必须在每组中至少缺一个变量。
+故到总次数 $B$ 为止，商环维数为 $O_{N,k}((1+B)^{dN-N})$。
+复零集上任一不可约分支的维数若为 $b$，可以从坐标中选 $b$ 个代数无关的函数，
+这些坐标的至多 $B$ 次单项式在商环内仍线性无关，至少有 $\binom{B+b}b$ 个。
+令 $B\to\infty$，即得 $b\le dN-N$。
+对 $aD_N-G$，先除以 $\gcd(a,M)$，再用 $M/\gcd(a,M)$ 的任一素因子。
+\end{proof}
+
+令 $R=\operatorname{pr}_{\Q}Z$。在 $\epsilon=0$ 时引理 \ref{lem:exactdiag}
+和式 \eqref{eq:grpr} 已给出结论。以下设 $\epsilon>0$。
+先证
+\begin{equation}\label{eq:constantmod}
+                    R\log(HM)\gg_{k,\epsilon_0} N .
+\end{equation}
+
+\proofstep{稀疏选择对角编号。}
+令 $\delta=(1-\epsilon_0)/2$。
+至少有 $c_{\epsilon_0}N$ 个对角编号 $i$ 满足 $|L_{i,\ldots,i}|\le1-\delta$，
+因为其余编号至多有 $\epsilon_0^2 N/(1-\delta)^2$ 个。
+对这些好的编号选取一个大小 $n_0\gg_{k,\epsilon_0}N$ 的子集，
+每个位置都限制在此子集上。可使非对角误差张量 $L'$ 的平方范数
+不超过 $\eta n_0$，$\eta>0$ 为事先给定的充分小常数，只依赖 $k,\delta$。
+事实上在 $n_1$ 个好编号中均匀取 $n_0$ 个，任何非对角项的保留概率
+至多为 $(n_0/n_1)^2$，所以只须令 $n_0/n_1$ 足够小。
+不足一个时取一个，非对角误差为零。
+
+对前 $d$ 组变量各坐标独立地以概率 $1/4,1/2,1/4$ 取 $-1,0,1$。
+由平方平均，以 $L'$ 收缩后的范数至多为 $2\sqrt{\eta n_0}$ 为好事件，
+其概率至少为 $1/2$。
+应用引理 \ref{lem:goodcorners} 于限制后的 $HZ$，取 $K=HM$。
+在所给事件上，差向量收缩后的 $Z$ 逐项是 $M$ 的倍数，
+非对角误差收缩后的范数至多为 $2^{d+1}\sqrt{\eta n_0}$。
+若一个编号处的 $d$ 个差都等于正负一，
+该处收缩后的对角贡献为 $\pm(a-L_{i,\ldots,i})$，
+它离 $M\Z$ 至少为 $\delta$。故这样的编号至多有
+$2^{2d+2}\eta n_0/\delta^2$ 个。
+令此上界小于 $2^{-d-1}n_0$。
+无条件独立取样时，这些编号的个数服从参数 $n_0,2^{-d}$ 的二项分布。
+指数型二项尾界说明所给事件的概率至多为 $\exp(-c_k n_0)$。
+对照引理的下界 $b_k(HM)^{-R}$，即得式 \eqref{eq:constantmod}，
+有限多个小 $N$ 用 $R\ge1$ 吸收，因为 $Z=0$ 时对角误差至少为 $\sqrt N$。
+
+\proofstep{用有理逼近控制放大系数。}
+现在证明
+\begin{equation}\label{eq:full-largeM}
+                R\log(HM)\gg_{k,\epsilon_0} N\log M .
+\end{equation}
+若 $\operatorname{pr}_{\C}Z\ge N/2$ 则显然。否则由抽屉原理，
+可取互素整数 $u,v$，满足
+\[
+ 1\le u\le\lfloor\sqrt M\rfloor,\qquad |ua-vM|\le 2\sqrt M.
+\]
+只需将 $ja/M$ 的小数部分按长度 $1/\lfloor\sqrt M\rfloor$ 分组再约分。
+置
+\[
+     T=uZ+uG-vM D_N=(ua-vM)D_N-uL .
+\]
+有 $\|T\|_F\le3\sqrt{MN}$，并且 $T-uZ$ 仍在模 $M$ 的整数格中。
+下面验证不论 $ua-vM$ 多小，均有 $c(T)\gg_{k,\epsilon_0}N$。
+
+若 $u=1$，则 $|a-vM|\ge1$，对 $T/(a-vM)$ 和 $D_N$ 用
+定理 \ref{thm:robust}，其中 $r_*(D_N)=N$。
+若 $u>1$，令 $p$ 为 $u$ 的任一素因子。因为 $p\nmid v$，
+\[
+          (T-uZ)/M=u(G/M)-vD_N
+\]
+是整数张量且模 $p$ 为非零标量乘对角张量。
+引理 \ref{lem:exactdiag} 给出 $\operatorname{pr}_{\C}(T-uZ)\ge N$。
+由分拆秩的次可加性，$\operatorname{pr}_{\C} T\ge N/2$，
+再用式 \eqref{eq:grpr}。这也涵盖了 $ua-vM=0$。
+
+于是定理 \ref{thm:boxrank} 用于 $T,uZ$ 时，对数项至少为
+$\tfrac12\log M-O_{k,\epsilon_0}(1)$。
+对充分大的 $M$ 立得式 \eqref{eq:full-largeM}，其余用式 \eqref{eq:constantmod}。
+
+\proofstep{把小实误差本身当作模一代表。}
+仍设 $\operatorname{pr}_{\C}Z<N/2$。
+因为 $Z+L=aD_N-G$，引理 \ref{lem:exactdiag} 给出
+$\operatorname{pr}_{\C}L\ge N/2$，所以 $c(L)\gg_k N$。
+在定理 \ref{thm:boxrank} 中将 $T,Z,M$ 分别换成 $L,-Z,1$，
+用到的恰是 $L+Z$ 为整数。于是当 $\epsilon$ 充分小时，
+\begin{equation}\label{eq:full-smallE}
+                  R\log H\gg_k N\log(1/\epsilon).
+\end{equation}
+其余情形用 $\log M\ge1$ 即可吸收。与式 \eqref{eq:full-largeM} 合并得到
+$R\log(HM)\gg_{k,\epsilon_0}N\log(M/\epsilon)$。
+对有理张量 $Z$ 用 \cite{ChenYeNew} 的比较，且
+$\log(HM)\le\log H+\log(M/\epsilon)$，即得式 \eqref{eq:full-out}。
+若 $\operatorname{pr}_{\C}Z\ge N/2$，该式直接成立。
+
+\subsection{常数倍精度的反向构造}
+
+\begin{proof}[定理 \ref{thm:fullprice} 上界的证明]
+设 $a=1$，允许 $\log H\le B$。若 $\epsilon=0$，直接取 $Z=D_N$。
+否则取 $b$ 为不小于 $2/\epsilon$ 的最小正 $M$ 倍数。
+有 $\log b\asymp\log(M/\epsilon)$。令
+\[
+                  l=\min\{N,1+\lfloor B/\log b\rfloor\} .
+\]
+将 $N$ 个对角编号切成每组至多 $l$ 个的连续区间。
+对每个区间放一个跨第一个位置与其余位置的外积项，
+只在后面 $k-1$ 个指标同为这个区间中的 $j$、第一个指标也在此区间时取值
+\[
+                             Z_{i,j,\ldots,j}=b^{i-j}.
+\]
+其余位置取零。对角值一，正幂均为 $M$ 的倍数。
+每行负幂的平方和至多为 $1/(b^2-1)\le\epsilon^2$，
+故可满足式 \eqref{eq:full-in}。公分母 $b^{l-1}$ 符合预算，且
+\[
+ \operatorname{pr}_{\Q} Z\le\lceil N/l\rceil
+       \ll 1+\frac{N}{1+B/\log(M/\epsilon)} .
+\]
+与正整数下界一合用，即得在常数倍内的匹配。
+这里的一项允许把后面 $k-1$ 个位置联合计算。下文另行处理逐点的导线模型。
+\end{proof}

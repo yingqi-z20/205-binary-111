@@ -1,0 +1,459 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={反例指数的加法与乘法配对及第十六矩},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 加法与乘法配对}
+\fancyhead[R]{\small\color{muted}从二进截集到加法能量}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\Zt}{\mathbb Z_2}
+\newcommand{\Qt}{\mathbb Q_2}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\hes}{\operatorname{ht}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\ct}{\operatorname{occ}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}反例指数的加法与乘法配对及第十六矩}\par
+\vspace{4pt}
+{\large\color{pine}两个任意稀疏的指数集，相加或相乘后有多少对能通过检查}
+\end{center}
+
+记 $X_m=205\cdot 3^m$，$E$ 为 $X_m$ 的二进制表示中没有 $111$ 的正整数 $m$
+组成的集合。设 $\ct_K(m)$ 是 $X_m$ 最低 $K$ 位中 $111$ 的出现次数，
+允许重叠，不足的位在高端补零。所有对数以 $2$ 为底。
+本文使用配套文稿《二进整数中的投影、独立方向与截集》\cite{proj}，
+从中只需第 1 节的定理 2 和第 6 节的有限层分块论证。
+
+\section{结论}
+
+\begin{theorem}[配对界]\label{th:grid}
+给定任意 $\eta>0$，存在 $c_\eta>0$，使下述结论对所有 $N\ge2$ 成立。
+设 $A,B$ 分别选自两个至多 $N$ 项的整数等差数列，非零公差分别为
+$\Delta_A,\Delta_B$。令
+\[
+ n=\lceil\log N\rceil,\qquad K=2n+v_2(\Delta_A)+v_2(\Delta_B)+3.
+\]
+设 $P(a,b)=a+b+s$ 或 $P(a,b)=ab+s$，$s$ 为任意整数。则
+\begin{align}
+ &\#\{(a,b)\in A\times B:\ P(a,b)>0,\ \ct_K(P(a,b))\le c_\eta n\}
+ \notag\\[-2pt]
+ &\hspace{30mm}\ll_\eta
+ N^\eta\big(|A|+|A|^{15/16}|B|\big).\label{eq:grid}
+\end{align}
+可以互换 $A,B$，两条界同时成立。
+\end{theorem}
+
+例如给定 $0<\beta\le 1$，若两集合至少各有 $N^\beta$ 个元素，则除去至多
+$O_\beta(N^{-\beta/32})$ 比例的配对，每个正值对应的乘积 $205\cdot 3^{P(a,b)}$
+在所看低段内都有 $\gg_\beta\log N$ 次 $111$。取 $\eta=\beta/32$ 即得。
+若把结论中的条件收紧为 $P(a,b)\in E$，可取任意小的 $\eta$，
+故当两集合都有 $N^\beta$ 个元素时，成功比例至多 $N^{-\beta/16+o(1)}$。
+
+\begin{theorem}[任意另一加数]\label{th:moment}
+设 $T\subset E$ 选自一个至多 $N$ 项的整数等差数列，$B\subset\Z$ 为任意有限集。
+写 $R=|T|,\ H=|B|$，记
+\[
+ r(x)=\#\{(t,b)\in T\times B:\ t-b=x\}.
+\]
+对每个 $\eta>0$，有
+\begin{align}
+ \sum_x r(x)^{16}&\ll_\eta N^\eta(H^{16}+RH),\label{eq:16}\\
+ \sum_x r(x)^2 &\ll_\eta N^\eta\big(RH+R^{14/15}H^2\big),\label{eq:2}\\
+ |T+B|,\ |T-B|&\gg_\eta N^{-\eta}R\min(H,R^{1/15}). \label{eq:sum}
+\end{align}
+特别地，令 $B=T$，则加法能量至多 $O_\eta(N^\eta R^{44/15})$，
+和集、差集均至少有 $\gg_\eta N^{-\eta}R^{16/15}$ 个元素。
+\end{theorem}
+
+第十六矩中 $H^{16}$ 项在 $B=T$ 时已由 $x=0$ 一项达到。
+$RH$ 项则是 $r(x)^{16}\ge r(x)$ 所必需的。
+结论不排除孤立反例。若只从 \eqref{eq:sum} 用 $|T-T|\le 2N$ 推出
+$R\ll N^{15/16+o(1)}$，还弱于直接数合法低段所得的界。
+这里新增的限制是反例之间能有多少加法关系。
+
+\section{所用的投影判据}
+
+$\Zt$ 表示二进整数环。令 $\K_p$ 是 $p$ 位合法字的值集，$\alpha=\log\lambda$，
+其中 $\lambda>1$ 且 $\lambda^3=\lambda^2+\lambda+1$。
+$|\K_p|\asymp2^{\alpha p}$，$17\alpha<15$。固定充分大的 $p$，令
+\begin{equation}\label{eq:letters}
+ \Dg=\{(x,(y_i-y_0-e_i)_{1\le i\le15})\bmod 2^p:
+ x,y_0,\ldots,y_{15}\in\K_p,\ e_i\in\{0,1\}\}.
+\end{equation}
+于是 $|\Dg|\le2^{15}|\K_p|^{17}<2^{15p}$。
+按坐标从最低位起每 $p$ 位分块，令 $\Dg^{[L/p]}$ 为每一块都在 $\Dg$ 中的
+$16$ 维 $L$ 位向量集，$p\mid L$。
+对 $\vv\in\Zt^{16}$ 定义
+\[
+ C_L(\vv)=\max_{\tau\in\Zt^{16}}
+ \#\{t\bmod2^L:\ \tau+t\vv\bmod2^L\in\Dg^{[L/p]}\}.
+\]
+取 $\epsilon>0$，若 $C_L(\vv)\le 2^{\epsilon L}$ 就称本层满足计数界。
+它只依赖 $\vv\bmod2^L$，将方向乘以同一个奇单位也不改变此量。
+
+由 \cite[定理 2]{proj}，若 $\vv$ 至少有一个奇坐标，且对某个 $C<\infty$
+有无穷多个 $m$ 满足
+\begin{equation}\label{eq:dioph}
+ 0\ne h\in\Z^{16},\quad\|h\|_\infty\le2^m
+ \quad\Longrightarrow\quad v_2(h\cdot\vv)\le Cm ,
+\end{equation}
+则 $\log C_L(\vv)=o(L)$。其中 $\|h\|_\infty$ 用通常绝对值。
+因此对这样的方向，总有一个有限的 $L$ 满足计数界。下面的关键是只使用
+有限多个 $L$。这允许指数的起点、公差和取样集合同时变化。
+
+\section{在任意较大的集合中选十六个方向}
+
+下文中，有限集 $B'\subset\Zt$ 在模 $2^{w+n}$ 下各点互异并且在模 $2^w$
+下全同，$w\ge0$ 可以很大。给定映射 $g:B'\to\Zt^\times$，满足
+\begin{equation}\label{eq:iso}
+ v_2(g(b)-g(b'))=\sigma+v_2(b-b')\qquad(b\ne b'),\qquad \sigma\in\{1,3\}.
+\end{equation}
+
+\begin{lemma}[统一选取]\label{lem:choose}
+给定 $\epsilon,\xi>0$，存在只依赖这两个参数和 $p$ 的整数 $L_*$，使对充分大 $n$，
+凡 $|B'|\ge 2^{\xi n}$，就存在互异的 $b_0,\ldots,b_{15}\in B'$、
+某个 $w\le l<w+n$ 与某个 $L\le L_*$、$p\mid L$，满足
+\begin{equation}\label{eq:choice}
+ b_i\equiv b_0\bmod 2^l,\qquad
+ \vv=\left(g(b_0),\left(\frac{g(b_i)-g(b_0)}{2^l}\right)_{i=1}^{15}\right),
+ \qquad C_L(\vv)\le 2^{\epsilon L}.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+可假定 $0<\xi\le1$。若结论不成立，可令 $n\to\infty$，使上述例子所需的最小
+$L$ 趋于无穷，没有这样的 $L$ 时记作无穷。固定 $\gamma=\xi/2$。
+在所有深度 $w\le l\le w+n$ 的二进球中，选使
+$2^{\gamma(l-w)}|B'\cap Q|$ 最大的球 $Q$，记 $B_0=B'\cap Q$。
+比较深度 $w$ 即得 $|B_0|\ge 2^{\gamma n}$。特别地 $l<w+n$，
+且 $w+n-l\ge\gamma n$。深度 $l+j$ 的每个子球最多含 $2^{-\gamma j}|B_0|$
+个点，$0\le j\le w+n-l$。
+
+任取 $b_*\in B_0$。令 $u=g(b_*)$，$z(b)=(g(b)-u)/2^l$。
+在 $B_0$ 上均匀取样。取子列使 $u\to u_\infty$，$2^l\to a\in\Zt$，
+且 $z$ 的分布逐层收敛到概率测度 $\omega$。逐层收敛只需对各有限层用对角线法，
+极限的相容概率定义了二进球上的分布。由 \eqref{eq:iso} 与子球界，
+对任意深度 $j$ 的球 $U$，
+\[
+ \omega(U)\le 2^{3\gamma}2^{-\gamma j}.
+\]
+另外 $\omega$ 支持于偶数，故 $u_\infty+a z$ 总是奇数。
+
+独立取 $z_0,\ldots,z_{15}\sim\omega$。以概率一，向量
+\[
+ V=(u_\infty+a z_0,\ (z_i-z_0)_{1\le i\le15})
+\]
+满足 \eqref{eq:dioph}。事实上，若 $h$ 的后十五个系数中有 $h_i\ne0$，
+在 $\|h\|_\infty\le2^m$ 时有 $v_2(h_i)\le m$。给定其余 $z_j$，
+$v_2(h\cdot V)>Cm$ 迫使 $z_i$ 落在深度至少 $(C-1)m$ 的一个球中，
+其中 $C$ 取整数。若只剩首系数，则赋值至多 $m$。
+可能的 $h$ 不到 $3^{16}2^{16m}$ 个。取 $\gamma(C-1)>16$，异常概率在 $m$ 上可求和，
+故几乎处处只有有限多个 $m$ 异常。
+
+取各 $z_i$ 两两不同、位于支集且满足上述条件的一组值，这由无原子性保证。
+选一个使 $C_L(V)\le 2^{\epsilon L}$ 的有限层。再选能区分所有这十六个点、
+深度至少为 $L$ 的小球。沿所选子列，每个球在充分大处都含有某个 $z(b_i)$。
+这些 $b_i$ 互异，同时
+\[
+ g(b_0)=u+2^l z(b_0),\qquad
+ \frac{g(b_i)-g(b_0)}{2^l}=z(b_i)-z(b_0).
+\]
+因此 \eqref{eq:choice} 的向量模 $2^L$ 就是 $V$，矛盾。
+\end{proof}
+
+\section{求和与求积放在同一计算中}
+
+考虑下列两类函数，$U$ 为任意二进奇单位，$k\ge0$，$e$ 为整数。
+\[
+ Y(a,b)=U\,9^{2^k((1+c b)a+e b)},\qquad
+ \begin{cases}
+ c=0,\quad k=0,\quad e=1,\\
+ c=2,\quad k\ge0,\quad e\text{ 任意}.
+ \end{cases}
+\]
+记 $w_0=k+3$，$r$ 是 $U\bmod2^{w_0}$ 的标准代表，
+$f_b(a)=(Y(a,b)-r)/2^{w_0}$。它就是删去 $Y$ 的最低 $w_0$ 位。
+写 $\Lambda=(\log_{\rm e}9)/8$，这里用二进对数级数，$\Lambda$ 是奇单位。
+有
+\begin{equation}\label{eq:g}
+ g_b(a)=f_b'(a)=\Lambda(1+c b)Y(a,b).
+\end{equation}
+固定 $a$，将 $b$ 映到 $g_b(a)$ 满足 \eqref{eq:iso}。
+当 $c=0$ 时用 $v_2(9^z-1)=3+v_2(z)$，得到 $\sigma=3$。
+当 $c=2$ 时，因子 $1+2b$ 的差赋值为 $1+v_2(b-b')$，
+另一个因子的差赋值至少 $3+v_2(b-b')$，故 $\sigma=1$。
+
+若 $b_i\equiv b_0\bmod2^l$，定义
+\begin{equation}\label{eq:curve}
+ F(a)=\left(f_{b_0}(a),\
+ \left(\frac{f_{b_i}(a)-f_{b_0}(a)}{2^l}\right)_{1\le i\le15}\right).
+\end{equation}
+各分量均在 $\Zt$ 中。它有两个统一的性质，对一切 $a,t\in\Zt$ 和 $j\ge1$，
+\begin{align}
+ F(a+2^jt)&\equiv F(a)+2^jt F'(a)\pmod{2^{2j}},\label{eq:Taylor}\\
+ F'(a+2^jt)&\equiv F'(a)\pmod{2^j}.\label{eq:cont}
+\end{align}
+为核对其中除去 $2^l$ 后的精度，把 $f_b(a+z)$ 展为 $z$ 的幂级数。
+对 $h\ge1$，系数为
+\[
+ Y(a,b)\frac{2^{(h-1)w_0}\Lambda^h(1+c b)^h}{h!}.
+\]
+由于 $v_2(h!)\le h-1$，这些系数在 $\Zt$ 中，随 $h$ 增大趋于零。
+从 $b_0$ 换成 $b_i$，系数之差均被 $2^l$ 整除，常数项亦然。
+差商的级数在每个中心都有整系数且系数仍趋于零。
+只保留一次项，及对导数保留常数项，就得到 \eqref{eq:Taylor}、\eqref{eq:cont}。
+所用幂级数恒等式也可由 $\exp(z\log_{\rm e}9)$ 在整数上的取值和连续性得到。
+
+\step{把公共进位消去}
+若 $Y(a,b_i)$ 的相应数字段都合法，$F(a)$ 的 $p$ 位块就会落入
+\eqref{eq:letters}。具体地说，设该块从位号 $j$ 开始，需要检查的原数段是
+\begin{equation}\label{eq:windows}
+ \begin{array}{ll}
+ [w_0+j,w_0+j+p) &\text{在 }Y(a,b_0)\text{ 中},\\
+ {}[w_0+l+j,w_0+l+j+p) &\text{在每个 }Y(a,b_i)\text{ 中，含 }i=0 .
+ \end{array}
+\end{equation}
+因 $f_{b_i}(a)$ 与 $f_{b_0}(a)$ 的最低 $l$ 位相同，删去它们后再相减
+就是 \eqref{eq:curve} 的相应分量。取相减所得数的第 $j$ 位起的块时，
+每个差最多再借一位，这正是 $e_i$。
+
+
+\section{共同通过十六次检查的下标数}
+
+先令 $A',B'$ 是两组二进整数，分别在低 $w_A,w_B$ 位上固定，
+分别在模 $2^{w_A+n},2^{w_B+n}$ 下互异，其中 $w_A,w_B\ge0$。
+只检查 $Y(a,b)$ 最低
+\begin{equation}\label{eq:length}
+ w_0+w_A+n+H_B
+\end{equation}
+位。这里 $H_B$ 是任意严格大于 $B'$ 中两不同点之差的最大赋值的非负整数，
+可取 $w_B+n$，也可取更小的值。
+称一对 $(a,b)$ 通过，若这段中有至多 $c_* n$ 次 $111$。
+
+给定充分小的 $\epsilon,\xi>0$，取引理 \ref{lem:choose} 中的 $L_*$。
+按照 $a\bmod2^{L_*}$ 分组。固定一个非空的组 $A_0$，在组内固定一点 $a_0$。
+将 $g(b)=g_b(a_0)$ 代入引理。一个有序的十六元组若满足
+\eqref{eq:choice}，就称其可用。特别地 $l<H_B$，且任一含至少
+$\lceil2^{\xi n}\rceil$ 个点的 $B'$ 的子集里，都有一个可用的十六元组。
+
+对每个可用元组，共同通过的 $a\in A_0$ 至多有
+\begin{equation}\label{eq:few}
+ O_{\epsilon,\xi}(2^{2\epsilon n})
+\end{equation}
+个，其中 $c_*$ 只需按 $\epsilon,\xi$ 取充分小的正常数。
+事实上，取相应 $l$ 和 $L\le L_*$，则
+$F'(a_0)$ 就是 \eqref{eq:choice} 的方向，
+由 \eqref{eq:cont}，整个组内的导向量模 $2^L$ 都相同。
+从已知的最低 $w_A$ 位开始，直到 $w_A+n$ 位，
+跳至不小于 $\max(w_A,L)$ 的第一个 $L$ 倍数，然后按 $L$ 位分组。
+忽略的首尾共不超过 $3L$ 位。如果从 $j$ 位起的一个完整组内，
+$F(a)$ 的每个 $p$ 位块均在 $\Dg$ 中，
+则已知此前的低位后，按 \eqref{eq:Taylor}，这组至多有 $2^{\epsilon L}$ 种延伸。
+对每个非空前缀，取组内具有该前缀的任一代表来使用 \eqref{eq:Taylor} 即可。
+
+由 \eqref{eq:windows}，所有需要的原数位都在 \eqref{eq:length} 范围中。
+每一个不符合要求的 $p$ 位块，必在所列十七个数字段之一中有一次 $111$。
+固定其中一种段时，不同块检查互不相交的段。
+故至多有 $17 c_* n$ 个 $L$ 位组需要放弃上述限制。
+这给出的延伸数至多
+\[
+ 2^{\epsilon n+3L_*}
+ \sum_{i\le 17 c_* n}\binom{n}{i}2^{iL_*}.
+\]
+令 $h(x)=-x\log x-(1-x)\log(1-x)$。取 $17c_*<1/2$ 且
+$h(17c_*)+17c_*L_*<\epsilon$，即得 \eqref{eq:few}。
+这里即使用了全部 $n$ 个位置来估计选组数，也足以得到结论。
+
+\step{对共同通过数求和}
+令 $d(a)$ 表示与 $a$ 配对通过的 $b\in B'$ 的个数。
+写 $D=\lceil2^{\xi n}\rceil$，设 $n$ 大到 $D\ge16$。
+若 $d(a)\ge D$，在这些邻居中任取 $D$ 个就含有一个可用的十六元组。
+双计数得邻居内可用的有序元组至少有
+\[
+ \frac{\binom{d(a)}D}{\binom{d(a)-16}{D-16}}\ \ge\ (d(a)/D)^{16}
+\]
+个。对 $a\in A_0$ 相加，反过来对每个元组用 \eqref{eq:few}，得到
+\[
+ \sum_{\substack{a\in A_0\\d(a)\ge D}} d(a)^{16}
+ \ll_{\epsilon,\xi}D^{16}|B'|^{16} 2^{2\epsilon n}.
+\]
+用 Hölder 不等式，小度数直接相加，再合并至多 $2^{L_*}$ 个组，
+可得
+\begin{equation}\label{eq:abstract}
+ \sum_{a\in A'}d(a)
+ \ll_{\epsilon,\xi} 2^{(\xi+\epsilon/8)n}
+ (|A'|+|A'|^{15/16}|B'|).
+\end{equation}
+所有常数与 $U,k,e,w_A,w_B$ 无关。
+
+\section{回到整数指数}
+
+任意至多 $N$ 项的整数等差数列，若公差的二进赋值为 $w$，就在模 $2^w$
+下全同，模 $2^{w+n}$ 下互异。对子集也成立。
+将一组这样的数先限于同一奇偶，再写成 $2a'+i$，$i=0,1$，
+所得 $a'$ 可取 $w'=\max(0,w-1)$。这是因为任意不同两项之差的赋值在
+$[w,w+n)$ 中。记 $u=v_2(\Delta_A)$，$v=v_2(\Delta_B)$。
+常数 $205\cdot 3^s$ 在二进整数中是奇单位，$s$ 可为负。
+这里只对 $P(a,b)>0$ 的配对作普通整数解释。
+
+\step{加法}
+写 $a=2a'+i,\ b=2b'+j$，则
+\[
+ X_{a+b+s}=(205\cdot3^{s+i+j})9^{a'+b'}.
+\]
+使用第一类 $Y$，取 $w_A=\max(0,u-1)$，$w_B=\max(0,v-1)$，
+$H_B=w_B+n$。式 \eqref{eq:length} 不超过定理中的 $K$。
+
+\step{乘法，第二个因数为奇数}
+写 $a=2a'+i,\ b=2b'+1$，得到
+\[
+ X_{ab+s}=(205\cdot3^{s+i})9^{(1+2b')a'+i b'}.
+\]
+使用第二类 $Y$，$k=0$，$e=i$，其余参数与加法相同。
+
+\step{乘法，第二个因数为偶数}
+$b=0$ 至多贡献 $|A|$ 对。其余按 $s_0=v_2(b)\ge1$ 分组，
+写 $b=2^{s_0}(1+2b')$，则
+\[
+ X_{ab+s}=(205\cdot3^s)9^{2^{s_0-1}(1+2b')a}.
+\]
+采用 $k=s_0-1$、$e=0$、$w_A=u$、$w_B=\max(0,v-s_0-1)$。
+在每个至少含两个点的组内，任意两不同的 $b'$ 之差的赋值都小于
+$H_B=v+n-s_0-1$，且 $H_B\le w_B+n$。
+所以 \eqref{eq:length} 不超过 $K$。单点组直接用 $|A|$ 估计。
+
+这样的组共 $O(1+n)$ 个。若某个 $b$ 的赋值小于 $v$，则整个数列有相同赋值。
+否则赋值在 $[v,v+n)$ 中的组至多 $n$ 个，另外至多一个元素被 $2^{v+n}$ 整除。
+汇总各组的 \eqref{eq:abstract}，选 $\epsilon,\xi$ 使 $\xi+\epsilon/8<\eta$，
+再用剩下的余量吸收对数因子。取 $c_\eta=c_*$，有限多个小 $n$ 增大隐常数即可。
+交换两个集合时原来的 $K$ 不变，定理 \ref{th:grid} 得证。 \hfill$\square$
+
+
+\section{全体平移交集的第十六矩}
+
+证明定理 \ref{th:moment}。先令 $B$ 位于一个至多 $N$ 项、与 $T$ 所在数列同公差
+的等差数列中。这时 $r$ 的支集位于一个至多 $2N$ 项的等差数列中。
+令 $U_j=\{x:r(x)\ge j\}$，$\theta>0$。
+若 $x\in U_j$，则至少有 $j$ 个 $b\in B$ 使 $x+b\in T\subset E$。
+定理 \ref{th:grid} 给出
+\[
+ j|U_j|\le C_\theta N^\theta
+ (|U_j|+|U_j|^{15/16}H).
+\]
+因此，对 $j\ge 2C_\theta N^\theta$，
+\[
+ |U_j|\le (2C_\theta N^\theta H/j)^{16}.
+\]
+将 $\sum r(x)^{16}$ 按 $2^l\le r(x)<2^{l+1}$ 分组，
+高于门槛的组用此界，每组贡献 $O_\theta(N^{16\theta}H^{16})$。
+总组数为 $O(1+\log N)$，因为 $r(x)\le R\le N$。
+门槛以下的组由 $\sum r(x)=RH$ 估计，贡献
+$O_\theta(N^{15\theta}RH)$。取足够小的 $\theta$ 即得 \eqref{eq:16}。
+
+对于一般有限 $B$，先按 $T$ 所在数列的公差绝对值 $D$ 取剩余类，
+再把每个剩余类按下标切成连续的 $N$ 项一组。记各非空组为 $B_j$，
+相应计数函数为 $r_j$。固定 $x$ 后，$T-x$ 只在一个剩余类中，且至多遇到两个组。
+故 $\sum r(x)^{16}\le 2^{15}\sum_j\sum_x r_j(x)^{16}$。
+由 $\sum_j|B_j|^{16}\le H^{16}$ 即得一般情形。
+
+最后，Hölder 不等式给出
+\[
+ \sum_x r(x)^2\le (RH)^{14/15}\left(\sum_x r(x)^{16}\right)^{1/15}.
+\]
+代入 \eqref{eq:16} 即得 \eqref{eq:2}。由
+$(RH)^2\le |T-B|\sum r(x)^2$ 得到差集下界，把 $B$ 改为 $-B$ 就得到和集下界。
+\hfill$\square$
+
+\section{哪些条件决定了十六这个数}
+
+设 $\mathcal W_p$ 是某条检查规则允许的 $p$ 位块，且每个通过检查的长字的
+每个连续 $p$ 位段都在 $\mathcal W_p$ 中。若一对参数想同时通过 $d$ 次检查，
+消去共同平移后的 $d$ 个坐标至多有
+$2^{d-1}|\mathcal W_p|^{d+1}$ 种块。前面的投影判据要求
+\[
+ (d+1)\limsup_{p\to\infty}p^{-1}\log|\mathcal W_p|<d-1 .
+\]
+取 $d=16$ 对 $111$ 成立。若改为任意一个固定禁字，
+每隔一个字长就检查一次已有严格小于一的增长率，故总有某个有限 $d\ge2$ 适用。
+将前文中的 $16,15,17$ 分别换成 $d,d-1,d+1$，就给出相应的
+$1-1/d$ 次幂配对界。若禁字以零开头，涉及最上端补零时，应先规定使用补零的判据。
+这里没有声称 $16$ 是所有可能方法中的最小值。
+
+\renewcommand{\refname}{配套文稿}
+\begin{thebibliography}{9}
+\bibitem{proj}
+《二进整数中的投影、独立方向与截集》，2026 年 12 月，源文件
+\texttt{project.tex}。其中定理 2 的证明仅用有限群上的熵与整数行列式。
+\end{thebibliography}
+\end{document}

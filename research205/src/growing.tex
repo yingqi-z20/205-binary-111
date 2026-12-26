@@ -1,0 +1,222 @@
+\subsection{次数增长时的双重控制}\label{sec:grow}
+
+单纯的拉格朗日插值有两个问题。分母可能含有奇因子，实系数的绝对值之和也可能指数增长。
+以下同时处理这两个问题。$s=\log_2\lambda$ 如式 \eqref{eq:trib}。
+
+\begin{theorem}[增长次数的插值]\label{thm:grow}
+固定 $M$。设 $d_m\ge1$ 为整数，$d_m=o(n_m^s)$。对无穷多个正偶数 $m$，
+存在一组 $y_i\in\cC_m(M)$、$a_i\in2^{-B_m}\Z$，使
+\begin{equation}
+ f(X_m)=\sum_{i=1}^{J_m}a_i f(y_i)\quad(\deg f\le d_m),
+ \qquad J_m=n_m^{O_M(1)},\quad B_m=o(n_m),\quad
+ \sum_i|a_i|=1+o(1).
+ \label{eq:grow}
+\end{equation}
+因而，若 $q_m\gg n_m$ 且 $\log n_m=o(r_m)$，定义 \ref{def:bridge}
+的构造在此次数范围内不可能存在。
+\end{theorem}
+
+证明使用三个引理。把 $M$ 增大到 $2^vD$，其中 $v\ge9$，$D$ 为固定奇数。
+只取 $m=2Pj$，$P=2^{v-3}$。于是
+\begin{equation}
+ X_m=2^{n_m-1}+205+2^v x,\qquad
+ \ell=n_m-1-v,\quad 0\le x<2^\ell,\quad c=x\bmod D .
+ \label{eq:core}
+\end{equation}
+令 $\cD_\ell(c)$ 为补到 $\ell$ 位后首尾均为零且合法、模 $D$ 余 $c$ 的非负整数。
+用其中任意 $z$ 替换 \eqref{eq:core} 的 $x$，得到的数都属于 $\cC_m(M)$。
+
+固定长度 $b_0=b_0(D)$ 的首尾为零的合法串可以达到每个模 $D$ 剩余类。
+例如取 $2^e\equiv1\pmod D$，$e\ge2$，在位置 $1,1+e,\dots,1+(D-1)e$
+中从头选若干位写 $1$，其余填零，并在高端预留一个零。
+把这种串接在任一首位为零的合法前缀后，就能校正余数。
+所以对所有充分大的 $L$，一致地有
+$\#\cD_L(c)\asymp_D\lambda^L$。
+给定次数 $d\ge1$，取
+\begin{equation}
+ L=\lceil\log_\lambda(d+1)\rceil+C_D,\qquad R=2^L\asymp_D(d+1)^{1/s},
+ \label{eq:length}
+\end{equation}
+常数 $C_D$ 取得足够大，使每个 $\cD_L(c)$ 以及长 $L-b_0$、首位为零的合法串
+各至少有 $d+1$ 个。以下 $\ell\gg_D d+1$，且 $\ell\ge L$，常数均可充分放大。
+记 $V(z)=(1,z,\ldots,z^d)^\mathsf{T}$。
+
+\begin{lemma}[先求出分母可控的解]\label{lem:dyadic}
+对任意 $x\equiv c\pmod D$，有 $V(x)=\sum_i u_i V(z_i)$，
+其中 $z_i\in\cD_\ell(c)$，项数为 $(d+1)^{O_D(1)}$，
+$u_i\in 2^{-B_0}\Z$ 且 $B_0=O_D(d+1)$。暂不限制系数的实大小。
+\end{lemma}
+\begin{proof}
+先在 $\cD_L(c)$ 选 $d+1$ 个不同节点 $z_i$，左补零至 $\ell$ 位。
+拉格朗日系数
+\[
+ u_i=\prod_{j\ne i}(x-z_j)/(z_i-z_j)
+\]
+的分母中 $2$ 的指数至多
+$\sum_{h=1}^{L}\#\{j\ne i:z_j\equiv z_i\bmod 2^h\}
+\ll\sum_{h=1}^{L}\lambda^{L-h}\ll_D d+1$，
+因为低 $h$ 位给定后至多有 $\#\cS_{L-h}$ 种补法。
+还要消除奇分母。
+
+在整数变量 $w=(z-c)/D$ 上用基 $\binom{w}{k}$，$0\le k\le d$。
+记原来 $d+1$ 个节点的取值矩阵行列式为 $A\ne0$。
+它是整数且 $\log(2+|A|)=O_D((d+1)^2L)$，由逐项大小或范德蒙德公式可知。
+我们构造另外一些节点，使在每个奇素数处都能找到可逆的取值矩阵。
+
+先写 $D=U-W$，$U,W$ 都是没有相邻 $1$ 的非负整数。
+为此可取有符号二进制展开。当余数为偶数则输出零并除以二，
+为奇数时选 $\pm1$ 使减去它后能被四整除，再除以二，余数为一时选 $+1$。
+每次奇数步骤后紧接一个零或直接结束，正负部分分别给出 $U,W$。
+把 $d$ 个互不相交且边缘留零的固定长度块放在 $\ell$ 位内，每块可在 $U,W$ 中二选一。
+取低端校正块使所得全部 $2^d$ 个数模 $D$ 余 $c$。
+于是这组数对应的整数变量为
+\[
+ w_\varepsilon=w_0+\sum_{i=1}^d\varepsilon_i\,2^{e_i},
+ \qquad\varepsilon_i\in\{0,1\}.
+\]
+对 $k=0,\ldots,d$，取前 $k$ 个增量的混合差分，其他位固定为零。
+在上述二项式基上的矩阵为三角形，对角元为 $2^{e_1+\cdots+e_k}$。
+故这些取值列模任一奇素数都张成全空间。
+
+对每个奇素数 $p\mid A$，从这些列中挑出 $d+1$ 列组成行列式不被 $p$ 整除的矩阵。
+由克莱姆法则，存在一组分母不含 $p$ 的有理插值系数。把未用位置补零。
+对每个选出的解及原解，取其公分母的奇数部分 $b_i$，原解对应的 $b_i$ 的素因子均整除 $A$。
+于是 $\gcd_i b_i=1$。更精确地，把第 $i$ 组解乘
+$b_i2^{\max(0,B_i-B_0)}$，其中 $B_i$ 是该组公分母的二进指数，
+$B_0$ 是原解的二进指数。这些乘数的最大公因子为一，因原解对应的乘数为奇数。
+取整数贝祖组合使乘数的加权和为一，就得到所需解。
+换基不影响精确恒等式，所选总列数为 $O_D((d+1)^3 L)$。
+\end{proof}
+
+\begin{lemma}[控制实大小的舍入]\label{lem:round}
+若另有实解 $V(x)=\sum_{i=1}^{d+1}v_i V(y_i)$，其中 $y_i\in\cD_\ell(c)$，
+则存在至多 $(\ell+1)^{O_D(1)}$ 项的精确解，节点仍在 $\cD_\ell(c)$ 中，
+系数 $a_i\in2^{-B}\Z$，满足
+\[
+ B=O_D(R+\log(\ell+1)),\qquad
+ \sum_i|a_i|\le\sum_i|v_i|+(\ell+1)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+核心是给取值列之间的实线性关系找到一个由小整数关系构成的基。
+
+\proofstep{短区间内的公分母。}
+在 $[0,2R)$ 中取 $d+1$ 个不同的合法整数 $z_i$。
+对每个正整数 $b\le2R$，同一模 $b$ 类中至多有 $O((2R/b)^s)$ 个这样的数。
+事实上，按长度 $2^{\lfloor\log_2 b\rfloor}$ 的对齐区间分组，
+每个区间至多取一个点，可能的高位前缀数由 \eqref{eq:trib} 控制。
+故对 $A_i=\prod_{j\ne i}|z_i-z_j|$ 有
+\[
+ \log\operatorname{lcm}_i A_i
+ \ll (2R)^s\sum_{p^a\le 2R}\frac{\log p}{p^{as}}\ll R .
+\]
+最后一步由 $\sum_{p^a\le t}\log p=O(t)$ 分段求和，因为 $s<1$。
+这里的初等估计可由 $(u,2u]$ 内的素数之积整除 $\binom{2u}{u}\le4^u$ 再分段求和得到，
+高次幂的总贡献为 $O(\sqrt{t}\log t)$。
+因此，在这些节点上用拉格朗日插值表示另一个 $[0,2R)$ 中整数的取值，
+清除公分母得到的关系的整数系数绝对值之和至多为 $\exp(O_D(R))$。
+这里还用了 $(2R)^d=\exp(O_D(R))$，因为 $d=O_D(R^s)$。
+对所有节点作相同仿射变换不改变插值系数。
+
+\proofstep{连接各层节点。}
+以引理 \ref{lem:dyadic} 的节点和实解的节点为终点。对每个终点，沿其二进制前缀依次向下。
+若已读前缀值为 $H$，未读 $k\ge L$ 位，则选取一组 $d+1$ 个节点
+\[
+ H2^k+u\,2^{k-L},\quad u\in\cD_L(c'),\qquad
+ c'\equiv (c-H2^k)2^{-(k-L)}\pmod D .
+\]
+它们都在 $\cD_\ell(c)$ 内。根层 $H=0,k=\ell$ 共用一组。
+父层和下一层的点一起减去 $H2^k$，再除以 $2^{k-L-1}$，
+前一组变成 $2u$，后一组变成 $b2^L+u'$，其中 $b$ 为下一位。
+这些整数均在 $[0,2R)$ 内且合法。用父层表示每个子层点，
+按上一段得到小整数关系。到 $k=L$ 时，可同样接上原终点，其末 $L$ 位即最后的待插值整数。
+不同列即使同值也可保留不同编号。
+
+从根层开始每加入一列，就加入一个关系，其新列系数非零且其余只用早先的列。
+根层 $d+1$ 列无关，故这些关系构成全体实线性关系的一组基 $K_1,\ldots,K_J$。
+这里 $J+ d+1\le(\ell+1)^{O_D(1)}$，且 $\|K_j\|_1\le\exp(O_D(R))$。
+
+\proofstep{最后舍入。}
+把两个解都补零到同一列集，分别记为 $\mathbf u,\mathbf v$。
+写 $\mathbf v-\mathbf u=\sum t_j K_j$。
+把每个 $t_j$ 舍入为 $2^{-B}$ 的整数倍 $t'_j$，取 $B\ge B_0$
+并使 $2^{-B}\sum_j\|K_j\|_1\le1/(\ell+1)$。
+由上面的界可取 $B=O_D(R+\log(\ell+1))$。
+那么 $\mathbf u+\sum t'_j K_j$ 正好符合要求。这里只需实关系的一组基，
+无须它们生成全部整数关系。
+\end{proof}
+
+\begin{lemma}[寻找实插值稳定的真实乘积]\label{lem:real}
+令 $Q$ 依次取无理数 $\theta=P\log_2 9$ 的连分数收敛分母。
+若 $d=d(Q)\ge1$ 且 $d=o(Q^s)$，则每个充分大的 $Q$ 都可取
+$Q\le j<2Q$，使 \eqref{eq:core} 对应的 $x$ 在 $\cD_\ell(c)$ 上
+有一个 $d+1$ 项的实插值公式，其系数绝对值之和为 $1+o(1)$。
+\end{lemma}
+\begin{proof}
+用 \eqref{eq:length} 确定 $L,R$，令 $a=L-b_0$。
+先取 $d+1$ 个不同的首位为零的合法 $a$ 位串，数值除以 $2^a$ 得 $w_i$。
+对每个 $i$，
+\[
+ \sum_{k\ne i}\frac1{|w_i-w_k|}\ll 2^a\ll R .
+\]
+这是因为整数距离在 $[2^b,2^{b+1})$ 内的串至多有 $O(2^{bs})$ 个，
+可用常数个长度 $2^{b+1}$ 的对齐区间覆盖。
+重排使 $\prod_{k\ne i}|w_i-w_k|$ 在 $i=0$ 处最小。
+
+若 $p/Q$ 为相应收敛分数，则 $\|h\theta-hp/Q\|_{\R/\Z}\le1/Q$
+对 $0\le h<Q$ 成立。所以 $\{\log_2 205+j\theta\}$ 在 $Q\le j<2Q$ 时
+落在一个平移均匀网格的 $1/Q$ 邻域内，且每个网格点都有对应点。
+可取一个 $j$ 使 $X_m/2^{n_m-1}-1$ 与 $w_0$ 相距 $O(1/Q)$。
+若目标在零附近，从右边取一个长 $5/Q$ 的小区间即可避免绕回。
+所有 $w_i$ 均小于 $1/2$。故 $z=x/2^\ell$ 满足 $|z-w_0|=O(1/Q)$。
+
+现在将各 $a$ 位串放到核心最高端，在最低 $b_0$ 位作余数校正，中间补零。
+得到 $y_i\in\cD_\ell(c)$，且 $u_i=y_i/2^\ell=w_i+O_D(2^{-\ell})$。
+因为 $\ell\asymp Q$，扰动后各个距离乘积与原值之比都是 $1+o(1)$，
+这是将相对误差求和并用上面的倒数和估计所得。
+记 $\pi_i=\prod_{k\ne i}|u_i-u_k|$，则 $\pi_0/\pi_i\le1+o(1)$。
+拉格朗日权重 $v_i$ 满足
+\[
+ |v_0|\le\exp\left(|z-u_0|\sum_{k\ne0}|u_0-u_k|^{-1}\right)=1+o(1),
+ \qquad
+ |v_i|=|v_0|\frac{|z-u_0|}{|z-u_i|}\frac{\pi_0}{\pi_i}\quad (i\ne0).
+\]
+若 $z$ 恰为节点直接取该点即可。其余情形因 $R=o(Q)$，
+$|z-u_i|\ge |u_0-u_i|/2$ 对 $i\ne0$ 成立。
+故 $\sum_{i\ne0}|v_i|\ll R/Q=o(1)$。常数多项式表明绝对值之和至少为一。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:grow} 的证明]
+在每段 $Q\le j<2Q$，令 $d=\max_j d_{2Pj}=o(Q^s)$。
+用引理 \ref{lem:real} 选取 $j$，再用引理 \ref{lem:round}，
+因 $R=o(Q)$ 且 $n_m\asymp Q$，便得到核心变量的结论。
+按 \eqref{eq:core} 仿射换元即得 \eqref{eq:grow}。
+最后用引理 \ref{lem:transfer}。
+\end{proof}
+
+\subsection{没有实误差时能说得更多}
+若 \eqref{eq:clean} 中 $L_y=0$，就无须控制系数的实大小。
+引理 \ref{lem:dyadic} 立刻把次数范围提高到
+$d_m=o(\min(n_m,q_m))$，只需 $\log(d_m+1)=o(r_m)$。
+式 \eqref{eq:true} 的实误差仍可以保留。
+
+若式 \eqref{eq:clean} 中 $G_y=L_y=0$，还有一个更强的结论。
+设所有 $Z_y$ 的平面谱值上确界 $\mathcal P(Z_y)\le C$，用 \cite{ATG} 定理 1.1 的记号。
+若可用合法节点数为 $K$，且 $td<K$，则对任意实数 $z$ 有
+\begin{equation}
+ \mathcal P(T_m(z))\le C+\frac{\Delta(S)}t\log_2(td+1).
+ \label{eq:power}
+\end{equation}
+将 $T_m(z)^{\otimes t}$ 按 $td+1$ 个不同的合法节点插值。
+每个谱泛函在张量幂上乘以 $t$，在和上至多加 $\Delta(S)\log_2(td+1)$，
+因为先作直和再合并各点的块即可。最后才取上确界。
+若式 \eqref{eq:true} 也精确，则对 $r_m\gg n_m$，式 \eqref{eq:power}
+甚至排除了 $d_m=o(\lambda^{n_m})$ 的统一构造。事实上，
+沿 \eqref{eq:core} 的指数有 $K\gg_M\lambda^{n_m}$，可取 $t\to\infty$ 且 $td_m<K$。
+这一步对任意块变量也适用，只要合法节点中含各块节点数分别大于相应次数乘 $t$ 的直积，
+右式对数中的因子相应改成各块所用节点数的乘积。
+
+这些结论没有排除直接使用数位的非多项式构造。
+例如用布尔变量 $b_i$ 表示各位，$\sum_i b_i b_{i+1} b_{i+2}$ 在每个合法串上恒为零，
+但作为整数值 $z$ 的函数并没有这里所需的低次多项式表示。
+

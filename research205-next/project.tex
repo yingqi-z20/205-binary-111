@@ -1,0 +1,546 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={二进整数中的投影、独立方向与截集},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 二进整数上的卷积}
+\fancyhead[R]{\small\color{muted}投影与截集}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\Zt}{\mathbb Z_2}
+\newcommand{\Qt}{\mathbb Q_2}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\hes}{\operatorname{ht}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{proposition}[theorem]{命题}
+\begin{document}
+
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}二进整数中的投影、独立方向与截集}\par
+\vspace{4pt}
+{\large\color{pine}九份独立的禁字条件，以及消去共同平移后的十六个坐标}
+\end{center}
+
+在 $\Zt$ 中把第 $0$ 位放在最低端。以模 $2^n$ 的余数代表低 $n$ 位，称这为
+$n$ 层。对向量逐坐标操作。距离取二进距离，在向量上取最大值。对数均以 $2$ 为底。
+记 $\K_n$ 为避开 $111$ 的 $n$ 位字集，$\K\subset\Zt$ 为各层都通过检查的集合。
+按开头的 $0,10,110$ 分类即得
+\[
+ |\K_n|\asymp 2^{\alpha n},\qquad
+ \alpha=\log\lambda=0.87914642\ldots,\qquad
+ \lambda^3=\lambda^2+\lambda+1,\qquad \lambda>1 .
+\]
+本文的论证用有限群上的熵、紧性和整数行列式。与实数上的证明作对照时，可参考
+Corso 和 Shmerkin \cite[命题 3.8]{cs}。下面把二进情形需要的结论从头证明。
+
+\section{截集的三个结论}
+
+\begin{theorem}[独立坐标]\label{th:ind}
+设 $v_1,\ldots,v_d\in\Zt$ 在 $\Q$ 上线性无关。对任意 $\tau_i\in\Zt$，
+\[
+ \#\{t\bmod 2^n:\ v_i t+\tau_i\bmod 2^n\in\K_n,\ 1\le i\le d\}
+ \le 2^{(D_d+o(1))n},\qquad D_d=\max(0,1-d(1-\alpha)).
+\]
+$o(1)$ 对所有平移一致。对每个这样的方向，都有某组固定平移使相应无限截集的 Hausdorff
+维数等于 $D_d$。特别地，$d=9$ 时，对任何平移通过数都只有 $2^{o(n)}$ 或更少。
+\end{theorem}
+
+第二个结论允许各坐标之间有进位联系。称向量 $\vv\in\Zt^d$ 本原，若至少有一个坐标为奇数。
+本文在需要时使用如下条件。存在 $C<\infty$ 和无穷多个正整数 $m$，使
+\begin{equation}\label{eq:dio}
+ 0\ne a\in\Z^d,\quad \|a\|_\infty\le 2^m
+ \quad\Longrightarrow\quad v_2(a\cdot\vv)\le Cm .
+\end{equation}
+这里 $\|a\|_\infty$ 用普通绝对值计算。该条件比有理线性无关更强。
+对固定 $p$，设 $\Dg\subset\{0,\ldots,2^p-1\}^d$ 非空。令 $\Dg^{[k]}$
+为 $\sum_{j=0}^{k-1}2^{jp}U_j$ 的所有取值，$U_j\in\Dg$。
+\begin{theorem}[相关坐标]\label{th:dep}
+设本原向量 $\vv$ 满足 \eqref{eq:dio}，$s=(\log|\Dg|)/p$。则在 $n=kp$ 层有
+\[
+ \sup_{u\in\Zt^d}
+ \#\{t\bmod 2^n:\ u+t\vv\bmod 2^n\in\Dg^{[k]}\}
+ \le 2^{(\max(0,\,s-d+1)+o(1))n}.
+\]
+对平移取最大值时，这个指数等于实际增长指数。
+\end{theorem}
+
+\begin{corollary}[一个自由的共同平移]\label{cor:free}
+设 $\vv=(1,v_1,\ldots,v_{15})$ 满足 \eqref{eq:dio}。对任意固定的平移
+$u_0,\ldots,u_{15}\in\Zt$，以下条件对 $t\bmod 2^n$ 只有 $\le2^{o(n)}$ 个解，
+误差对平移一致。
+\begin{equation}\label{eq:free}
+ \begin{gathered}
+ u_0+t\in\K_n,\qquad
+ \text{存在 }w\in\K_n,\qquad
+ w+u_i+v_i t\in\K_n\quad(1\le i\le15).
+ \end{gathered}
+\end{equation}
+式中所有运算都取模 $2^n$。允许 $w$ 随 $t$ 任意改变。
+\end{corollary}
+
+\begin{proof}
+第 $i$ 个差 $u_i+v_it$ 来自两个合法数相减。在任意对齐的 $p$ 位段内，
+可能有由低段借来的一位。因此向量 $(u_0+t,(u_i+v_i t)_{1\le i\le15})$
+的每个 $p$ 位块都在同一个固定字母表
+\begin{equation}\label{eq:alphabet}
+ \Dg_p=\left\{\left(x,(y_i-y_0-e_i)_{1\le i\le15}\right)\bmod2^p:
+ x,y_0,\ldots,y_{15}\in\K_p,\quad e_i\in\{0,1\}\right\}.
+\end{equation}
+其大小至多 $2^{15}|\K_p|^{17}$。由于 $17\alpha<15$，可固定充分大的 $p$
+使 $(\log|\Dg_p|)/p<15$。用定理 \ref{th:dep}，末尾不足一块的部分至多另乘常数。
+\end{proof}
+
+这个推论保留的只是 $t$ 的计数。若连 $w$ 一同计数，零平移时单取 $t=0$
+就有 $|\K_n|$ 个解。后文会给出适用于曲线的有限层版本。
+
+
+\section{投影的熵与卷积}
+
+固定 $q>1$。记 $G_n^r=(\Z/2^n\Z)^r$，$\mu[n]$ 表示 $\Zt^r$ 上概率分布在
+$G_n^r$ 上的像。在有限集合上置
+\[
+ M_q(\sigma)=\sum_x\sigma(x)^q,\qquad
+ H_q(\sigma)=-\frac{\log M_q(\sigma)}{q-1}.
+\]
+$H_q$ 随平移不变。由凸性，若若干分布都有 $H_q\ge h$，则其混合也有
+$H_q\ge h$。特别地，与任意独立随机量相加都不会降低 $H_q$。
+
+设 $Z_j$ 独立同分布于 $\Zt^r$ 的一个有限子集，定义
+\begin{equation}\label{eq:iid}
+ \mu=\law\left(\sum_{j\ge0} 2^{pj}Z_j\right),\qquad
+ \mu^{(n)}=\law\left(\sum_{0\le j<n/p} 2^{pj}Z_j\right)\quad(p\mid n).
+\end{equation}
+给定低 $i$ 位后，接下来 $l$ 位的分布是 $\mu[l]$ 的各平移的混合，其中 $p\mid i$。
+这是因为前 $i/p$ 项的高位贡献为某个平移，余项除去 $2^i$ 后有独立的原分布。
+因此按低位分组给出
+\[
+ M_q(\mu[i+l])\le M_q(\mu[i]) M_q(\mu[l]).
+\]
+于是对 $p$ 的倍数有
+\begin{equation}\label{eq:rate}
+ D_q(\mu)=\lim_n H_q(\mu[n])/n=\sup_n H_q(\mu[n])/n\in[0,r] .
+\end{equation}
+由 $H_q$ 在加细分割时不减，对任意 $n$ 也有同样的极限。称矩阵
+$P\in\Zt^{j\times r}$ 满射，若其模二秩为 $j$，此时它在每个有限层都是满射。
+$P\mu$ 表示像分布，仍有形式 \eqref{eq:iid}。允许 $j=0$，此时率为零。
+
+\begin{lemma}[投影留有余量时的卷积]\label{lem:flat}
+假设 $r\ge1$，且对每个满射 $P:\Zt^r\to\Zt^{r-1}$ 都有
+\begin{equation}\label{eq:gap}
+ D_q(\mu)<1+D_q(P\mu).
+\end{equation}
+对每个 $\theta>0$，存在 $\kappa>0$，使充分大的 $n$ 及 $G_n^r$ 上的任意分布 $\nu$
+满足
+\[
+ \max_y \nu(y)\le 2^{-\theta n}
+ \quad\Longrightarrow\quad
+ H_q(\mu[n]*\nu)\ge H_q(\mu[n])+\kappa n .
+\]
+\end{lemma}
+
+\begin{proof}
+记 $D=D_q(\mu)$。只需考虑 $0<\theta\le r$。
+先得出对 $P$ 一致的余量。对于固定的 $l$，$H_q((P\mu)[l])$
+仅依赖于 $P\bmod 2^l$。由 \eqref{eq:rate}、\eqref{eq:gap} 与满射全体的紧性，
+存在 $\rho>0$，对所有充分大的 $p$ 倍数 $l$ 以及一切满射 $P$ 都有
+\begin{equation}\label{eq:gapuniform}
+ H_q((P\mu)[l])\ge(D-1+4\rho)l .
+\end{equation}
+确切地说，先用有限子覆盖选出有限个见证长度，每个见证处的比率都比 $D-1$
+严格大。把 $l$ 分为该见证长度的若干段和一个余段，应用超可加性即可。
+
+\step{变分公式}
+用 $\HH$、$\MI$、$\KL$ 表示 Shannon 熵、互信息和相对熵，后者以 $2$ 为底。
+定义
+\[
+ \Jq(f;\sigma)=\HH(f)+\frac{q}{q-1}\KL(f\Vert\sigma).
+\]
+若 $f$ 不绝对连续于 $\sigma$，则右端取正无穷。直接展开给出
+\begin{equation}\label{eq:vari}
+ \Jq(f;\sigma)
+ =H_q(\sigma)+\frac{1}{q-1}
+ \KL\big(f\,\big\Vert\,\sigma^q/M_q(\sigma)\big).
+\end{equation}
+其中幂是逐点的。故最小值为 $H_q(\sigma)$。
+
+\step{反设卷积只增加次线性量}
+沿一列 $n\to\infty$ 设 $\max\nu\le 2^{-\theta n}$ 且
+$H_q(\mu[n]*\nu)\le H_q(\mu[n])+o(n)$。写 $\sigma=\mu[n]$。
+把独立分布 $\sigma\times\nu$ 按
+$(\sigma*\nu)(x+y)^{q-1}/M_q(\sigma*\nu)$ 加权，得到随机对 $(X,Y)$。
+令 $S=X+Y$。新分布下，给定 $S$ 的条件分布与原来相同，而 $S$ 的边缘分布是
+\eqref{eq:vari} 中的极小者。因此相对熵的链式法则给出下述等式，记号
+$\Jq(X;\sigma)$ 等均按分布理解。
+\begin{align}
+ H_q(\sigma*\nu)
+ &=\HH(S)+\frac{q}{q-1}\KL\big(\law(X,Y)\Vert\sigma\times\nu\big)\notag\\
+ &=\Jq(X;\sigma)+\frac q{q-1}\KL(Y\Vert\nu)
+   +\frac{1}{q-1}\MI(X;Y)+\MI(S;Y). \label{eq:decomp}
+\end{align}
+第二步使用 $\HH(S\mid Y)=\HH(X\mid Y)$。每个附加项非负，故
+\begin{equation}\label{eq:small}
+ \Jq(X;\sigma)=Dn+o(n),\quad
+ \MI(X;Y)+\MI(S;Y)=o(n),\quad
+ \HH(Y)\ge\theta n-o(n).
+\end{equation}
+最后一式还用了 $\HH(Y)+\KL(Y\Vert\nu)=\mathbb E[-\log\nu(Y)]$。
+
+\step{固定长度的块}
+从最低位起将 $X,Y,S$ 切成 $l$ 位块，$p\mid l$，末端余块可较短。
+令 $F_i=(X_{<i},Y_{<i})$ 表示此前的块，已知 $F_i$ 后 $S_i$ 与
+$X_i+Y_i\bmod 2^l$ 相差已知进位。因为 $(X_{<i},Y_{<i})$ 与
+$(S_{<i},Y_{<i})$ 相互确定，用链式法则及减少条件使熵不减得到
+\begin{align}
+ \sum_i\big(\MI(X_i;Y_i\mid F_i)+\MI(S_i;Y_i\mid F_i)\big)
+ &\le \MI(X;Y)+\MI(S;Y),\label{eq:ibl}\\
+ \sum_i\HH(Y_i\mid F_i)&\ge\HH(Y\mid X).\label{eq:ybl}
+\end{align}
+令 $f_i$ 为给定 $F_i$ 后 $X_i$ 的分布，$\sigma_i$ 为原分布 $\sigma$
+在相同的 $X_{<i}$ 下的条件分布。对完整块，$\sigma_i$ 是 $\mu[l]$
+的平移的混合。相对熵和熵分别用链式法则得到
+\begin{equation}\label{eq:jbl}
+ \sum_i\mathbb E\Jq(f_i;\sigma_i)
+ =\Jq(X;\sigma)+\frac{1}{q-1}\sum_i\MI(X_i;Y_{<i}\mid X_{<i})
+ \le Dn+o(n) .
+\end{equation}
+这是因为末项中的互信息之和至多 $\MI(X;Y)$。
+
+
+\step{有分支的块必须多付出熵}
+在 $G_l^r$ 上取一对 $(U,V)$，令 $f=\law(U)$，$\sigma'$ 为 $\mu[l]$ 的平移的混合。
+将 $\rho$ 减小到小于 $1/4$，
+令 $b$ 为不超过 $\rho l$ 的最大 $p$ 倍数，取 $l$ 大到使 $b>0$。考虑条件
+\begin{equation}\label{eq:branch}
+ \HH(V\bmod 2^b)\ge\theta b/2.
+\end{equation}
+若它成立，且 $\MI(U;V)=\MI(U+V;V)=0$，则 $f$ 在 $V$ 的支集的任意两点
+之差下平移不变。事实上给定任一支集点 $y$ 后，$U+V$ 的分布既是 $f$ 平移 $y$，
+又与 $y$ 无关。
+由 \eqref{eq:branch}，支集有两点在低 $b$ 位上不同。
+因此对某个 $a<b$，存在一个差可写作 $2^a u$，$u$ 本原。取满射 $P$ 以 $\Zt u$ 为核，
+将奇数坐标用作主元即可。每条 $P$ 的纤维内，$f$ 在一个阶为
+$2^{l-a}$ 的子群下不变。所以
+\[
+ \HH(f)\ge \HH(Pf)+l-a,\qquad
+ \Jq(f;\sigma')\ge H_q(P\sigma')+l-a\ge (D+3\rho)l.
+\]
+第二式用了相对熵的数据处理不等式、\eqref{eq:vari} 和 \eqref{eq:gapuniform}。
+联合分布及 $\sigma'$ 的可能值组成紧集，互信息连续，$\Jq$ 下半连续。
+因而在 \eqref{eq:branch} 下，只要
+$\MI(U;V)+\MI(U+V;V)\le c_l$，就有 $\Jq(f;\sigma')\ge(D+2\rho)l$，
+其中 $c_l>0$ 可以依赖 $l$。其他完整块也总有 $\Jq(f;\sigma')\ge H_q(\mu[l])$。
+
+\step{移动分块起点}
+需要让许多块的前 $b$ 位确实有分支。取 $l$ 为充分大的 $p$ 倍数，
+将 \eqref{eq:ybl} 先用于长为 $p$ 的小块。去掉总长 $O(l)$ 的两端。
+从 $0,p,\ldots,l-p$ 中等概率选一个偏移，再每 $l$ 位划分一个完整块。
+中间每个 $p$ 位小块落在某个大块的前 $b$ 位中的概率为 $b/l$。
+给定大块以前的 $X,Y$ 后，前 $b$ 位的 $Y$ 的熵至少是所含小块给定其各自过去的熵之和。
+故可选一个偏移，使完整块满足
+\[
+ \sum_i\HH(Y_i\bmod2^b\mid F_i)
+ \ge (b/l)(\theta n-o(n)-O(l)).
+\]
+此偏移仍为 $p$ 的倍数，把起始余块也放进分割时，
+\eqref{eq:ibl}、\eqref{eq:jbl} 依旧成立，且每个完整块的参考分布仍有同样的混合性质。
+由于 $b$ 位向量的熵至多 $rb$，对充分大 $n$，平均到完整块编号与其过去，
+至少 $\theta/(3r)$ 的比例满足 \eqref{eq:branch}。
+再由 \eqref{eq:ibl} 和 \eqref{eq:small}，在固定 $l$ 后，互信息之和超过
+$c_l$ 的块和过去只占 $o(1)$。
+取 $l$ 大到使 $H_q(\mu[l])/l>D-\rho\theta/(4r)$。
+至少 $\theta/(4r)$ 的比例享有 $(D+2\rho)l$ 的下界，代回 \eqref{eq:jbl} 即矛盾。
+\end{proof}
+
+\section{有限和在更细层的熵}
+
+\begin{lemma}\label{lem:fine}
+在引理 \ref{lem:flat} 的假设下，对每个固定整数 $R\ge2$，
+沿 $p$ 的倍数有
+\[
+ H_q(\mu^{(n)}[Rn])=D_q(\mu)n+o(n).
+\]
+\end{lemma}
+
+\begin{proof}
+记 $D=D_q(\mu)$，$l=(R-1)n$。给定前 $n$ 位 $x$，令 $\nu_x$ 是
+$\mu^{(n)}$ 的随后 $l$ 位条件分布。在 $\mu$ 下，相应的分布是
+$\nu_x*\mu[l]$。记 $a_x=\mu[n](x)^q/M_q(\mu[n])$。则
+\[
+ \sum_x a_x \frac{M_q(\nu_x*\mu[l])}{M_q(\mu[l])}
+ =\frac{M_q(\mu[Rn])}{M_q(\mu[n])M_q(\mu[l])}
+ =2^{-o(n)}.
+\]
+左边每个比值至多一。对固定 $\theta>0$，引理 \ref{lem:flat} 表明
+$\|\nu_x\|_\infty\le2^{-\theta l}$ 的项的总贡献指数小。
+故其余项的 $a_x$ 总和至少 $2^{-o(n)}$，每项都有
+$M_q(\nu_x)\ge 2^{-q\theta l}$。于是
+\[
+ \frac{M_q(\mu^{(n)}[Rn])}{M_q(\mu[n])}
+ =\sum_x a_x M_q(\nu_x)\ge 2^{-o(n)-q\theta l}.
+\]
+另一方向比值至多一。先令 $n\to\infty$，再令 $\theta\downarrow0$ 即得。
+\end{proof}
+
+
+\section{从精细层上的分离到截集计数}
+
+现在 $Z_j$ 取自 $\Zt^d$。若 $L:\Zt^d\to\Zt^r$ 满射，则
+$L\mu$ 有形式 \eqref{eq:iid}，且其有限和为 $L\mu^{(n)}$。
+设 $L\vv=0$。以下归纳中，任何进一步的满射投影 $PL$ 也满足这一条件。
+
+\subsection{相关坐标}
+
+取 $Z_j$ 在定理 \ref{th:dep} 的 $\Dg$ 上均匀分布。我们证明
+\begin{equation}\label{eq:projgen}
+ D_q(L\mu)\ge \min\{r,\ s-(d-1-r)\},\qquad 0\le r\le d-1 .
+\end{equation}
+从 $r=0$ 开始归纳。若存在满射 $P:\Zt^r\to\Zt^{r-1}$ 使
+$D_q(L\mu)\ge1+D_q(PL\mu)$，则由归纳假设直接得证。
+否则对 $L\mu$ 应用引理 \ref{lem:fine}。
+
+\step{行列式给出重数界}
+记 $h=d-r$。取满足 \eqref{eq:dio} 的 $m$，取不超过 $m/(2d)$ 的最大 $p$ 倍数 $n$。
+固定充分大的整数 $R$，使 $Rn>Cm$ 对充分大的这些 $m$ 成立。
+取 $[0,2^n)^d$ 中所有映到同一模 $2^{Rn}$ 像的整数点。它们的差在 $\Q$
+上的秩至多 $h-1$。否则取 $h$ 个线性无关的差 $w_1,\ldots,w_h$。
+在 $\Zt$ 上作可逆换基，使 $L$ 是取最后 $r$ 个坐标的映射。
+在这一基下 $w_1,\ldots,w_h,\vv$ 的最后 $r$ 个坐标都被 $2^{Rn}$ 整除。
+因此它们的所有 $h+1$ 阶子式都被 $2^{Rn}$ 整除，换回原基也成立。
+
+取 $w_1,\ldots,w_h$ 的一个非零 $h$ 阶子式，再加一个坐标，沿 $\vv$ 展开，
+得到 $2^{Rn}\mid a\cdot\vv$，其中 $a\in\Z^d$ 非零，且
+$\|a\|_\infty\le h!2^{nh}\le2^m$，矛盾。
+选出不超过 $h-1$ 个能在差空间上分离各点的坐标，故纤维大小至多
+$2^{(h-1)n}$。这里 $r\ge1$，所以有可添加的坐标。
+
+$\mu^{(n)}$ 在 $2^{sn}$ 个不同的整数向量上均匀。上述重数界给出
+\[
+ H_q((L\mu^{(n)})[Rn])\ge (s-h+1)n.
+\]
+这也可由最大原子不超过 $2^{-(s-h+1)n}$ 看出。
+引理 \ref{lem:fine} 只需沿所选的无穷子列使用，便得到 \eqref{eq:projgen}。
+
+\step{最大的纤维}
+取 $r=d-1$、核为 $\Zt\vv$ 的满射 $L$。任一最高质量原子都满足
+\[
+ \|(L\mu)[n]\|_\infty
+ \le M_q((L\mu)[n])^{1/q}
+ \le 2^{-(1-1/q)(\min(d-1,s)-o(1))n}.
+\]
+对 $p\mid n$，乘以 $2^{sn}$ 即为最大纤维的计数上界。
+先让 $n\to\infty$，再让 $q\to\infty$，即得定理 \ref{th:dep}。
+另一方面至少有一条纤维非空，平均纤维大小为 $2^{(s-d+1)n}$，
+所以取最大的指数精确。 \hfill$\square$
+
+\subsection{独立坐标}
+
+这里只假定 $\vv$ 的坐标在 $\Q$ 上线性无关。
+先取 $Z_j$ 的各个坐标相互独立，在同一非空集
+$W\subset\{0,\ldots,2^p-1\}$ 上均匀。写 $\beta=(\log |W|)/p$。
+将证明
+\begin{equation}\label{eq:projind}
+ D_q(L\mu)\ge\min\{r,(r+1)\beta\},\qquad 0\le r\le d-1 .
+\end{equation}
+同样从 $r=0$ 起归纳。如果存在降一维的满射 $P$ 使
+$D_q(L\mu)\ge 1+D_q(PL\mu)$，则 $1+\min(r-1,r\beta)\ge\min(r,(r+1)\beta)$；
+余下情况仍可应用引理 \ref{lem:fine}。
+
+选取 $r$ 个模二无关的列，左乘可逆矩阵，并重新排列坐标，把 $L$ 写成
+$(I_r\,|\,B)$。若 $B$ 的所有元素都在 $\Q$ 中，则 $L\vv=0$
+给出非零有理关系。故存在一列含有某个 $a\in\Zt\setminus\Q$。
+只看 $I_r$ 的各列与这一列，一共有 $r+1$ 个坐标。
+
+\step{两变量分离}
+存在无穷多个 $p$ 倍数 $n$，使对 $|u|,|w|<2^n$ 的整数有
+\[
+ u+aw\equiv0\bmod 2^{3n}
+ \quad\Longrightarrow\quad u=w=0 .
+\]
+否则对每个充分大的 $p$ 倍数 $n$ 选一组非零解 $(u_n,w_n)$，必有 $w_n\ne0$。
+相邻两组的行列式模 $2^{3n}$ 为零，而普通绝对值至多 $2^{2n+p+1}$，
+所以从某处起全都为零。比值 $u_n/w_n$ 最终恒等于固定有理数，但
+$v_2(u_n/w_n+a)>2n$，与 $a$ 无理矛盾。
+
+在这些 $n$ 上，所选 $r+1$ 个坐标的有限和投影到 $3n$ 层是单射。
+确实，先看含 $a$ 的那一行可知该行主元坐标和额外坐标的差为零，
+再看其余行即可。其余坐标独立相加，不能降低 $H_q$。
+所以 $H_q((L\mu^{(n)})[3n])\ge(r+1)\beta n$，得到 \eqref{eq:projind}。
+
+用 $W=\K_p$，取 $\vv$ 本原及 $r=d-1$，按上节最大的纤维论证得到
+$\max(0,d\beta-d+1)$ 的上界。任意长度可先去掉最上面不足 $p$ 位，至多差常数因子。
+最后令 $p\to\infty$。若 $\vv$ 各坐标都有公因子 $2^a$，先固定输出的低 $a$ 位，
+再去掉它们，将方向除以 $2^a$，代价至多 $2^a$。这就证明了定理 \ref{th:ind}
+的上界。 \hfill$\square$
+
+
+\section{达到维数上界的固定平移}
+
+先设 $D_d>0$。若定理 \ref{th:ind} 的所有无限截集都有维数严格小于某个
+$\gamma\in(0,D_d)$，则每个平移 $\tau$ 的截集都可用有限个互不包含的正深度二进球覆盖，
+满足
+\[
+ \sum_j 2^{-\gamma l_j}<1/2 ,
+\]
+其中 $l_j$ 是球的深度。这里用了截集的紧性，空集可取空覆盖。
+对某个 $m\ge \max_j l_j$，通过前 $m$ 层的全部点也都落在这些球内，
+否则取收敛子列即得覆盖外的无限解。空覆盖的情形同理。
+这个有限结论对同一 $\tau\bmod 2^m$ 都成立。
+由平移空间紧性，所有平移都可用有限份这样的数据处理，且 $m$ 一致有界。
+
+记 $C(n)$ 为对平移取最大的 $n$ 层通过数。对充分大的 $n$，取达到 $C(n)$
+的平移及相应覆盖。每个球内写 $t=t_0+2^{l_j}u$，删去各坐标低 $l_j$ 位后，
+剩余条件蕴含同一方向、另一平移下的合法性，故
+\[
+ C(n)\le\sum_j C(n-l_j).
+\]
+由归纳 $C(n)\ll2^{\gamma n}$。然而均匀平均所有平移给出的计数为
+$2^n(|\K_n|/2^n)^d\asymp2^{D_dn}$，矛盾。
+
+为得到端点，若所有无限截集的维数都严格小于 $D_d$，
+就直接取 $\gamma=D_d$ 重复上述有限覆盖步骤。由于数据只有有限份，
+可以再将指数统一减小到某个正的 $\gamma'<D_d$，使每份的和仍小于一。
+这仍给出矛盾。若 $D_d=0$，零平移时 $t=0$ 即为解。定理 \ref{th:ind} 得证。
+\hfill$\square$
+
+\section{曲线与有限层的稳定性}
+
+对 $p\mid L$，令 $C_L(\vv,\Dg)$ 为定理 \ref{th:dep} 中在 $n=L$ 层
+对平移取最大的计数。这个量只依赖 $\vv\bmod2^L$。
+若 $\log C_L\le\epsilon L$，则对任何给定的低 $j$ 位，只要接下来的 $L$ 位
+由同方向的仿射式给出且服从 $\Dg^{[L/p]}$，就只有 $2^{\epsilon L}$ 种延伸。
+这个简单的有限判据无需知道无穷层误差的收敛速度。
+
+\begin{proposition}[局部曲线界]\label{prop:local}
+设向量函数 $F:\Zt\to\Zt^d$ 满足
+\[
+ F(t+2^ju)\equiv F(t)+2^j u F'(t)\pmod {2^{2j}}
+ \qquad(j\ge1,\ t,u\in\Zt).
+\]
+令 $L$ 是 $p$ 的倍数。在某个深度 $h$ 的球上，若每个 $F'(t)$
+均为本原向量且 $C_L(F'(t),\Dg)\le2^{\epsilon L}$，
+则对 $n\ge h$，给定属于此球的一组低 $h$ 位，
+对任何平移 $\tau$，使 $F(t)+\tau$ 的前 $\lfloor n/p\rfloor$
+个 $p$ 位块都在 $\Dg$ 中的 $t\bmod2^n$ 至多有
+\[
+ 2^{\epsilon(n-h)+3L}.
+\]
+若至多 $B$ 个 $p$ 位块不在 $\Dg$ 中，也有上界
+\[
+ 2^{\epsilon(n-h)+3L}
+ \sum_{i=0}^{\min(B,J)}\binom{J}{i}2^{Li},
+ \qquad J=\lfloor(n-h)/L\rfloor .
+\]
+\end{proposition}
+
+\begin{proof}
+从不小于 $\max(h,L)$ 的最小 $L$ 倍数开始，每次向上延伸 $L$ 位，
+最后不足一组的位任取。跳过的首尾总长至多 $3L$。
+在从 $j$ 位起的一个完整组中，已知低 $j$ 位后，取该球中任一代表 $t$，
+按假设，接下来一组是 $u\bmod2^L$ 的仿射函数，斜率为 $F'(t)$。
+每个不含坏块的组用有限判据，含坏块的组至多 $B$ 个，选择这些组并用平凡界即得。
+\end{proof}
+
+对独立坐标，定理 \ref{th:ind} 也给出相同的有限判据，只需把
+$C_L$ 换成 $\K_L^d$ 对应的最大计数，斜率可以不本原。
+由此可得一个与指数直接相关的推论。
+
+\begin{corollary}[多项指数检查的二进参数]\label{cor:curve}
+设 $b_1,\ldots,b_d$ 为互异的非零整数，$c_1,\ldots,c_d$ 为非零有理数且都在 $\Zt$ 中。
+集合
+\[
+ \{t\in\Zt:\ c_i\,9^{b_i t}\in\K,\ i=1,\ldots,d\}
+\]
+的填充维数至多 $D_d$。特别地，可以取 $c_i=205\cdot9^{a_i}$，$a_i\in\Z$。
+\end{corollary}
+
+\begin{proof}
+二进幂由连续延拓定义。$v_2(9^t-9^u)=3+v_2(t-u)$ 对整数由逐次平方推出，
+再由连续性推广，因此 $t\mapsto9^t$ 单射。二进对数
+$\log_{\rm e}9=\sum_{k\ge1}(-1)^{k-1}8^k/k$ 的赋值为 $3$。
+将 $9^{b_i 2^j u}$ 按二进指数级数展开，二次及以上项模 $2^{2j}$ 消失，
+故导向量是
+\[
+ (\log_{\rm e}9)\,(b_i c_i (9^t)^{b_i})_{1\le i\le d}.
+\]
+除去使 $9^t$ 为代数数的至多可数个点，任一有理关系都会给出超越数 $9^t$
+满足的非零 Laurent 多项式，故各坐标有理线性无关。
+对每个这样的点与固定 $\epsilon>0$，由定理 \ref{th:ind} 选一个 $L$，
+使 $\K_L^d$ 对应的最大计数至多 $2^{(D_d+\epsilon)L}$。
+导向量模 $2^L$ 在某个邻域内不变。照命题 \ref{prop:local} 的分组证明，
+该球中解集的上盒维数至多 $D_d+\epsilon$。
+二进球只有可数多个，另把例外点逐个纳入可数覆盖，最后令 $\epsilon\downarrow0$ 即可。
+\end{proof}
+
+填充维数对可数并稳定。普通整数本来就是可数集，因而上个推论自身
+没有给出普通整数解的区间计数。另文在对两个变量作检查时选取统一的有限判据，
+以获得整数上的计数界。
+
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{9}
+\bibitem{cs} E. Corso and P. Shmerkin,
+\href{https://arxiv.org/abs/2409.04608}{Dynamical self-similarity, $L^q$-dimensions
+and Furstenberg slicing in $\mathbb R^d$}, arXiv:2409.04608.
+\end{thebibliography}
+\end{document}

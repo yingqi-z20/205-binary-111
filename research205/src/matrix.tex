@@ -1,0 +1,1478 @@
+\input{preamble}
+\hypersetup{pdftitle={三的幂与合法平方的有理函数矩阵比较},pdfsubject={联合窗口的算术、几何谱与两误差下界}}
+\fancyhead[L]{\small\color{graytext}三的幂与合法平方}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{结果概览}{mat-open}
+\noindent{\color{teal}\bfseries 研究稿\quad 2026 年 12 月}\par
+\vspace{14pt}
+\noindent{\color{ink}\fontsize{22}{30}\selectfont\bfseries
+三的幂与合法平方的有理函数矩阵比较}\par
+\vspace{7pt}
+\noindent{\large\color{graytext}用算术张量几何检验一种证明 $205\cdot3^m$ 必含 $111$ 的方法}\par
+\vspace{9pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{7pt}
+\noindent\textbf{问题仍未解决。}
+称一个二进制串合法，若它不含连续三个 $1$。
+$X_m=205\cdot3^m$ 在奇数指数时模八余七。现在令 $m$ 为正偶数，
+$W_*=3^{m/2}$，$k=\lfloor\log_2 W_*\rfloor$。
+若 $X_m$ 合法，它必须是 $205$ 倍的平方，具有指定的长度，
+并满足全部三进整除条件。能否利用算术张量几何（ATG），
+证明真实底数 $W_*$ 能够完成某些合法平方的底数无法完成的乘法任务？
+
+\medskip
+\noindent\textbf{一种强的检验。}
+取一个独立均匀的整数向量 $u$，同时读取
+\[
+                         u,\qquad M(W)u+C\bmod 2^B ,
+\]
+其中 $B=O(k)$，$M$ 是任意固定有理函数矩阵，分母为二进单位。
+例如可以把乘 $X_m$、乘 $W_*$、乘 $(W_*+2)^{-1}$ 以及这些运算的
+任意固定线性组合放在一起。
+把各行切成固定个数的数位段，分给平面上的各点。
+将所有相容的记录赋值一，其他记录赋值零，得到一个整数张量。
+
+\medskip
+\noindent\textbf{所得限制。}
+对每个充分大的偶数 $m$，我们构造许多奇数 $W$，
+满足 $205W^2$ 全串合法，和 $X_m$ 位数相同，且 $W\equiv W_*\bmod8$。
+对上述全部固定的检验，$W$ 与 $W_*$ 的下列量分别相差 $o(k)$。
+\begin{itemize}
+ \item 各个窗口投影的最小熵、香农熵与支撑大小的对数。
+ \item 按任意点集切分成矩阵后的秩的对数，和每个普通平面几何谱泛函的值。
+ \item 同时容许小分母实误差和任意整数模数下的整除误差时，
+ 指定的全局几何谱值的下确界。模数可取完整的 $3^m$。
+\end{itemize}
+真正的限制在于无法用这些量的\emph{线性主项}把两类数分开。
+这里的二误差约束施加在张量坐标上。
+整数 $205W^2$ 本身只保证较短的三进精度。若强加 $3^m\mid205W^2$，
+同位数已经迫使 $205W^2=X_m$。
+
+\medskip
+\noindent\textbf{证明结构。}
+第 \ref{sec:rational}、\ref{sec:ratST} 节给出行列式公式，用经典子空间定理证明真实底数的联合分布。
+第 \ref{sec:ratsim}、\ref{sec:allpowers} 节用多项式替代并消去进位。
+第 \ref{sec:flat} 至 \ref{sec:multmod} 节由普通几何谱、ATG 的移动与复制构造和
+同时阿代尔比较得到代价公式。
+第 \ref{sec:matrix-end} 节给出完整的量词和结论。
+本文不依赖关于 $m\le2^{40}$ 的计算。文中引述的 OpenAI 预印本作为外部定理，
+本文推导未经同行评议。全文 $\log_2$ 以二为底，$H$ 以比特计。
+
+\clearpage
+\section{任意固定有理函数矩阵的联合读数}\label{sec:rational}
+
+我们允许任意固定多项式甚至有理函数，
+也允许多个独立输入。例如可同时读取
+\[
+       u,\quad v,\quad (W+2)u+W^2v,\quad
+                     \frac{u+(W^2+2)v}{W+2}\pmod {2^B}
+\]
+中各个位置的数位。
+若把 $(W+2)u$ 直接拆成 $Wu$ 和 $2u$，再把两项的短系数分别计算一次，
+就可能重复计算同一自由度。下面给出适用于整个矩阵的公式。
+$W=3^\tau$ 与后文适当选择的合法平方的底数
+满足同一公式。这里的有理函数只允许出现在输入变量的系数中。
+
+\subsection{公式的定义}
+
+置 $k=\lfloor\log_2 W\rfloor\to\infty$，$B=O(k)$。
+取 $u$ 在 $(\Z/2^B\Z)^a$ 上均匀分布。
+行数、输入数 $a$ 和窗口数 $d$ 都固定。
+每行形如
+\[
+                     R(W)u+C\bmod2^B ,
+\]
+$R$ 是一个固定的有理函数行向量，分子、分母可以写成整系数多项式，
+各分母在 $W$ 处为奇数。$C$ 为任意整数。
+在同一行读取的窗口互不重叠，第 $i$ 个窗口的位号为 $[p_i,q_i)$。
+将所有分母的乘积记为 $Q(T)$。换元 $u=Q(W)v$，
+$v$ 仍均匀。记第 $i$ 个窗口相应的多项式行向量的转置为 $P_i(T)$。
+把所有列写成矩阵，后面另添 $a$ 个单位列，
+\begin{equation}\label{eq:rat-matrix}
+            P(T)=\big(P_1(T),\ldots,P_d(T),\operatorname{Id}_a\big).
+\end{equation}
+单位列只是为了把同余写成等式。令 $D_0$ 是矩阵中各非零多项式的最大次数。
+取两组权重
+\begin{align}
+      E_i&=(B-q_i)/k,\qquad B_i=(B-p_i)/k
+                                    &&(1\le i\le d),\notag\\
+      E_i&=B/k,\qquad B_i=B/k+D_0+2
+                                    &&(d<i\le d+a).\label{eq:rat-weight}
+\end{align}
+
+考虑 $\Q(T)$ 上 $\ker P$ 中的任一子空间 $V$，维数为 $v$。
+将一组基作为列排成矩阵。按 $v$ 元行集 $I$ 取其各个行列式，
+同乘一个有理函数，使所得 $F_I\in\Q[T]$ 没有非常数公因子。
+这组本原普吕克坐标只差一个非零有理常数。
+以下取最大值时总是排除 $F_I=0$ 的 $I$。定义
+\begin{align}
+  \alpha_{\mathbf B}(V)&=\max_I\Big(\deg F_I-\sum_{i\in I}B_i\Big),\qquad
+  \beta_{\mathbf E}(V)=\max_I\sum_{i\in I}E_i,\notag\\
+  D(V)&=\alpha_{\mathbf B}(V)+\beta_{\mathbf E}(V),\qquad D(0)=0,
+                                                             \label{eq:rat-D}\\
+  \mu&=-\min_{V\subseteq\ker P}D(V),\qquad
+  R=\sum_{i=1}^d(q_i-p_i)-k\mu .\label{eq:rat-R}
+\end{align}
+这些最大值可在不同的 $I$ 上取到。最小值也一定取得。
+事实上有 $D(V)\le0$ 时 $\max_I\deg F_I\le\sum_i B_i$，
+所以在参数有界时只出现有限种非零坐标的次数表。
+只给矩阵的各行同时乘一个公共奇分母这一步不会改变所求的分布。
+公式对所选公共分母的渐近无关性也将由下面的定理得到。
+
+\begin{theorem}[联合读数的主项]\label{thm:rat}
+设 $W=3^\tau$，$\tau\to\infty$，记所有读数的联合值为 $Y$。
+则一致地有
+\begin{equation}\label{eq:rat-entropy}
+      R-o(k)\ \le\ -\log_2\max_y\Pr(Y=y)
+        \ \le\ H(Y)\ \le\ \log_2|\operatorname{supp}Y|\ \le\ R+O(1).
+\end{equation}
+若对每个非零 $V\subseteq\ker P$ 有 $D(V)\ge\epsilon$，
+$\epsilon>0$ 固定，则对每个模式 $y$ 有
+\begin{equation}\label{eq:rat-strict}
+       \Pr(Y=y)=2^{-\sum_i(q_i-p_i)}(1+O(2^{-ck})),\qquad c>0 .
+\end{equation}
+窗口端点和常数项可任意变化。定理 \ref{thm:allpowers} 中可同时选定所述数量的 $W$，
+使以上结论对所有固定的矩阵成立。
+\end{theorem}
+
+例如取一个输入和一个输出 $(W+2)u$，两行都读 $[2k,3k)$，$B=3k$。
+此时在消去最后一个坐标后，$D(V)$ 的实处部分只须用前两个坐标。
+二维核的 $\alpha=-2,\beta=3$。对于一条直线，若末坐标非零，
+$\beta=3,\alpha\ge-1$；若末坐标为零，前两坐标的本原向量就是
+$(-(T+2),1)$ 的常数倍，$\beta=0,\alpha=0$。
+故 $\mu=0$，有 $2k+o(k)$ 位联合信息。
+若再读取 $Wu$ 的同一窗口，联合信息仍为 $2k+o(k)$，
+因由 $u,Wu$ 的该窗口只能得到常数种 $(W+2)u$ 的对应窗口。
+该例也说明为什么在取最小值时要容许一般的线性关系。
+
+\subsection{行列式的两个初等性质}
+
+以后也对不含单位列的一般多项式矩阵使用式 \eqref{eq:rat-D}。
+对 $V\subset\Q(T)^s$，可取 $V\cap\Q[T]^s$ 的一个多项式模基，
+其列矩阵记为 $M$。这里用到一元多项式环是主理想整环。
+这个子模是饱和的，即多项式向量乘非零多项式后在其中，则原向量也在其中。
+因而它的基可扩充为整个自由模的一组基，如由史密斯标准形即得。
+特别地 $M$ 的最大子式已经本原，且 $M$ 的各行生成 $\Q[T]^v$。
+对嵌套的两个子空间，亦可将一个较小者的模基扩充为较大者的模基。
+
+\begin{lemma}\label{lem:rat-sub}
+若 $U,V$ 是两个子空间，则
+\[
+              D(U)+D(V)\ge D(U+V)+D(U\cap V).
+\]
+若 $U\subset V$，则任一达到 $\alpha_{\mathbf B}(U)$ 的行集，
+可以扩充为达到 $\alpha_{\mathbf B}(V)$ 的行集。
+\end{lemma}
+\begin{proof}
+先对 $\alpha$ 证明扩充性质。取达到最大值的行集 $I$，
+把 $U$ 的基矩阵在右边乘以其 $I$ 行方阵的逆，得到 $L$，其 $I$ 行为单位阵。
+由替换一行的子式不超过最大值知
+\[
+               \deg L_{ji}\le B_j-B_i,\qquad i\in I .
+\]
+有理函数次数按分子减分母计算，零函数次数为 $-\infty$。
+把 $L$ 扩充为 $V$ 的基，用 $L$ 将新列的 $I$ 行消成零。
+将任一最大阶行列式按前面的列展开，若这些列使用行集 $A$，
+则该部分的次数至多为 $\sum_{j\in A}B_j-\sum_{i\in I}B_i$。
+所以保留同一补集的后半子式而换回 $I$ 行，带权次数只会增加或不变。
+此时只剩一个展开项，故可使最大值在含 $I$ 的行集达到。
+
+再取 $Z=U\cap V$，把 $Z$ 的模基分别扩充成 $U,V$ 的模基。
+同样选 $I$ 达到 $\alpha(Z)$ 并将两侧新列在 $I$ 行消为零。
+消元前把公共基和两组新列合在一起，是 $U+V$ 的一组多项式基
+（指在有理函数域上线性无关，不保证生成整个饱和子模）。
+消元并不改变其子式。由扩充论证，取最大带权次数时也可要求含 $I$。
+沿两组新列展开，其带权次数至多为
+$\alpha(U)+\alpha(V)-\alpha(Z)$，因为各侧原来的子式都包含公共因子
+$\det M_Z[I]$，而合并后只需计算一次这一因子的带权次数。
+若合并所得基的各子式尚有公因子，除去它只会降低次数。于是 $\alpha$ 次模。
+
+最后，$\beta(V)$ 是坐标投影到 $\{i:E_i\ge t\}$ 后的维数对 $t\ge0$ 的积分，
+由按 $E_i$ 递减贪心选独立行即得。每个投影的维数次模，
+因为交的像包含于像的交。相加即证。
+\end{proof}
+
+对于式 \eqref{eq:rat-matrix}，$\alpha$ 的任一最优行集都只含实际窗口。
+事实上每个末尾坐标都由前 $d$ 个坐标按次数至多 $D_0$ 的多项式给出。
+用此表达式将该行展开，每个非零项的替代行号 $i$ 满足
+$B_i+D_0<B/k+D_0+2$，故替代后能严格提高带权次数。
+这个事实也适用于将各实际窗口的 $B_i$ 向下调节时。
+
+\begin{lemma}[删去的位数]\label{lem:rat-trim}
+可以只从各窗口的低位端删位，使剩余窗口对应的全部 $D(V)$ 非负，
+且当给定 $\delta>0$ 时，多删至多 $O_d(1+\delta k)$ 位，
+就能对每个非零 $V$ 保证 $D(V)\ge\delta$。
+第一步至多删除 $k\mu+O_d(1)$ 位。
+\end{lemma}
+\begin{proof}
+若最小值为负，取所有极小化空间的交 $U$。
+由引理 \ref{lem:rat-sub}，两两取交保持极小化，维数有限故总交也极小化，
+且 $U\ne0$。达到 $\alpha(U)$ 的一个行集必含某个 $B_i>E_i$ 的实际窗口。
+否则加上 $\beta(U)$ 后已非负。
+由扩充性质，所有极小化空间均能在包含这一行的行集达到 $\alpha$。
+
+原始权重在 $(1/k)\Z$ 上。将这个 $B_i$ 降低 $1/k$，
+所有原极小值都升高 $1/k$，其他值不减且原来至少高 $1/k$。
+所以整体最小值恰升高 $1/k$。反复进行，恰经 $k\mu$ 步达到零。
+过程中可将长度降至零的窗口暂时保留。最后排除它们只会删除若干约束，
+因为新核是原核与这些坐标为零的子空间之交。
+
+再将每个其余窗口的 $B_i$ 各降 $\lceil\delta k\rceil/k$，
+太短的窗口直接去掉。每个保留下来的非零子空间都有非空的实际窗口最优行集，
+故其 $D$ 至少增加 $\delta$，得证。
+\end{proof}
+
+
+\subsection{整数短关系给出支撑上界}
+
+\begin{lemma}\label{lem:rat-upper}
+式 \eqref{eq:rat-entropy} 的支撑上界对所有充分大的正奇数 $W$ 都成立。
+\end{lemma}
+\begin{proof}
+取达到最小值的一个 $V$，其多项式模基矩阵 $M(T)$ 可乘固定正整数以清分母。
+由于只有有限种次数表需要考虑，我们可为每种表固定一个这样的矩阵。
+以下估计中所有依赖矩阵的常数都可一致选取。
+
+设 $v=\dim V$。若 $v=0$，上界平凡。否则令
+\[
+       \Lambda=\{z\in\Z^v:\ M_i(W)z\equiv0\bmod 2^{kE_i}\text{ 对所有行 }i\}.
+\]
+则
+\begin{equation}\label{eq:rat-index}
+                      [\Z^v:\Lambda]\le 2^{k\beta(V)} .
+\end{equation}
+事实上在 $\Q^v$ 中，向 $\Z^v$ 添入各行 $2^{-kE_i}M_i(W)$ 得到的格，
+正是 $\Lambda$ 的对偶格。其基本域体积等于所有生成向量的最大阶子式的有理最大公因数，
+可清分母后用史密斯标准形。
+这些子式中非零者所用的 $M_i(W)$ 行必来自在 $\Q(T)$ 上独立的行集，
+因而其分母至多为 $2^{k\beta(V)}$ 且都是二次幂。
+这就给出式 \eqref{eq:rat-index}。
+
+在实向量空间中取平行约束
+\[
+                |M_i(W)z|\le\eta 2^{k B_i},\qquad 0<\eta<1/(20d).
+\]
+此处可设 $d\ge1$。把各行乘 $2^{-kB_i}$ 后，
+最大绝对值子式不超过 $O(2^{k\alpha(V)})$。
+取达到最大值的 $v$ 行，其他行都能由这些行线性表示，各系数的绝对值至多为一，
+这是克拉默法则。故只需在这 $v$ 行上把界再缩小 $v$ 倍，
+便知原凸体体积至少为 $c_\eta 2^{-k\alpha(V)}$。
+在该凸体的一半的一个平移中，格点数至少为该半凸体的体积除以格的基本域体积，
+由对基本区域取平均得到。减去其中一点，所得格点皆在原凸体中。
+因此满足约束的 $z\in\Lambda$ 至少有 $\gg_\eta 2^{k\mu}$ 个。
+
+令 $x=M(W)z$，将其前 $d$ 个坐标写成 $x_i=2^{B-q_i}h_i$。
+后 $a$ 个坐标被 $2^B$ 整除，且由前 $d$ 个坐标确定。
+$M(W)$ 的列线性无关，所以得到了同样多的互异频率向量 $\mathbf h$，有
+\begin{equation}\label{eq:rat-relation}
+       |h_i|\le\eta\,2^{q_i-p_i},\qquad
+              \sum_{i\le d}2^{-q_i}h_iP_i(W)\in\Z^a .
+\end{equation}
+
+在 $d$ 维环面上对这些频率组成三角和 $\sum_{\mathbf h} e(\mathbf h\cdot t)$，
+$e(t)=\exp(2\pi\mathrm i t)$。所有实际取值
+$t_i=P_i(W)^{\mathsf T}v'/2^{q_i}\bmod1$，$v'$ 为整输入，
+都使各项为一。将常数平移放入网格的起点。
+每个模式是一只边长为 $2^{p_i-q_i}$ 的网格盒。
+在有实际取值的盒内，各项相位移动至多 $2\pi d\eta$，
+所以三角和的模至少为项数的一半。
+其模平方积分恰为项数。故所占总体积为 $O(2^{-k\mu})$，给出结论。
+\end{proof}
+
+\clearpage
+\section{实处、二进处、三进处和多项式的三个点}\label{sec:ratST}
+
+本节证明定理 \ref{thm:rat} 中最小熵的下界。
+关键是把关系中的每一项同时乘上 $1,W,\ldots,W^l$，
+其中 $l$ 固定但最后可任意大。这样才能为同一个短系数只计算一次代价。
+
+所用的经典输入是施利克魏的多处子空间定理 \cite{ST}。
+设 $S$ 是包含实处的有限处集，$d$ 个变量的有理线性型
+$L_{v,1},\ldots,L_{v,d}$ 在每个 $v\in S$ 处线性无关。
+对任意 $\epsilon>0$，所有满足
+\begin{equation}\label{eq:ST}
+ \prod_{v\in S}\prod_{i=1}^d |L_{v,i}(\mathbf x)|_v
+ \le \|\mathbf x\|_\infty^{-\epsilon}
+\end{equation}
+的非零整数向量落在有限多个真有理线性子空间内。
+这里 $|p|_p=p^{-1}$，实处用通常绝对值，向量取最大范数。
+从原始向量版到此版只要除去最大公因数，因为对任意正整数 $g$ 有
+$\prod_{v\in S}|g|_v\ge1$。维数一时若向量范数有界需要单独处理，
+下文应用的左端都趋于零，该情形由乘积公式直接排除。
+
+\subsection{选取三个不同的基}
+
+以下用 $Z$ 表示有理函数域的变量。固定 $\Q(Z)^s$ 中一个非零子空间 $V$，
+维数 $v$，其多项式模基矩阵的各行记为 $M_i$。置
+\[
+    \mathcal V_l=\operatorname{span}_{\Q}\{Z^j M_i:1\le i\le s,\ 0\le j\le l\},
+      \qquad \dim_{\Q}\mathcal V_l=v(l+1)+g_l .
+\]
+有 $0\le g_l=O_V(1)$。下界因为可取 $v$ 个独立行的全部移位，
+上界由各坐标次数至多为 $l+O_V(1)$ 得到。
+固定非负权重 $B_i,E_i$，置 $N_l=vl(l+1)/2$。
+
+\begin{lemma}[三种选基]\label{lem:rat-bases}
+可分别从这些生成元中选三组有理基，记为 $I_\infty,I_2,I_3$，
+并用 $(i,j)$ 指代生成元 $Z^j M_i$，使
+\begin{align}
+     \sum_{I_\infty}(B_i+j)&\le N_l+l g_l-l\alpha_{\mathbf B}(V)+O(1),\notag\\
+     \sum_{I_2} E_i&\ge (l+1)\beta_{\mathbf E}(V),\notag\\
+     \sum_{I_3} j &\ge N_l+l g_l-O(1).\label{eq:rat-bases}
+\end{align}
+误差可只依赖 $s$、权重上界及 $F_I$ 的最大次数 $f_*$，与 $l$ 无关。
+\end{lemma}
+\begin{proof}
+对第二个不等式，取达到 $\beta$ 的那些行的全部 $l+1$ 个移位，
+再任意扩充为基即可。
+
+对第一式，取达到 $\alpha$ 的行集 $I$，$F=\det M[I]$，$f=\deg F$。
+从这些行的全部移位开始。在全模 $\Q[Z]^v$ 中，
+这些行所生成的多项式子模的商的有理维数为 $f$，由史密斯标准形即得。
+因全部 $M_i$ 生成全模，可以选 $f$ 个固定移位的生成元，
+在此商中形成基。对所有充分大的 $l$ 把它们加入，
+和原有的 $v(l+1)$ 个生成元仍线性无关。
+再随意补足 $g_l-f$ 个生成元。代价至多为
+\[
+   N_l+(l+1)\sum_{i\in I}B_i+O(1)+(g_l-f)(l+O(1)),
+\]
+正是所需上界。
+
+对第三式，取 $F(0)\ne0$ 的行集 $I$，因最大子式本原，总有这样的行集。
+仍从这些行的全部移位开始。
+每一行 $M_b$ 都有 $F M_b=\sum_{i\in I}G_{bi} M_i$，$G_{bi}$ 为固定多项式。
+取常数 $C$ 大于所有这些多项式及 $F$ 的次数。
+对 $j\le l-C$，由此关系乘 $Z^j$，可将 $Z^j M_b$
+用已经选入的行以及同一 $b$ 更高的移位表示，因为 $F(0)\ne0$。
+故只用 $j>l-C$ 的生成元就能补足。总权重至少为 $N_l+(l-C)g_l$。
+
+最后核对误差的一致性。$G_{bi}$ 本身就是替换一行的子式，
+故可取 $C=f_*+1$。由同一表达式，用 $I$ 行作基的每个生成元
+有共同分母 $F$，分子次数不超过 $l+f_*$，故 $g_l\le v f_*$。
+而第一式中选出的 $f$ 个固定移位均可取 $j<f$，
+因为行生成的子模中包含 $F\Q[Z]^v$，在商中可将 $Z^j$ 除以 $F$ 取余。
+于是对 $l\ge f_*+1$，误差为
+$O_s((1+f_*+\max_i B_i)^2)$。
+对较小的 $l$ 取任意基同样适用。
+\end{proof}
+
+\subsection{两种短关系同时处理}
+
+\begin{theorem}[有理函数核中的必要条件]\label{thm:ratST}
+设 $P(Z)$ 为固定的有理系数多项式矩阵，有 $s$ 列。
+固定非负实权重 $B_i,E_i$。考虑下列两种假设，任一成立即可。
+\begin{enumerate}
+\item 有无穷多 $\tau\to\infty$，$W=3^\tau$，$k=\lfloor\log_2 W\rfloor$，
+及非零整数向量 $x$ 满足
+\[
+ P(W)x=0,\qquad \log_2|x_i|\le k(B_i+o(1)),\qquad
+                         v_2(x_i)\ge k(E_i-o(1)).
+\]
+\item 有无穷多 $n\to\infty$，及非零向量 $x\in\Q[X]^s$ 满足
+\[
+ P((1+X)^n)x=0,\qquad \deg x_i\le n(B_i+o(1)),\qquad
+                     \operatorname{ord}_0 x_i\ge n(E_i-o(1)).
+\]
+\end{enumerate}
+允许向量中有零项，它们自动满足所有大小条件。
+则 $\ker_{\Q(Z)}P$ 中有非零子空间 $V$ 使 $D(V)\le0$。
+\end{theorem}
+\begin{proof}
+\proofstep{整数情形。}
+取 $z=3^\tau$。
+对所有有理函数行向量 $A(Z)\in\Q(Z)^s$，依次取子列，
+使每个判定 $A(z)x=0$ 在最终的对角子列上迟早恒真或恒假。
+这是可行的，因为行向量集可数，固定非零分母在以后都不为零。
+所有迟早恒真的行组成 $\Q(Z)$ 上的一个子空间，
+令 $V$ 为其零空间。由 $x\ne0$ 知 $V\ne0$，并有 $V\subseteq\ker P$。
+
+用上一小节的 $M_i$ 表示 $V$。对每个固定的 $l$，
+$z^j x_i$ 之间迟早成立的有理线性关系，恰是 $Z^jM_i$ 的有理线性关系。
+这里说的是\emph{固定的}关系，并没有假定给定一次代入后这些数仍然线性无关。
+因此选定任一组基所对应的 $z^j x_i$ 后，其他生成元都由它们的固定有理线性型给出，
+且三种基对应三套线性无关的型。
+这些有限多个等式只须舍去有限项即可全部成立。
+
+把上述一组基的实际取值作为整数向量，其最大范数至多为 $2^{O_l(k)}$，
+且以后不落在任何预先指定的真有理子空间中。
+分别在实处、二进处、三进处选 $I_\infty,I_2,I_3$。
+对 $z^j x_i$，三个处的绝对值以二为底的对数分别不超过
+\[
+              k(B_i+j+o(1)),\qquad -k(E_i-o(1)),\qquad -kj.
+\]
+最后一个界正用了 $z=3^\tau$ 和 $x_i$ 整。
+由式 \eqref{eq:ST}，三套型的绝对值之积不能沿子列小于 $2^{-\delta k}$
+（$\delta>0$ 固定），否则产生固定的非平凡关系。
+维数一时用乘积公式。将式 \eqref{eq:rat-bases} 代入，
+先对固定 $l$ 令 $k\to\infty$，得到
+\[
+                  0\le -lD(V)+O(1).
+\]
+
+\proofstep{多项式情形。}
+这里需要核对在某一次代入后，所选的多项式是否真的线性无关。
+虽然每个固定关系最终都不成立，但不能因此排除系数变化的关系。
+为此在本情形改用下面的选取。
+
+固定 $n$ 写 $z=(1+X)^n$。对整数 $H\ge0$，令 $V_H\subseteq\Q(Z)^s$
+为所有满足下列条件的行 $A$ 的公共零空间，
+\[
+                  A\in\Q[Z]^s,\qquad
+                 \max_i\deg A_i\le H,\qquad A(z)x=0 .
+\]
+这些子空间随 $H$ 递减，始终非零，因为 $Z\mapsto z$ 是单射，
+满秩的行组代入后仍满秩。对 $H$ 不小于 $P$ 的最大次数，
+有 $V_H\subseteq\ker P$。而 $V_H$ 的本原坐标次数至多为 $sH$，
+因为取出独立的约束行后，核的坐标是这些行的互补子式再除去公因子。
+
+若结论不成立，则所有这样的非零子空间都有 $D(V)\ge\delta>0$。
+这是因为满足 $D(V)\le1$ 的次数表只有有限种。
+从 $H_0\ge1$ 且不小于 $P$ 的最大次数开始，
+依次选固定整数 $H_0<H_1<\cdots<H_s$，每次令 $H_{j+1}$ 足够大，
+使引理 \ref{lem:rat-bases} 三个估计的合计误差，
+在 $f_*\le sH_j$ 时不超过 $\delta H_{j+1}/3$。
+不论 $n$ 如何，总有相邻两个 $V_{H_j}=V_{H_{j+1}}=V$，
+因为相邻的严格包含最多 $s-1$ 次。
+置 $l=H_{j+1}$。至此所有可能的 $l$ 都有与 $n$ 无关的上界。
+
+按定义，$z^b x_i$，$0\le b\le l$ 之间的\emph{全部}有理线性关系，
+恰为 $Z^b M_i$ 的有理线性关系。
+事实上对应的行向量次数至多为 $l$，
+所以该次代入后若有关系，就必在 $V_l$ 上恒为零。
+反过来，在 $V_l$ 上恒为零的行是定义它的行的有理函数线性组合，
+代入后仍给出关系。故三组选基都给出实际的多项式基。
+
+三组基的朗斯基行列式彼此只差非零有理常数，且均非零，
+因特征为零可先换成次数两两不同的一组基再比较首项。
+在无穷远用 $I_\infty$，在 $0$ 用 $I_2$，在 $-1$ 用 $I_3$。
+对 $z^b x_i$，次数至多为 $n(B_i+b+o(1))$，
+两处零点重数分别至少为 $n(E_i-o(1))$ 和 $nb$。
+求导对总重数的损失每处至多为 $\binom{\dim\mathcal V_l}{2}$。
+两处零点的重数之和不能超过次数，所以除以 $n$ 后，
+由式 \eqref{eq:rat-bases} 得
+\[
+                0\le -lD(V)+\delta l/3+o(1).
+\]
+这与 $D(V)\ge\delta$ 矛盾。整数情形则在上面的不等式中令 $l\to\infty$。
+\end{proof}
+
+\subsection{排除所有短频率}
+
+\begin{proof}[定理 \ref{thm:rat} 对 $3^\tau$ 的证明]
+在严格余量假设下，固定 $0<\eta<\epsilon/(4d+4)$，
+若非零整数频率 $\mathbf h$ 满足
+\begin{equation}\label{eq:rat-short}
+           |h_i|\le 2^{q_i-p_i+\eta k},\qquad
+                        \sum_i 2^{-q_i}h_i P_i(W)\in\Z^a ,
+\end{equation}
+则令 $x_i=2^{B-q_i}h_i$，再取末尾 $a$ 个坐标使 $P(W)x=0$。
+末尾坐标是 $2^B$ 的倍数，且绝对值至多为
+$2^{B+(D_0+\eta)k+O(1)}$。故整向量满足定理 \ref{thm:ratST} 的第一组大小条件，
+只须让实际窗口的 $B_i$ 增加 $\eta$。
+若有无限多个例外，沿子列让各权重趋于极限。
+对所有子空间 $D(V)$ 对权重一致利普希茨，因最大值式中最多出现 $d+a$ 项。
+对实际窗口的上述增加使 $D$ 最多下降 $d\eta$。
+在极限中仍有严格正余量，与定理 \ref{thm:ratST} 矛盾。
+
+在网格盒上作光滑上下界，可直接取以下形式。
+设区间长 $b=2^{p_i-q_i}$，$\delta=b\,2^{-\eta k/2}$，
+把区间两端各扩大或缩小 $\delta$ 后，与一个支撑在
+$[-\delta,\delta]$、积分为一的非负光滑核卷积。
+在圆周上作此运算，逐个坐标的上下界在端点也成立。
+卷积核由固定核伸缩，故频率 $h$ 的系数至多为
+$O_N(b(1+|h|\delta)^{-N})$，对每个固定 $N$ 成立。
+超出式 \eqref{eq:rat-short} 的部分取足够大的 $N$，
+绝对总和可做到 $O(2^{-Ck})$，$C$ 为任意指定常数。
+在保留的范围内，对均匀输入求平均，每个非零频率严格为零。
+零频率给出区间体积乘 $1+O_d(2^{-\eta k/2})$，即式 \eqref{eq:rat-strict}。
+
+一般情形由引理 \ref{lem:rat-trim} 取出至少 $R-O_d(1+\delta k)$ 个比特，
+在这些窗口上用严格余量版。任一完整模式的概率至多为其删短模式的概率。
+让 $\delta\downarrow0$ 即得最小熵的下界，
+再用引理 \ref{lem:rat-upper} 得到式 \eqref{eq:rat-entropy}。
+\end{proof}
+
+\clearpage
+\begingroup\linespread{1.09}\selectfont
+\section{选择大基数的多项式并处理进位}\label{sec:ratsim}
+本节先给出合法底数构造所需的代数部分。
+固定 $k\to\infty$，取奇素数 $D\in[\log_2 k,2\log_2 k]$，
+$\beta$ 为满足 $D\beta=k-O(D)$ 的正整数，$H=\lfloor k/D^4\rfloor$。
+考虑
+\[
+           U(X)=V+\sum_{i=1}^{D-1}A_i X^i+A_DX^D,
+                         \qquad W=U(2^\beta),
+\]
+各系数为整数，绝对值至多为 $2^{O(k/D^3)}$，$A_D\ne0$ 固定（可依赖 $k$）。
+各 $A_i$，$1\le i<D$，允许独立地在 $\gg H$ 个不同的值中选择。
+$V$ 在最后选择，且我们只使用 $2^k\le W<2^{k+1}$ 的情形。
+
+\begin{lemma}\label{lem:rat-sim}
+能先固定内部各 $A_i$，再至多排除 $k^{o(1)}$ 个 $V$，
+使余下的 $W$ 同时具有以下性质。对任何固定多项式矩阵 $P$ 和非负权重
+$\mathbf E,\mathbf B$，若无穷多个所选 $W$ 存在非零整数向量 $x$ 使
+\[
+           P(W)x=0,\qquad \log_2|x_i|\le k(B_i+o(1)),\qquad
+                                v_2(x_i)\ge k(E_i-o(1)),
+\]
+则有非零子空间 $V'\subseteq\ker_{\Q(Z)}P$ 满足 $D(V')\le0$。
+\end{lemma}
+
+\begin{proof}
+置 $l=\lfloor\log_2 D\rfloor$。
+对一个矩阵 $P$ 和各列的整数区间 $[d_i,b_i]$，
+考虑以下向量值多项式的列独立性，$P_i$ 是 $P$ 的第 $i$ 列：
+\begin{equation}\label{eq:rat-cols}
+                 X^j P_i(U(X)),\qquad d_i\le j\le b_i .
+\end{equation}
+按每个输出坐标分别取系数，再把它们合并为一个长列。
+只考虑 矩阵行列数 $a,s\le l$、各矩阵元次数至多为 $l$、整数系数绝对值至多 $2^l$、
+$0\le d_i\le b_i\le D^2$ 的全部情形。
+凡在 $U(X)=(1+X)^D$ 处独立的列，都要求在实际 $U$ 处仍独立。
+
+
+事实上先将 $U$ 的常数项固定成一，最高项固定为 $A_D$，
+仍可用 $(1+\alpha X)^D$，$\alpha^D=A_D$，证明相应的最高阶子式中至少有一个不恒为零。
+变量的非零伸缩只会再把各列乘非零常数。
+矩阵元素和区间的选取合计至多 $2^{O(l^4+l\log D)}=k^{o(1)}$ 种，
+所需子式的总次数各至多为 $l^2(D^2+1)$。
+先令 $V=1$。各内部系数在各自的候选值中独立均匀取值。
+非零多项式消失的概率至多为次数除以最少的候选数，
+由对最后一个变量取最高项系数并归纳可知。
+因 $H=k^{1-o(1)}$，可同时使所选子式均非零。
+再把 $V$ 作为变量，所选子式仍全是非零多项式，合计只须排除 $k^{o(1)}$ 个 $V$。
+这一选择不预先指定将来要检验的矩阵。
+
+现在反设对某个固定整系数多项式矩阵有无穷多短解，且所有非零子空间的 $D(V)$ 都为正。
+沿子列固定非零坐标集合，删去其余坐标，条件对余下的空间仍成立。
+置 $B_0=2^\beta$。
+用带统一符号的 $B_0$ 进数字写 $x_i=K_i(B_0)$，
+令 $[d_i,b_i]$ 为这些非零数字的最小包含区间。
+有
+\[
+                 d_i/D\ge E_i-o(1),\qquad b_i/D\le B_i+o(1),
+\]
+因为 $D\beta=k-O(D)$，且 $D\to\infty$。
+在 $U=(1+X)^D$ 处，原区间和上端各增大一的区间
+在充分大的 $D$ 下均给出独立列。
+否则清分母得非零多项式向量，满足定理 \ref{thm:ratST} 的第二种假设，
+与 $D(V)>0$ 矛盾。故实际 $U$ 的原列组和加长列组也都独立。
+
+为完整地核对进位，设原列阵为 $M$。其行下标按分量和次数标记，
+每个分量保留次数从零到所需的最大次数。由整数等式，
+\[
+        \sum_i P_i(U(X))K_i(X)=(B_0-X)C(X),\qquad C\in\Z[X]^a .
+\]
+因为右边各分量的最高项来自 $-XC$，$C$ 和 $XC$ 的次数均在所取行内。
+行数为 $O_P(D)$，左边各系数绝对值至多 $B_0\,2^{O_P(k/D^3)}$。
+逐分量递推，$C$ 的各系数至多为 $2^{O_P(k/D^3)}$。
+用满秩子阵和克拉默法则，左核有基由 $M$ 的子式组成，
+各系数至多 $2^{O_P(k/D^2+D\log D)}=2^{o(\beta)}$。
+对 $XC$ 施加任一个这样的行关系，得到 $B_0$ 的整数倍，
+绝对值又小于 $B_0$，故都为零。对 $C$ 亦然。
+
+于是 $C$ 与 $XC$ 分别写成 $\sum_i P_i(U)A_i$、$\sum_i P_i(U)A'_i$，
+各 $A_i,A'_i$ 支撑在相应的原区间，允许有理系数。
+用加长列组的独立性可知 $A'_i=XA_i$，用原列组的独立性可知
+$K_i=(B_0-X)A_i$。代入 $X=B_0$ 使全部 $x_i=0$，矛盾。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:rat} 其余部分的证明]
+只须将式 \eqref{eq:rat-short} 后所用的定理 \ref{thm:ratST}
+第一种情形替换为引理 \ref{lem:rat-sim}。
+光滑上下界、删位和支撑上界均不改变。
+\end{proof}
+
+\par\endgroup
+
+\clearpage
+\section{对每一个充分大的偶数指数同时作比较}\label{sec:allpowers}
+
+为使比较在每个充分大的偶数指数上成立，可以只要求平方形式，
+同时把位数和模八条件中的常数项也全部处理掉。
+
+\begin{theorem}[逐个偶数指数的合法平方]\label{thm:allpowers}
+令 $m$ 为充分大的正偶数，$W_*=3^{m/2}$，
+$k=\lfloor\log_2 W_*\rfloor$，$X_m=205W_*^2$，$n=n_m$。
+存在绝对常数 $c,c'>0$，使对任一奇数
+$1\le Q\le 2^{c\sqrt{k}/(\log_2 k)^3}$ 和任意 $r\bmod Q$，
+可取至少 $2^{c'\sqrt{k}/(\log_2 k)^2}$ 个正奇数 $W$，同时满足
+\begin{enumerate}
+\item $2^k\le W<2^{k+1}$，$W\equiv W_*\bmod8$，$W\equiv r\bmod Q$。
+\item $Y=205 W^2$ 恰有 $n$ 位，整个二进制串合法，且 $\log_2\operatorname{rad}(Y)\le n/2+O(1)$。
+\item 定理 \ref{thm:rat} 和定理 \ref{thm:matrix-end} 对 $W_*$ 和这些 $W$ 均成立。
+特别地，对任一固定有理函数矩阵、任一固定段数和点集，
+两者的相应联合信息量、切分秩的对数、普通几何谱值及两误差下的最小代价
+分别相差 $o(k)$。所选 $W$ 无须随检验的选择而改变。
+\end{enumerate}
+\end{theorem}
+
+可以取 $Q=205\cdot3^j$、$j\asymp\sqrt k/(\log_2 k)^3$，
+$r=W_*\bmod Q$，从而 $Y\equiv X_m\bmod 8Q$。
+也可再加一层，指定准确的 $v_3(W)=j$。
+在第 3 项的张量比较中，整数误差可使用模 $3^m$ 的完整精度。
+这不要求 $Y\equiv X_m\bmod3^m$。
+
+\subsection{用任意给定形状的一行补充熵}
+以下熵 $H$ 以二为底，在有限加法群上使用。
+对于独立的 $Y_j$ 和与它们独立的 $X$，置
+\[
+            f(I)=H(X+\sum_{j\in I}Y_j)-H(X).
+\]
+它单调且次模。事实上增加一项 $Y$ 时，当前和为 $S$，
+增量 $H(S+Y)-H(S)$ 等于互信息 $I(Y;S+Y)$。
+再向 $S$ 加独立噪声，互信息不会增加。
+这也可由链式法则直接看出，若 $A\to B\to C$ 为马尔可夫链，
+则 $I(A;B)=I(A;B,C)\ge I(A;C)$，条件互信息非负来自熵的凹性。
+这就证明了边际增量递减。
+若一批子集 $I_h$ 将固定集合 $I$ 的每个坐标覆盖至少 $t$ 次，则
+\[
+                         \sum_h f(I_h)\ge t f(I).
+\]
+确实，把每个集合限制到 $I$，按同一次序逐个加入坐标；
+每次增量至少为在整个 $I$ 中按此顺序加入该坐标时的增量。再求和即可。
+
+\begin{lemma}[逐行选平移]\label{lem:entropy}
+取 $L\ge 10$，$Q$ 为不超过 $2^{L-6}$ 的奇数，
+$\mathcal D\subset[1,L)\cap\Z$ 有 $t\ge1$ 个元素。
+给定任意 $u$ 个位置 $a_i\ge L$，只要
+$u\ge C(L/t)\log_2 L$，就能选择 $-L\le z_i\le L$，
+使得由独立公平比特 $\varepsilon_{ij}$ 组成的和
+\[
+            \sum_{i=1}^u\sum_{j\in\mathcal D}
+                    \varepsilon_{ij}2^{a_i+z_i+j}\pmod Q
+\]
+的支撑大小大于 $Q/2$。
+\end{lemma}
+\begin{proof}
+每加一行，先固定前面已选的平移，把已有的随机和称为 $X$。
+在该行的基准位置 $a$ 上，从 $0$ 到 $L-1$ 的连续 $L$ 个公平位之和
+乘以 $2^a$，模 $Q$ 的任何原子的概率不超过
+$1/Q+2^{-L}\le(1+1/64)/Q$，因 $Q$ 为奇数。
+所以熵至少为 $\log_2 Q-\delta$，$\delta=\log_2(1+1/64)$。
+与 $X$ 相加后熵只会增加。
+$\mathcal D+z$ 随 $-L\le z\le L$ 变化时覆盖每个 $[0,L)$ 内整数至少 $t$ 次。
+用上面的覆盖不等式，存在一次平移能使当前熵增加至少
+\[
+       \frac{t}{2L+1}\big(\log_2 Q-\delta-H(X)\big).
+\]
+行内未用于覆盖的额外位也不会降低熵。
+于是 $u$ 行后的熵亏损至多为
+$\delta+(\log_2 Q)(1-t/(2L+1))^u<1$。
+熵不超过支撑大小的对数，得证。$Q=1$ 时显然。
+\end{proof}
+
+两批独立选择平移的行，每批的支撑各自超过群大小的一半，
+故两批的支撑之和覆盖整个群。
+这一步只要求覆盖，不依赖傅里叶系数绝对值之和很小。
+
+\subsection{具体构造}
+\begin{proof}[定理 \ref{thm:allpowers} 的构造]
+\proofstep{六组端点和内部系数。}
+置 $z=W_*\bmod8\in\{1,3\}$，$e=n-2k\in\{8,9,10\}$。
+取四个正奇数 $A,F,C,D'$ 如下。
+\[
+\begin{array}{cc|rrrr}
+ z&e&A&F&C&D'\\\hline
+ 1& 8&1&1&1&1\\
+ 1& 9&5&1&1&1\\
+ 1&10&15&1&1&1\\
+ 3&8&261&51&5&21\\
+ 3&9&5&19&5&19\\
+ 3&10&15&51&15&1883
+\end{array}
+\]
+每行都满足 $F\equiv z\bmod8$，$\gcd(C,D')=1$，且
+\[
+    \lfloor\log_2(205 A^2)\rfloor+1=2\lfloor\log_2 A\rfloor+e .
+\]
+关键是每行内的任意两个数 $x,y$（允许重复）都使 $205xy$ 合法，
+且至多三十位。可逐个以整数运算核查，测试方法为
+\begin{small}
+\begin{verbatim}
+from itertools import combinations_with_replacement
+for x,y in combinations_with_replacement((A,F,C,Dp),2):
+    h = 205*x*y
+    assert h < 2**30 and (h & (h>>1) & (h>>2)) == 0
+\end{verbatim}
+\end{small}
+
+\proofstep{内部多项式。}
+设 $k'=k-\lfloor\log_2 A\rfloor$。
+取奇素数 $D\in[\log_2 k,2\log_2 k]$，
+$\beta=\lfloor k'/D\rfloor$，$u=k'-D\beta$，
+$H=\lfloor k/D^4\rfloor$，$L=\lfloor H/1000\rfloor$。
+取
+\begin{equation}\label{eq:all-U}
+  U(X)=V+\sum_{i=1}^{D-1} C\,2^{H(i^2\bmod D)+z_i}X^i+A2^u X^D,
+      \qquad W=U(2^\beta),\qquad 0\le z_i\le H/100,
+\end{equation}
+$z_i$ 为整数，$V$ 是下面构造的 $1\le V<2^{L+1}$ 的奇数。
+对下标和相同的不同无序对，
+$(i^2\bmod D)+(j^2\bmod D)$ 不同。
+这是因为和与平方和决定模 $D$ 的无序对，
+而下标和的整数值还区分了两个端点 $0,D$。
+因此平方中每个无序对基本移位相差至少 $H$（在相同下标和内）。
+额外各位移及系数长度之和远小于 $H/2$，
+所有同一次数的数字均位于长 $O(k/D^3)=o(\beta)$ 的区间中。
+不同次数的项之间也有零隔开。
+
+应用引理 \ref{lem:rat-sim}。最高项只改为 $A2^u$，在特殊化
+$(1+\alpha X)^D$ 时取 $\alpha^D=A2^u$ 即可。
+内部各系数的可选不同值仍有 $\gg H$ 个。
+因此可先固定所有 $z_i$，以后至多要从 $V$ 中排除 $k^{o(1)}$ 个数。
+由最高项的位置和间隔，$W$ 的最高位为 $k$，
+$205W^2$ 的最高部分来自 $205 A^2 2^{2k'}$，
+故位数为 $2k'+2\lfloor\log_2 A\rfloor+e=n$。
+
+\proofstep{用两种互素系数处理任意剩余类。}
+在 $[0,L]$ 范围使用两层位置表，
+把同一行所有被选位置的系数改为同一个数。
+位置表采用 Erdős 与 Turán \cite{ETsidon} 的构造。
+置 $b=\lfloor c_0\sqrt L/\log_2 L\rfloor$，$c_0>0$ 充分小。
+选奇素数 $p\asymp\sqrt{L/b}$、$q\asymp\sqrt b$，比例常数充分小，
+置
+\[
+        S_p(i)=2pi+(i^2\bmod p),\qquad
+        a_i=100 b S_p(i),\quad s_j=64 S_q(j),
+                              \qquad 0\le i<p,\quad 0\le j<q .
+\]
+保证所有 $s_j<b$，所有 $a_i+2b\le L-32$。
+$S_p$ 的无序对和两两不同，因模 $2p$ 的部分不会进位，
+继而用模 $p$ 的和与平方和即可确定无序对。$S_q$ 同理。
+
+第零行只放常数 $F$。其余各行在 $\{1,\ldots,q-1\}$ 中任取子集 $J_i$，
+取平移 $-b\le t_i\le b$，系数 $c_i$ 取 $C$ 或 $D'$。令
+\begin{equation}\label{eq:all-V}
+                V=F+\sum_{i=1}^{p-1} c_i
+                              \sum_{j\in J_i}2^{a_i+t_i+s_j}.
+\end{equation}
+所以 $V\equiv F\bmod8$。不同无序行对之间的和至少间隔 $90b$，
+同一行对的不同无序列对的和至少间隔 $64$。
+同一个和的重数为 $1,2,4$ 中的一个。
+确实当行不同时，每个无序列对有一种或两种匹配，
+每个匹配给两种顺序。同行时是一个或两个顺序。
+且系数乘积只依赖无序行对。
+由表中性质，乘 $205$ 后各项只是在原合法串上至多再左移两位。
+因此 $205V^2$ 合法。$205CV$ 和 $205AV$ 也合法，
+因式 \eqref{eq:all-V} 的位置相距至少 $64$。
+结合式 \eqref{eq:all-U} 的分隔，便得 $205W^2$ 合法。
+同样的位置间距还保证自由位置的选择可以由 $V$ 恢复。
+
+将非零行均分成五批（大小相差至多一）。
+一批的 $J_i$ 全自由，取 $t_i=0,c_i=C$。
+其余每两批分别取系数 $C$ 和 $D'$。
+为使模 $Q$ 的调整有效，对系数 $C$ 的两批用引理 \ref{lem:entropy}，
+位置集合为 $\{s_j:1\le j<q\}$，其中的模数取 $Q/\gcd(C,Q)$。
+每批能通过选择平移，使未乘 $C$ 时的支撑大于该模数的一半。
+故两批之和乘 $C$ 后覆盖 $\Z/Q\Z$ 中由 $C$ 生成的子群。
+对 $D'$ 同理。这两个子群之和为整个群。
+这里要求 $Q\le2^{b-6}$，每批所需行数为 $O(\sqrt b\log b)$，
+选 $c_0$ 足够小即可满足。
+不论自由批怎样选择，均能补足式 \eqref{eq:all-U} 中指定的 $W\bmod Q$。
+自由批有 $\gg pq\gg\sqrt L$ 位可选，足以扣除之前的例外，
+而 $\sqrt L\asymp\sqrt k/(\log_2 k)^2$，这给出了所需的数目和模数范围。
+
+最后，$\operatorname{rad}(205W^2)\le205 W$。
+由引理 \ref{lem:rat-sim} 及定理 \ref{thm:rat} 的证明，
+以上选择也保证了第 3 项的联合分布结论。对 $W_*$ 直接使用 $3^\tau$ 的情形。
+几何谱结论统一在最后一节论证。
+\end{proof}
+
+\noindent\textbf{结论的强度和边界。}
+这一构造对每个充分大的偶数指数都成立，无须先挑出已由低位证实含 $111$ 的指数。
+它没有对 $X_m$ 是否合法作任何假设。若 $X_m$ 恰好合法，
+其他候选仍可由上述构造提供。
+因此仅根据这些线性读数的几何谱主项和平方条件，
+无法把真实乘积同全部合法候选分开。
+同时保留更长的二进前后缀、精确的三进赋值、非线性地混合输入、
+或者比较低于线性主项的差别，都超出了这里的结论。
+
+\clearpage
+\section{从坐标投影到全部平面几何谱}\label{sec:flat}
+现在只研究记录张量。为避免冲突，本节和后两节局部使用 $k$ 表示平面点数，
+不表示底数的位数。平面上的有限点集 $S$ 持有一个张量的各个指标，
+在同一点的指标可以合并。同一指标若在非空点集 $A$ 的每一点都取相同的值，
+用张量 $D_A(q)=\sum_{b=1}^q\bigotimes_{i\in A}e_b$ 表示。
+
+我们采用 \cite{EG}、\cite{SAC} 中的几何谱泛函 $\mathcal H$，以二为底。
+它对非零张量取实值，对零张量取 $-\infty$，在张量积下可加，
+非零标量的值为零，各点作局部线性变换不使其增加。
+不相交直和指在 $S$ 每一点都取直和空间，张量放在对应的不同对角块中，
+其价格为
+\[
+       \Delta(S)\log_2\sum_j 2^{\mathcal H(T_j)/\Delta(S)} ,
+\]
+$\Delta$ 表示凸包半周长，单点时取最大值，线段取长度。
+于是 $D_A(q)$ 的价格是 $\Delta(A)\log_2 q$。
+同格式的普通和由直和作局部变换得到，
+故 $J$ 项之和的价格至多为最大值加 $\Delta(S)\log_2 J$。
+以下普通谱结论适用于 $\Q,\R,\C$ 上的所有这类平面谱泛函。
+
+固定平面上 $k$ 个不同的点 $x_i$。每个点放一个有限整数向量集 $B_i$，
+令 $E\ne\varnothing$ 是它们的直积的子集，$T_E$ 为其零一示性张量。
+记
+\[
+ h(A)=\log_2|\operatorname{pr}_A E|,\quad
+ h=h([k]),\qquad
+ s(A)=h(A)+h(A^c)-h .
+\]
+空投影只有一个值。对单位向量 $u=(\cos\theta,\sin\theta)$，
+沿投影由大到小排列成 $i_1,\dots,i_k$，记 $A_j=\{i_1,\ldots,i_j\}$，
+$A_0=\varnothing$。平局方向的选择不影响积分。定义
+\begin{align}
+ \Psi(E;x)
+   &=\frac12\int_0^{2\pi}
+          \sum_{j=1}^k (x_{i_j}\cdot u)
+             \big(h(A_j)-h(A_{j-1})\big)\,d\theta \label{eq:flat-psi}\\
+   &=\frac12\int_0^\pi
+          \sum_{j=1}^{k-1} (x_{i_j}-x_{i_{j+1}})\cdot u
+                    \ s(A_j)\,d\theta .\label{eq:flat-crofton}
+\end{align}
+第二式是把相反方向相加后分部求和。
+以同一归一化，平面有限点集 $P$ 的凸包半周长为
+$\Delta(P)=\frac12\int_0^{2\pi}\max_{v\in P}v\cdot u\,d\theta$。
+
+\subsection{投影的条件取值数和几何谱}
+假设 $|E+E|\le C_K|E|$。
+只要有这一条，任何 $A\subseteq [k]$ 和 $i\notin A$ 都有
+\begin{equation}\label{eq:flat-conditional}
+ \max_z\#\{w_i:w\in E,\ w_A=z\}
+           \le C_K\, 2^{h(A\cup\{i\})-h(A)} .
+\end{equation}
+事实上 $F=\operatorname{pr}_{A\cup\{i\}}E$ 有 $|F+F|\le C'_K |F|$。
+对每个 $F+F$ 中的元素取两原像之和。
+在 $E$ 中固定一个投到同一点的最大纤维 $U$，则
+\[
+      |F+F|\,|U|\le |E+E+E|\ll_K |E|,
+                       \qquad |U|\ge |E|/|F|.
+\]
+若只假设二重和集小，三重和集的上界可由下段的初等论证得到。
+在 $F$ 中把 $i$ 的一个最大条件集依次加到投影到 $A$ 的每个值的任一代表上，
+结果互不相交，全在 $F+F$ 内，即证式 \eqref{eq:flat-conditional}。
+
+为完整起见，若 $|E+E|\le C|E|$，选非空 $V\subset E$ 使
+$\kappa=|V+E|/|V|$ 最小。对有限非空 $W$ 有
+$|V+E+W|\le\kappa|V+W|$。依次加入 $w\in W$，
+若 $V+w$ 中已经出现的部分为 $V'+w$，
+则 $(V'+w)+E$ 也已出现，所以新增加的点数至多为
+$\kappa|V|-|V'+E|\le\kappa(|V|-|V'|)$。
+从 $W=E$ 起迭代两次，得 $|E+E+E|\le|V+E+E+E|\le C^3|E|$。
+
+几何部分使用如下三条性质。
+\begin{enumerate}
+\item 价格对全部位置联合凸，对共同平移不变。
+前者见 \cite{EG} 的联合凸性及 \cite{SAC} 中的相应引理。
+后者也可由平移时凸且有上界推出，因总可把所有指标送到某一个点计算。
+\item 在各点的原指标旁加上一个本点指标的确定函数，
+且保留原指标，是局部线性映射。一个 $q$ 值指标若已在 $B$ 各处一致可读，
+则向 $y$ 追加该指标的代价至多为
+\begin{equation}\label{eq:flat-copy}
+     \big(\Delta(B\cup\{y\})-\Delta(B)\big)\log_2 q .
+\end{equation}
+这是 \cite{EG} 中的 \emph{Copying a common label}。
+特别地，在凸包内可免费复制。只要求在当前张量的支撑上读数一致。
+\item 在保持 $w\in E$ 只求和一次的条件下，
+把 $w_i$ 的指标同时放在所有 $x_i+v$ 处，$v\in P$。
+记此张量为 $T(P)$，它的指标是 $(i,v)$。则
+\begin{equation}\label{eq:flat-copy-up}
+             \mathcal H(T(P))\le\mathcal H(T_E)+h\Delta(P).
+\end{equation}
+事实上将各坐标放在 $x_i+t v$，价格是 $t$ 的凸函数 $f(t)$。
+有 $f(0)=\mathcal H(T_E)$。将 $x_i$ 全改为零，
+得到 $|E|$ 阶共享指标在 $tP$ 的价格 $t h\Delta(P)$（$t>0$）。
+将它们移回只须有界于 $|P|\sum_i\|x_i\|\log_2|\operatorname{pr}_i E|$
+的额外代价，与 $t$ 无关。于是
+$f(1)-f(0)\le\limsup_{t\to\infty} f(t)/t=h\Delta(P)$。
+这一论证不要求预先选定齐次的谱泛函。
+\end{enumerate}
+
+\subsection{用多边形的各个顶点分别处理各个方向}
+取所有垂直于 $x_i-x_j$ 的过原点直线，再加入两条坐标轴，
+去掉重复。给每条直线取一个单位法向量 $n_j$。
+置
+\[
+ P=\sum_j[-n_j,n_j],\qquad
+ v(u)=\sum_j\operatorname{sgn}(n_j\cdot u)n_j,\qquad
+ \Omega_v=\{u:v(u)=v\}.
+\]
+这里区间按明可夫斯基和相加。$P$ 是含单位圆盘的中心对称多边形。
+忽略有限个边界方向，每个 $\Omega_v$ 是 $v$ 唯一取得最大投影的开弧，
+在其上点的次序固定。下文把多边形作指标位置集合时只取其顶点。
+记 $m_P(u)=\max_{v\in P}v\cdot u$。
+\proofstep{两个几何估计。}
+取固定常数 $b>2+\max_i\|x_i\|$，$L>2b$，记 $K_L=(L-b)P$。
+每个 $LP+x_i$ 都含有 $K_L$，因为 $m_P(u)\ge1$。
+若 $x_i$ 在 $\Omega_v$ 上先于 $x_j$，则
+\begin{equation}\label{eq:flat-near}
+ \operatorname{dist}\big(Lv+x_j,\operatorname{conv}(K_L\cup\{Lv+x_i\})\big)
+                      =O(1/L).
+\end{equation}
+事实上，在 $\Omega_v$ 外，$m_P(u)-v\cdot u$ 至少为
+到该闭弧角距离的一个正常数倍。它在弧的两侧由相邻顶点给出
+线性量级的下界，远离时用紧致性。若此角距超过 $C/L$，
+仅 $K_L$ 的支撑函数就已超过 $Lv+x_j$ 的投影。
+在闭弧内可用 $Lv+x_i$ 本身，在余下部分两点的投影差至多为 $O(1/L)$。
+由闭凸集的支撑函数判别即得式 \eqref{eq:flat-near}。
+故有 $K_L$ 和 $Lv+x_i$ 上的一致读数时，可在 $Lv+x_j$ 补一份，
+每比特代价 $O(1/L)$，只须先在最近点免费复制再用导线移动。
+
+其次，
+\begin{align}
+ \Delta(K_L\cup\{Lv+x_i\})-\Delta(K_L)
+      &=\frac12\int_{\Omega_v} (b m_P(u)+x_i\cdot u)\,d\theta
+                                               +O(1/L),\label{eq:flat-out}\\
+ \Delta(K_L\cup\{Lv+x_i,(L+1)v\})
+     -\Delta(K_L\cup\{Lv+x_i\})
+      &=\frac12\int_{\Omega_v}(v-x_i)\cdot u\,d\theta
+                                               +O(1/L).\label{eq:flat-ret}
+\end{align}
+第二式要令 $P$ 先乘一个充分大的固定常数，
+使 $m_P(u)>\max_i\|x_i\|$。以下均使用这一放大后的 $P$，
+各线段也同倍放大。两式在弧内比较两次支撑函数即得，
+弧外只有两个 $O(1/L)$ 长的小区间有贡献，被积函数一致有界。
+
+\subsection{利用有限群的减法}
+用一个有限阿贝尔群 $G$ 的元素 $g$ 给 $E$ 双射编号，
+$g$ 在第 $i$ 点的字母为 $f_i(g)$，不要求 $f_i$ 是同态。
+
+\begin{lemma}[在各点记录上作减法]\label{lem:flat-group}
+设对每个字符 $\chi$ 都有局部函数 $\chi_i$，使
+$\chi(g)=\prod_i\chi_i(f_i(g))$。
+又设映射
+\begin{equation}\label{eq:group-sub}
+    \bigotimes_i(e_{f_i(g)}\otimes e_{f_i(g')})
+                    \longmapsto \bigotimes_i e_{f_i(g'-g)}
+\end{equation}
+在这些输入上能用 $R$ 个局部线性映射的张量积相加实现。
+字符和映射允许在一个固定于本题实例的有限扩域中实现。
+设投影满足
+\[
+ \max_z\#\{w_i:w\in E,\ w_A=z\}
+                \le 2^{b_0+h(A\cup\{i\})-h(A)}
+             \qquad(A\subseteq[k],\ i\notin A),
+\]
+其中 $b_0\ge0$。则在 $\Q,\R,\C$ 上每个普通平面几何谱泛函都有
+\begin{equation}\label{eq:group-value}
+        |\mathcal H(T_E)-\Psi(E;x)|\le C_x(b_0+\log_2 R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先说明扩域问题。当源与目标张量都在基域 $F$ 上时，
+在有限扩域 $F'$ 上能作局部限制就已经给出基域谱值的不等式。
+取限制的 $t$ 次张量幂，将每个位置的\emph{整个}映射按 $F'/F$ 的一组基展开，
+最后施加一个将一送到一的 $F$ 线性泛函。
+得到至多 $[F':F]^s$ 个局部限制之和，其中 $s$ 是位置数，
+与 $t$ 无关。取谱值再除以 $t$，令 $t\to\infty$ 即可。
+以下使用的单位根只生成有限扩域。
+对固定实例先完成这一步，扩域次数无须对其他参数一致有界。
+
+用 $T(P_0)$ 记已有的平移副本，$P_0$ 为任一非空有限集，
+$T(\{0\})=T_E$。现在证明
+\begin{equation}\label{eq:group-line}
+ \mathcal H(T(P_0+\{0,v\}))\ge
+       \mathcal H(T(P_0))+h\|v\|-|P_0|\Delta(\{x_i\})\log_2 R .
+\end{equation}
+重复的位置可以在当地增删相同记录。
+取 $l$ 份双端记录，
+第 $j$ 份的两端落在 $x_i+p+jv$ 与 $x_i+p+(j+1)v$，
+其中 $p\in P_0$，$0\le j<l$。
+所有 $g_j$ 都独立地在 $G$ 内变化。
+在每个内部交界，分别对每个 $p$，只在原位置的一份平移上使用
+式 \eqref{eq:group-sub}，输出 $z_j=g_j-g_{j-1}$。
+一个 $R$ 阶共享指标可选择并求和所需的 $R$ 个分支，
+所以总额外代价至多
+$(l-1)|P_0|\Delta(\{x_i\})\log_2 R$。
+这里用到的是原位置的半周长，和 $v$ 以及各 $p$ 相距多远无关。
+
+左右端分别收集全部记录至 $o,o+lv$，代价
+$O_{x,P_0}(h)$，与 $l$ 无关。因 $g\mapsto(f_i(g))_i$ 单射，
+在那里可将记录改成群元素。中间各 $z_j$ 与左端 $g_0$ 可以自由指定，
+右端必为 $g_0+\sum_{j=1}^{l-1}z_j$。
+右端作字符表变换，左端用其逆转置；
+也就是在右端的第 $\chi$ 行放 $\chi(g)$，
+左端的第 $\chi'$ 行放 $|G|^{-1}\chi'(g)^{-1}$。
+对 $g_0$ 求和后两端的字符标号相同，
+只多出 $\prod_{j=1}^{l-1}\chi(z_j)$ 的系数。
+按式 \eqref{eq:flat-copy} 复制该标号到内部位置，
+其半周长增量为 $O_{x,P_0}(1)$，故总代价 $O_{x,P_0}(h)$。
+将每个 $\chi(z_j)$ 在其中一份平移的各点分别除去，再删去内部字符标号。
+这得到 $l-1$ 份独立的 $T(P_0)$ 和一条长 $l\|v\|$、维数 $|G|$ 的导线。
+取价格，除以 $l$，令 $l\to\infty$，即得式 \eqref{eq:group-line}。
+
+沿用上面的多边形 $P$。逐段使用式 \eqref{eq:group-line}，
+因所有部分和的位置数均只依赖原点集，可得
+\[
+     \mathcal H(T(LP))\ge\mathcal H(T_E)+L\Delta(P)h-O_x(\log_2 R).
+\]
+这里对每个固定 $L$，先把 $l$ 送到无穷。
+线段长度总和等于 $L\Delta(P)$，由支撑函数的可加性得到。
+非顶点的端点和可以从顶点免费复制或删去，价格不变。
+
+对每个 $v$，按照 $\Omega_v$ 上的顺序，给每个新坐标 $w_{i_j}$
+指定一个以先前坐标为条件的编号。在每组已知值内分别编号，
+用引理假设中的条件上界，所需字母表的对数至多为
+\[
+               t_j(v)=h(A_j)-h(A_{j-1})+b_0 ,
+\]
+各点取值的总信息可以由
+这一方向的全部编号按顺序恢复。
+
+\proofstep{从一个完整共享指标生成平移后的记录。}
+在 $K_L$ 的每个顶点放完整的 $w\in E$，代价 $(L-b)\Delta(P)h$。
+对每个 $v$，按序把第 $j$ 个条件编号从 $K_L$ 复制到 $Lv+x_{i_j}$。
+编号已在 $K_L$ 各顶点可读，这一步的代价由
+式 \eqref{eq:flat-copy}、\eqref{eq:flat-out} 控制。
+将此前已解出的每一个坐标从 $K_L$ 及相应的 $Lv+x_{i_\nu}$，
+$\nu<j$，送一份到新点。式 \eqref{eq:flat-near} 保证这些额外费用合计
+$O(h/L)$。这样在新点就能解出 $w_{i_j}$。删去不再需要的指标，
+最后得到 $T(LP)$。
+每个方向的 $h(A_j)-h(A_{j-1})$ 相加等于 $h$，
+故式 \eqref{eq:flat-out} 中 $b m_P(u)$ 的积分贡献为 $b\Delta(P)h$，
+另一项的积分为 $\Psi(E;x)$。得到
+\[
+   \mathcal H(T(LP))\le L\Delta(P)h+\Psi(E;x)+O_x(b_0+h/L).
+\]
+与上面的线段和式合并，令 $L\to\infty$ 即得引理的上界。
+
+\proofstep{从平移后的记录恢复完整共享指标。}
+现在从 $T(LP)$ 出发。每个 $w_i$ 在 $LP+x_i$ 的所有顶点已可读，
+因此可以免费给 $K_L$ 各顶点一份完整记录。
+对每个 $v$ 和第 $j$ 个位置，仍用式 \eqref{eq:flat-near}
+把其所需的先前坐标送到 $Lv+x_{i_j}$。
+于是相应的条件编号在 $K_L$ 各顶点及 $Lv+x_{i_j}$ 都可读。
+由式 \eqref{eq:flat-ret}，把它复制到 $(L+1)v$。
+该处收齐全部条件编号，可以恢复整个 $w$。各 $v$ 分开进行，
+总增量至多为
+\[
+          \Delta(P)h-\Psi(E;x)+O_x(b_0+h/L).
+\]
+此时得到 $(L+1)P$ 上的完整共享指标，代价 $(L+1)\Delta(P)h$。
+代入式 \eqref{eq:flat-copy-up} 的上界，消去公共项后让 $L\to\infty$，
+即得 $\mathcal H(T_E)\ge\Psi(E;x)-O_x(b_0)$。
+\end{proof}
+
+\clearpage
+\section{共享指标乘积的稀疏错误与方向投影}\label{sec:partial}
+
+在模意义下，某些非零坐标会妨碍从每个方向解码。我们保留所有非零坐标，
+到最后一步再剔除错误。证明用 \cite{ATG} 中的两种线性操作，
+并引入能在每个素数处同时使用的泛函。
+
+\subsection{比较泛函}
+这里沿用以二为底的代价，
+即把 \cite{SAC} 中以自然对数表示的量除以 $\log 2$。
+该文开头的 \emph{Simultaneous adelic comparison} 定理给出全局几何谱泛函 $H$，
+（下文记为 $\mathsf H$），在每个素数 $p$ 及任意尺度 $\tau>0$ 有局部泛函 $P_\tau$，
+对整张量 $B$ 有 $P_\tau(B)\le H(B)$。
+对分母不含 $p$ 的有理张量同样成立，因为可以乘以一个 $p$ 处的单位清分母。
+对至少两个点组成的集合 $S$，若这样的 $B$ 模 $p$ 是 $q$ 阶的全共享指标 $D_S(q)$，则
+\begin{equation}\label{eq:reduce}
+ H(B)\ge\Delta(S)\log_2 q.
+\end{equation}
+事实上写 $D_S(q)=B+pE$，$E$ 的分母也不含 $p$。
+对每个局部泛函，左边的值恰为 $\Delta(S)\log_2 q$。
+直和后折叠成普通和的估计给出
+\[
+ q\le 2^{H(B)/\Delta(S)}
+       +2^{(H(E)-\tau\log_2 p)/\Delta(S)} .
+\]
+取 $\tau\to\infty$ 即得式 \eqref{eq:reduce}。这里没有直接把原 ATG
+定理中的模二改为奇素数，而是用了另一篇预印本对所有素数的比较。
+
+同理，如果模 $p$ 得到多个共享指标的张量积，
+则 $\mathsf H(B)$ 至少是各因子价格的和。
+$\mathsf H$ 是普通几何谱泛函，且对位置正比例缩放齐次。
+这些性质适用于下面在返还辅助指标后计算净代价的步骤。
+
+\subsection{有一部分坐标能被各方向唯一读出时}
+设整数张量 $A$ 的各个指标放在平面点 $x_j$，维数 $d_j$，$1\le j\le b$，
+允许位置相同。记 $r_j=\log_2 d_j$，$R=\sum_j r_j$。
+用有限多条过原点直线把单位方向分成若干开区域。在每个区域指定指标集合
+$I(u)$，其中 $u=(\cos\theta,\sin\theta)$ 表示方向。要求
+\[
+ \sum_{j\in I(u)}r_j=\log_2 N
+\]
+在所有区域相同。记
+\[
+ \Phi=\frac12\int_0^{2\pi}\sum_{j\in I(u)}r_j\,x_j\cdot u\,d\theta .
+\]
+对整数 $K\ge2$，令 $\mathcal U$ 为 $A$ 模 $K$ 非零的坐标集合，$U=|\mathcal U|$。
+称其中一个坐标可读，若对于每个区域，它在 $I(u)$ 上的投影
+都不与 $\mathcal U$ 中任何其他坐标的投影相同。
+每个方向都可用不同的读法。
+
+\begin{theorem}[部分可读的模支撑]\label{thm:partialflux}
+取素数幂 $p^a\mid K$，令 $g>0$ 是可读坐标中模 $p^a$ 非零者的个数。
+令 $E_R=\sqrt{(R+1)\log_2(R+2)}$。存在只依赖位置和方向划分的常数 $C$，对每个实数 $L\ge1$，
+\begin{equation}\label{eq:partial}
+ \mathsf H(A)\ \ge\
+ \Phi-C\left(\frac R L+LE_R+\log_2\frac Ng+L\log_2\frac Ug\right).
+\end{equation}
+特别地，对任意模数，只要 $\log_2(N/g)=o(R)$、$\log_2(U/g)=o(R)$，
+就有 $\mathsf H(A)\ge\Phi-o(R)$。可先固定 $L$ 令 $R$ 趋于无穷，
+再令 $L$ 任意大。若 $a=1$，式 \eqref{eq:partial} 中的 $E_R$ 可以取零。
+\end{theorem}
+
+先说明两个操作的精度。称一项构造的净代价为所给的 $\mathsf H$ 上界减去
+输出中附带的独立共享指标的代价。下述独立性只要求模 $K$ 成立。
+在最后应用 \eqref{eq:reduce} 时会保留全部这些指标。
+记 $E_R=\sqrt{(R+1)\log_2(R+2)}$，$C$ 可依赖指标的数目和所选方向数目。
+
+\begin{lemma}[中点与复制]\label{lem:partial-ops}
+设所有点均在半径 $C_0 L$ 的圆盘中，$C_0$ 固定，移动的总位数为 $O(R)$。
+\begin{enumerate}
+ \item 对同一个模 $K$ 数组，若将第 $i$ 个指标分别放在 $a_i,b_i$ 时有整数提升，
+ 代价分别为 $c_a,c_b$，则放在 $(a_i+b_i)/2$ 时存在整数提升，
+ 净代价至多为 $(c_a+c_b)/2+O(LE_R)$。这里两套端点是同时选的。
+ \item 假设一个有 $d\le 2^R$ 种取值的标号能在集合 $B$ 的每一点各自由本点指标读出，
+ 并且在全部模 $K$ 非零坐标上这些读数相同。
+ 可以把这个标号复制一个到点 $y$，净代价增量至多为
+ \[
+   \big(\Delta(B\cup\{y\})-\Delta(B)\big)\log_2 d+O(LE_R).
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+这里使用的是 \cite{ATG} 的 \emph{Interpolating the endpoints}
+与 \emph{Copying on consistent inputs}，说明其单份误差。
+第 1 项把每个移动指标用整块 $h$ 位编码，末块补齐。
+原文的外乘和收缩分解在求和后给出恒等映射和若干独立二点共享指标。
+其关键等式为 $D_jL_i+L_iD_j=1_{i=j}I$，
+$L_i$ 是外乘第 $i$ 个基向量，$D_j$ 为第 $j$ 个对偶基向量的收缩。
+对每一个分支，端点选为全体 $a_i$ 或全体 $b_i$ 时所得线性映射相同，
+代价取两种实现的较小者。二分深度 $s'$ 下，
+两个代价的平均在扣除返还的二点指标后，
+超出 $(c_a+c_b)/2$ 的部分，连同选择分支的代价至多为
+\[
+ O\big(L((R/h+1)(2^{-s'}h+s')+h)\big).
+\]
+这是原文分段估计在两个端点等概率时的形式。
+具体地，每块二分后区间长度为 $2^{1-s'}h$，
+每次外幂维数比估计在对数上有 $O(1)$ 的损失，
+每块的分支编号至多用 $s'+1$ 位。代价均乘以至多 $O(L)$ 的几何长度。
+所用运算为二点共享指标、张量积、局部收缩和直和，故对这里的 $\mathsf H$ 成立。
+外乘分支全为整数映射，两个端点提升在相同输入坐标上模 $K$ 相同，
+所以即使按分支选用不同提升，求和后输出仍模 $K$ 正确。
+
+第 2 项同样分块。原文在每个 $h$ 位块通过一个线性等式
+和两个跨所有块求和的二次等式，检测复制值与各点辅助指标。
+当读数相同时各等式强制正确复制，并返还一个独立的 $B$ 上的 $2^h$ 阶共享指标。
+每块用 $h+O_B(1)$ 位的 $B\cup\{y\}$ 共享指标。
+两次总和检验均检测绝对值 $O_B((R+1)2^{2h})$ 内整数是否为零，
+故另用 $O_B(h+\log(R+2))$ 位。检验函数是取值为零或一的整数数组，
+其中的范德蒙德插值只是给出其谱代价上界，可用互异的正整数作插值节点。
+因此读数不一致的坐标上也作用一个整数线性映射，不影响模 $K$ 为零的条件。
+读者集合为单点时只需一条导线，若 $y\in B$ 则直接在该点复制。
+
+取 $s'=\lceil\log_2(R+2)\rceil$、$h=\lceil E_R\rceil$ 即得两式。
+分块仅对原来要移动或复制的指标使用，已返还的辅助指标原样保留。
+\end{proof}
+
+
+\begin{proof}[定理 \ref{thm:partialflux} 的证明]
+\proofstep{标记方向。}
+将坐标轴加入划分直线，删去重复直线。
+对各条直线取单位法向量 $n_i$，在每个开区域取
+$v=\sum_i\operatorname{sgn}(n_i\cdot u)n_i$，将全部这样的 $v$ 组成集合 $P$。
+对区域内的 $u$，所属的 $v$ 唯一最大化 $v\cdot u$，且
+$v\cdot u\ge1$。对 $P$ 作一次固定放大，可要求
+$v\cdot u>\max_j\|x_j\|$。记 $I(v)$ 为对应的读入指标集。
+这些方向标记取自 \cite{ATG} 的 \emph{Decoding at distant points}。
+
+\proofstep{先对完整模支撑作复制。}
+目标是把每个原指标 $j$ 为每个 $v\in P$ 各复制一次，放在 $Lv+x_j$，
+系数只保留一份。第一套端点放在 $2x_j$，从原来的 $A$ 作局部复制，
+代价 $2\mathsf H(A)$。第二套端点放在 $2Lv$，
+一个 $U$ 阶共享指标即可依次列出所有模 $K$ 非零坐标，
+各标记处自行写出全部指标，只在其中一处乘所选的整数系数代表。
+代价为 $2L\Delta(P)\log_2 U$。引理 \ref{lem:partial-ops} 给出中点净代价上界
+\[
+ \mathsf H(A)+L\Delta(P)\log_2 U+O(LE_R).
+\]
+注意这里既没有把整个笛卡儿积送到第二套端点，也没有删掉错误位置。
+
+\proofstep{只发送每个方向所需的指标。}
+指标 $j$ 在 $B_j=LP+x_j$ 各点均可读。把它复制给每个
+$C_j=\{(L+1)v:j\in I(v)\}$ 中的点。
+每次增加一个读者，引理 \ref{lem:partial-ops} 的位数代价相消，
+故除去总计 $O(LE_R)$ 的损失，净增加
+\begin{equation}\label{eq:partial-delta}
+ \sum_j r_j\big(\Delta(B_j\cup C_j)-\Delta(B_j)\big)
+ \le \Delta(P)\log_2 N-\Phi+O(R/L).
+\end{equation}
+给出误差估计。方向 $u$ 距离任一划分直线的角距离至少为 $C_0/L$ 时，
+所属标记 $v$ 的投影比任何其他标记的投影至少大 $c C_0/L$。
+选 $C_0$ 充分大后，计算支撑函数的差只需比较这个 $v$，
+所得差为 $1_{j\in I(v)}(v-x_j)\cdot u$。
+未覆盖的方向总弧长为 $O(1/L)$，且所有支撑函数差均一致有界。
+用半周长的积分公式即得 \eqref{eq:partial-delta}。当 $L$ 有界时增大隐含常数即可。
+
+\proofstep{这时才筛选可读坐标。}
+每个 $(L+1)v$ 的局部映射只认可所选 $g$ 个坐标的投影，
+将它们各自换成统一编号，其他输入送到零。
+可读性的定义保证任何未选的模支撑坐标均不能冒用这些编号。
+留下的在每个标记处都给出同一个编号。用全一线性型去掉不再需要的指标，
+所得整数张量模 $p^a$ 是带非零权重的对角张量和所有返还的共享指标的张量积。
+
+对选中的每一个系数 $c$，取整数 $u_c$ 使 $u_c c\equiv p^{a-1}\bmod p^a$，
+这是因为 $v_p(c)<a$。在一个解码点按编号乘以 $u_c$，
+再整体除以 $p^{a-1}$，结果仍是整数张量且模 $p$ 给出普通对角张量。
+由式 \eqref{eq:reduce} 的乘积形式，扣除所有返还指标后，净代价至少为
+$(L+1)\Delta(P)\log_2 g$。和两步上界合并即得
+\[
+ \mathsf H(A)\ge\Phi-\Delta(P)\left(\log_2\frac Ng+L\log_2\frac Ug\right)
+                    -O(R/L+LE_R).
+\]
+全部计算都在原来的一份张量上进行，因此不必假设非零系数连乘时仍非零。
+
+若 $a=1$，改用模 $p$ 的支撑，只会缩小 $U$，不会丢失所选 $g$ 个坐标的可读性。
+对 $t$ 次张量幂同位置的指标分别成组，则模 $p$ 支撑是原模 $p$ 支撑的笛卡儿幂，
+至少有 $g^t$ 个可读的非零坐标。用上式后除以 $t$，
+$E_{tR}/t\to0$，即得更强的形式。
+\end{proof}
+
+\clearpage
+\section{小倍增支撑的两误差下界}\label{sec:multmod}
+
+整数乘法中一个方向所需的读数往往只接近唯一可解。
+而定理 \ref{thm:partialflux} 要求精确唯一。
+这里用随机的局部编号在所有方向同时满足它，
+并允许原张量之外还有许多模非零的错误位置。
+
+\begin{theorem}[投影大小与模支撑]\label{thm:multmod}
+点集 $x$、$k$ 以及常数 $A,K,\eta>0$ 固定。
+取任意非空集合 $E\subseteq\prod_{i=1}^k B_i$，
+令 $B_i$ 为整数向量的有限集。
+假设 $N=|E|\le2^{A n}$，且 $|E+E|\le K|E|$。
+若同格式整数张量 $U$ 满足
+\begin{equation}\label{eq:multmod-gap}
+               \mathsf H(U)\le \Psi(E;x)-\eta n ,
+\end{equation}
+则存在 $c>0$，使对充分大的 $n$ 及\emph{每个}素数幂 $P$ 有
+\[
+ \#\{w\in E:U_w\not\equiv0\bmod P\}
+ \ \le\ 2^{-cn}\big(N+\#\{w\notin E:U_w\not\equiv0\bmod P\}\big).
+\]
+这里 $\mathsf H$ 是第 \ref{sec:partial} 节采用的全局几何谱泛函。
+\end{theorem}
+
+\begin{proof}
+可先限制到每点在 $E$ 中实际出现的字母表，
+因为这不减少左边也不增大右边。记
+$\mathcal U=\{w:U_w\not\equiv0\bmod P\}$，$U_0=|\mathcal U|$，
+$D=|E\cap\mathcal U|$。若 $D=0$ 即可。
+固定一个小常数 $\delta>0$，将证明以下两个条件不能同时满足：
+\begin{equation}\label{eq:multmod-contr}
+              D\ge2^{-\delta n}N,\qquad
+              D\ge2^{-\delta n}U_0 .
+\end{equation}
+
+\proofstep{给每个方向指定读数。}
+在点 $i$ 将字母表随机单射到所有长为
+$b_i=\lceil h(\{i\})\rceil$ 的二进制串中，所有单射等可能，各点独立。
+对第 \ref{sec:flat} 节的方向次序，读点 $i_j$ 的前
+\[
+     l_j=\lfloor h(A_j)\rfloor-\lfloor h(A_{j-1})\rfloor
+\]
+位。因 $h(A_j)-h(A_{j-1})\le h(\{i_j\})$，故 $0\le l_j\le b_{i_j}$。
+所有方向读到的位数相同，读数空间大小 $N'=2^{\lfloor\log_2 N\rfloor}$。
+每个点只需在各个可能前缀长度处切开二进串，
+可把中间各段合并成一个指标。
+因此指标的总个数有只依赖点集的上界，位数和 $O_{A,k}(n)$。
+按式 \eqref{eq:flat-psi}，定理 \ref{thm:partialflux} 中的通量
+$\Phi=\Psi(E;x)+O_x(1)$，因为每个增量仅有常数的取整误差。
+
+\proofstep{消除干扰。}
+给定一个方向和一个任意坐标 $w'$，考虑所有在这个方向
+与它的读数相同的 $w\in E$。其个数的期望为 $O_{K,k}(1)$。
+事实上，先固定哪些点的字母与 $w'$ 的相同，记不同的点的次序下标集为 $J$。
+按本方向顺序生成 $w$，相同的点无选择，不同的点按
+式 \eqref{eq:flat-conditional} 至多有 $O_K(2^{l_j})$ 种选择。
+任一这样的 $w$ 在编号后读数相同的概率至多为
+$\prod_{j\in J}2^{-l_j}$。这是因为两个不同的字母的编号无放回抽取。
+相乘并求和即得断言。
+
+再在每个点独立地以概率 $p=2^{-2\delta n}$ 保留每个字母。
+未保留的局部坐标清零。一个给定 $w$ 的保留概率为 $p^k$，
+两个不同的 $w,w'$ 都保留的概率至多为 $p^{k+1}$。
+令 $g$ 为 $E\cap\mathcal U$ 中保留且对每个方向在保留的整个
+$\mathcal U$ 上读数唯一的坐标数，$U'$ 为保留的模支撑大小。
+对所有 $w'\in\mathcal U$ 和有限多个方向用刚才的期望估计，有
+\[
+        \mathbb E g\ge p^kD-O_{K,x}(p^{k+1}U_0),\qquad
+        \mathbb E U'=p^k U_0 .
+\]
+在式 \eqref{eq:multmod-contr} 下，考察
+$g-(D/(4U_0))U'$ 的期望，可选一个结果满足
+\[
+              g\ge p^kD/2,\qquad U'/g\le4 U_0/D .
+\]
+
+\proofstep{使用部分可读的通量界。}
+在定理 \ref{thm:partialflux} 中取模数本身为 $P$，
+用上面的 $g$ 个坐标。置换、补零、限制都不升高价格。故对 $L\ge1$
+\[
+ \mathsf H(U)\ge\Psi(E;x)
+     -O_{K,x,A}\left(n/L+L\sqrt{n\log(2+n)}+L(\delta n+1)\right).
+\]
+先选足够大的固定 $L$，再选充分小的 $\delta$，即与式 \eqref{eq:multmod-gap} 矛盾。
+因此式 \eqref{eq:multmod-contr} 至少有一项不成立。
+若是第二项不成立，利用 $U_0=D+|\mathcal U\setminus E|$ 将 $D$ 项吸收，
+稍微减小指数即得定理。
+\end{proof}
+
+\begin{corollary}[任意整数模数，误差阈值接近一]\label{cor:multgrid}
+沿用定理 \ref{thm:multmod} 的集合和参数。
+取任意整数 $M\ge2,H\ge1,a_0$，$M\nmid a_0$，设
+\begin{equation}\label{eq:multmod}
+    a_0 T_E=Z+G+L,\qquad HZ\in\Z^{\mathrm{format}},
+          \qquad G\in M\Z^{\mathrm{format}} .
+\end{equation}
+存在 $c'>0$，使当 $H\le2^{c'n}$、$\mathsf H(Z)\le\Psi(E;x)-\eta n$ 时，
+\[
+                     \|L\|_F/\sqrt N\ge 1-O(2^{-c'n}).
+\]
+若 $L=0$，则对 $H$ 无上界也不能有上述代价缺口。
+\end{corollary}
+\begin{proof}
+可设 $\|L\|_F^2\le N$。在 $E$ 上 $|L_w|<1$ 的位置，
+$HZ_w\bmod HM$ 非零，且因 $HL$ 整数，
+一共至多有 $2H-1$ 种这样的剩余类。给每一类选一个使它非零的
+$HM$ 的完整素数幂，用定理 \ref{thm:multmod}。
+在 $E$ 外，$HZ_w$ 模该素数幂非零要求 $HL_w$ 是非零整数，
+故这类位置至多为 $H^2\|L\|_F^2$。
+相加得 $E$ 上 $|L_w|<1$ 的位置至多为
+$2H\cdot2^{-cn}(1+H^2)N$。取 $c'<c/5$ 即得结论。
+若 $L=0$，支撑内只有一种非零余数，支撑外没有错误，直接得到矛盾。
+\end{proof}
+
+\clearpage
+\section{合并算术和几何结论}\label{sec:matrix-end}
+
+恢复 $k=\lfloor\log_2 W_*\rfloor$。固定 $a$ 个独立均匀输入，
+每个模 $2^B$，$B=O(k)$。
+保留所有输入的全部数位，并保留 $M(W)u+C$ 各行的低端某一段，
+可以是整行，长度可各不相同，均不超过 $B$。
+$M$ 是第 \ref{sec:rational} 节允许的固定有理函数矩阵。
+将这些数位切为固定个数的不重叠连续段，分配到固定平面点集 $x$，
+各段都分配且只分配一次。由同一输入得到的读数组成完整记录集 $E$，
+其零一示性张量为 $\mathcal T$，有 $|E|=2^{aB}$。
+对点集子集 $A$，令 $R(A)$ 为只给这些点的窗口应用
+式 \eqref{eq:rat-R} 所得的数。把式 \eqref{eq:flat-psi} 中 $h(A)$
+换成 $R(A)$，所得量记为 $\mathcal P$。
+
+\begin{theorem}[逐个偶数指数的比较]\label{thm:matrix-end}
+对定理 \ref{thm:allpowers} 的 $W_*$ 与所构造的 $W$，
+取上面的同一输入长度、窗口和矩阵，允许平移各异。
+以下公式对每种固定的矩阵和段数均成立。
+\begin{enumerate}
+\item 对任意点集切分 $A,A^c$，张量展成的矩阵在任意域的秩的对数，
+以及实数域上稳定秩的对数均为
+\[
+                      R(A)+R(A^c)-aB+o(k).
+\]
+稳定秩是弗罗贝尼乌斯范数与算子范数之比的平方。
+\item 所有普通平面几何谱泛函均满足
+$\mathcal H(\mathcal T)=\mathcal P+o(k)$。
+\item 令 $\mathsf H$ 为第 \ref{sec:partial} 节的同时比较泛函。
+对任意整数 $M_0\ge2$、正整数 $H_0=2^{o(k)}$ 和固定 $0\le\epsilon<1$，
+\[
+ \inf\left\{\mathsf H(Z):
+ \begin{array}{l}
+ \mathcal T=Z+G+L,\quad H_0 Z\text{ 为整数张量},\\
+ G\in M_0\Z^{\rm format},\quad\|L\|_F\le\epsilon\,2^{aB/2}
+ \end{array}\right\}
+                              =\mathcal P+o(k).
+\]
+若 $\epsilon=0$ 则不必限制 $H_0$。
+\end{enumerate}
+这里矩阵的分母在所比较的两个底数处都须为奇数。
+\end{theorem}
+
+\begin{proof}
+给定两条记录中各输入之和模 $2^B$，各输出行之和模相应二次幂也已确定。
+补充每一段边界上的进位，就可还原逐段相加的结果。
+故 $|E+E|=O(|E|)$。由定理 \ref{thm:rat}，
+$h(A)=R(A)+o(k)$，所以 $\Psi(E;x)=\mathcal P+o(k)$。
+由式 \eqref{eq:flat-conditional} 可取条件读数代价 $b_0=O(1)$。
+
+每个输出行给一条加法约束，一起取在相应模群的直积中。
+按切分两边各自的群值编号，得到一个或多个全一矩形，
+不同行标号对应不相交的列集。用 $n_1,n_2$ 表示两侧的实际投影大小，$N=|E|$。
+每个矩形边长至多为 $O(N/n_2),O(N/n_1)$，
+由式 \eqref{eq:flat-conditional} 的证明即得。
+矩阵算子范数的平方等于最大矩形的面积，故稳定秩至少为 $\gg n_1 n_2/N$。
+任意域上的秩都等于矩形数。
+
+再在切分的两侧，分别取各段字母的对称差值箱，即每个区间减它自己。
+在其中使本侧线性型的群值为零的字母数记为 $f_1,f_2$，去掉常数项后计算。
+每个矩形边长至多为 $f_1,f_2$，因为同一侧的各字母可减去其中任意一个。
+于是 $f_1\ge N/n_2,f_2\ge N/n_1$。对每个矩形选一个位置，
+两侧分别加上这些零值字母，得到 $f_1 f_2$ 个不同位置，
+不同矩形仍由群值区分。这些位置都在各段区间扩大到原来三倍的箱中。
+这个大箱里满足加法约束的位置数至多为 $O(N)$。
+事实上先对各输入段任意赋值，再依低位至高位对各输出段求解，
+每一段只有常数个选择。因此矩形数至多为 $O(n_1 n_2/N)$，得第 1 项。
+
+输入群 $(\Z/2^B\Z)^a$ 上的每个字符都可按各个输入段的贡献分开相乘。
+从两条记录得到输入之差的记录，输出行只须作同样的差再加回常数项。
+按各段边界的进位和借位分支，局部核对并输出。
+由于段数固定，分支数有常数上界；每对记录恰有一条正确分支。
+因此引理 \ref{lem:flat-group} 给出第 2 项。
+由推论 \ref{cor:multgrid} 给出第 3 项的下界，上界取 $Z=\mathcal T$ 即可。
+\end{proof}
+
+\paragraph{与原命题的关系。}
+对每个 $m$，$\mathcal P$ 的公式只用到相同的 $k$、矩阵和窗口。
+既然合法平方和真实乘积都达到这一数值的线性主项，
+我们已严格排除用这类主项的正比例差来区分两类整数的方案。
+如果仅知道低价一侧由 $J$ 个共享指标乘积经局部变换相加得到，
+每项原价至多 $W_0$，那么仍有
+$W_0+\Delta(S)\log_2 J\ge\mathcal P-o(k)$。
+没有断言一般点集都存在等价的单项分解。
+
+此处没有证明两侧张量相同，也没有排除用更小量级的差异、
+增长的窗口数或输入的非线性关系作判别。
+最重要的是，张量坐标上可以加任意 $3^m$ 的倍数，
+不等于替代整数本身含有因子 $3^m$。
+对后者若也要求含 $205$ 因子并保持位数，则它只能是 $X_m$。
+
+\clearpage
+\markboth{文献与核查入口}{}
+\phantomsection
+\addcontentsline{toc}{section}{文献与核查入口}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{ATG}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}.
+2026 年 12 月 11 日。定理 1.1、推论 1.2、正文中 \emph{Modular approximation of shared labels} 和 \emph{Boundary flux}。
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{原文源文件}中可检索 \emph{Planar spectral functionals and the two-error bound}。
+
+\bibitem{EG}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+2026 年 11 月 24 日。谱点的定义、欧氏空间的存在与共享指标定价。
+
+\bibitem{SAC}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}.
+2026 年 12 月 14 日。
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{原文源文件}中的
+\emph{Simultaneous adelic comparison}、\emph{Joint capacity of linear readings}
+及 \emph{Polynomial window increments}。
+
+\bibitem{ST}
+J.-H. Evertse.
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\emph{The $p$-adic Subspace Theorem}}.
+2011，定理 1.1，使用 Schlickewei 的多处子空间定理。
+
+\bibitem{ETsidon}
+P. Erdős and P. Turán.
+\href{https://www.renyi.hu/~p_erdos/1941-01.pdf}{\emph{On a problem of Sidon in additive number theory, and on some related problems}}.
+\emph{J. London Math. Soc.} 16 (1941), 212--215.
+
+\end{thebibliography}
+\end{document}

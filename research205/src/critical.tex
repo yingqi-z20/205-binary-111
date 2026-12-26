@@ -1,0 +1,238 @@
+\subsection{临界窗口与三的幂}\label{sec:critical}
+
+上述上界在临界长度附近还能细化。这里需要区分模数的素因子结构。
+称一个正整数为 $S$-整数单位，若其素因子均属于预先固定的有限素数集 $S$。
+
+\begin{theorem}[固定素因子时，临界处已经均匀]\label{thm:smooth-mixing}
+设 $Q\to\infty$ 为奇的 $S$-整数单位，仍记 $b=\lceil\log_2 Q\rceil$。
+\begin{enumerate}
+ \item 对任意固定 $\epsilon>0$，若 $l\ge(1+\epsilon)b$，
+ 则 $\max_{h\not\equiv0\bmod Q}|\widehat\nu_{l,Q}(h)|=o(1)$。
+ 对 $l\le(1-\epsilon)b$ 且 $l\to\infty$，该最大值有正常数下界。
+ \item 取 $p=1$ 或 $2$。对每个固定常数 $C$，只要
+ \begin{equation}\label{eq:critical}
+ l\ge b\big((B/p)\log_2 b-C\big),
+ \end{equation}
+ 就有 $\sum_{h\ne0}|\widehat\nu_{l,Q}(h)|^p=o(1)$。
+ $p=1$ 给出每个剩余类相对误差趋零，$p=2$ 给出总变差趋零。
+ \item 对任意奇数 $Q$，若 $l/b-(B/p)\log_2 b\to+\infty$，
+ 第 2 项的结论仍成立。
+\end{enumerate}
+\end{theorem}
+特别地，第 2 项适用于 $Q=3^j$ 和 $Q=205\cdot3^j$。
+第 1 项中控制单个频率所需的长度显著较短。
+仅凭这一项无法保证指定剩余类的非空性，因为还要把误差在所有频率上累加。
+
+\begin{lemma}[光滑分母的二进制展开]\label{lem:flips}
+在定理 \ref{thm:smooth-mixing} 的模数假设下，$1\le h<Q$。
+在 $h/Q$ 的二进制展开的任意连续 $\lceil(1+\epsilon)b\rceil$ 位中，
+相邻数位的变化次数一致地趋向无穷。
+\end{lemma}
+\begin{proof}
+乘以二的幂对非零剩余类作置换，故只需看开头。
+先约去公因子，写成 $u/q$。若 $q$ 有界，结论由非恒定的周期性直接成立。
+否则过到 $q\to\infty$ 的子列，只保留最初
+$L=\lceil(1+\epsilon)\log_2 q\rceil$ 位即可。
+若变化次数有界，$P=\lfloor 2^L u/q\rfloor$ 是有界项数的有符号二次幂之和，
+这里指 $2$ 的幂。因 $2^L>q$，$P>0$。
+过到子列，合并指数差固定的项并删去零项，使
+\[
+ P=\sum_{i=1}^d c_i2^{e_i},\qquad
+ |e_i-e_j|\to\infty\ (i\ne j),\qquad
+ 0<r=2^Lu-qP<q ,
+\]
+$c_i$ 为固定非零整数，$0\le e_i\le L$。
+对向量 $(2^L u,q2^{e_1},\ldots,q2^{e_d})$ 用式 \eqref{eq:ST}。
+实处把第一坐标换成 $r$，在 $S$ 和 $2$ 处用坐标型。
+每个 $q2^{e_i}$ 在这些处的绝对值之积为一，
+所以总乘积至多 $q2^{-L}\le q^{-\epsilon}$，而坐标大小为 $q^{O_\epsilon(1)}$。
+故有固定非平凡整数线性关系在无穷子列成立。
+因指数差趋向无穷，该关系必含第一坐标，设其系数为 $c\ne0$。
+于是 $q\mid c\,2^L u$，与 $\gcd(2u,q)=1$ 及 $q\to\infty$ 矛盾。
+\end{proof}
+
+第 1 项的上界由此引理和引理 \ref{lem:odd} 中的三步压缩给出。
+下界取 $h=(Q+1)/2$。对 $0\le y<2^l$，$e(hy/Q)=(-1)^y+O(2^l/Q)$。
+均匀合法串为偶数的比例是 $s_{l-1}/s_l\to1/\lambda$，故模趋于 $2/\lambda-1>0$。
+
+\proofstep{细分各组。}
+为证明其余各项，令 $R=\lceil C_0\log_2 b\rceil$，
+$C_0$ 为充分大的绝对常数。仍按上节定义分组，但把内组到两端的最小距离增至 $10R$。
+在内组中，若只有一次变化或恰有相邻两次变化，称为简单组。
+这些恰是式 \eqref{eq:cluster} 的证明中 $t=\pm1$ 的情形。
+确实，取代表 $|t|<2^{J-1}$，截去开头相同符号后，
+二进制小数从初值零变成全一尾，或出现单独一个一后回到全零尾，
+都表示最小的正数。用一开头时取补数。反过来，最小非零绝对值
+只有这两类二进制表示及其补数。因 $t$ 为奇数，引理 \ref{lem:maxfour}
+的证明给出，其他内组的极限范数至多 $.14<a$。
+
+对一段 $z$，记简单组数为 $m$，其他内组数为 $u$，
+这些其他内组和所有靠近边界的组的变化总数为 $d$。
+它们在单段的范数上可使用权重
+\begin{equation}\label{eq:weightmix}
+ W(z)=(a+C_1\theta^R)^m a_1^u e^{-c d},\qquad 0<a_1<a,\quad c>0 .
+\end{equation}
+具体地，简单组只用式 \eqref{eq:cluster}。对其他内组，
+把 $.14+O(\theta^R)$ 之界与同组内每三次变化至少可作一次三步压缩之界
+取固定加权几何平均，既得到 $a_1$ 又得到指数衰减。
+所有靠近边界的组只作三步压缩。选择它们的三步段时在\emph{全串}上选同一个模三类，
+跨段并无妨碍。每个内组的扩充区间与这些三步段不相交，
+至多首尾各损失常数次压缩。于是对 $k=\lfloor l/b\rfloor$ 个完整段，
+$|\widehat\nu_{l,Q}(h)|\ll\prod_{i=1}^k W(z_i)$，
+隐含常数与 $b,k,R$ 无关。
+
+固定任意 $x\ge1$，记 $t(z)$ 为该段内的全部变化数。
+在 \eqref{eq:critical} 下，对所有非恒定 $b$ 位串有
+\begin{align}
+ \sum_z x^{t(z)} W(z)^{pk}
+ &\le 2\left[
+   \exp\big(2b x^2(a+C_1\theta^R)^{pk}\big)
+   \left(1+\sum_{d\ge1}(C_2 R x)^d e^{-cpkd}
+                      \sum_{u=0}^d(b a_1^{pk})^u\right)-1\right]=O_{x,C}(1).
+ \label{eq:partition}
+\end{align}
+为计数，先用 $\binom bm 2^m$ 种方式选简单组的首个位置和类型，
+再单独记录其他各组。后者有 $b^u(C_2R)^d$ 种选择，理由同第 1 项上界。
+初始位有两种，减一去掉空配置。因
+$b(a+C_1\theta^R)^{pk}=O_C(1)$，
+$b a_1^{pk}=o(1)$，$R e^{-cpk}=o(1)$，得最后一个界。
+第一项估计可先在最小准许的 $k$ 上验证，再利用底数小于一。
+若 $l/b-(B/p)\log_2 b\to+\infty$，右端就是 $o(1)$，用赫尔德不等式
+得到定理 \ref{thm:smooth-mixing} 第 3 项。
+
+若 $Q$ 的素因子固定，引理 \ref{lem:flips} 表明任意相邻两完整段的变化总数
+趋于无穷，接缝处至多损失一次。因而
+$\min_{h\ne0} k^{-1}\sum_{i=1}^k t(z_i)\to\infty$。
+取 $x=2$，对 $\prod_i(2^{t(z_i)/k}W(z_i)^p)$ 应用赫尔德不等式，
+按 \eqref{eq:partition} 求和有界。再除去一致趋于无穷的因子，
+就得到定理 \ref{thm:smooth-mixing} 第 2 项。\hfill$\square$
+
+\subsection{最坏模数在临界窗口内的分布}
+
+这一步给出与固定素因子情形的直接对照。令
+$\Phi(x)=(2\pi_{\rm circ})^{-1/2}\int_{-\infty}^x\exp(-t^2/2)\,dt$。
+\begin{theorem}[临界分布]\label{thm:profile}
+若 $Q=2^b-1,\ l=kb$，$b\to\infty$，记 $\rho=a^k$，则
+\begin{equation}\label{eq:tvprofile}
+ \|\nu_{l,Q}-U_Q\|_{\mathrm{TV}}
+   =2\Phi\left(\sqrt{b\rho^2/2}\right)-1+o(1).
+\end{equation}
+当 $b\rho=O(1)$ 时，对每个剩余类一致地有
+\begin{equation}\label{eq:linfprofile}
+ Q\nu_{l,Q}(r)=\exp\left(
+ 2\Re\left(A(1)^k\sum_{j=0}^{b-1} e(-2^j r/Q)\right)\right)+o(1).
+\end{equation}
+当 $b\rho\to\infty$ 时，$Q\nu_{l,Q}$ 的最大值趋于无穷，最小值趋于零。
+\end{theorem}
+\begin{proof}
+\proofstep{先证临界窗口的乘积公式。}
+设 $p=1$ 或 $2$，$p'$ 为对偶指数，假设 $b\rho^p$ 有界。将证
+\begin{equation}\label{eq:rieszprofile}
+ \left\|Q\nu_{l,Q}-
+ \prod_{j=0}^{b-1}\big(1+2\Re(A(1)^k e(-2^j r/Q))\big)
+ \right\|_{L^{p'}(U_Q)}=o(1).
+\end{equation}
+先设 $b\rho^p$ 也有正常数下界，因此 $k\asymp\log b$。
+此时频率 $h/Q$ 的二进制小数恰好是 $h$ 的 $b$ 位串不断重复。
+沿用 \eqref{eq:weightmix} 和 \eqref{eq:partition}，
+每个频率的各段相同，故所有 $d\ge1$ 的频率的傅里叶系数的 $p$ 次幂和为 $o(1)$。
+若段尾和段首不同，则每个接缝另有一次变化。
+当 $d=0$ 时这些接缝远离全部内组，可以另作三步压缩，额外得到
+$\exp(-c(k-1))$ 的因子，故这部分的 $p$ 次幂和也为 $o(1)$。
+由 \eqref{eq:partition} 取 $x=2$，组数大于 $M$ 的频率的贡献至多
+$O(2^{-M})$。
+
+剩余频率仅有至多 $M$ 个简单组，段首尾相同。
+若数位从高到低为 $d_0,\ldots,d_{b-1}$，则
+\[
+ h\equiv\sum_{i=0}^{b-2}(d_{i+1}-d_i)2^{b-1-i}\pmod Q .
+\]
+每个简单组化为一个带符号的二次幂，两个相邻变化的系数符号相反。
+因此它们符合引理 \ref{lem:riesz} 的间距和端点要求。
+把所有符合该要求的至多 $M$ 项的带符号和都纳入，包括空和。
+这些表示互不重复，因为带符号、不相邻的二进制展开在整数中唯一，
+且这里的绝对值小于 $Q/2$。唯一性可按模四决定最低非零位的符号，再依次除二。
+对这部分用 \eqref{eq:relative}，其傅里叶系数与式
+\eqref{eq:rieszprofile} 右侧乘积展开的对应项有一致的 $o(1)$ 相对误差。
+各固定阶 $m$ 的主项的 $p$ 次幂和至多为 $\binom bm 2^m\rho^{mp}=O_m(1)$。
+
+核对乘积的其余项。$m$ 阶展开的单项模为 $\rho^m$。
+在固定阶，违反间距或端点要求的项只有 $O_m(R b^{m-1})$ 个。
+即便在模 $Q$ 下合并同频项，任一频率在 $m$ 阶的出现次数至多为 $3\cdot 2^m$。
+这是因为它在 $[-Q,Q]$ 中至多有三个整数代表，
+非零代表的最低位号由二进赋值固定，符号只有两种，减去后递推即可。
+零没有非空表示。于是对固定阶的违规项，傅里叶系数的一范数（$p=1$ 时）
+或二范数（$p=2$ 时）趋于零。对任意阶 $m$，同样两个范数分别至多为
+\[
+ \frac{(2b\rho)^m}{m!},\qquad
+ \frac{\sqrt3\,(2\sqrt b\,\rho)^m}{\sqrt{m!}} .
+\]
+故先令 $b$ 趋于无穷，再令 $M$ 趋于无穷，反演或帕塞瓦尔给出
+\eqref{eq:rieszprofile}。若 $b\rho^p\to0$，由这些界及定理
+\ref{thm:smooth-mixing} 第 3 项，两边均趋于一。一般有界情形取子列即可。
+
+\proofstep{总变差。}
+在 $U_Q$ 下，任意随 $b$ 变化的单位复数 $\omega$ 都有
+\begin{equation}\label{eq:circleclt}
+ \sqrt{2/b}\sum_{j=0}^{b-1}\Re(\omega e(-2^j r/Q))
+ \ \xrightarrow{\ \mathrm d\ }\ \mathcal N(0,1).
+\end{equation}
+给出矩证明。展开固定 $m$ 阶矩，只有带符号的 $m$ 个二次幂之和
+模 $Q$ 为零时才有贡献，这里位号允许重复。
+在位号圆周上，以距离不超过 $L=\lceil\log_2(4m)\rceil$ 为邻接条件分组。
+可将所有位号同时循环移动，使最后 $L$ 个位置没有项，因为 $m$ 固定。
+这只将同余式乘以一个二的幂。总和绝对值小于 $Q$，故整数和为零。
+又因任一组与下一组的间隙大于 $L$，
+从最低组开始，该组的和被下一组的最低二次幂整除且绝对值严格更小，
+因此每组各自的和均为零。
+每组至少有两项，给定组数 $j$ 时选择只有 $O_m(b^j)$ 种。
+主项只可能由偶数阶 $m=2t$ 的 $t$ 对组成，每对位号相同且符号相反。
+对每个配对有 $b^t+O_m(b^{t-1})$ 种相隔足够远的位号选法，
+每对的两个符号顺序合计权重为 $1/2$。归一化后得正态矩 $(2t-1)!!$，
+奇数阶矩趋零，证得 \eqref{eq:circleclt}。
+
+若 $b\rho^2\to z<\infty$，对式 \eqref{eq:rieszprofile} 的乘积取对数，
+记 $H(r)=\sum_{j=0}^{b-1} e(-2^jr/Q)$。展开至二阶得
+\[
+ 2\Re(A(1)^k H(r))-b\rho^2-\Re(A(1)^{2k}H(r))+O(b\rho^3).
+\]
+这里用到 $2^b\equiv1\bmod Q$。第三项的二范数为 $O(\sqrt b\,\rho^2)=o(1)$。
+故该对数依分布趋于 $-z+\sqrt{2z}\,G$，其中 $G$ 是标准正态变量。
+由 \eqref{eq:rieszprofile} 的 $p=2$ 版本和有界连续函数 $\min(1,x)$
+在非负半轴上的应用，总变差的极限为
+\[
+ 1-\mathbb E\min(1,\exp(-z+\sqrt{2z}\,G))=2\Phi(\sqrt{z/2})-1.
+\]
+最后一步分割正态积分并配方即可。
+
+\proofstep{逐类相对误差。}
+当 $b\rho$ 有界，用 $p=1$，此时对数展开中二阶以上的部分一致为 $o(1)$，
+直接得到 \eqref{eq:linfprofile}。
+对所有充分大的 $b$，每个单位复数 $\omega$ 都使 $\Re(\omega H(r))/b$
+能取到大于一个固定正常数的值，也能取到小于其相反数的值。
+事实上，将 $r$ 的 $b$ 位串取为 $0$、$01$、$001$ 和 $110$ 各自无限重复的前 $b$ 位，
+$H(r)/b$ 的极限为 $1,-1/2,(-1\pm\mathrm i\sqrt7)/6$。
+因为循环读数位时，离接缝至少 $D$ 位的项相位误差为 $O(2^{-D})$，
+接缝附近只有 $O(D)$ 项，先令 $b\to\infty$ 再令 $D\to\infty$ 即得。
+这些极限的凸包内点包含零，由紧致性得到一致常数。
+
+\proofstep{更短的长度。}
+若 $l'>l$，在低 $l$ 位与其余高位间留一个零可以给出计数下界，
+去掉交界约束可以给出上界。由于 $s_m\asymp\lambda^m$，存在绝对常数 $c,C>0$ 使
+\[
+ \min_r Q\nu_{l',Q}(r)\ge c\min_r Q\nu_{l,Q}(r),\qquad
+ \max_r Q\nu_{l',Q}(r)\le C\max_r Q\nu_{l,Q}(r).
+\]
+同样，$1-\|\nu_{l',Q}-U_Q\|_{\rm TV}$ 至少为
+$c(1-\|\nu_{l,Q}-U_Q\|_{\rm TV})$。确实，留零得到的子分布
+是低位分布与独立高位分布的卷积乘一个不小于 $c$ 的常数，
+而卷积不会降低与均匀分布的重叠质量。
+
+当 $b\rho^p\to\infty$ 时，对任意充分大的固定 $T$，
+可以取更大的 $k'$ 使 $T\le b a^{pk'}\le T/a^p$。
+在长度 $l'=k'b$ 上应用已经证明的有界区间结果，再用上面的比较，
+最后令 $T\to\infty$。$p=2$ 时得到总变差趋于一，
+$p=1$ 时由两个方向的实部界得到最大值趋于无穷、最小值趋于零。
+这就补全了全部情况。
+\end{proof}
+

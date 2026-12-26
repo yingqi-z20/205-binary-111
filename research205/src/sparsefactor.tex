@@ -1,0 +1,200 @@
+\section{各因子也允许稀疏而高次}\label{sec:sparsefactor}
+
+上一节控制底层的不同根总数。一个二项式 $(z-b)^e-c$ 就可能有
+$e$ 个不同根。下面允许对这样的因子再作任意次乘方，且只用它的支撑来计费。
+我们会用到三层数据：底层为稀疏多项式，中间取幂的乘积，最上层求和。
+这一节的结论是针对覆盖了完整三进剩余系的\emph{分离}问题，
+不要求样本本身是多项式的根。
+
+\subsection{稀疏性在一个单位球内的用法}
+
+\begin{lemma}\label{lem:sf-local}
+令 $G(z)=\sum_{i=1}^T c_i(z-b)^{e_i}$ 非零，$e_i$ 是不同的非负整数，
+$c_i,b\in\Q_3$。若 $y\in\Q_3$、$y\ne b$、$0<u\le1$，
+则闭球 $|z-y|_3\le3^{-u}|y-b|_3$ 内的根数计重至多为
+\[
+                \frac{32 T}{u}\log_2(2/u).
+\]
+在 $u=1$ 处还可取上界 $2(T-1)$。
+\end{lemma}
+\begin{proof}
+代入 $z=b+(y-b)(1+w)$ 后写成
+\[
+       \sum_{h\ge0}a_h w^h,\qquad
+           a_h=\sum_i c_i(y-b)^{e_i}\binom{e_i}h .
+\]
+前 $T$ 个系数不全为零，因为相应的二项式基取值矩阵可逆。
+令 $C=\max_{j<T}|a_j|_3$。对整数 $h\ge T$，我们证明
+\begin{equation}\label{eq:sf-gap}
+        |a_h|_3\le C\,3^{D_h},\qquad
+        D_h=\sum_{l\ge1}\min(T-1,\lfloor h/3^l\rfloor).
+\end{equation}
+
+在横标 $e_1,\ldots,e_T$ 上，用次数小于 $T$ 的多项式插值
+$B_h(X)=\binom Xh$。其牛顿基 $\prod_{i\le r}(X-e_i)$ 的第 $r$ 个系数
+是 $B_h$ 在前 $r+1$ 个节点的差商。
+把 $\prod_{j=0}^{h-1}(X-j)$ 的差商用乘积法则展开。
+每项恰省去 $r$ 个因子，其余分成 $r+1$ 个连续区间，长度为
+$d_1,\ldots,d_{r+1}$，在各自的整数节点取值。
+这是因为
+\[
+ (fg)[x_0,\ldots,x_r]=
+    \sum_{i=0}^r f[x_0,\ldots,x_i]g[x_i,\ldots,x_r],
+\]
+由差商递推相消即可验证，一次因子的一阶差商为一、更高阶为零。
+各区间至少贡献 $v_3(d_i!)$。由于 $h=r+\sum d_i$，
+\[
+     \lfloor h/3^l\rfloor-\sum_i\lfloor d_i/3^l\rfloor
+          \le\min(r,\lfloor h/3^l\rfloor).
+\]
+除以 $h!$ 后，所有差商的赋值仍至少为 $-D_h$。
+牛顿基到普通幂基、再到 $\binom Xj$ 基的两次换基均用整数，
+故插值多项式在二项式基中的系数也有同一界。
+在 $e_i$ 处取值再加权相加，得到 \eqref{eq:sf-gap}。
+
+对 $h\ge T$ 有 $D_h\le T(3/2+\log_3(h/T))$，
+只须从 $\lfloor\log_3(h/T)\rfloor+1$ 起求几何级数。
+当 $x=h/T\ge32\log_2(2/u)/u$ 时，
+$u(x-1)>3/2+\log_3 x$，由代入左端点再比较导数可见。
+所以 $|a_h|_3 3^{-hu}< C\,3^{-(T-1)u}$，不可能取得高斯范数。
+这给出第一个根数界。$u=1$ 时，由
+$D_h\le v_3(h!)\le(h-1)/2$，$h>2(T-1)$ 的项也不可能取得最大值。
+$T=1$ 时根全在 $b$，结论显然。
+\end{proof}
+
+\subsection{支撑的和集控制行列式}
+
+固定一个中心 $b\in\Q_3$，给定非零多项式
+\[
+ P_j=\sum_{e\in E_j} a_{j,e}(z-b)^e,\qquad
+ U_i=\prod_{j=1}^qP_j^{\,m_{ij}},\qquad
+ F=\sum_{i=1}^t c_i U_i\ne0 .
+\]
+系数在 $\Q_3$ 中，指数为非负整数。每个 $E_j$ 是有限非空支撑。
+按第 $j$ 列最常见的指数作归一化。写
+\[
+   r_j=t-\max_m\#\{i:m_{ij}=m\},\qquad
+   h_j=\sum_{v=1}^{r_j}(t-v) .
+\]
+置
+\begin{align}
+ s_j&=|E_j|-1,\qquad s_0=\sum_js_j,\qquad
+ \mathcal M=\left|\sum_j h_jE_j\right|,\label{eq:sf-support}\\
+ R&=\mathcal M+t^2,\qquad
+ K=2^{24}R\log_2(4R),\qquad K_*=16K(\log_2(2K))^2 .\notag
+\end{align}
+这里 $hE$ 指 $h$ 个 $E$ 的和集，$0E=\{0\}$，空和也取 $\{0\}$。
+平移各支撑不影响 $\mathcal M$。总有
+\[
+       \mathcal M\le\prod_j\binom{h_j+s_j}{s_j}\le\prod_j(h_j+1)^{s_j}\le t^{2s_0}.
+\]
+第一式是计数各指数重复的次数，第二式把除指定的一种指数以外的次数都放宽到 $0,\ldots,h_j$。若每个底层因子只在一个乘积中使用，
+则 $h_j\le t-1$，此时 $\mathcal M\le t^{s_0}$。
+
+\begin{theorem}[稀疏因子的三进分离]\label{thm:sf}
+设 $\mathcal A\subset\Z_3$ 至少覆盖 $L$ 层，$x\in\Z_3$。
+假设
+$v_3(F(x))<\min_{y\in\mathcal A}v_3(F(y))$，且 $D\ge\deg F$。
+令
+\[
+    e_0=
+    \begin{cases}
+       s_0 & v_3(x-b)\ge L,\\
+       0 & v_3(x-b)<0\ \text{且所有 }P_j\text{ 在 }|z-x|_3\le1\text{ 无根},\\
+       2s_0+1 & \text{其余情形}.
+    \end{cases}
+\]
+则
+\begin{equation}\label{eq:sparsefactor}
+             L\le e_0+\log_3^*(D/K_*)+\log_3 K_*+12.
+\end{equation}
+可以把 $e_0$ 换成实际计数：删去满足 $k=v_3(x-b)$ 的层，
+再删去两旁支均有底层因子根的层，共删去多少层就取多少。
+\end{theorem}
+
+\begin{proof}
+仍用第 \ref{sec:branches} 节的 $D_{k,c}$。记 $k_0=v_3(x-b)$。
+若 $k<k_0$，在该层的任一旁支内有 $v_3(z-b)=k$。
+每个 $P_j$ 的根至多给出 $s_j$ 种这样的赋值，
+因 $s_j+1$ 条仿射函数的上包络至多有 $s_j$ 个折点。
+若 $k>k_0$，所有这类旁支都在
+$|z-x|_3\le3^{-1}|x-b|_3$ 内。由引理 \ref{lem:sf-local}，
+全部底层因子在这里的根数合计不超过 $2s_0$，
+所以两旁支都有底层根的层至多有 $s_0$ 层。
+再删去可能的 $k=k_0$，所删的层数不超过所列的 $e_0$。
+在 $k_0<0$ 的特殊情形，旁支均位于 $|z-x|_3\le1$，因此不用删去任何层。
+
+取未删去的任一层和无底层根的一个开球，以 $y=x+c3^k$ 为中心。
+对其中的闭球 $|z-y|_3\le3^{-k-u}$，$0<u\le1$，
+有 $v_3(y-b)=\min(k,k_0)\le k$。
+在半径对数区间 $[-k-u,-k-u/2]$ 上，所有 $U_i$ 的斜率均为零。
+抽取包含 $F$ 的极小线性无关子族，仍以 $t$ 为项数上界。
+以下照定理 \ref{thm:wron} 用 $\delta_y=(z-y)d/dz$ 定义 $W_i,J_i,R_i$。
+若在行列式中改用 $\delta_b=(z-b)d/dz$，记为 $\widetilde W_i$，
+逐行减去较低阶导数的倍数得
+\[
+   W_i=\left(\frac{z-y}{z-b}\right)^{b_i}\widetilde W_i,\qquad
+   \widetilde W_i=\left(\prod_{\nu\le i}U_\nu\right)
+              \left(\prod_j P_j^{-h_j}\right)D_i,\qquad b_i=i(i-1)/2 .
+\]
+相对于 $z-b$，$D_i$ 的支撑包含在 $\sum_j h_j E_j$ 内。
+为证这点，先把每列最常见的指数 $m_j$ 从全部 $m_{\nu j}$ 中减去。
+这相当于把各 $U_\nu$ 同乘一个有理函数，
+朗斯基行列式只会乘以该函数的 $i$ 次方，消去后不影响商
+$\widetilde W_i/\prod_{\nu\le i}U_\nu$。
+对于归一化后的每一列函数 $U_\nu$，记 $I_\nu$ 为仍然出现的因子集合。
+将 $\delta_b^h U_\nu/U_\nu$ 写成分母 $(\prod_{j\in I_\nu}P_j)^h$ 后，
+其分子支撑在 $\sum_{j\in I_\nu}hE_j$ 中，直接对 $h$ 归纳即可，负指数也适用。
+展开行列式，每一项对 $P_j$ 使用的阶数之和至多是
+$0,\ldots,t-1$ 中最大的 $r_j$ 个之和。通分到 $P_j^{h_j}$ 就得所述支撑。
+
+\proofstep{只改变原斜率证明中的一个界。}
+在所给半径对数区间上，由于 $b$ 不在球中，
+$N_{W_i}=b_i+N_{D_i}$。由引理 \ref{lem:sf-local}，置
+\[
+    \Lambda=\log_2(4R/u),\qquad
+      A=2^8 R\Lambda/u,\qquad T_0=2^{18}R\Lambda/u ,
+\]
+则 $0\le N_{W_i}\le A$。这正是式 \eqref{eq:wron-derive} 所需的 $|u_i|\le A$，
+因为 $m_i=0$。在定理 \ref{thm:wron} 的短区间证明中改用
+$\ell=u/(2t)$、阈值 $T_0$ 即得
+\begin{equation}\label{eq:sf-rootcount}
+              N_F((-k-u)+)\le T_0 .
+\end{equation}
+为核对常数，那里仅须用 $T_0>8A$ 以及
+\[
+      \ell T_0/8\ge 2t\log_2(T_0+A)+20\log_2(4t/u),
+\]
+后式由 $\log_2(T_0+A)\le 12\Lambda$、$R\ge t^2$ 可见。
+迭代不超过 $t-1$ 步，所用总长度小于 $u/2$。
+
+若本开球内共有 $N$ 个 $F$ 的根，则 $N\ge1$。
+把 \eqref{eq:sf-rootcount} 的上界与 $N$ 取小后在 $0<u\le1$ 积分。
+先以 $1/N$ 分段，得到式 \eqref{eq:branch-mass}，
+其中 $K$ 取本节的值。半径缩至 $u=1$ 后，根数至多为 $K$。
+在 $3^{L-k-1}>K$ 的层上，式 \eqref{eq:branch-iter} 的插值证明逐字适用。
+最后照定理 \ref{thm:branch-power} 的迭代，只须把至多
+$\lfloor d/2\rfloor$ 个跳过的层改成至多 $e_0$ 个，
+把停止条件中的 $B(1)$ 改为 $K$，就得到 \eqref{eq:sparsefactor}。
+\end{proof}
+
+\subsection{对完整模数判别的推论}
+
+在推论 \ref{cor:fewATG} 的候选、目标、模数和严格价格条件下，
+用本节的 $U_i$ 作为有理特征，令 $D=\max_i\deg U_i$。
+由定理 \ref{thm:localglobal} 和相同的覆盖，
+对任意固定 $c<C_*$ 有
+\begin{equation}\label{eq:sf-atg}
+   \frac{c n}{\log_2 n\,\log_2 3}
+   \le e_0+\log_3^* D+\max(\log_3\mathcal M,2\log_3 t)
+          + O(\log(2+\log(\mathcal M t))).
+\end{equation}
+当 $b=0$ 或 $b=X_m$ 时均可取 $e_0=s_0$。
+例如，当 $\log_3^*D=o(n/\log n)$ 时，
+固定 $t$ 就需要 $s_0=\Omega_t(n/\log n)$；
+$t\le n^A$、$A$ 固定，则需要 $s_0=\Omega_A(n/(\log n)^2)$。
+每个二项式无论次数多高、被提升到多高的幂，都只对 $s_0$ 贡献一。
+只用一个乘积时，必要条件的主项为 $s_0\ge L-o(L)$，
+与式 \eqref{eq:branch-upper} 每层一个二项式的构造吻合。
+这里的吻合与前节相同，指一般的覆盖深度假设。
+

@@ -1,0 +1,91 @@
+\section{在禁串问题上怎样使用这个下界}\label{sec:rankuse}
+
+设 $X_m=205\cdot3^m$，$n$ 是它的二进制位数，$m$ 为正偶数。
+令 $\mathcal A$ 为同样有 $n$ 位、与 $X_m$ 模 $8\cdot205$ 同余的所有合法数。
+考虑次数至多 $b$ 的实张量多项式 $F$，系数可以依赖 $m$ 和 $X_m$。
+在目标和候选上分别要求
+\begin{equation}\label{eq:rankuse}
+ D_N=F(X_m)+G_*+L_*,\qquad
+ F(y)=Z_y+G_y+L_y\quad(y\in\mathcal A).
+\end{equation}
+其中 $G$ 逐坐标被 $M=3^m$ 整除，$HZ_y$ 是整数张量，
+$\|L_\bullet\|_F\le\epsilon\sqrt N$。
+每个 $Z_y$ 至多用 $J$ 项，每项代价至多 $W$，取推论 \ref{cor:full-wire}
+中的任一模型。
+
+这是一种反证方案。若能在很小的代价下独立建立两式，
+一旦 $X_m$ 合法，就可用 $y=X_m$ 消去 $F(X_m)$ 而与下界矛盾。
+下述定理说明，在一段参数范围中，无须作 $X_m$ 合法的假设便可导出矛盾。
+这种代价缺口在该范围内根本造不出来。
+
+\begin{theorem}[无需核对真实数位的障碍]\label{thm:rankuse}
+存在绝对常数 $C$。若 $m$ 充分大，$b\ge1$ 是整数，
+\[
+  n\ge C\log(b+2)\log\log(b+4),\qquad
+  0<\epsilon\le2^{-T},\qquad T\ge C n(b+1)^2 ,
+\]
+则式 \eqref{eq:rankuse} 迫使
+\begin{equation}\label{eq:rankuse-bound}
+         (b+1)J\,2^{W/\Lambda}
+                 \left(1+\frac{\log H}{m+T}\right)\gg_k N .
+\end{equation}
+当所有实误差为零时，可删去括号因子，不限制 $H$，也不要求给定 $T$。
+\end{theorem}
+
+\begin{proof}
+\proofstep{覆盖。}
+取 $l=\lceil\log_3(b+1)\rceil$，$Q=205\cdot 3^l$，
+$u=\lceil\log_4 Q\rceil$。
+用 $O(u\log(2u))$ 位可以覆盖模 $Q$ 的所有类。
+给出不需要任何数值证书的证明。
+每个四进制数字独立均匀取自 $0,1,2$，对应二进制字 $00,01,10$，
+任意拼接均合法。
+对 $0<j<Q$，令 $t$ 为 $j/Q$ 的前 $u$ 个四进制数字中，
+相邻两位不是 $00$ 或 $33$ 的位置数。
+因为 $4^u>Q$ 且 $Q$ 为奇数，长 $u$ 的前缀互不相同，
+又不可能全零或全三，故 $t\ge1$。
+在每个计入的位置，$4^i j/Q$ 距整数至少为 $1/16$，其中 $i$ 从零起算。
+所以单个长 $u$ 的四进制随机块的傅里叶系数满足
+\[
+ |\widehat\mu(j)|\le\rho^t,\qquad
+ \rho=\max_{\|x\|_{\R/\Z}\ge1/16}|1+2\cos(2\pi x)|/3<1 .
+\]
+这样的前缀至多有 $4\binom{u-1}{t}4^t$ 个，
+因为未计入的位置一旦前位已定，下一位就被唯一确定或不存在。
+独立拼接 $h$ 个这样的块。由于乘 $4^u$ 对非零频率作置换，
+由赫尔德不等式，总的非零傅里叶系数绝对值之和至多为
+$\sum_{j\ne0}|\widehat\mu(j)|^h\le 4((1+4\rho^h)^{u-1}-1)$。
+取 $h=\lceil C_1\log(2u)\rceil$，$C_1$ 充分大即小于一，
+由傅里叶反演得所需覆盖。高端固定 $10$、低端固定 $0101$，
+中间多余位补零，模 $Q$ 的作用仍是可逆仿射变换。
+于是由中国剩余定理，$\mathcal A$ 模 $3^l$ 满射。
+
+\proofstep{短的整数恒等式。}
+选 $b+1$ 个节点 $y_i\in\mathcal A$，
+使 $y_i\equiv i\bmod3^l$，$0\le i\le b$。
+在 $X_m$ 处的拉格朗日权重
+$w_i=\prod_{j\ne i}(X_m-y_j)/(y_i-y_j)$ 均在 $\Z_{(3)}$ 中。
+事实上对每个 $1\le h\le l$，区间 $0,\ldots,b$ 的各模 $3^h$ 类大小相差至多一。
+删去 $i$ 后，与 $X_m$ 同类的指标不比与 $i$ 同类的指标少。
+分母没有更高层的贡献，逐层相加即证。若节点恰为目标，直接取相应单位权重。
+
+取各分母的公倍数 $\prod_{i<j}|y_i-y_j|$，除掉它的全部三因子得 $a$。
+则 $3\nmid a$ 且 $a_i=aw_i$ 都是整数，
+$|a|+\sum |a_i|\le 2^{C_2 n(b+1)^2}$，
+由每个差的绝对值小于 $2^n$ 即得。
+把 $F(X_m)=\sum_i w_i F(y_i)$ 代入式 \eqref{eq:rankuse} 并乘 $a$，
+得到式 \eqref{eq:full-in}，其中 $Z=\sum_i a_i Z_{y_i}$。
+代价没有增加，项数至多为 $(b+1)J$。
+取 $C$ 充分大，实误差至多为 $2^{-T/2}\sqrt N$，
+用推论 \ref{cor:full-wire} 即得式 \eqref{eq:rankuse-bound}。
+若误差为零则直接用精确下界。
+\end{proof}
+
+\noindent\textbf{与原命题的距离。}
+例如 $N=2^r$、$\log((b+1)J)=o(r)$、
+$\log H\le(m+T)2^{o(r)}$ 时，上述高精度构造不能把 $W$ 压到
+$(1-\delta)\Lambda r$ 以下，其中 $\delta>0$ 固定。
+这里的代表只保持了约 $\log b$ 位三进信息。
+若第二式只需对满足全部 $3^m$ 整除条件的合法数成立，
+或 $F$ 直接按数字非多项式地变化，这个障碍便不适用。
+上述定理没有推断实际反例是存在还是不存在。

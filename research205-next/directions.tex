@@ -1,0 +1,624 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={多组指数的前导位与代数方向的截集},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 前导位与实数截集}
+\fancyhead[R]{\small\color{muted}从切线到统一计数}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\legal}{\mathcal K}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\bits}{\operatorname{bit}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\growth}{\operatorname{gr}}
+\newcommand{\vbin}{v_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ww}{\boldsymbol w}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\tp}{\mathcal T}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\scal}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\begin{center}
+{\fontsize{19}{27}\selectfont\bfseries\color{navy}多组指数的前导位与代数方向的截集}\par
+\vspace{4pt}
+{\large\color{pine}从非一致的维数界到任意区间内的次幂计数}
+\end{center}
+
+记 $X_m=205\cdot 3^m$，$E$ 是使 $X_m$ 的二进制表示不含 $111$ 的正整数集合。
+整数的前 $n$ 位从最高的 $1$ 开始，不够的部分向右补零。实数的小数位则指
+小数部分的二进制展开，二进有理数采用最终为零的展开。
+字中 $111$ 的次数按起点计数，允许重叠。
+
+\section{从有限个前导位条件出发}
+
+两个非零实数相差一个 $2$ 的整数次幂因子时，称它们属于同一个二进缩放类。
+设 $b_i$ 为两两不同的正整数，$a_i$ 为任意整数，$i=1,2,\ldots$。作以下假设。
+\begin{enumerate}[label={\rm(\roman*)}]
+\item 所有 $b_i$ 的素因子合在一起只有有限个。
+\item 对每个 $x\in[1,2]$，以下数列包含无穷多个不同的二进缩放类
+\begin{equation}\label{eq:directions}
+ b_i\,3^{a_i}x^{b_i-1},\qquad i\ge1 .
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[前导位计数]\label{th:main}
+对任意 $\varepsilon>0$ 和实数 $A\ge0$，存在有限的 $T$、$\eta>0$ 与 $C>0$，使下述结论成立。
+取任意 $N\ge2$ 项的整数等差数列，正公差不超过 $N^A$，首项任意。
+令 $n=\lceil 8(A+1)\log_2 N\rceil$。
+至多有 $C N^\varepsilon$ 个项 $m$ 同时满足
+\[
+ b_i m+a_i\ge 1,\qquad
+ X_{b_i m+a_i}\text{ 的前 }n\text{ 位中至多出现 }\eta n\text{ 次 }111,
+ \qquad 1\le i\le T .
+\]
+常数可以依赖给定的两列数。特别地，若要求对所有 $i$ 均有 $b_i m+a_i\in E$，
+则任意长为 $N$ 的整数区间内至多有 $O_\varepsilon(N^\varepsilon)$ 个这样的 $m$。
+\end{theorem}
+
+例如取 $b_i=5^{i!}$，可以另加入 $b=1,a=0$。即使 $a_i$ 任意选定，条件 (ii) 也成立。
+若在某个 $x$ 处只出现有限种缩放类，取一个无限子列，类相同。
+比较其中两项可写出 $x=2^u3^v5^w$，其中 $u,v,w$ 为有理数。
+比较 $5$ 的指数就要求 $i!+w(5^{i!}-1)$ 在此子列上为常数，这对所有 $w$ 都不可能。
+另一个例子是 $b_i=3^{i!},a_i=0$，此时同理比较 $3$ 的指数。
+后一例的任意一个固定尾段都可使各 $b_i$ 模给定的 $2$ 的幂同余。
+
+\step{问题的范围}
+单个 $m\in E$ 不会自动给出其他指数的条件。定理没有排除这样的 $m$。
+先前对九个不同斜率可以得到相位闭包的填充维数零。证明中的局部尺度依赖超越点，
+并把代数点单列，因而没有给出所需的统一计数。这里保留超越点的投影论证，
+另行证明代数方向的截集定理。最后的紧性步骤只需要每一点各有一个可用的有限尺度。
+
+\section{线性问题的表述}
+
+令 $K_n\subset\Z/2^n\Z$ 为所有允许前导零、不含 $111$ 的 $n$ 位字。
+设 $\cn_n$ 为圆周上相应的闭区间之并，取每个 $j\in K_n$ 的
+$[2^{-n}j,2^{-n}(j+1)]\bmod1$。
+给定有限个非零实数 $v_i$ 和常数 $L>0$，记
+\begin{equation}\label{eq:line}
+ \mathcal L_n(v,\tau,L)=
+ \{u\in[0,1]:\dist_{\T}(v_i u+\tau_i,\cn_n)\le L 2^{-n}\text{ 对所有 }i\} .
+\end{equation}
+用 $\mathcal N_n$ 表示集合遇到的 $[0,1]$ 中长 $2^{-n}$ 的二进网格区间数。
+端点可重复计数，改变常数不影响下述论证。
+
+\begin{theorem}[代数方向]\label{th:alg}
+设 $K\subset\mathbb C$ 为固定数域，$S$ 是其包含所有无穷处的有限处集。
+设 $v_i$ 是 $K$ 中的一列非零实 $S$-单位，所含的二进缩放类无穷多。
+对每个 $h>0$，存在有限指标集 $I$，使对每个固定 $L>0$，在充分大的 $n$ 下有
+\[
+ \sup_{\tau\in\R^I}\mathcal N_n(\mathcal L_n((v_i)_{i\in I},\tau,L))
+ \le 2^{hn}.
+\]
+\end{theorem}
+
+定理允许方向之间有任意有理线性关系，也允许每个平移量随 $n$ 改变。
+关键在于对一个固定数域选择同一组实坐标。各方向在这些坐标中都可以写成有理线性组合，
+从而从任意一组数字的左侧进入的相位只须有限多个比特记录。
+
+\section{小系数线性组合的分离}
+
+可把 $K$ 扩大为 Galois 扩张，把 $S$ 扩大为 Galois 稳定的集合，并包括 $2$ 上方的所有处。
+绝对值按局部次数除以 $[K:\Q]$ 作指数归一化，满足乘积公式。
+本节的对数均以 $2$ 为底。记
+\[
+ \hh(t)=\sum_w\log^+ |t|_w,\qquad
+ \hh_*(t_1,\ldots,t_d)=\sum_w\log\max_j|t_j|_w .
+\]
+前者为绝对对数高度，后者为非零向量的射影对数高度。
+将用 Schlickewei 的数域子空间定理，具体采用 Bilu 综述 \cite[定理 2.5]{bilu} 的形式。
+在每个 $w\in S$ 固定 $d$ 个独立的 $K$ 系数线性形式 $L_{w,j}$。对固定 $\rho>0$，
+满足
+\begin{equation}\label{eq:st}
+ \prod_{w\in S}\prod_{j=1}^d |L_{w,j}(\zz)|_w
+ \le 2^{-\rho\hh_*(\zz)}
+\end{equation}
+的非零 $S$-整数向量落在有限多个真线性子空间中。下文使用时，左边至多是
+$2^{-cH}$，右边的高度为 $O(H)$。一维时直接用乘积公式即可。
+
+取 $K\cap\R$ 在 $\Q$ 上的一组固定基 $e_1,\ldots,e_d$。
+写
+\[
+ s=\sum_{r=1}^d r_r e_r,\qquad \rr=(r_1,\ldots,r_d)\in\Q^d,\qquad
+ \tfrac12\le\norm{\rr}_\infty\le 1 .
+\]
+最后的归一化可以把任意非零实 $S$-单位乘以适当的二次幂达成。
+以下设 $H=\hh(s)$。由迹对偶基，存在固定的 $c_{r,\sigma}\in K$，使
+\begin{equation}\label{eq:trace}
+ r_r=\sum_{\sigma\in\operatorname{Gal}(K/\Q)} c_{r,\sigma}\sigma(s).
+\end{equation}
+例如把基延拓至 $K$ 的有理基，再用其对偶基。继续扩大 $S$ 使各 $c_{r,\sigma}$ 为 $S$-整数。
+由 $\hh(uv)\le\hh(u)+\hh(v)$ 和 $\hh(u+v)\le 1+\hh(u)+\hh(v)$，
+每个 $r_r$ 的高度为 $O(1+H)$。因此可取公共正分母 $D_s$ 满足
+\begin{equation}\label{eq:den}
+ \log D_s=O(1+H).
+\end{equation}
+
+\begin{lemma}[分离不同的值]\label{lem:sep}
+存在二的幂 $L_0$，只依赖固定的数域。对每个固定的正整数 $R$，可选常数 $M\ge1$，
+使对高度 $H$ 充分大的上述实 $S$-单位 $s$ 成立下述结论。
+取满足 $M\ell\le H$ 的最大二次幂 $\ell$。若 $\ww\in\Z^d$，
+$\norm{\ww}_\infty<2^\ell$，$\rr\cdot\ww\ne0$，则
+\begin{equation}\label{eq:sep}
+ \dist_\T(2^j\rr\cdot\ww,0)>2^{-L_0\ell},\qquad 0\le j\le R\ell,\quad j\in\Z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+写 $m_0=[K:\Q]$。取 $L_0>m_0(m_0+4)$，再取
+$M>R+5+|S|(m_0+2)$。若有反例序列 $H\to\infty$，记
+\[
+ t=\rr\cdot\ww=\sum_\sigma z_\sigma,\qquad
+ z_\sigma=\Big(\sum_r w_r c_{r,\sigma}\Big)\sigma(s),\qquad
+ |2^jt-p|\le2^{-L_0\ell},\quad p\in\Z .
+\]
+括号内是 $S$-整数，高度至多 $\ell+O(1)$，因为有限处受固定常数控制，
+无穷处的总权为 $1$。每个非零 $z_\sigma$ 均为 $S$-整数并满足
+\begin{equation}\label{eq:z}
+ H-\ell-O(1)\le\hh(z_\sigma)\le H+\ell+O(1),\qquad
+ \prod_{w\in S}|z_\sigma|_w\le 2^{\ell+O(1)}.
+\end{equation}
+乘积估计用到 $\sigma(s)$ 为 $S$-单位。由 \eqref{eq:trace}，
+$\max_\sigma|\sigma(s)|$ 有正的常数下界。因此对每个非零 $z_\sigma$，
+至少有一个无穷处 $w$ 使得
+\begin{equation}\label{eq:bigarch}
+ |z_\sigma|_w\ge 2^{-\ell-O(1)} .
+\end{equation}
+这里选取将 $\sigma(s)$ 送到最大共轭值的嵌入，并用括号中非零系数的倒数高度界。
+
+\step{消去恒定的线性关系}
+在所有含无穷多个样本 $(z_\sigma)_\sigma$ 的 $K$-线性子空间中取维数最小的一个，
+只保留其中的样本。在该子空间上取一组独立的原坐标 $z_1,\ldots,z_k$，
+使其余坐标为它们的固定线性组合。于是没有非零的固定线性关系
+能在任一无限子列上成立，且
+\[
+ t=\sum_{\nu=1}^k d_\nu z_\nu
+\]
+中的 $d_\nu\in K$ 固定，至少一个非零。有限次删项后所有选取的坐标都非零。
+下述所有射影对数高度均为 $O(H)$，这来自 \eqref{eq:z} 和 $H<2M\ell$，
+以及 $|p|\le d\,2^{j+\ell}+1$。
+
+\step{若 $p=0$ 无穷多次}
+取 $d_1\ne0$，再固定使 \eqref{eq:bigarch} 对 $z_1$ 成立的无穷处。
+在此处把第一坐标形式改成 $\sum d_\nu Z_\nu$，其余用坐标形式。
+因 $t$ 是有理数，在这个处有 $|t|_w\le 2^{-L_0\ell/m_0}$。
+总乘积至多为 $2^{(m_0+1-L_0/m_0)\ell+O(1)}$，与 \eqref{eq:st}
+及坐标选择矛盾。故可令 $p\ne0$。
+
+\step{若 $p\ne0$}
+对向量 $(2^j z_1,\ldots,2^j z_k,p)$，在每个无穷处把最后的形式改成
+$P-\sum d_\nu Z_\nu$，其余都用坐标形式。差是有理数，所有无穷处合起来贡献
+$|p-2^jt|$。有限处的 $|p|_w\le1$，而 $2$ 是 $S$-单位。
+故总乘积至多为 $2^{(m_0-L_0)\ell+O(1)}$。由子空间定理，在一个无限子列上必有
+\begin{equation}\label{eq:forced}
+ p/2^j=\sum_{\nu\in J} a_\nu z_\nu,\qquad a_\nu\in K\setminus\{0\},
+\end{equation}
+其中 $J$ 非空，所有系数固定。这里用到了前 $k$ 项本身无固定关系。
+
+取任一 $\nu_0\in J$。在每个 $w\in S$，除去有限多项，都有
+\[
+ |p/2^j|_w\ge 2^{-(m_0+2)\ell}|z_{\nu_0}|_w .
+\]
+否则只在该处把 $z_{\nu_0}$ 的坐标形式换成 \eqref{eq:forced} 右边的线性形式，
+对 $(z_1,\ldots,z_k)$ 的乘积将至多是 $2^{-2\ell+O(1)}$，又导致固定关系。
+对各处取对数正部求和，利用 $z_{\nu_0}$ 为 $S$-整数，得到
+\[
+ (R+1)\ell+O(1)\ \ge\ \hh(p/2^j)
+ \ \ge\ H-\ell-|S|(m_0+2)\ell-O(1).
+\]
+这与 $M$ 的选择矛盾。
+\end{proof}
+
+\step{为何不要求 $\ww=0$}
+不同的小向量完全可能给出同一个有理值。后文只追踪有理值携带的信息，
+不把向量映到单个数字块的映射误当成单射。
+
+\section{相加到禁字集合的熵代价}
+
+用 $\mathsf H$、$\mathsf I$ 表示以 $2$ 为底的 Shannon 熵和互信息。
+所有随机量均可取有限值。下面重述并证明前期研究中用于整数平移的熵不等式，
+以便明确可加入哪些条件。
+
+\begin{lemma}\label{lem:add}
+对每个整数 $b\ge4$，存在 $0<c=c(b)\le1$。设 $b\mid n$，
+$Z_1,\ldots,Z_R$ 是模 $2^n$ 的随机量，$F$ 为任意附加信息。若给定 $F$ 后，
+$\sum Z_i$ 落在 $K_n$ 的一个已知平移内，则
+\begin{equation}\label{eq:add}
+ c\mathsf H(Z_1,\ldots,Z_R\mid F)
+ \le n+3cRn/b+C_1\left(\sum_i\mathsf H(Z_i\mid F)
+                -\mathsf H(Z_1,\ldots,Z_R\mid F)\right),\quad C_1=(1+c)R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+先在模 $2^b$ 下取 $A,B$，使 $A+B$ 的支集在 $K_b$ 的某个平移内。则
+\[
+ \mathsf I(A+B;B)+\mathsf I(A;B)\ge c(\mathsf H(B)-3).
+\]
+若左端为零，则 $A$ 与 $A+B$ 都独立于 $B$。故 $A$ 的分布在 $B$ 的支集的
+所有差生成的子群下不变。该子群若含有阶为 $8$ 的子群，则 $A+B$ 的支集
+含有它的一个陪集，最高三位在平移后仍可取全部八种值。故子群的阶至多 $4$，
+于是 $\mathsf H(B)\le2$。在满足支集条件且 $\mathsf H(B)\ge3$ 的紧集上，
+左边连续且严格为正，取足够小的 $c$ 即可。
+
+再取模 $2^n$ 的 $A,B$，和在 $K_n$ 的已知平移内。从低到高每 $b$ 位一块。
+给定此前 $A,B$ 的所有块 $P_i$，进位及减去平移时的借位都已知，可对当前两块用上述不等式。
+链式法则给出
+\[
+\begin{aligned}
+ \sum_i\mathsf I(A_i+B_i;B_i\mid P_i)&\le\mathsf H(A+B)-\mathsf H(A\mid B),\\
+ \sum_i\mathsf I(A_i;B_i\mid P_i)&\le\mathsf I(A;B),\\
+ \sum_i\mathsf H(B_i\mid P_i)&\ge\mathsf H(B)-\mathsf I(A;B).
+\end{aligned}
+\]
+第一行将和的条件减少到此前的和，把 $A_i$ 的条件增加到此前的 $A$ 和全部 $B$ 即得。
+第二行分别对两个边缘熵减少条件，联合熵直接相加。故
+\[
+ \mathsf H(A+B)-\mathsf H(A\mid B)+(1+c)\mathsf I(A;B)
+ \ge c(\mathsf H(B)-3n/b).
+\]
+令 $S_i=\sum_{j\le i}Z_j$。给定 $F,Z_{i+1},\ldots,Z_R$ 后，
+对 $A=S_{i-1}$、$B=Z_i$ 用此式。求和时前两个熵相消后只剩
+$\mathsf H(S_R\mid F)\le n$。每项互信息至多为 \eqref{eq:add} 中括号的值，
+因为可将前 $i-1$ 个变量合为一组，其余变量合为一组，组间的互信息给出上界。
+右边按逆序的链式法则求和即得结论。
+\end{proof}
+
+\section{把有理相位和相邻块的影响分开}
+
+证明定理 \ref{th:alg}。固定 $0<h<1$ 与 $L>0$，从给定方向中选取无限多个
+缩放类互异的方向。每个方向 $v$ 可写成
+\[
+ v=2^k s,\qquad s=\sum r_r e_r,\qquad \tfrac12\le\norm{\rr}_\infty\le1,\qquad k\in\Z.
+\]
+归一化后的 $s$ 两两不同，高度 $H$ 趋于无穷。这也可从 \eqref{eq:den} 看出，
+因为有界分母且绝对值不超过 $1$ 的有理数只有有限多个。
+
+取引理 \ref{lem:sep} 的 $L_0$。先选二次幂 $b$ 使 $3L_0/b\le h/16$，
+并取引理 \ref{lem:add} 的 $c$。再选二次幂 $R>L_0$ 使 $L_0/R\le ch/16$。
+取 $M,\ell$ 如引理 \ref{lem:sep}，记
+\[
+ n=L_0\ell,\quad B=R\ell,\quad G=JB,\qquad
+ C_1=(1+c)R,\quad C_2=C_1+2(C_1+c).
+\]
+$J$ 为稍后确定的充分大的固定二次幂。由 \eqref{eq:den} 可取固定常数 $C_D$，
+使所有充分大的 $H$ 均满足 $\log D_s\le C_D B$。
+以下用 $N$ 表示要观察的总小数位数，区别于内部的块长 $n$。
+
+\subsection{一个长为 \texorpdfstring{$G$}{G} 的数字段}
+取有限支撑的随机 $u\in[0,1]$，假定它满足
+$\dist_\T(vu+\tau,\cn_N)\le L2^{-N}$。令
+\[
+ \zz=(e_1u,\ldots,e_du).
+\]
+选取从第 $l+1$ 位开始、长为 $G$ 的一段，要求
+\begin{equation}\label{eq:inside}
+ 0\le l,\quad l+G\le N,\qquad k\le l,\quad l+G\le N+k-\lceil\log_2(1+L)\rceil .
+\end{equation}
+以向下取整定义小数位，各坐标的整数部分允许为负。
+将 $\zz$ 的这一段写成 $J$ 个相邻的 $B$ 位向量块 $W_i$，高位在前。
+每个 $W_i$ 再分成 $R$ 个 $\ell$ 位向量块 $U_{ij}$。
+令 $W$ 表示整段的向量整数，定义
+\[
+ \Delta_G=\sum_{i,j}\mathsf H(U_{ij})-\mathsf H(W),\qquad
+ Y_i=\rr\cdot W_i .
+\]
+将证明对一切充分大的 $H$ 有
+\begin{equation}\label{eq:local}
+ c\mathsf H(\rr\cdot W)\le (ch/2)G+C_2\Delta_G .
+\end{equation}
+
+\step{左侧相位}
+记 $D$ 为 $\rr\cdot\lfloor 2^l\zz\rfloor\bmod1$，取整逐坐标进行。
+公共分母给出 $\mathsf H(D)\le\log D_s$。给定 $D,W_1,\ldots,W_{i-1}$，
+到当前块之前所有更高位对后续计算的模一贡献都已知。
+这是用有理坐标表示实数乘法的原因。
+
+\step{观察当前块之后的输出}
+对 $1\le i<J$，记 $t=l+iB$。在 $vu+\tau$ 的小数中观察从第 $t-k+1$ 位起的 $n$ 位。
+由 \eqref{eq:inside} 和 $n<B$，存在一个允许的字，其对应这 $n$ 位等于
+\[
+ \left\lfloor 2^{t-k+n}(vu+\tau)\right\rfloor+\epsilon_i\pmod{2^n},
+ \qquad |\epsilon_i|\le2 .
+\]
+在闭区间的右端点可用区间内点取极限，误差界仍成立。
+将 $W_i=\sum_{j=1}^R 2^{(R-j)\ell}U_{ij}$ 代入，设置
+\[
+ Z_{ij}=\left\lfloor 2^{n+(R-j)\ell}\rr\cdot U_{ij}\right\rfloor\bmod 2^n .
+\]
+根据引理 \ref{lem:sep}，$Z_{ij}$ 与 $\rr\cdot U_{ij}$ 在各自可能值之间一一对应。
+若两个取整值模 $2^n$ 相同，相减即给出 \eqref{eq:sep} 的反例或两个有理值相等。
+
+给定 $D,W_1,\ldots,W_{i-1},W_{i+1}$ 后，除上述 $R$ 个加数以外，
+左侧相位、平移量以及下一块的贡献都可计算。更右侧的块在取整前贡献的绝对值至多
+$d\,2^{n-B}\le d$，因 $\norm{\rr}_\infty\le1$。
+各项取整的进位、该尾部的影响和 $\epsilon_i$ 合并为一个整数 $C_i$，
+其可能值个数至多 $2R+4d+20$。因此给定
+\[
+ F_i=(D,W_1,\ldots,W_{i-1},W_{i+1},C_i)
+\]
+后，$\sum_j Z_{ij}$ 落在 $K_n$ 的一个已知平移内。
+
+\step{熵损失}
+给定 $F_i$ 后，$Y_i$ 是 $(Z_{ij})_j$ 的函数。
+对每个变量分别作映射不会增大总相关
+$\sum_j\mathsf H(U_{ij}\mid F_i)-\mathsf H(W_i\mid F_i)$，
+这可把它写成逐项互信息之和再用数据处理不等式看出。
+因此 \eqref{eq:add} 蕴含
+\[
+ c\mathsf H(Y_i)\le n+3cRn/b+
+ C_1\Big(\sum_j\mathsf H(U_{ij})-\mathsf H(W_i)\Big)
+ +(C_1+c)\mathsf I(W_i;F_i).
+\]
+关键在于给定下一块只损失它与当前块共享的信息。写
+$\Delta_B=\sum_i\mathsf H(W_i)-\mathsf H(W)\le\Delta_G$。链式法则给出
+\[
+\begin{aligned}
+ \sum_{i<J}\mathsf I(W_i;D,W_{<i})
+ &\le\Delta_B+\mathsf H(D),\\
+ \sum_{i<J}\mathsf I(W_i;W_{i+1}\mid D,W_{<i})
+ &\le\sum_{i<J}\big(\mathsf H(W_{i+1})-\mathsf H(W_{i+1}\mid D,W_{\le i})\big)\\
+ &\le\Delta_B+\mathsf H(D).
+\end{aligned}
+\]
+故 $\sum_{i<J}\mathsf I(W_i;F_i)\le 2\Delta_G+2\log D_s+J\log(2R+4d+20)$。
+最后一块直接用 $\mathsf H(Y_J)\le dB$。整段的有理值是所有 $Y_i$ 的函数。
+相加并除以 $G$，除 $C_2\Delta_G/G$ 外，右端至多
+\[
+ \frac{L_0}R+\frac{3cL_0}b+\frac{cd}J+
+ (C_1+c)\left(\frac{2C_D}J+\frac{\log(2R+4d+20)}B\right).
+\]
+先选 $J$ 充分大，再取 $H$ 充分大，就可使此式至多 $ch/2$，证明了 \eqref{eq:local}。
+
+\subsection{同一条直线的全部方向}
+对任意二次幂 $q$，将 $\zz$ 的前 $N$ 个小数位从左开始每 $q$ 位一组，
+最后一组不够时右补零，定义
+\[
+ P(q)=N^{-1}\sum_{\text{组 }V}\mathsf H(V).
+\]
+由次可加性，$0\le P(2q)\le P(q)\le d$。这个函数只取决于 $u$ 的分布和固定基。
+对某一已选定的方向 $v$，将 \eqref{eq:local} 用于所有满足 \eqref{eq:inside} 的完整 $G$ 位组。
+未用的位数为 $O_{v,L,G}(1)$。各组的 $\Delta_G$ 求和至多为 $N(P(\ell)-P(G))$，
+因 $G$ 是 $\ell$ 的二次幂倍数。故
+\begin{equation}\label{eq:all}
+ c\mathsf H(\rr\cdot\lfloor2^N\zz\rfloor)
+ \le (ch/2)N+C_2N(P(\ell)-P(G))+O_{v,L,G}(1).
+\end{equation}
+这里 $\zz$ 的整数部分在固定有限集中。另一方面，
+\[
+ \big|\rr\cdot\lfloor2^N\zz\rfloor-2^N s u\big|\le d .
+\]
+给定左边的有理线性组合后，$\lfloor 2^N u\rfloor$ 至多有 $O_s(1)$ 种可能。
+故若 $\mathsf H(\lfloor 2^Nu\rfloor)\ge hN-O(1)$，则对充分大的 $N$，
+\[
+ P(\ell)-P(G)\ge ch/(4C_2).
+\]
+
+现在从给定方向中依次取高度充分大的项，使相应的区间 $[\ell,G]$ 依次严格分离，
+总数大于 $4dC_2/(ch)$。只需有限多个方向。若 \eqref{eq:line} 所定义的集合遇到
+超过 $2^{hN}$ 个网格区间，可从中等概率选取代表点，使
+$\mathsf H(\lfloor2^N u\rfloor)\ge hN-O(1)$，端点至多造成常数损失。
+对所选的每个方向都应用上式，左端相加至多 $d$，矛盾。
+所有门槛与平移量无关，定理 \ref{th:alg} 得证。 \hfill$\square$
+
+\section{超越点的方向}
+
+为使计数证明完整，这里给出九方向论证。所需外部结果来自 Corso 与 Shmerkin
+\cite[定义 1.7、命题 2.12、命题 3.8 及其后的说明]{cs}。仅使用底动力系统为单点的情形。
+令 $Q=2^p$，$\nu$ 是 $\R^r$ 中 $\sum_{j\ge1}Q^{-j}Z_j$ 的分布，
+$Z_j$ 独立同分布，有有限支集。前 $n$ 项的分布记为 $\nu_n$。令 $\cD_k$
+为边长 $2^{-k}$ 的半开网格立方体分割。若 $q>1$，则
+\[
+ D_q(\nu)=\lim_{n\to\infty}
+ \frac{-\log\sum_{B\in\cD_{pn}}\nu(B)^q}{(q-1)pn}
+\]
+存在。若对每个正交投影 $\pi$ 到 $r-1$ 维子空间均有
+\begin{equation}\label{eq:unsat}
+ D_q(\nu)<1+D_q(\pi\nu),
+\end{equation}
+则对每个固定正整数 $R$ 有
+\begin{equation}\label{eq:cs}
+ D_q(\nu)=\lim_{n\to\infty}
+ \frac{-\log\sum_{B\in\cD_{Rpn}}\nu_n(B)^q}{(q-1)pn}.
+\end{equation}
+零维的 $D_q$ 为零。单点模型取缩放 $Q^{-1}$，位移分布为 $Z_1/Q$ 的分布。
+原文式 (3.46) 在此由谱的极限给出。其第 3 节在命题 3.8 这一步没有要求指数分离。
+式 \eqref{eq:cs} 中使用远细于自然尺度的网格，分母仍然是自然尺度的对数。
+
+\begin{lemma}\label{lem:trans}
+若 $x$ 是超越数，$v_i=c_i x^{b_i-1}$，$1\le i\le9$，其中 $c_i$ 为非零有理数，
+$b_i$ 为不同的正整数，则对每个 $h,L>0$，
+$\sup_\tau\mathcal N_n(\mathcal L_n(v,\tau,L))\le2^{hn}$ 对一切充分大的 $n$ 成立。
+\end{lemma}
+
+\begin{proof}
+设 $T=9$，$\cA=K_p\subset\{0,\ldots,Q-1\}$，$\beta=\log_Q|\cA|$。
+按字首为 $0,10,110$ 分类知 $|K_p|$ 满足三阶递推，故
+$\beta\to\alpha=\log_2\lambda$，其中 $\lambda^3=\lambda^2+\lambda+1$，
+$\lambda>1$。由于 $\alpha<8/9$，可固定 $p$ 使 $T\beta<T-1$。
+
+\step{整数超平面}
+存在常数 $C$，使无穷多个 $n$ 满足
+\begin{equation}\label{eq:sepT}
+ 0\ne z\in\Z^T,\quad \norm{z}_\infty\le Q^{(T+1)n}
+ \quad\Longrightarrow\quad |z\cdot v|\ge Q^{-Cn}.
+\end{equation}
+清分母后得到次数至多 $D=\max(b_i-1)$ 的非零整系数多项式，系数大小至多 $Q^{An}$，
+$A$ 固定。它的本原不可约因子系数至多 $Q^{A'n}$，由根界和首项系数界可得。
+若对某个充分大的 $C$，每个充分大的 $n$ 都有反例，就可取首项为正的一个本原不可约因子
+$P_n$，使 $|P_n(x)|\le Q^{-Cn/(2D)}$。若相邻两个因子不同，
+Sylvester 矩阵的伴随矩阵给出整系数 $U,V$，次数至多 $D$，系数大小至多
+$Q^{C'n}$，使 $UP_n+VP_{n+1}$ 为非零整数。$C'$ 不依赖 $C$。
+在 $x$ 处代入，当 $C$ 足够大时产生矛盾。故这些因子最终相同，迫使 $x$ 是代数数。
+
+\step{投影}
+令 $\mu$ 为 $\sum_{j\ge1}Q^{-j}Z_j$ 的分布，$Z_j$ 独立均匀取自 $\cA^T$。
+对投到 $v^\perp$ 内任意 $r$ 维子空间的正交投影 $P$，有
+\begin{equation}\label{eq:proj}
+ D_q(P\mu)\ge\min(r,(r+1)\beta).
+\end{equation}
+对 $r$ 归纳，零维显然。若 \eqref{eq:unsat} 失败，归纳下界为
+$1+\min(r-1,r\beta)\ge\min(r,(r+1)\beta)$。
+否则取满足 \eqref{eq:sepT} 的 $n$。考察投影后在同一边长 $Q^{-Rn}$ 小立方体中的
+前 $n$ 项原子，将投影前的各点乘以 $Q^n$，相对于其中一点的差为整数向量 $w$，
+满足 $\norm w_\infty\le Q^n$ 且 $\norm{Pw}_2\le\sqrt r\, Q^{(1-R)n}$。
+
+置 $l=T-r$。若这些向量中有 $l$ 个线性无关的 $w_1,\ldots,w_l$，再附上 $v$ 作最后一行。
+任取 $l+1$ 列的行列式都是 $z\cdot v$，$z\in\Z^T$，
+$\norm z_\infty\le l!Q^{ln}$，至少一次 $z\ne0$。
+把每行 $w_i$ 换成 $w_i-Pw_i$ 后行列式为零，因为所有行都在 $l$ 维的 $\ker P$ 内。
+逐行替换可得 $|z\cdot v|\ll_v Q^{(l-R)n}$。取 $R>C+T+2$ 与 \eqref{eq:sepT} 矛盾。
+
+故相应的原子都在维数至多 $l-1$ 的仿射空间内，只需其中至多 $l-1$ 个原坐标
+就可确定一点。每个坐标有 $|\cA|^n$ 种可能，每个小立方体的质量至多
+$Q^{-(r+1)\beta n}$。将此上界的 $q-1$ 次幂乘以总质量，用 \eqref{eq:cs}
+便得 \eqref{eq:proj}。
+
+\step{回到直线}
+取 $r=T-1$。由 \eqref{eq:proj}，对任意 $\delta>0$，先选充分大的 $q$，
+再取充分大的 $n$，则每个投影空间中半径 $O_{v,L}(Q^{-n})$ 的球，
+其质量至多为 $Q^{-(T\beta-\delta)n}$。这是因为每个网格立方体的质量的 $q$ 次幂
+至多等于整个 $q$ 阶矩，且球只遇到有界个网格立方体。
+任意平行 $v$ 的直线的 $O_L(Q^{-n})$ 邻域所遇到的允许前缀立方体，
+其所有延长都投影到这样的球内。每个前缀概率为 $Q^{-T\beta n}$，故至多有 $Q^{\delta n}$ 个。
+
+对 \eqref{eq:line} 先把 $\tau_i$ 化到 $[0,1)$，去掉圆周取模只需分成 $O_v(1)$ 个
+整数平移。无 $111$ 的 $pn$ 位字分成 $n$ 块都属于 $\cA$。
+每个前缀立方体加上允许误差后，对应的参数 $u$ 直径为 $O_{v,L}(Q^{-n})$。
+故 $\mathcal N_{pn}\ll_{v,L}Q^{\delta n}$。截去末尾不足 $p$ 位可推广到任意长度，
+再取 $\delta<h$ 即得。
+\end{proof}
+
+\section{统一尺度与整数计数}
+
+对每个 $i$ 选有限的整数集 $\mathcal E_i$，使 $x\in[1,2]$ 时所有可能把
+$205\cdot3^{a_i}x^{b_i}$ 乘到 $[1/2,1]$ 的 $2^e$ 都满足 $e\in\mathcal E_i$。
+定义
+\[
+ f_{i,e}(x)=205\cdot3^{a_i}2^e x^{b_i}.
+\]
+考虑紧空间 $\Omega=[1,2]\times\prod_{i\ge1}\mathcal E_i$，各有限因子用离散拓扑。
+
+\step{每一点的有限尺度}
+固定 $0<h<1/4$。对每个 $(x_0,(e_i))\in\Omega$，令 $v_i=f'_{i,e_i}(x_0)$。
+若 $x_0$ 超越，用引理 \ref{lem:trans}。若 $x_0$ 为代数数，由条件 (i)，
+所有 $v_i$ 是同一数域中同一个有限处集的 $S$-单位。由条件 (ii)，
+乘以 $205$ 和各自的二次幂后仍有无穷多个缩放类，可用定理 \ref{th:alg}。
+两种情形均得有限的 $I$ 和一个正整数 $r$，使
+\begin{equation}\label{eq:onestep}
+ \sup_\tau\mathcal N_r(\mathcal L_r((v_i)_{i\in I},\tau,2))\le 2^{hr}.
+\end{equation}
+选 $x_0$ 的相对开区间邻域 $U$，使所有 $i\in I$ 满足
+$|f'_{i,e_i}(x)-v_i|\le2^{-r}$ 于 $U$。在 $\Omega$ 中将 $x$ 限制在 $U$，
+同时固定 $I$ 上的 $e_i$。由紧性只需这样的有限多个邻域即可覆盖。
+取 $T$ 包含所有用过的指标，记所用 $r$ 的最大值为 $r_*$。
+
+\step{好块与坏块}
+在其中一个邻域内，把 $x\in[1,2]$ 的参数网格按每次 $r$ 位细分。
+对深度 $j$ 的一个父区间 $[a,a+2^{-j}]$，写 $x=a+2^{-j}u$。
+在该父区间与 $U$ 的交集内，积分估计给出某些常数 $\tau_i$ 使
+\[
+ |2^j f_{i,e_i}(x)-\tau_i-v_i u|\le2^{-r},\quad i\in I.
+\]
+积分可从交集中的任一点开始。若每个 $f_{i,e_i}(x)$ 的第 $j+1$ 至 $j+r$ 位都不含 $111$，
+则 $u$ 落在 \eqref{eq:onestep} 的集合内，至多用 $2^{hr}$ 个子区间。
+否则直接用 $2^r$ 个子区间。
+
+若每个 $i\le T$ 的前 $n$ 位中至多有 $\eta n$ 次 $111$，则对一个固定的 $x$，
+沿这条细分路径，至多 $T\eta n$ 个完整块内部出现 $111$。
+跨越两块的出现不需要计入坏块。先指定可能的坏块下标集，再沿树相乘。
+用 $H_2(y)=-y\log_2 y-(1-y)\log_2(1-y)$ 表示二元熵，选 $\eta$ 使
+$y=2T\eta r_*<1/2$ 且 $H_2(y)+y<h$。当 $n\ge 2r_*$ 时，坏块比例至多为 $y$，
+故所有路径一共至多使用
+\[
+ 2^{hn}\cdot 2^{yn}\cdot 2^{H_2(y)n}\cdot 2^{r_*}\le 2^{2hn+r_*}
+\]
+个深度 $n$ 的参数区间。最后因子处理零头。有限覆盖只再给一个常数因子。
+
+\step{由间距计数}
+令 $\xi=\log_2 3$，$x_m=2^{\{m\xi\}}$。
+把 $X_{b_i m+a_i}$ 除以 $2$ 的适当整数次幂使之落到 $[1/2,1)$，
+得到的正是某个 $f_{i,e_i}(x_m)$。其小数位为整数的前导位并向右补零。
+由 Rhin 的线性对数下界，见 \cite[命题 31]{siefken}，
+\[
+ \dist_\T(q\xi,0)\gg q^{-7.616}\quad(q\in\Z_{\ge1}).
+\]
+这里在线性形式中取常数项零，$q\log 3$ 与最接近的整数倍 $\log 2$ 作差，
+两个系数的最大值为 $O(q)$。因此本题等差数列中不同项的 $x_m$ 间距
+$\gg N^{-7.616(A+1)}$。每个长 $2^{-n}$ 的区间至多有常数个这样的 $x_m$。
+取 $h<\varepsilon/(16(A+1))$，便得到定理 \ref{th:main}。 \hfill$\square$
+
+\begin{corollary}[所有尺度的局部覆盖]
+取要求所有 $i$ 的 $f_{i,e_i}(x)$ 均属于 $\bigcap_n\cn_n$ 的参数集合，
+允许每个 $e_i\in\mathcal E_i$ 任意选择。对每个 $\epsilon>0$，
+任意长 $R$ 的区间内的这类参数都可用 $O_\epsilon((R/r)^\epsilon)$ 个长 $r$ 的区间覆盖，
+$0<r<R\le1$。故该集合的 Assouad 维数为零。
+\end{corollary}
+\begin{proof}
+每个点都可选取一套相容的合法展开，逐级取嵌套闭前缀即可。
+从长与 $R$ 相当的二进父区间开始，在上面的有限多个邻域中分别递进至尺度 $r$。
+每步全部用好块的估计，最后一次不足一整块只损失有界因子。取 $h<\epsilon$ 即得。
+\end{proof}
+
+\step{有限证书的存在性}
+当两列数可计算且满足假设时，定理中有限方向与尺度原则上能搜索到。
+可先用更小的 $h$ 和更宽的误差 $L=4$ 作存在性论证，
+再枚举有理端点的闭区间、有限多个 $e_i$ 取值、块长和有理参考斜率。
+检验导数的上界、区间覆盖和 \eqref{eq:onestep} 都只需有限计算。
+最后一项可将 $\tau_i$ 限制到 $[0,1]$，对每个被击中的网格区间分别引入一个 $u$，
+检验是否能同时击中超过阈值的不同区间。整数部分只有有限种，剩下是有理线性不等式。
+导数在 $[1,2]$ 单调。由误差余量，存在有理近似斜率和有限个有理闭区间通过检验。
+这个搜索没有给出实际可用的规模估计。
+
+\begin{thebibliography}{9}
+\bibitem{bilu} Y. Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf}{The many faces of the subspace theorem},
+Astérisque 317 (2008), 1--38.
+\bibitem{cs} E. Corso and P. Shmerkin,
+\href{https://arxiv.org/pdf/2409.04608}{Dynamical self-similarity, $L^q$-dimensions and Furstenberg slicing in $\R^d$},
+arXiv:2409.04608.
+\bibitem{siefken} J. Siefken,
+\href{https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf}{A minimal subsystem of the Kari--Culik tilings},
+Proposition 31, 引用 G. Rhin 的线性对数下界。
+\end{thebibliography}
+\end{document}

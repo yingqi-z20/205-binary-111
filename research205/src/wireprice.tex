@@ -1,0 +1,80 @@
+\subsection{逐点线性运算时的匹配指数}
+
+令 $S$ 是平面上 $k$ 个不同的点，$\Delta(I)$ 是点集 $I$ 的凸包半周长，
+线段用长度，单点取零。一个 $b$ 值指标在 $I$ 各点共享，
+对应 $\sum_{j=1}^b\otimes_{i\in I}e_j$，代价为 $\Delta(I)\log b$。
+一项先作若干共享指标的张量积，再在每点分别作复线性变换。
+总代价是这些指标的代价之和。可用集合 $I$ 有两种选择。
+允许所有 $I$ 时令 $\Lambda=\Delta(S)$，只允许二元导线时令
+\[
+ \Lambda=\min\left\{\sum_{i<j}d_{ij} x_{ij}:x_{ij}\ge0,\ 
+    \sum_{i\in A,\ j\notin A} x_{ij}\ge1\
+                  (\varnothing\ne A\subsetneq S)\right\}.
+\]
+这里 $x_{ij}=x_{ji}$，$d_{ij}$ 是点间距离。
+两种定义中，代价至多 $W$ 的项必有一个展平的秩至多为 $2^{W/\Lambda}$。
+对导线取每条边指标位数为边权，用最小割以及上面的定义即可。
+对一般共享指标，每个切分的秩至多为跨越该切分的指标维数之积。
+在一个方向上对垂直于它的全部直线积分，每个指标的跨越贡献为其投影宽度乘位数。
+方向在 $[0,\pi)$ 上积分后再除以二，宽度给出半周长，
+因为凸多边形的投影宽度是各边投影绝对长度之和的一半。
+故跨越位数的最小值乘 $\Delta(S)$ 不超过代价。
+
+\begin{corollary}[任意模数和精度下的代价曲线]\label{cor:full-wire}
+在式 \eqref{eq:full-in} 中，若 $Z$ 是至多 $J$ 项之和，每项代价至多为 $W$，
+则
+\begin{equation}\label{eq:full-wire}
+ J\, 2^{W/\Lambda}\left(1+\frac{\log H}{\log(M/\epsilon)}\right)
+                 \gg_{k,\epsilon_0} N .
+\end{equation}
+设 $a=1$，模数 $M=M_N\ge2$ 和误差上限 $\epsilon=\epsilon_N\le\epsilon_0<1$
+任意，允许 $J\le N^{\beta+o(1)}$、
+$1+\log H/\log(M/\epsilon)\le N^{\alpha+o(1)}$，
+其中 $\alpha,\beta\ge0$ 固定，取 $0<\epsilon_N$。
+则
+\[
+       \frac{W_{\rm opt}}{\Lambda\log N}
+                        =(1-\alpha-\beta)_+ +o(1).
+\]
+上式表示每种构造的下极限均达到所述下界，且有构造取到该极限。
+若要求 $\epsilon=0$，则无论分母如何预算，系数均为 $(1-\beta)_+$。
+\end{corollary}
+\begin{proof}
+每项的复分拆秩至多为 $2^{W/\Lambda}$，故式 \eqref{eq:full-out} 给出下界。
+
+对 $l\ge2$，取 $l$ 个不同非负整数 $b_i\le l\,2^{O_k(\sqrt{\log l})}$，
+使 $b_{i_1}+\cdots+b_{i_{k-1}}=(k-1)b_{i_k}$ 只能在全部下标相等时成立。
+具体地，令 $h=\lceil\sqrt{\log l}\rceil+3$，
+$B=\lceil(2hl)^{1/(h-2)}\rceil$。
+在 $\{0,\ldots,B-1\}^h$ 中取平方范数相同的一层，最大层至少有
+$B^h/(1+hB^2)\ge l$ 个点。以 $kB$ 为底读出，不会进位，
+球面的严格凸性给出所需性质，且 $(kB)^h\le l\,2^{O_k(\sqrt{\log l})}$。
+
+选最小的正 $M$ 倍数 $D\ge N^{k+1}/\epsilon$，
+在 $l$ 个编号上放置逐点秩一张量
+\[
+           U_{i_1,\ldots,i_k}=
+              D^{b_{i_1}+\cdots+b_{i_{k-1}}-(k-1)b_{i_k}} .
+\]
+对角元为一，其余坐标是 $M$ 的倍数或绝对值至多 $1/D$。
+公分母的位数为 $O_k(l\,2^{O_k(\sqrt{\log l})}\log D)$。
+若 $l=1$，令 $U=(1)$，不需要分母。
+置 $a_0=\min(\alpha,1)$，$b_0=\min(\beta,1-a_0)$，取
+\[
+ l=\lceil N^{a_0}\rceil,\qquad J_0=\lceil N^{b_0}\rceil,\qquad
+                    R_0=\lceil N/(lJ_0)\rceil .
+\]
+在 $J_0$ 个互不相交的对角区间上各用一项 $D_{R_0}\otimes U$，
+再在各点限制到总共 $N$ 个编号。
+非整除的非对角部分范数至多为 $N^{k/2}/D$。
+因 $\log D\le\log(M/\epsilon)+O_k(\log(2N))$，分母符合预算。
+
+一般共享指标直接生成 $D_{R_0}$ 即可。
+只用导线时，取上述最小化的有理最优解并清分母，
+得到最小割为 $b$ 且代价为 $b\Lambda$ 的多重图，每条边放二元指标。
+由 Vrana 与 Christandl \cite{VC} 定理 1，其 $t$ 次张量幂
+可经局部线性操作产生阶数 $2^{bt-o(t)}$ 的对角张量。
+于是产生 $D_{R_0}$ 的代价至多为 $\Lambda\log R_0+o(\log N)$，
+$R_0$ 有界时用生成树复制即可。这就给出匹配上界。
+$\epsilon=0$ 时直接令 $l=1$。
+\end{proof}

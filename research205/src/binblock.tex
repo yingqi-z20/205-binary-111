@@ -1,0 +1,231 @@
+\section{同一行内选出许多不同的奇数乘数}\label{sec:binblock}
+
+一个窗口的合法性只节省了大约 $0.121r$ 位。
+如果各窗口的奇数部分都来自同一个未知奇数，且乘在它上面的单位足够丰富，
+那么它们施加的限制就可相互补充。本节证明对于每个充分大的偶数指数，
+可以在真实二项展开中找到这样的窗口。下一节只需使用其中 $O(r)$ 个。
+ 
+沿用 $D_i,T_i,v_i,k_i,U_i,C_i$，其中 $T_i$ 含因子 $205$。
+为避免不同递推中的下标混淆，本节重新用 $b$ 表示二进数位的个数。
+置
+\[
+      l=\log_2 m,\quad b=\lfloor l/2\rfloor,\quad r=\lfloor 2^{-30}l\rfloor,\qquad
+      m=2^b A+B,\quad 0\le B<2^b .
+\]
+把 $i$ 写成 $i=2^b t+c$，$0\le t<A$，$0\le c<2^b$。
+这给出 $A$ 个完整的行，每行 $2^b$ 个下标。
+写 $J=t\bmod 2^r$。
+
+\begin{theorem}[在完整的行上共用一个奇数]\label{thm:binblock}
+设 $m$ 为充分大的正偶数。对每个 $J$，可选 $\delta_J\in\{0,1\}$，
+一组列 $\mathcal C_J$，以及每列的整数 $a_c$ 和模 $2^r$ 的奇数 $w_c$，
+允许这些数据都依赖于 $m,J$，使得
+\begin{enumerate}
+\item $\#\mathcal C_J\ge c_* 2^r$，其中 $c_*>0$ 为绝对常数，
+且各 $w_c$ 两两不同。
+\item 对所有 $t\bmod 2^r=J$，令
+\[
+       \gamma_t=v_2\binom{A-\delta_J}t,\qquad
+       \lambda_t=u\left(\binom{A-\delta_J}t\right)\bmod 2^r .
+\]
+则在 $c\in\mathcal C_J$、$i=2^b t+c$ 上有
+\begin{equation}\label{eq:binblock}
+        k_i=2^b t+c+\gamma_t+a_c,\qquad
+                       U_i=w_c\lambda_t\bmod2^r .
+\end{equation}
+\item 每个窗口 $[k_i,k_i+r)$ 都在 $[2^bt,2^b(t+1))$ 内，
+且选出的全部窗口两两不交。列与乘数的选择不使用 $X_m$ 的合法性。
+\end{enumerate}
+\end{theorem}
+
+\subsection{先减到每类中的一行}
+
+置 $G_i=T_i/(205\binom mi)$。由引理 \ref{lem:tail-local}，除去
+$O(l^2 2^r)$ 列，$v_2(G_i)$ 与 $u(G_i)\bmod 2^r$ 都只依赖于 $c$，
+且 $v_2(G_i)\le b^2$。再去掉离两端小于 $40l^2$ 的列。
+对所余的列，若相距至少 $40l^2$，第 3 项成立，
+因为 $0\le v_i\le l+b^2$。以下称剩余的列为可用列。
+
+对同一列置 $\delta=\mathbf1_{\{c>B\}}$。
+按引理 \ref{lem:bin-transition} 在 $b$ 位处切开，
+\[
+       \frac{\binom m{2^b t+c}}{\binom{A-\delta}t}
+\]
+的赋值与模 $2^r$ 的奇数部分只依赖于 $c,J$。
+这也可直接对三份阶乘剥去 $b$ 层，每步的奇数积取模 $2^r$，
+其周期整除 $2^{r+1}$。所以固定 $\delta$ 的可用列总满足
+式 \eqref{eq:binblock}。只须在试验行 $t=J$ 中找到
+$\gg 2^r$ 个相距至少 $40l^2$ 的可用列，使各 $U_i$ 两两不同。
+取其中 $\delta$ 相同的较多一半，
+再除以试验行的 $\lambda_t$ 就得到所需的 $w_c$。
+试验行存在，因为 $A>2^r$，其下标都小于 $2^{b+r}$。
+
+\subsection{低位不存在长的常值段}
+
+假设 $m$ 在位号 $[0,\lfloor3b/4\rfloor)$ 内没有连续 $4r$ 个零或一。
+只在试验行上取均匀下标 $i$。置 $q_0=\lfloor b/8\rfloor$。
+我们证明
+\begin{equation}\label{eq:bin-local-TV}
+   d_{\rm TV}\big((i\bmod 2^{q_0},u(\tbinom mi)\bmod2^r),
+                         (i\bmod 2^{q_0},U)\big)=o(1),
+\end{equation}
+其中 $U$ 是独立均匀的模 $2^r$ 奇数。这个估计对试验行的选择一致。
+
+要核对的是第 \ref{sec:binomial} 节的抵消在固定高位时仍成立。
+在其 $S(n-\sigma,j)$ 中加入限制
+\[
+               J2^v\le i<(J+1)2^v .
+\]
+初始 $v=b$，每从低位去掉 $d$ 位就把 $v$ 减去 $d$，
+因为 $i=2^d t'+c'$ 时这个条件恰好变为对 $t'$ 的同一限制。
+先去掉 $q_0$ 位，再以导子 $2^a$ 对长 $64a$ 的整块使用引理 \ref{lem:bin-contract}，
+至多去到 $m$ 原位号 $\lfloor b/2\rfloor$ 处。
+
+引理中在块内改变自由位的步骤都在尚未固定的范围内，
+且所合并的系数乘同一个受限高位和。惟一还须检查的步骤是
+遇到长 $4a$ 的常值段时的整行消去。
+那一步用到连续前缀末尾的 $H$ 个相同数字，并在下标的第
+$H-a+1$ 位配对。此处前缀是将 $m$ 的若干低位去掉的所得数，
+去掉的位数不超过 $\lfloor b/2\rfloor$。
+由本小节假设，$H<4r$，因为其上还有至少 $4r$ 位在所检查范围内。
+故配对位也处于可变的 $v$ 位之内。
+连续零时前缀减一所得的末尾连续一数正是该 $H$，同样适用。
+其后的逐步一范数估计没有改变。
+
+因此与式 \eqref{eq:bin-TV} 的证明相同，用剩下的区间长度作平凡界，
+在 $\zeta=1$ 时，式 \eqref{eq:bin-local-TV} 的左边至多为常数乘
+\[
+             2^{3r-\kappa(\lfloor b/2\rfloor-q_0)},\qquad \kappa=2^{-23}.
+\]
+确实完整的块共覆盖至少 $\lfloor b/2\rfloor-q_0-64a$ 位，
+未满一块的损失 $2^{64a\kappa}$ 以及最初对高位模 $2^a$ 类求和的 $2^a$
+一同由 $2^{2r}$ 吸收，另一个 $2^r$ 来自傅里叶反演后相加。
+因 $\kappa(\lfloor b/2\rfloor-q_0)\ge23r$ 对充分大 $m$ 成立，得证。
+
+再次使用引理 \ref{lem:tail-local}，这次用 $q_0$，
+整行内例外比例至多 $O(l^2 2^{r-q_0})$。
+乘 $205u(G_i)$ 后，$U_i$ 的边缘仍到均匀分布有 $o(1)$ 的偏差。
+即使去掉不可用列，仍有 $(1-o(1))2^{r-1}$ 种奇数各出现至少 $2^{b-r}$ 次。
+否则仅这些类相对均匀分布的亏损已经不趋零。
+逐个给这些值选一列，先前所选各列的禁区合计至多 $O(l^2 2^r)<2^{b-r}$。
+这就得到所需的间距和数量。
+
+\subsection{有长常值段时比较相邻两行的公式}
+
+以下设 $[0,\lfloor3b/4\rfloor)$ 内有连续 $4r$ 个零或一，
+将这段向较低位延长到不能再延长，起点记为 $h$。
+有两种情况，
+\begin{align}
+     &m=M+d,\quad 0\le d<2^h
+                          &&\text{（零段）},\label{eq:bin-zero}\\
+     &m=M-e,\quad 2^{h-1}<e\le 2^h,\quad h\ge1,\quad 2\mid e
+                          &&\text{（一段）}.\label{eq:bin-one}
+\end{align}
+两式均有 $2^{h+4r}\mid M$，$h+4r\le\lfloor3b/4\rfloor$。
+式 \eqref{eq:bin-one} 用了 $m$ 为偶数，且第 $h-1$ 位为零。
+特别地 $e\ne1$。
+
+固定 $K=12$，$b'=h+K+2r$。
+试验行内可选一个长 $2^{b'}$、起点是 $2^{b'}$ 倍数的区间 $I$，
+其中全为可用列，且 $\delta$ 固定。
+事实上不交的这种区间有 $2^{b-b'}$ 个，
+超过不可用列数再加一。所有这些下标均远小于 $M-2^h$。
+
+在 $I$ 上有非零有理常数 $C_0$，使
+\begin{equation}\label{eq:bin-replace}
+           \binom{M-1}i=C_0(-1)^i(1+\epsilon_i),\qquad
+           v_2(\epsilon_i)\ge 2r-K,\qquad v_2(C_0)\le l+1 .
+\end{equation}
+事实上将 $(-1)^i\binom{M-1}i=\prod_{v=1}^i(1-M/v)$
+在 $I$ 的左端点取值作为 $C_0$，其余新因子都满足
+$v_2(v)<b'$。最后的赋值界用勒让德公式。
+由阶乘相除，
+\begin{equation}\label{eq:bin-ratio}
+ \binom mi=C_1\binom{M-1}i
+ \begin{cases}
+       \prod_{j=0}^d(M+j-i)^{-1},&m=M+d,\\
+       \prod_{j=1}^{e-1}(M-j-i),&m=M-e ,
+ \end{cases}
+\end{equation}
+其中 $C_1$ 与 $i$ 无关，后一种情形 $C_1=1/\prod_{j=1}^{e-1}(M-j)$。
+
+
+\proofstep{零段，或者 $h\ge8$ 的一段。}
+在前一情形置 $j_*=0$，后一情形置 $j_*=2^{h-1}$。
+对每个 $0\le z<2^{r-1}$，在 $I$ 中取一个下标使
+\[
+        i_z\equiv -j_*+2^{h+K}(1+2z)\pmod {2^{h+K+r}} .
+\]
+能让这些下标相距至少 $2^{h+K+r}$，因为该区间包含 $2^r$ 个连续的完整周期，
+每隔一个周期使用一次。在式 \eqref{eq:bin-ratio} 中，
+$j=j_*$ 的因子内的整数恰有赋值 $h+K$，其他的赋值都小于 $h$。
+对两个不同下标 $i,i'$，记 $a=v_2(i-i')$，于是
+$h+K+1\le a\le h+K+r-1$。
+在相应因子的比值中，特殊因子与一之差的赋值恰为 $a-h-K$，
+其他的严格更大。倒数不改变这一点。
+式 \eqref{eq:bin-replace} 的误差也不会影响此位。
+所以
+\begin{equation}\label{eq:bin-isometry}
+                 v_2\left(\binom mi\big/\binom m{i'}-1\right)=a-h-K .
+\end{equation}
+
+还要保证乘回 $G_i$ 不会消去这些位。
+记 $H=h+K$，对 $j<2^{H-1}$、$j\ge1$，在零段情形有
+$v_2(i+j)=v_2(j)$。一段情形在 $j<j_*$ 时也如此，
+在 $j_*\le j<2^{H-1}$ 时有
+$v_2(i+j)\le H\le j/3$，因为 $h\ge8$。
+对于 $2^{H-1}\le j\le4l+20$，删去有 $v_2(i_z+j)>j/3$ 的下标。
+因所选下标模 $2^{H+r}$ 各异，删去总数不超过
+\[
+       \sum_{j\ge2^{H-1}}2^{H+r-\lfloor j/3\rfloor}+4l+20
+                                        <2^{r-2}
+\]
+对充分大 $m$ 成立，这里 $H\ge12$。
+在 $j>4l+20$ 时，$v_2(i+j)\le\log_2(m+j)\le j/3$ 自动成立。
+所以剩余下标对每个 $j$ 都满足
+\[
+           j-v_2(i+j)\ge1,\qquad j-2v_2(i+j)\ge0 .
+\]
+式 \eqref{eq:bin-fraction} 表明 $G_i$ 是单位，
+且 $v_2(G_i-G_{i'})\ge a$。
+由 \eqref{eq:bin-isometry}，相应 $U_i$ 仍两两不同，得到所需的列。
+
+\proofstep{最后处理 $h<8$ 的一段。}
+此时 $2\le e\le128$。定义
+\[
+                P_e(X)=\sum_{\nu\ge0}(-2)^\nu
+                                      \prod_{j=1}^{e-1}(X+\nu+j).
+\]
+该和按多项式的各个系数在 $\Z_2$ 中收敛，
+是次数 $e-1$、首项系数 $1/3$ 的非常数多项式。
+取 $I$ 前一半内的所有下标。
+在 $T_i$ 中，先只取 $\nu\le\lceil4l\rceil$ 的项，此时 $i+\nu$ 仍在 $I$ 中。
+用式 \eqref{eq:bin-replace}、\eqref{eq:bin-ratio}，
+在乘积中将 $M$ 换成零，得到
+\begin{equation}\label{eq:bin-small}
+      T_i=C_2(-1)^i(P_e(i)+\eta_i),\qquad v_2(\eta_i)\ge 2r-K ,
+  \qquad C_2=205 C_0 C_1(-1)^{e-1}.
+\end{equation}
+确实 $v_2(C_2)\le l+1$，故除以这个常数后原来的尾部赋值至少 $3l-1$，
+而 $P_e$ 在同一截断点的尾部赋值至少 $4l$。
+在前面有限和中，被替换的 $M$ 的赋值至少 $4r$，其余因子均取整。
+
+取非负整数 $i_*$ 使 $P_e(i_*)P_e'(i_*)\ne0$。
+记 $v_0=v_2(P_e(i_*))$、$v_1=v_2(P_e'(i_*))$，均只依赖于 $e$。
+令 $a_0=1+\max(v_0,v_1)$。当 $i,i'\equiv i_*\bmod2^{a_0}$ 时，
+由多项式相减有
+\[
+      v_2(P_e(i))=v_0,\qquad
+       v_2(P_e(i)-P_e(i'))=v_2(i-i')+v_1\qquad(i\ne i').
+\]
+这是因为除以 $i-i'$ 后所得的差商模 $2^{a_0}$ 等于 $P_e'(i_*)$。
+取足够大的常数 $C_3>2a_0+v_1+5$。
+对 $0\le z<2^{r-C_3}$，分别取
+$i_z\equiv i_*+2^{a_0}z\bmod2^{a_0+r}$。
+仍可在 $I$ 前一半每隔一个完整周期取一次。
+对不同的 $z$，$P_e(i_z)$ 的奇数部分模 $2^r$ 两两不同，
+由式 \eqref{eq:bin-small}，$U_{i_z}$ 也两两不同。
+因 $e$ 只可能有有限多种，常数可取为绝对常数。
+
+上述各情形都得到了试验行中所需的列，故定理 \ref{thm:binblock} 成立。
+

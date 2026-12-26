@@ -1,0 +1,34 @@
+B=3 extra=3 offset=1 limit=46 start=0 stop=4
+p=1 tests=4 nodes=8 kept=8 branching=4 peak=2 period=0
+p=2 tests=8 nodes=32 kept=32 branching=8 peak=4 period=0
+p=3 tests=16 nodes=128 kept=128 branching=16 peak=8 period=0
+p=4 tests=32 nodes=464 kept=460 branching=32 peak=15 period=1
+p=5 tests=64 nodes=1684 kept=1508 branching=64 peak=27 period=1
+p=6 tests=128 nodes=5400 kept=4226 branching=134 peak=46 period=4
+p=7 tests=268 nodes=15584 kept=11750 branching=270 peak=80 period=4
+p=8 tests=540 nodes=43002 kept=29402 branching=506 peak=123 period=4
+p=9 tests=1012 nodes=107914 kept=67748 branching=992 peak=183 period=6
+p=10 tests=1984 nodes=249022 kept=149470 branching=1926 peak=243 period=6
+p=11 tests=3852 nodes=550828 kept=297620 branching=3710 peak=339 period=11
+p=12 tests=7420 nodes=1094432 kept=532472 branching=6842 peak=408 period=11
+p=13 tests=13684 nodes=1960444 kept=848894 branching=11928 peak=492 period=15
+p=14 tests=23856 nodes=3125326 kept=1164808 branching=19266 peak=567 period=19
+p=15 tests=38532 nodes=4288560 kept=1324934 branching=27570 peak=556 period=25
+p=16 tests=55140 nodes=4877898 kept=1227216 branching=32450 peak=523 period=28
+p=17 tests=64900 nodes=4520032 kept=925708 branching=30504 peak=521 period=34
+p=18 tests=61008 nodes=3410476 kept=596536 branching=23452 peak=460 period=30
+p=19 tests=46904 nodes=2197510 kept=334168 branching=15146 peak=313 period=31
+p=20 tests=30292 nodes=1230798 kept=182246 branching=9004 peak=189 period=27
+p=21 tests=18008 nodes=671058 kept=96978 branching=5070 peak=134 period=31
+p=22 tests=10140 nodes=357972 kept=52784 branching=2802 peak=93 period=31
+p=23 tests=5604 nodes=194724 kept=29334 branching=1558 peak=81 period=24
+p=24 tests=3116 nodes=108010 kept=15904 branching=808 peak=81 period=22
+p=25 tests=1616 nodes=58262 kept=6888 branching=338 peak=61 period=19
+p=26 tests=676 nodes=25382 kept=3352 branching=156 peak=66 period=17
+p=27 tests=312 nodes=12276 kept=1282 branching=60 peak=69 period=16
+p=28 tests=120 nodes=4720 kept=614 branching=30 peak=66 period=13
+p=29 tests=60 nodes=2292 kept=336 branching=16 peak=50 period=13
+p=30 tests=32 nodes=1248 kept=248 branching=12 peak=44 period=13
+p=31 tests=24 nodes=910 kept=80 branching=4 peak=43 period=11
+p=32 tests=8 nodes=298 kept=0 branching=0 peak=39 period=8
+no branching component remains

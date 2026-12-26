@@ -1,0 +1,102 @@
+\subsection{用有限群的减法去掉随尺寸增长的误差}
+
+整数乘法还有一个特殊结构，能把式 \eqref{eq:flat-value} 上界中的误差
+从随 $h$ 增长改为只用支付各段的进位。
+为说明它的范围，先陈述下列更一般的情形。仍有 $k$ 个固定位置。
+用一个有限阿贝尔群 $G$ 的元素 $g$ 给 $E$ 双射编号，
+$g$ 在第 $i$ 点的字母为 $f_i(g)$，不要求 $f_i$ 是同态。
+
+\begin{lemma}[在各点记录上作减法]\label{lem:flat-group}
+设对每个字符 $\chi$ 都有局部函数 $\chi_i$，使
+$\chi(g)=\prod_i\chi_i(f_i(g))$。
+又设映射
+\begin{equation}\label{eq:group-sub}
+    \bigotimes_i(e_{f_i(g)}\otimes e_{f_i(g')})
+                    \longmapsto \bigotimes_i e_{f_i(g'-g)}
+\end{equation}
+在这些输入上能用 $R$ 个局部线性映射的张量积相加实现。
+字符和映射允许在一个固定于本题实例的有限扩域中实现。
+设投影满足
+\[
+ \max_z\#\{w_i:w\in E,\ w_A=z\}
+                \le 2^{b_0+h(A\cup\{i\})-h(A)}
+             \qquad(A\subseteq[k],\ i\notin A),
+\]
+其中 $b_0\ge0$。则在 $\Q,\R,\C$ 上每个普通平面几何谱泛函都有
+\begin{equation}\label{eq:group-value}
+        |\mathcal H(T_E)-\Psi(E;x)|\le C_x(b_0+\log_2 R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先说明扩域问题。当源与目标张量都在基域 $F$ 上时，
+在有限扩域 $F'$ 上能作局部限制就已经给出基域谱值的不等式。
+取限制的 $t$ 次张量幂，将每个位置的\emph{整个}映射按 $F'/F$ 的一组基展开，
+最后施加一个将一送到一的 $F$ 线性泛函。
+得到至多 $[F':F]^s$ 个局部限制之和，其中 $s$ 是位置数，
+与 $t$ 无关。取谱值再除以 $t$，令 $t\to\infty$ 即可。
+以下使用的单位根只生成有限扩域。
+对固定实例先完成这一步，扩域次数无须对其他参数一致有界。
+
+用 $T(P_0)$ 记已有的平移副本，$P_0$ 为任一非空有限集，
+$T(\{0\})=T_E$。现在证明
+\begin{equation}\label{eq:group-line}
+ \mathcal H(T(P_0+\{0,v\}))\ge
+       \mathcal H(T(P_0))+h\|v\|-|P_0|\Delta(\{x_i\})\log_2 R .
+\end{equation}
+重复的位置可以在当地增删相同记录。
+如引理 \ref{lem:flat-line}，取 $l$ 份双端记录，
+第 $j$ 份的两端落在 $x_i+p+jv$ 与 $x_i+p+(j+1)v$，
+其中 $p\in P_0$，$0\le j<l$。
+这次所有 $g_j$ 都独立地在 $G$ 内变化，不再放大取值范围。
+在每个内部交界，分别对每个 $p$，只在原位置的一份平移上使用
+式 \eqref{eq:group-sub}，输出 $z_j=g_j-g_{j-1}$。
+一个 $R$ 阶共享指标可选择并求和所需的 $R$ 个分支，
+所以总额外代价至多
+$(l-1)|P_0|\Delta(\{x_i\})\log_2 R$。
+这里用到的是原位置的半周长，和 $v$ 以及各 $p$ 相距多远无关。
+
+左右端分别收集全部记录至 $o,o+lv$，代价
+$O_{x,P_0}(h)$，与 $l$ 无关。因 $g\mapsto(f_i(g))_i$ 单射，
+在那里可将记录改成群元素。中间各 $z_j$ 与左端 $g_0$ 可以自由指定，
+右端必为 $g_0+\sum_{j=1}^{l-1}z_j$。
+右端作字符表变换，左端用其逆转置；
+也就是在右端的第 $\chi$ 行放 $\chi(g)$，
+左端的第 $\chi'$ 行放 $|G|^{-1}\chi'(g)^{-1}$。
+对 $g_0$ 求和后两端的字符标号相同，
+只多出 $\prod_{j=1}^{l-1}\chi(z_j)$ 的系数。
+按式 \eqref{eq:flat-copy} 复制该标号到内部位置，
+其半周长增量为 $O_{x,P_0}(1)$，故总代价 $O_{x,P_0}(h)$。
+将每个 $\chi(z_j)$ 在其中一份平移的各点分别除去，再删去内部字符标号。
+这得到 $l-1$ 份独立的 $T(P_0)$ 和一条长 $l\|v\|$、维数 $|G|$ 的导线。
+取价格，除以 $l$，令 $l\to\infty$，即得式 \eqref{eq:group-line}。
+
+沿用上面的多边形 $P$。逐段使用式 \eqref{eq:group-line}，
+因所有部分和的位置数均只依赖原点集，式 \eqref{eq:flat-box} 加强为
+\[
+     \mathcal H(T(LP))\ge\mathcal H(T_E)+L\Delta(P)h-O_x(\log_2 R).
+\]
+这里对每个固定 $L$，先把 $l$ 送到无穷。
+上、下两个方向的条件编号论证原样适用，
+编号长度可直接用条件字母表大小的对数，不需要改为二的幂。
+故其中的 $O(1+h/L)$ 均可写为 $O_x(b_0+h/L)$。
+再令 $L\to\infty$，即得式 \eqref{eq:group-value}。
+\end{proof}
+
+\begin{corollary}[子群支撑的精确公式]\label{cor:flat-group}
+各点字母表为有限阿贝尔群，若 $E$ 是直积中的子群或其平移，
+则每个上述几何谱泛函都恰好等于式 \eqref{eq:flat-psi}，
+没有误差。且式 \eqref{eq:flat-crofton} 中的 $s(A)$
+恰为对应切分的矩阵秩的二进制对数。
+\end{corollary}
+\begin{proof}
+先用各点平移回到子群。
+取 $G=E$，各点直接相减，$R=1$。任一子群字符都可延拓到直积，
+因为加入一个新生成元时只须对它的最小正倍数所对应的字符值开根。
+延拓后的字符是各点字符的乘积。
+投影的每个非空纤维一样大，所以 $b_0=0$。
+最后，在切分两侧，给某行配对的全部列构成只在列侧变化的核子群的一个陪集，
+故不同的邻居集互不相交，每个大小为 $|E|/|\operatorname{pr}_A E|$。
+非空邻居集的不同个数即为秩，等于
+$|\operatorname{pr}_A E|\,|\operatorname{pr}_{A^c}E|/|E|$。
+\end{proof}

@@ -1,0 +1,315 @@
+\section{共享指标乘积的稀疏错误与方向投影}\label{sec:partial}
+
+这节把第 \ref{sec:scalar} 节的结论扩展到多个不同的共享指标。
+对这些一般目标，后面标量化时允许的模数范围会缩小。
+主要工具是一条独立的不等式。给一个整数张量，在模任意整数意义下只看非零坐标，
+若有许多坐标在每个指定方向均可由部分指标唯一确定，则张量的几何谱值必然很大。
+即使某些错误坐标数值极大、模数含高素数幂，这个原理仍然适用。
+
+证明使用 \cite{ATG} 边界通量证明中的两种线性操作，以及 \cite{SAC} 的
+一个全局几何泛函。变化在于复制\emph{全部}非零坐标，保留其中的错误，
+把舍弃错误的步骤放到最后的各方向解码时进行。
+这允许对任意模数工作，也不需要在有错误的输入上预设共享指标一致。
+
+\subsection{有一部分坐标能被各方向唯一读出时}
+
+用第 \ref{sec:inverse} 节的 $H$，在本节改记为 $\mathsf H$，对数取二为底。
+只使用以下性质。它在张量积下可加，局部线性变换不增加值，按正比例缩放全部点时
+按同一比例缩放。位于集合 $P$ 的 $d$ 阶全共享指标取值 $\Delta(P)\log_2 d$。
+同一格式的 $J$ 个张量之和至多取最大值加 $\Delta(P)\log_2 J$。
+同时，若整数张量模某个素数等于\emph{多个}共享指标的乘积，
+则其值至少是该乘积的几何代价。最后一句与式 \eqref{eq:reduce} 完全一样，
+因为每个局部泛函在这种乘积上也精确取各共享指标的代价之和。
+
+设整数张量 $A$ 的各个指标放在平面点 $x_j$，维数 $d_j$，$1\le j\le b$，
+允许位置相同。记 $r_j=\log_2 d_j$，$R=\sum_j r_j$。
+用有限多条过原点直线把单位方向分成若干开区域。在每个区域指定指标集合
+$I(u)$，其中 $u=(\cos\theta,\sin\theta)$ 表示方向。要求
+\[
+ \sum_{j\in I(u)}r_j=\log_2 N
+\]
+在所有区域相同。记
+\[
+ \Phi=\frac12\int_0^{2\pi}\sum_{j\in I(u)}r_j\,x_j\cdot u\,d\theta .
+\]
+对整数 $K\ge2$，令 $\mathcal U$ 为 $A$ 模 $K$ 非零的坐标集合，$U=|\mathcal U|$。
+称其中一个坐标可读，若对于每个区域，它在 $I(u)$ 上的投影
+都不与 $\mathcal U$ 中任何其他坐标的投影相同。
+每个方向都可用不同的读法。
+
+\begin{theorem}[部分可读的模支撑]\label{thm:partialflux}
+取素数幂 $p^a\mid K$，令 $g>0$ 是可读坐标中模 $p^a$ 非零者的个数。
+令 $E_R=\sqrt{(R+1)\log_2(R+2)}$。存在只依赖位置和方向划分的常数 $C$，对每个实数 $L\ge1$，
+\begin{equation}\label{eq:partial}
+ \mathsf H(A)\ \ge\
+ \Phi-C\left(\frac R L+LE_R+\log_2\frac Ng+L\log_2\frac Ug\right).
+\end{equation}
+特别地，对任意模数，只要 $\log_2(N/g)=o(R)$、$\log_2(U/g)=o(R)$，
+就有 $\mathsf H(A)\ge\Phi-o(R)$。可先固定 $L$ 令 $R$ 趋于无穷，
+再令 $L$ 任意大。若 $a=1$，式 \eqref{eq:partial} 中的 $E_R$ 可以取零。
+\end{theorem}
+
+先说明两个操作的精度。称一项构造的净代价为所给的 $\mathsf H$ 上界减去
+输出中附带的独立共享指标的代价。下述独立性只要求模 $K$ 成立。
+在最后应用 \eqref{eq:reduce} 时会保留全部这些指标。
+记 $E_R=\sqrt{(R+1)\log_2(R+2)}$，$C$ 可依赖指标的数目和所选方向数目。
+
+\begin{lemma}[中点与复制]\label{lem:partial-ops}
+设所有点均在半径 $C_0 L$ 的圆盘中，$C_0$ 固定，移动的总位数为 $O(R)$。
+\begin{enumerate}
+ \item 对同一个模 $K$ 数组，若将第 $i$ 个指标分别放在 $a_i,b_i$ 时有整数提升，
+ 代价分别为 $c_a,c_b$，则放在 $(a_i+b_i)/2$ 时存在整数提升，
+ 净代价至多为 $(c_a+c_b)/2+O(LE_R)$。这里两套端点是同时选的。
+ \item 假设一个有 $d\le 2^R$ 种取值的标号能在集合 $B$ 的每一点各自由本点指标读出，
+ 并且在全部模 $K$ 非零坐标上这些读数相同。
+ 可以把这个标号复制一个到点 $y$，净代价增量至多为
+ \[
+   \big(\Delta(B\cup\{y\})-\Delta(B)\big)\log_2 d+O(LE_R).
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+这里使用的是 \cite{ATG} 的 \emph{Interpolating the endpoints}
+与 \emph{Copying on consistent inputs}，说明其单份误差。
+第 1 项把每个移动指标用整块 $h$ 位编码，末块补齐。
+原文的外乘和收缩分解在求和后给出恒等映射和若干独立二点共享指标。
+其关键等式为 $D_jL_i+L_iD_j=1_{i=j}I$，
+$L_i$ 是外乘第 $i$ 个基向量，$D_j$ 为第 $j$ 个对偶基向量的收缩。
+对每一个分支，端点选为全体 $a_i$ 或全体 $b_i$ 时所得线性映射相同，
+代价取两种实现的较小者。二分深度 $s'$ 下，
+两个代价的平均在扣除返还的二点指标后，
+超出 $(c_a+c_b)/2$ 的部分，连同选择分支的代价至多为
+\[
+ O\big(L((R/h+1)(2^{-s'}h+s')+h)\big).
+\]
+这是原文分段估计在两个端点等概率时的形式。
+具体地，每块二分后区间长度为 $2^{1-s'}h$，
+每次外幂维数比估计在对数上有 $O(1)$ 的损失，
+每块的分支编号至多用 $s'+1$ 位。代价均乘以至多 $O(L)$ 的几何长度。
+所用运算为二点共享指标、张量积、局部收缩和直和，故对这里的 $\mathsf H$ 成立。
+外乘分支全为整数映射，两个端点提升在相同输入坐标上模 $K$ 相同，
+所以即使按分支选用不同提升，求和后输出仍模 $K$ 正确。
+
+第 2 项同样分块。原文在每个 $h$ 位块通过一个线性等式
+和两个跨所有块求和的二次等式，检测复制值与各点辅助指标。
+当读数相同时各等式强制正确复制，并返还一个独立的 $B$ 上的 $2^h$ 阶共享指标。
+每块用 $h+O_B(1)$ 位的 $B\cup\{y\}$ 共享指标。
+两次总和检验均检测绝对值 $O_B((R+1)2^{2h})$ 内整数是否为零，
+故另用 $O_B(h+\log(R+2))$ 位。检验函数是取值为零或一的整数数组，
+其中的范德蒙德插值只是给出其谱代价上界，可用互异的正整数作插值节点。
+因此读数不一致的坐标上也作用一个整数线性映射，不影响模 $K$ 为零的条件。
+读者集合为单点时只需一条导线，若 $y\in B$ 则直接在该点复制。
+
+取 $s'=\lceil\log_2(R+2)\rceil$、$h=\lceil E_R\rceil$ 即得两式。
+分块仅对原来要移动或复制的指标使用，已返还的辅助指标原样保留。
+\end{proof}
+
+
+\begin{proof}[定理 \ref{thm:partialflux} 的证明]
+\proofstep{标记方向。}
+将坐标轴加入划分直线，删去重复直线。
+对各条直线取单位法向量 $n_i$，在每个开区域取
+$v=\sum_i\operatorname{sgn}(n_i\cdot u)n_i$，将全部这样的 $v$ 组成集合 $P$。
+对区域内的 $u$，所属的 $v$ 唯一最大化 $v\cdot u$，且
+$v\cdot u\ge1$。对 $P$ 作一次固定放大，可要求
+$v\cdot u>\max_j\|x_j\|$。记 $I(v)$ 为对应的读入指标集。
+这些方向标记取自 \cite{ATG} 的 \emph{Decoding at distant points}。
+
+\proofstep{先对完整模支撑作复制。}
+目标是把每个原指标 $j$ 为每个 $v\in P$ 各复制一次，放在 $Lv+x_j$，
+系数只保留一份。第一套端点放在 $2x_j$，从原来的 $A$ 作局部复制，
+代价 $2\mathsf H(A)$。第二套端点放在 $2Lv$，
+一个 $U$ 阶共享指标即可依次列出所有模 $K$ 非零坐标，
+各标记处自行写出全部指标，只在其中一处乘所选的整数系数代表。
+代价为 $2L\Delta(P)\log_2 U$。引理 \ref{lem:partial-ops} 给出中点净代价上界
+\[
+ \mathsf H(A)+L\Delta(P)\log_2 U+O(LE_R).
+\]
+注意这里既没有把整个笛卡儿积送到第二套端点，也没有删掉错误位置。
+
+\proofstep{只发送每个方向所需的指标。}
+指标 $j$ 在 $B_j=LP+x_j$ 各点均可读。把它复制给每个
+$C_j=\{(L+1)v:j\in I(v)\}$ 中的点。
+每次增加一个读者，引理 \ref{lem:partial-ops} 的位数代价相消，
+故除去总计 $O(LE_R)$ 的损失，净增加
+\begin{equation}\label{eq:partial-delta}
+ \sum_j r_j\big(\Delta(B_j\cup C_j)-\Delta(B_j)\big)
+ \le \Delta(P)\log_2 N-\Phi+O(R/L).
+\end{equation}
+给出误差估计。方向 $u$ 距离任一划分直线的角距离至少为 $C_0/L$ 时，
+所属标记 $v$ 的投影比任何其他标记的投影至少大 $c C_0/L$。
+选 $C_0$ 充分大后，计算支撑函数的差只需比较这个 $v$，
+所得差为 $1_{j\in I(v)}(v-x_j)\cdot u$。
+未覆盖的方向总弧长为 $O(1/L)$，且所有支撑函数差均一致有界。
+用半周长的积分公式即得 \eqref{eq:partial-delta}。当 $L$ 有界时增大隐含常数即可。
+
+\proofstep{这时才筛选可读坐标。}
+每个 $(L+1)v$ 的局部映射只认可所选 $g$ 个坐标的投影，
+将它们各自换成统一编号，其他输入送到零。
+可读性的定义保证任何未选的模支撑坐标均不能冒用这些编号。
+留下的在每个标记处都给出同一个编号。用全一线性型去掉不再需要的指标，
+所得整数张量模 $p^a$ 是带非零权重的对角张量和所有返还的共享指标的张量积。
+
+对选中的每一个系数 $c$，取整数 $u_c$ 使 $u_c c\equiv p^{a-1}\bmod p^a$，
+这是因为 $v_p(c)<a$。在一个解码点按编号乘以 $u_c$，
+再整体除以 $p^{a-1}$，结果仍是整数张量且模 $p$ 给出普通对角张量。
+由式 \eqref{eq:reduce} 的乘积形式，扣除所有返还指标后，净代价至少为
+$(L+1)\Delta(P)\log_2 g$。和两步上界合并即得
+\[
+ \mathsf H(A)\ge\Phi-\Delta(P)\left(\log_2\frac Ng+L\log_2\frac Ug\right)
+                    -O(R/L+LE_R).
+\]
+全部计算都在原来的一份张量上进行，因此不必假设非零系数连乘时仍非零。
+
+若 $a=1$，改用模 $p$ 的支撑，只会缩小 $U$，不会丢失所选 $g$ 个坐标的可读性。
+对 $t$ 次张量幂同位置的指标分别成组，则模 $p$ 支撑是原模 $p$ 支撑的笛卡儿幂，
+至少有 $g^t$ 个可读的非零坐标。用上式后除以 $t$，
+$E_{tR}/t\to0$，即得更强的形式。
+\end{proof}
+
+\subsection{代价有严格缺口时的模非零坐标估计}
+
+令 $Y$ 是固定平面点集上若干个共享指标的乘积，各指标至少在两点共享。
+相同读者集合的指标可合并。其支撑 $\mathcal D$ 是所有应当相等的标号均相等的位置，
+$N=|\mathcal D|$ 为各个标号的维数之积。总指标位数 $R=O(r)$，
+其中 $r$ 为趋于无穷的规模参数。下文的常数可依赖位置、指标个数及这个 $O$ 的常数。
+在任意非临界方向，对每个标号只读其投影最大的一个点上的指标。
+把各个并列方向作为分界，就满足上述设定，每个方向的读法在 $\mathcal D$
+上都是双射，由半周长公式 $\Phi=w(Y)$。
+
+\begin{theorem}[模支撑的稀疏估计]\label{thm:countgrid}
+给定 $\eta>0$，存在 $c_1,c_2>0$，使以下结论对充分大的 $r$ 成立。
+若整数张量 $A$ 满足 $\mathsf H(A)\le w(Y)-\eta r$，则对任意素数幂
+$P=p^a$ 有
+\[
+ D_P\le 2^{-c_1r}N+C 2^{-c_2 r}E_P,\qquad
+ D_P=\#\{I\in\mathcal D:P\nmid A_I\},\qquad
+ E_P=\#\{I\notin\mathcal D:P\nmid A_I\}.
+\]
+常数与 $p,a$ 无关。对一般整数 $K\ge2$，有
+\begin{equation}\label{eq:countgrid}
+ D_K\le \omega(K)\left(2^{-c_1r}N+C2^{-c_2 r}E_K\right),
+\end{equation}
+其中 $\omega(K)$ 是互异素因子数。若支撑上的非零余数均为同一个固定余数，
+可以删去 $\omega(K)$。
+\end{theorem}
+
+\begin{proof}
+\proofstep{先假设模支撑稀疏。}
+在代价缺口至少为 $\eta r/2$ 的情形下，先证
+$D_P\le2^{-c_1 r}N+C E_P$。设划分的开区域数是 $b_0$。
+每个不在 $\mathcal D$ 上的模非零坐标按每个方向至多干扰一个
+$\mathcal D$ 上的坐标。因此若 $D_P>2b_0 E_P$，
+至少 $D_P/2$ 个模非零正确位置可读，取 $K=P$，
+有 $g\ge D_P/2$、$U=D_P+E_P$。
+取充分大的固定 $L$ 使式 \eqref{eq:partial} 中 $CR/L\le\eta r/8$。
+这时 $CLE_R=o(r)$，$CL\log_2(U/g)=O(1)$。
+若 $D_P>2^{-c_1r}N$，则取 $c_1$ 足够小就与代价缺口矛盾。
+这个证明对把某些标号维数降至一也一致，仍可沿用原指标和方向划分。
+
+\proofstep{随机缩小每个字母表。}
+取 $q=2^{-c_2r}$。对每个共享标号的 $d$ 个可能值，均匀选
+$d'=\lceil q d\rceil$ 个保留，不同标号独立。
+每个正确坐标以概率 $N'/N$ 保留，其中 $N'$ 为所有 $d'$ 的积。
+错误坐标至少有一个标号用了两个不同值，故保留概率至多为 $qN'/N$，
+因为在保留第一个值后第二个值的条件概率为 $(d'-1)/(d-1)\le q$。
+限制是局部操作，$\mathsf H(A)$ 不会增加。
+目标代价至多减少 $c_2 r$ 乘所有共享集合半周长之和。
+取 $c_2$ 充分小，便仍有 $\eta r/2$ 的缺口。
+对限制后的张量用第一步，再取期望并乘 $N/N'$ 即得所需估计。
+
+对 $K$ 的每一个完整素数幂分别应用该式相加，即得一般情况。
+若所有在 $\mathcal D$ 上的非零余数相同，
+只需取一个使该余数非零的完整素数幂。
+\end{proof}
+
+\begin{corollary}[任意分母下有一条误差下界]\label{cor:smallgrid}
+设 $Y=Z+G+L$，$HZ$ 整数，$G\in M\Z^{\mathrm{format}}$，$M\ge2$，
+$\mathsf H(Z)\le w(Y)-\eta r$，这里分母 $H$ 任意。
+则 $\|L\|_F/\sqrt N\ge (1-o(1))/H$。
+更一般地，若 $aY=Z+G+L$，$a$ 是任意不被 $M$ 整除的整数，结论相同。
+\end{corollary}
+\begin{proof}
+取 $P$ 为 $HM$ 的一个完整素数幂，使 $P\nmid Ha$。
+对 $A=HZ$，在 $\mathcal D$ 上 $HL$ 为零的每个坐标必计入 $D_P$。
+在其他位置 $E_P$ 只计入 $HL$ 非零者。由于 $HL$ 逐坐标为整数，
+\[
+ N\le D_P+H^2\|L\|_F^2,\qquad E_P\le H^2\|L\|_F^2 .
+\]
+代入定理 \ref{thm:countgrid} 即得。
+\end{proof}
+
+由此，推论 \ref{cor:precise} 在任何共享指标乘积目标、任意模数 $M$ 下仍然成立，
+只需将误差阈值换成 $2^{-C'_D E}/H$，且 $\log(nd)=o(r)$，
+每项代价具有相对 $w(Y)$ 的固定线性缺口，
+不再需要限制 $\log(HM)$。
+确实，用式 \eqref{eq:short-obstruction} 合并所有输入，
+所得目标为 $a_*Y$，导线总项数为 $2^{o(r)}$，
+最大代价加上选择项的代价仍有线性缺口，
+相对实误差至多为 $2^{C_D E}\epsilon$。用推论 \ref{cor:smallgrid} 即可。
+特别地，$H=1$ 时式 \eqref{eq:precise-degree} 的下界对上述一般目标也有效。
+
+\subsection{一般目标的随机标量化}
+
+\begin{theorem}[多种共享指标并存]\label{thm:productscalar}
+仍用上面的 $Y,\mathcal D,N,r$，并设 $\log_2 N\gg r$。
+在式 \eqref{eq:scalar-system} 中把 $D_N$ 改成 $Y$，
+各张量都用 $Y$ 的格式，保留原来的误差条件。
+固定 $\eta>0$，若对每个候选 $y$ 都有
+$\mathsf H(Z_y)\le w(Y)-\eta r$，
+则存在 $c,c'>0$，只要
+\[
+ d_0=|\mathcal A|\le 2^{cr},\qquad K=HM\le 2^{cr},
+\]
+便对充分大的 $r$ 有
+\[
+ \sigma^2\le(1+O(2^{-c'r}))\epsilon^2.
+\]
+反向仍可取 $Z_y=0$，误差平方不超过
+$\sigma^2+(d_0+2)/N$ 加上任意小的正数。
+特别地，若 $d_0,HM=2^{o(r)}$，最佳相对误差的差为 $o(1)$，
+或在误差无界时按上述两个单向不等式理解。
+\end{theorem}
+
+\begin{proof}
+沿用第 \ref{sec:scalar} 节的 $s_I,U,w_\xi,A_\xi$ 及其余随机变量。
+此处 $U$ 指非支撑位置的随机和，不再指支撑大小。
+对每个 $\xi$，$A_\xi$ 的代价至多为
+$w(Y)-\eta r+\Delta(S)\log_2(\max(1,d_0))$，$S$ 为原平面点集。
+将 $c$ 取小，使仍有 $\eta r/2$ 的缺口。
+相对于 $\mathcal D$ 定义
+\[
+ D_\xi=\sum_{I\in\mathcal D}\|A_\xi(I)/K\|_{\mathbb T}^2,\qquad
+ E_\xi=\sum_{I\notin\mathcal D}\|A_\xi(I)/K\|_{\mathbb T}^2 .
+\]
+模非零处的圆周距离至少为 $1/K$，由式 \eqref{eq:countgrid}，
+\[
+ D_\xi\le \omega(K)\left(2^{-c_1r}N+C2^{-c_2r}K^2 E_\xi\right).
+\]
+取 $\rho=2^{-cr}/N$。由原证明的概率尾界，
+$\mathbb E_w E_\xi\ll(1+d_0\log K)/\rho$。所以
+\[
+ \mathbb E_w D_\xi/N
+ \ll (r+1)^2(2^{-c_1r}+2^{(4c-c_2)r}).
+\]
+选 $4c<c_2$ 即有指数节省。
+式 \eqref{eq:scalar-event} 的相对损失也指数小，
+式 \eqref{eq:scalar-moment} 只涉及独立整数坐标，与支撑形状无关。
+于是相同的条件分布给出整数数组 $V$，
+$\langle V,Y\rangle=1$，$\langle V,Z_y\rangle\in M\Z$，
+且 \eqref{eq:scalar-cov} 中的因子可改为 $1+O(2^{-c'r})$。
+原证明的反向构造只需把样本放在 $\mathcal D$ 的各个坐标上，仍然成立。
+\end{proof}
+
+\noindent\textbf{代回原题。}
+例如可令 $Y$ 是三条边各带 $2^r$ 个取值的三角形张量，
+不同候选的低代价表示可将代价集中在不同边上。
+只要 $\log_2(HM)\le cr$，$c$ 是充分小的固定常数，
+就可把推论 \ref{cor:scalarhalf} 的一半误差下界原样转到这个目标，
+对任意其他固定共享指标乘积的张量幂也成立。
+具体地，在该推论的同一批真例上取 $M=3^m$，$H$ 至多为 $2^{O(m)}$，
+$r\ge C m$ 且 $C$ 充分大即可。证明只需保留多项式个插值节点，
+再用定理 \ref{thm:productscalar}。这一推广所需的是导线最大代价
+低于 $w(Y)$ 一个固定的线性量，不要求所有项在同一个切分上低秩。
+

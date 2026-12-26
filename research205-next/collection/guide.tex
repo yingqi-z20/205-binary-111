@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=23mm,bottom=24mm,left=25mm,right=25mm,headheight=22pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs,tabularx,array}
+\usepackage[unicode]{hyperref}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{476376}
+\definecolor{fine}{HTML}{BBCED2}
+\definecolor{pale}{HTML}{EFF6F4}
+\hypersetup{colorlinks,urlcolor=pine}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 研究续编}
+\fancyhead[R]{\small\color{muted}阶段导读\enspace ·\enspace 2026 年 12 月 25 日}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fine}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.18}
+\raggedbottom
+\newcommand{\pp}[2]{\href{vol:#1}{#2}}
+\newcommand{\heading}[1]{\par{\fontsize{19}{26}\selectfont\bfseries\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\smallhead}[1]{\par\vspace{5pt}{\large\bfseries\color{pine}#1\par}\nopagebreak}
+\newcommand{\rowentry}[4]{\noindent\pp{#2}{\makebox[8mm][l]{\color{pine}\sffamily\bfseries #1}\makebox[130mm][l]{\color{navy}#4}\makebox[21mm][r]{\color{pine}\sffamily  #2\ifnum#2=#3\relax\else--#3\fi}}\par}
+\newcommand{\sep}{\par\noindent{\color{fine}\rule{\linewidth}{.45pt}}\par}
+\newcommand{\field}[2]{\par\textbf{\color{navy}#1}\enspace #2\par}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{3mm}
+{\color{pine}\sffamily\bfseries 205\ \ \ / \ \ 研究续编\hfill 2026.12.25}\par
+{\color{pine}\rule{\textwidth}{1.05pt}}
+\vspace{12mm}
+
+{\fontsize{25}{34}\selectfont\bfseries\color{navy}三的幂与二进制禁串 $111$}\par
+\vspace{4pt}
+{\large\color{muted}反例指数的结构、归纳方法的边界与三进整除}\par
+\vspace{9mm}
+{\large 是否每个正整数 $m$ 都使 $205\cdot3^m$ 的二进制表示含有连续三个 $1$？}\par
+\vspace{3mm}
+\begingroup\setlength{\fboxsep}{11pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\textbf{\color{pine}原命题仍未解决。}\quad 本轮没有找到反例，也没有证明全部正指数都满足命题。
+当 $m$ 为奇数时，$205\cdot3^m$ 除以 $8$ 余 $7$，末三位就是 $111$。偶数指数中，单个孤立反例仍与下文的计数界相容。}}\endgroup
+\vspace{5mm}
+
+记 $X_m=205\cdot3^m$，称二进制表示中避开 $111$ 的数为合法数。
+记 $E=\{m\ge1:X_m\text{ 合法}\}$。要证的命题等价于 $E=\varnothing$。
+以下各篇的标题、定理号和公式号在篇内独立使用。
+\vspace{3mm}
+
+\smallhead{三条阅读路线}
+\field{\pp{48}{多次检查能排除多少指数}}{先看第 07 篇的定理 1。对任意一列互异的非常数整数仿射函数，只取有限多个条件，便能把共同解的个数压到任意小的正幂。第 04 篇还允许每个参数分别选择倍增位置。}
+\field{\pp{75}{哪些归纳法无法证明原题}}{第 11、12 篇给出两个完整判别。第 13 篇研究精确计数。第 14 篇说明一般上下文无关文法还差哪一步。}
+\field{\pp{122}{怎样利用三进整除}}{第 17、18 篇把稀疏二进制和的赋值种数与改动三进位的代价联系起来。第 19 篇区分余数覆盖与独立取样。}
+
+\vfill
+\sep
+{\color{muted}\small 本卷收录 19 篇研究稿和 1 篇补记，保留各自的证明和文献。
+请从\pp{2}{分篇目录}、\pp{3}{主要结论}或\pp{4}{证明边界}进入。数学内容未经同行评审，未作形式化验证。}
+\newpage
+
+\heading{分篇目录}
+{\color{muted}\small 点击篇名可跳转。中间页码为合订本页码，正文右侧保留分篇页码。}\par
+\setlength{\parskip}{2.5pt}
+\input{contents-list.tex}
+\vfill
+{\small\color{muted}前期资料另存。2026 年 12 月 20 日的 334 页总稿及 83 篇专题保留各自的目录、计算记录和核查范围。}
+\newpage
+
+\setlength{\parskip}{5pt}
+\heading{主要结论}
+令 $\lambda$ 为 $\lambda^3=\lambda^2+\lambda+1$ 的正实根，
+$\alpha=\log_2\lambda=0.87914642\ldots$，
+$\delta=1-\alpha$，$D=2\alpha-1=0.75829284\ldots$。
+长度 $n$ 的合法字约有 $\lambda^n$ 个，两者的比值有正的常数上下界。
+
+\smallhead{由多个指数得到的限制}
+\field{\pp{48}{固定仿射函数族}}{取任意一列互异的整数对 $(a_i,b_i)$，$b_i\ne0$。每个 $\varepsilon>0$ 都有固定 $J,C$，使任意 $N$ 项整数等差数列 $I$（非零公差）满足}
+\[
+    \#\{t\in I:\ a_i+b_i t\in E\quad(1\le i\le J)\}\le C N^\varepsilon .
+\]
+常数可依赖 $\varepsilon$ 和整列函数。第 07 篇分别给出只读最低位和只读最高位的版本，
+后者要求公差至多是 $N$ 的固定次幂。这没有证明可以取 $J=1$。
+\field{\pp{30}{同一奇数部分}}{对每个 $\varepsilon>0$ 有一个 $J$，使 $[1,N]$ 内有至少 $J$ 个不同的 $2^v q\in E$ 的奇数部分 $q$ 只有 $O_\varepsilon(N^\varepsilon)$ 个。允许 $v$ 随 $q$ 改变。}
+\field{\pp{5}{两次检查}}{在连续的 $N$ 个整数中，同时有 $m\in E$ 和某个 $2^j m\in E$（$j\ge1$）的 $m$ 至多有 $O(N^{0.7572})$ 个。
+另在二进整数环中，令 $S$ 为使 $205\cdot9^t$ 的所有有限低位均合法的 $t\in\Z_2$。对每个 $b\in\Z_2$，}
+\[
+                S+S=\Z_2,\qquad \dim_{\rm H}\big(S\cap(b-S)\big)=D .
+\]
+正维集合未必含有普通正整数。这阐明了在二进整数中不断延长合法前缀所留下的缺口。
+
+\smallhead{总次数和单项窗口}
+\field{\pp{62}{连续指数}}{固定奇整数 $b\ge3$ 和非空二进制字 $w$，令 $c_{N,w}$ 计数最低 $N$ 位中完整出现的 $w$，不补位，允许重叠。对任意正奇数 $M$，有一致的渐近下界}
+\[
+   \sum_{t=0}^{N-1} c_{N,w}(Mb^t)
+       \gg_{b,w} N^{\,2-C\log\log\log N/\log\log N}.
+\]
+取 $M=205\cdot3^a$、$b=3$、$w=111$ 即对应原题的连续区间。这个总和没有为每个加数给出正下界。
+\field{\pp{69}{固定指数}}{第 10 篇逐个固定 $m$，对额外随机稀疏乘数 $U$ 下的 $X_mU$ 证明内部窗口的概率界。特定取值 $U=1$ 并不由此得到保证。}
+\newpage
+
+\heading{证明方法的边界}
+\smallhead{归纳不变量}
+设 $a$ 为正整数，$g>1$ 为奇整数，$b=v_2(a)+v_2(g^2-1)$。
+要用集合 $D_0$ 作归纳，就要求 $a\in D_0$、$g D_0\subseteq D_0$，
+且 $D_0$ 中没有合法数。\pp{75}{线性上下文无关语言}和\pp{81}{可见下推语言}各自都满足同一个判别。
+这样的集合存在，当且仅当 $a\bmod 2^b$ 与 $ag\bmod2^b$ 均已含 $111$。
+对 $(a,g)=(615,3)$ 和 $(1845,9)$，条件均不成立。
+后一对覆盖全部正偶数指数。
+
+\pp{99}{一般上下文无关文法}的结论较弱。非空、乘 $g$ 封闭的语言中，
+至少有 $2^{\alpha n+o(n)}$ 个小于 $2^n$ 的数只含至多 $C$ 次 $111$，
+$C$ 可以依赖文法。尚未证明能令 $C=0$。
+\pp{88}{精确位置计数}则在本卷规定的两端信息和归纳条件下给出直接障碍。
+
+\smallhead{保留三的因子}
+\pp{107}{第 15 篇}排除了一类同时输出有限多个候选整数的文法。
+\pp{114}{第 16 篇}在指定的共同范数和正则筛选条件下，将固定维整数矩阵压缩
+\[
+       0<|f(x)|<x/205,\qquad v_3(f(x))\ge v_3(x)
+\]
+的存在性，化为候选集上的 $x/3^{v_3(x)}\ge x^\epsilon$。
+允许更换固定筛选模数。这个指数级下界本身仍未得到。
+
+\smallhead{稀疏和、改位与余数覆盖}
+\pp{122}{第 17 篇}的基本结论是对固定 $r$、非零三进系数 $c_i$ 和 $|e_i|\le N$，
+$\sum_i c_i2^{e_i}$ 的有限三进赋值只有 $(2+\log N)^{O_r(1)}$ 种。
+这里限制的是种数，单个赋值仍可能很大。
+\pp{129}{第 18 篇}由此得到，当代表字长至多为 $k(\log_2 k)^A$ 时，
+对几乎每个三进位号，两输入从低位起第一次在该位不同时，任意同余代表之间都须改动超过
+$(\log_2 k)^{1-\epsilon}$ 个二进位。
+
+\pp{134}{第 19 篇}对固定个数梅森数的乘积 $q$ 给出 $O(\log q)$ 位的合法余数覆盖。
+暂停时，一般奇模数及 $q=3^k$ 的统一线性长度覆盖还没有证明。
+\pp{140}{补记}解释为何只计算两端的分支数不够。
+
+\vfill\sep
+{\small\color{muted}核查范围包括源文件重编译、目录与链接、部分有限数值证书及构造示例。涉及外部定理的证明在各篇列出出处。本卷不包含对这些外部定理的独立复证。}
+\newpage
+\fancyhead[R]{\small\color{muted}余数覆盖\enspace ·\enspace 双向分支树}
+\heading{补记\quad 两个方向的分支条件不能保证交集}
+设字母表大小为 $b\ge2$。正向 $d$ 叉树是长度相同的一批字，
+从左至右读时，每个已出现的真前缀都有恰好 $d$ 种下一字母。反向树从右至左读。
+
+\smallhead{不相交的构造}
+对每个 $b$，存在同高的正向与反向 $(b-1)$ 叉树，叶集不交。
+可取高度 $n_{b-1}$，其中
+\[
+  n_1=1,\qquad
+  n_{f+1}=1+\lceil\log_{b-f}(f+1)\rceil n_f
+                \quad(1\le f<b-1).
+\]
+例如 $b=4$ 可取高度 $5$。
+
+\field{证明}{归纳构造高度为 $n_f$ 的反向 $(b-1)$ 叉树 $T$ 和正向 $f$ 叉树 $F$，
+使 $T\cap F=\varnothing$。初始取互补的单字母集合。}
+
+在 $F$ 每个内部节点，把未选的 $b-f$ 个字母编号。对每个编号 $j$，
+把该编号的字母加入每个原节点的选择，离开原树后任选剩余层数的正向 $(f+1)$ 叉树，
+得到扩张 $F_j$。集合 $E_j=T\cap F_j$ 两两不相交，
+因为 $T$ 中每个字必在某处首次离开 $F$，该处唯一确定编号。
+
+令 $r=\lceil\log_{b-f}(f+1)\rceil$，给 $f+1$ 个不同的字母 $x$ 分配不同的长 $r$ 编号串
+$j(x,1),\ldots,j(x,r)$。新的正向树先选 $x$，再独立拼接对应的 $r$ 段 $F_{j(x,i)}$。
+新的反向树先从右端依次生成 $r$ 段 $T$。
+若所得后缀在某个 $\prod_i E_{j(x,i)}$ 中，最后一步排除这个唯一的 $x$，
+否则任意排除一个字母。这便得到所需的不交性。\hfill$\square$
+
+\smallhead{对余数覆盖的含义}
+在用四进制数字 $0,1,2$ 寻找模奇数 $q$ 的指定余数 $u$ 时，
+可以写候选为 $u+qt$。低端限制从低到高对 $t$ 每位恰排除一种取值，
+因为 $q$ 可逆。高端则受实数区间的顺序支配。
+即使能在同一段上从另一端提取每步三种选择，单靠这些分支数也推不出交集。
+这里没有证明来自真实乘法的两棵树能不交。
+
+\vfill\sep
+{\small\color{muted}原始短记为 \texttt{research205-next/opposite.md}。本卷止于 2026 年 12 月 25 日的暂停节点。
+\hfill\pp{2}{返回目录}}
+\end{document}

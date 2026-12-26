@@ -1,0 +1,559 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={稀疏二进制和的三进重数只有多对数种},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 三进逼近与数位}
+\fancyhead[R]{\small\color{muted}稀疏和的三进重数}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\nu_3}
+\renewcommand{\refname}{参考文献}
+\newcommand{\xx}{\boldsymbol x}
+\newcommand{\yy}{\boldsymbol y}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\ordG}{\nu_{\mathrm G}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\overline{\mathbb Q}_3}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{27}\selectfont\bfseries\color{navy}稀疏二进制和的三进重数只有多对数种}\par
+\vspace{4pt}
+{\large\color{pine}固定项数、任意三进系数与高精度指数方程}
+\end{center}
+
+给定 $r$ 个非零系数，考察
+\[
+                        c_1 2^{x_1}+\cdots+c_r2^{x_r},
+                       \qquad 0\le x_i\le N .
+\]
+这里的系数甚至可以是任意三进数。记 $\ord=\nu_3$，规定 $\ord(0)=+\infty$。
+当 $r$ 固定，本文给出一个对系数一致的界，控制上式能出现多少种\textbf{不同的重数}。
+与求重数的最大值相比，这个问题允许极少数异常大的值。
+结果将用于研究三进位号与二进制位改动的关系。
+
+\section{结论}
+
+取 $N\ge2$，记 $L=2+\lceil\log_2 N\rceil$。
+对每个非空 $I\subseteq [r]=\{1,\ldots,r\}$ 写
+\[
+     S_I(\xx)=\sum_{i\in I}c_i b^{x_i},\qquad S=S_{[r]} .
+\]
+以下取 $b=2$，或者取任意 $b\in1+3\Z_3$ 满足 $\ord(b-1)=1$。
+系数 $c_i\in\Q_3^\times$ 可随 $N$ 变化。指数向量为整数，允许 $-N\le x_i\le N$。
+给所有指数同时加同一个整数不改变重数，故用
+$\xx^\circ=(x_1-x_r,\ldots,x_{r-1}-x_r)$ 记录相对位置。
+
+\begin{theorem}[高精度且无近似子和抵消]\label{th:gap}
+每个固定的 $r\ge2$ 都有只依赖于 $r$ 的常数 $C_r$，使满足以下条件的 $\xx^\circ$
+至多有 $L^{C_r}$ 种。
+\begin{enumerate}
+ \item 每个非空真子和 $S_I$ 都非零。
+ \item 总和满足
+ \begin{equation}\label{eq:gap}
+         \ord(S)\ \ge\ L^{C_r}
+             + \max_{\emptyset\ne I\subsetneq[r]}\ord(S_I).
+ \end{equation}
+\end{enumerate}
+允许 $S=0$。指数相同的项也允许出现。
+\end{theorem}
+
+\begin{theorem}[不同重数]\label{th:count}
+有只依赖于 $r$ 的常数 $B_r$，使
+\begin{equation}\label{eq:main}
+     \#\{\ord(S(\xx)):\xx\in[-N,N]^r\cap\Z^r,\ S(\xx)\ne0\}
+            \le L^{B_r}.
+\end{equation}
+\end{theorem}
+\begin{proof}[由定理 \ref{th:gap} 推出]
+对 $r$ 归纳，单项情形只有一种重数。记有限的总重数为 $t$。
+若满足定理 \ref{th:gap} 的条件，只需按相对位置计数。
+否则有一个非空真子和的重数大于 $t-L^{C_r}$。该子和与其补和的重数中，
+较小者 $s$ 满足 $t-L^{C_r}<s\le t$，即使一个子和为零也如此。
+对所有非空真子集应用归纳假设，再把每个可能的 $s$ 延长为至多 $1+L^{C_r}$ 个整数即可。
+\end{proof}
+
+\begin{corollary}\label{co:sign}
+固定 $r$。前 $N+1$ 个二进制位上用不超过 $r$ 个带符号的二次幂表示的非零整数，
+其三进重数只有 $(2+\log N)^{O_r(1)}$ 种。若两个 $N$ 位以内的二进制串
+相差至多 $r$ 位，它们的非零整数差也服从同一个集合的约束。
+\end{corollary}
+取所有符号与项数的有限并即可。定理 \ref{th:count} 对给定系数的一致性还允许
+把每一位的权改成取自某个固定有限表的数，只需再按权的选择取并。
+
+\step{证明梗概}
+将指数正规化后，三进指数函数在单位球内收敛。一个高精度关系使所有候选整数点
+落在少数几个低次数、低高度的代数方程上。为重复此步，需要处理此前方程切出的多值代数函数。
+我们用首一的模三方程逐个消去变量。在剩余变量上取矩阵的特征多项式，可以把全部分支
+合成一条解析方程。主要困难是防止这条新方程的每个系数都在三进意义下过小。
+
+为此，对一般点上的各个代数分支，先分离两个指数之差恒定的情形。
+这时实际整数解只需合并一对项。对其余分支，利用指数函数的若干阶偏导给出满列秩矩阵。
+其一个非零子式的重数可以一致控制。证明中把三进对数当作参数处理，故无须
+对 $\log 4$ 的超越程度作任何假设。最后用整数行列式的大小与三进重数相比较，
+再减少一个自由变量。
+
+\section{记号及初步化简}
+
+\step{规模约定}
+从现在起 $r$ 固定。称正量有\emph{多对数上界}，若它至多是 $L^{O_r(1)}$。
+为节省重复，称这样的量为有界规模量。谈及整系数多项式的规模时，指它的总次数和
+各整数系数的二进制位数都为有界规模量，变量数仅依赖于 $r$。
+所以单项式数也是有界规模量。整数点的规模只指坐标位数。
+所有这些界均不依赖 $c_i$ 和 $b$。下文进行的递推次数只依赖 $r$，
+允许在每一步把 $L$ 的幂次增大一个仅依赖旧界和 $r$ 的量。
+
+先设 $b\in1+3\Z_3$ 且 $\ord(b-1)=1$。
+取 $\ell=\log b$，则 $\ord(\ell)=1$。对于三进赋值非负的 $x$，
+记 $b^x=\exp(\ell x)$。它与整数次幂相容，
+幂级数的第 $j$ 项系数的重数至少为 $j/2$，由 $\ord(j!)\le j/2$ 即得。
+对 $b=2$，固定各 $x_i$ 的奇偶性，写 $x_i=2y_i+\epsilon_i$，
+把 $2^{\epsilon_i}$ 吸收入系数，再用 $b=4$ 的情形。
+各组的相对 $y_i$ 确定相对 $x_i$。
+
+\step{归纳与合并}
+证明定理 \ref{th:gap} 时对 $r$ 归纳。$r=2$ 时，如果有两个不同的相对指数 $s,t$ 满足条件，
+由两式相减可知 $\ord(b^{s-t}-1)\ge L^{C_2}$。
+而该重数为 $1+\ord(s-t)\le1+\log_3(4N)$，取 $C_2$ 充分大即矛盾。
+
+以下 $r\ge3$。把所有指数减去 $x_r$，于是 $x_r=0$，其余指数绝对值至多 $2N$。
+同时乘公因子使 $c_i\in\Z_3$ 且 $\min_i\ord(c_i)=0$。
+式 \eqref{eq:gap} 保持不变。特别地，令 $D=L^{C_r}$，有
+\begin{equation}\label{eq:large}
+                          \ord(S(\xx))\ge D .
+\end{equation}
+若已知某对 $i,j$ 的差 $x_i-x_j$ 只可能取一个有界规模的整数表中的值，
+对每个取值 $a$ 就把两项合为 $(c_ib^a+c_j)b^{x_j}$。
+系数非零，否则原式有真子和为零。合并后的真子和都是原式的真子和，故重数差条件继续成立。
+可用 $r-1$ 的归纳假设，连同已知的差即可复原所有相对位置。
+若改用另一项作基准，只要把 $N$ 增加固定倍数。下文出现这类点都按此法处理。
+
+\section{整系数代数方程的规模}
+
+设 $\yy=(y_1,\ldots,y_d)$ 是独立变量，$d\le r-1$。
+在有理函数域 $\Q_3(\yy)$ 上取高斯赋值 $\ordG$。
+在多项式上它是所有系数重数的最小值，在商上取差。
+乘法性可将两多项式各自除以适当的三次幂后模三化简来验证。
+令 $K$ 为该域的完备化，对代数扩张仍用同一记号表示延拓的赋值。
+以下使用完备非阿基米德域的基本事实，即有限扩张仍完备，赋值唯一延拓，
+从而共轭不改变重数。
+
+称 $z\in\overline K$ 有受控代数表示，若它满足某个非零的有界规模整系数方程
+\[
+                        P(\yy,z)=0 .
+\]
+这里的有界规模不一定是同一个幂，下述各项只将所需的幂次改成另一个只依赖旧界和 $r$ 的幂次。
+
+\begin{lemma}[代数运算]\label{lem:size}
+\begin{enumerate}
+\item 可将 $P$ 取得对最后一元无重根。若 $z\ne0$，则 $|\ordG(z)|$ 有多对数上界。
+\item 给定有受控代数表示的固定个数的元素，用有界规模整系数多项式代入所得的元素仍有
+受控代数表示。若新的一元多项式以这些元素和 $\yy$ 为参数、总规模同样受控，
+且代入后非零，则其任一根也有受控代数表示。
+\item 用到的固定阶偏导 $\partial_{y_i}$ 可在 $K$ 的代数扩张中计算。
+对由固定个数有受控代数表示的元素生成的有限扩张 $K'/K$，
+有某个有界规模量 $A$，使一切 $w\in K'$ 满足
+\begin{equation}\label{eq:der}
+                      \ordG(\partial_{y_i}w)\ge\ordG(w)-A.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\step{因子和重数}
+可在 $\Q[\yy,Z]$ 中取一个依赖 $Z$ 且在该根处为零的不可约因子，并清成原始整多项式。
+其规模仍受控。一个直接验证是令原式总次数为 $a$，把各变量代成同一变量的
+$1,(a+1),(a+1)^2,\ldots$ 次幂。因子总次数也不超过 $a$，故其各单项式互不混合。
+所得一元整多项式的次数及系数位数均有多对数上界。由根的界
+$1+\max_{j<s}|a_j/a_s|$ 及对根的初等对称函数展开，
+任一整因子的系数位数也有多对数上界。
+在特征零下，所取不可约因子对 $Z$ 无重根。对于非零根 $z$，方程中所有非零项
+$P_j(\yy)z^j$ 的重数的最小值至少取两次，而非零系数 $P_j$ 的高斯赋值
+介于零和其整数系数最大位数之间。这就给出第一项。
+
+\step{逐个消去}
+设已知 $z_i$ 的方程 $P_i(\yy,Z_i)=0$，欲处理 $Q(\yy,\zz,W)$ 的根。
+先给 $Q$ 加一个独立变量 $T$，再逐个对 $Z_i$ 与对应 $P_i$ 取结式。
+在 $\Q(\yy)$ 的代数闭包中，结果为
+\[
+            a(\yy)\prod_{\boldsymbol\alpha}
+                      \big(T+Q(\yy,\boldsymbol\alpha,W)\big)
+\]
+其中 $\boldsymbol\alpha$ 遍历各 $P_i$ 的根的笛卡儿积，
+$a(\yy)$ 为非零首系数因子的乘积。
+取最低非零 $T$ 次的系数，就略去了代入后恒零的多项式，保留了每个非零因子。
+这避免了某些无关的根组合使结式恒为零的问题。
+每次取结式都是有界规模阶数的多项式矩阵行列式。由行列式展开，次数与系数位数仍受控，
+且消元次数固定。对多项式取值本身，取 $Q=W-\text{所求表达式}$ 即可。
+
+\step{微分}
+在有理函数上由商法则知 $\partial_{y_i}$ 不降低高斯赋值，故延拓到完备化。
+在代数扩张上由隐式求导唯一延拓。为证明 \eqref{eq:der}，用给定的生成元作小整数线性组合，
+取得一个本原元 $z$。事实上 $[K':K]=s$ 有多对数上界，只需避开
+$\binom{s}{2}$ 个使不同嵌入的取值重合的真超平面，
+在每个坐标取 $0,\ldots,s^2$ 的网格中即可做到。故 $z$ 仍有受控代数表示。
+它的各共轭以及不同共轭之差的重数的绝对值由前两项控制。
+隐式求导
+\[
+            \partial_{y_i}z
+                 =-\frac{(\partial_{y_i}P)(\yy,z)}{(\partial_Z P)(\yy,z)}
+\]
+给出导数重数的统一下界，分母非零。
+写 $w=\sum_{a=0}^{s-1} w_a z^a$，$w_a\in K$。
+在 $s$ 个嵌入下，所有 $w$ 的像均有相同重数。
+由范德蒙德矩阵的逆或拉格朗日插值公式，每个 $\ordG(w_a)\ge\ordG(w)-L^{O_r(1)}$。
+逐项求导即得 \eqref{eq:der}。
+\end{proof}
+
+\section{在一般代数分支上控制指数和}
+
+\begin{lemma}[指数和的高斯赋值]\label{lem:wr}
+设 $d\ge1$，$z_1,\ldots,z_r\in\overline K$ 均有受控代数表示，
+$\ordG(z_i)\ge0$，且每个 $z_i-z_j$，$i\ne j$，都不属于常数域 $\kk$。
+若 $c_i\in\Z_3$，$\min_i\ord(c_i)=0$，则
+\begin{equation}\label{eq:wr}
+                  \ordG\left(\sum_i c_i b^{z_i}\right)\le L^{O_r(1)} .
+\end{equation}
+上界只依赖代数表示的规模及 $r$。
+\end{lemma}
+
+\begin{proof}
+\step{把对数作为独立参数}
+令 $t$ 为参数，按多指标 $\beta$ 定义一行 $r$ 项的向量
+\[
+   R_{0,i}=1,\qquad
+   R_{\beta+e_j,i}=\partial_{y_j} R_{\beta,i}
+                   +t(\partial_{y_j}z_i)R_{\beta,i}.
+\]
+这些算子相互可交换。对任意 $t\in\kk^\times$，以 $|\beta|\le r-1$ 为行指标的矩阵
+$R$ 在 $\kk(\yy)$ 的代数闭包上有秩 $r$。
+
+为证此点，若秩不足，行空间按最大阶数从零阶向上增长时，必有某一阶不再增长，
+因为第一行已有秩一。此前的行空间 $W$ 就在上述各微分算子下稳定，故以后也不再增长。
+在 $W$ 的正交空间中取非零支集最小的向量 $\boldsymbol a$，
+将其一个非零坐标 $a_j$ 归一为一。对正交等式求导可见
+$(\partial_{y_h}a_i-t(\partial_{y_h}z_i)a_i)_i$
+仍在正交空间中。减去适当的 $\boldsymbol a$ 的倍数消掉第 $j$ 项，由最小性得到
+\begin{equation}\label{eq:logder}
+                     \frac{\dd a_i}{a_i}=t\,\dd(z_i-z_j)
+                     \qquad(a_i\ne0).
+\end{equation}
+因 $W$ 含全一行，另有 $i\ne j$ 使 $a_i\ne0$。
+若 $w=z_i-z_j$ 非常数，可把 $w$ 补成一个超越基，在由此基生成的有理函数域上取
+包含有关元素的有限扩张。式 \eqref{eq:logder} 对各偏导成立，故对新基中关于 $w$ 的偏导也成立。
+将所有共轭的等式相加，得到 $a_i$ 的域范数作为 $w$ 的有理函数，
+其对数导数为扩张次数乘 $t$。有理函数的对数导数在无穷远趋于零，这与 $t\ne0$ 矛盾。
+这证明了满秩。
+
+\step{一致控制某个子式}
+取各 $z_i$ 的无重根方程 $P_i$。按隐式求导，所有 $r$ 阶子式都可写成
+$\yy,\zz,t$ 的有理表达式，分母只用各 $(\partial_Z P_i)(\yy,z_i)$ 的幂。
+导数阶数和矩阵阶数只依赖 $r$，故通分后的分子 $Q_1,\ldots,Q_m$ 和公分母
+均是有界规模整系数多项式。取独立参数 $\boldsymbol u=(u_1,\ldots,u_m)$，写
+\[
+                    Q=\sum_{\nu=1}^m u_\nu Q_\nu .
+\]
+在每个 $P_i$ 的所有根之间独立组合，记所得元组为 $\boldsymbol\alpha$。
+若元组有两坐标之差为常数，则 $R$ 的两列相同，此元组代入 $Q$ 恒为零。
+对所有其余元组，刚证的满秩说明，对每个固定的非零常数 $t$，$Q$ 都不是
+$\boldsymbol u$ 的零多项式。这个重要结论对\emph{所有}非零常数同时适用。
+
+按引理 \ref{lem:size} 的结式操作，从 $T+Q$ 得到有界规模的非零整系数多项式
+\[
+        B(\yy,\boldsymbol u,t)=a(\yy)
+         \prod_{\boldsymbol\alpha\text{ 无常数差}}
+                     Q(\yy,\boldsymbol\alpha,\boldsymbol u,t) .
+\]
+在 $\yy,\boldsymbol u$ 中展开，系数为一元整多项式 $g_\nu(t)$。
+它们在 $\kk^\times$ 中没有公共零点，故在 $\Q[t]$ 中的首一最大公因式为 $t^e$。
+可以写成
+\begin{equation}\label{eq:bez}
+             \sum_\nu A_\nu(t)g_\nu(t)=a_0 t^e,\qquad
+             A_\nu\in\Z[t],\qquad a_0\in\Z\setminus\{0\},
+\end{equation}
+其中各次数及 $a_0$ 的位数有多对数上界。
+事实上逐个求最大公因式给出次数至多为各次数之和的有理系数解。
+在该次数内按系数列线性方程，取一个满秩子式解出再清分母，
+所用整行列式的位数满足此界。
+
+代入 $t=\ell$，右侧的重数是 $\ord(a_0)+e$。
+所以 $B(\yy,\boldsymbol u,\ell)$ 的高斯赋值有多对数上界。
+这里对 $\boldsymbol u$ 也用高斯赋值。
+乘积中每个非零因子的重数均有统一下界 $-L^{O_r(1)}$，
+因为根本身的重数有此下界，因子数和次数有多对数上界。
+由乘法性，给定的元组 $\zz$ 对应的因子重数也有多对数上界。
+再取 $\boldsymbol u$ 的某个系数并除去公分母，知 $R$ 在 $t=\ell$ 时
+有一个 $r$ 阶子式的重数不超过 $L^{O_r(1)}$。
+整个矩阵各项的重数也都有下界 $-L^{O_r(1)}$。
+
+\step{回到指数和}
+令 $F=\sum_i c_i b^{z_i}$。
+在 $K(z_1,\ldots,z_r)$ 上，按引理 \ref{lem:size} 的微分估计可对收敛级数逐项求导，
+并有
+\[
+           \partial^\beta F=\sum_i R_{\beta,i}(\ell)c_i b^{z_i},\qquad
+           \ordG(\partial^\beta F)\ge \ordG(F)-L^{O_r(1)}
+           \quad (|\beta|\le r-1).
+\]
+在刚选出的子矩阵上求逆，如 $\ordG(F)$ 超过一个适当的有界规模量，
+则每个 $c_i b^{z_i}$ 的重数都严格大于零。
+各 $b^{z_i}$ 是单位，故与系数归一化矛盾。引理得证。
+\end{proof}
+
+\section{三角方程和解析消元}
+
+记 $\Z_3\langle\yy\rangle$ 为系数在 $\Z_3$ 中、系数重数随总次数趋于无穷的幂级数环。
+等价地，每模一个 $3^a$ 它都只剩一个多项式。
+在本节中原指数 $x_1,\ldots,x_{r-1}$ 由整数多项式坐标变换表示为
+\[
+    x_i=\Psi_i(z_1,\ldots,z_j,\yy),\qquad x_r=0,\qquad j+d=r-1.
+\]
+变换与逆变换都是有界规模的整数多项式。现在有 $j$ 个精确的整系数方程
+\begin{equation}\label{eq:tri}
+       P_i(z_i,\ldots,z_j,\yy)=0\quad (1\le i\le j).
+\end{equation}
+要求各 $P_i$ 规模受控，且模三后作为 $z_i$ 的多项式次数为 $h_i\ge1$，首系数为一。
+模三前允许有更高次项，其系数都被三整除。这里的 $P_i$ 是新记号。
+当 $j=0$ 时没有方程。我们将在 $d\ge1$ 时再减少一个变量。
+
+\begin{lemma}[自由模与规模]\label{lem:free}
+令
+\[
+      \A=\Z_3\langle\zz,\yy\rangle/(P_1,\ldots,P_j).
+\]
+它在 $\Z_3\langle\yy\rangle$ 上是秩 $\prod h_i$ 的自由模，基为
+$\prod z_i^{a_i}$，$0\le a_i<h_i$。
+若 $G$ 是一个有界规模整系数多项式乘
+$\sum_i c_i b^{\Psi_i}$，其中 $\Psi_r=0$，则乘以 $G$ 的矩阵的特征多项式的各系数
+$H(\yy)$ 满足
+\begin{equation}\label{eq:dec}
+                \deg(H\bmod3^a)\le A a\quad (a\ge1),\qquad A\le L^{O_r(1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+先只除以一个 $P_i$，其余变量看作系数。
+模三时可作首一除法且余式唯一。把商和余式任意提升后，从原式减去这两项，
+差被三整除，除以三后重复。于是模每个 $3^a$ 都有相容的唯一商和余式，
+取极限即得幂级数除法。按 $z_1,\ldots,z_j$ 的顺序做，之后的方程不含已消去的变量，
+故得到所说的基。
+
+为估计次数，令 $D_0$ 控制所有输入多项式的次数及各 $h_i$。模 $3^a$ 时，
+指数级数只需取到 $2a$ 项，故乘基向量后起始次数至多 $O_r(D_0 a)$。
+按关系把 $z_i^{h_i}$ 换成 $z_i$ 次数更低的多项式，加上三倍一个次数至多 $D_0$ 的多项式。
+在任一代入路径上，后一类项至多取 $a-1$ 次。若消元前次数为 $m$，
+前一类替换至多 $m+aD_0$ 次。因而消去一个变量后总次数至多
+$m+(m+aD_0+a)D_0$。消元次数固定，特征多项式的行列式阶数不超过 $D_0^j$，
+故得 \eqref{eq:dec}。
+\end{proof}
+
+\step{一般点与特殊点的读数}
+将自由模的系数环嵌入 $K$，或令 $\yy$ 等于任一 $\Z_3^d$ 中的点并把系数扩至 $\Q_3$。
+在这两种情形下，有限维交换代数中的乘法矩阵在代数闭包上均可同时上三角化。
+各对角位置给出代数同态，从而给出一组 $\zz$，按重数共 $\prod h_i$ 组。
+由乘法矩阵的整性，这些坐标的重数均非负。每个对角位置读出的幂级数值
+就是在相应坐标下代入的值，可先对多项式验证再按三进极限得到。
+在固定的特殊点上，每组满足 \eqref{eq:tri} 的整数解都出现在这些对角位置中。
+事实上，代入整数解给出一个一维商模，故可先把其核取成不变子空间，
+在此基础上作上三角化。
+
+在一般点 $\yy$ 为独立变量时，每个对角位置的 $z_i$ 都有受控代数表示。
+从最后一个方程向前使用引理 \ref{lem:size} 即可。
+每次代入后，关于 $z_i$ 的 $h_i$ 次系数是三进单位，因此不会得到零多项式。
+于是各 $x_i=\Psi_i$ 及其差也都有受控代数表示。
+
+\begin{lemma}[产生一条非平凡解析方程]\label{lem:base}
+在 $d\ge1$ 时，有以下处理方法。
+先列出有界规模个条件 $x_i-x_j=a$，其中 $a$ 为整数。
+余下所有满足 \eqref{eq:large} 和 \eqref{eq:tri} 的整数点的 $\yy$ 坐标，
+都满足某一同样的解析条件
+\begin{equation}\label{eq:h}
+ H\in\Z_3\langle\yy\rangle,\qquad
+       \ordG(H)\le L^{O_r(1)},\qquad \ord(H(\yy))\ge D ,
+\end{equation}
+并且 $H$ 满足 \eqref{eq:dec}。
+\end{lemma}
+\begin{proof}
+在每个一般点的对角位置，对每一对 $i\ne j$ 取 $x_i-x_j$ 的一个受控代数表示。
+把这个表示中的多项式按 $\yy$ 展开，取任一非零系数多项式 $B_{ij}(Z)\in\Z[Z]$，
+若差为常数，它必是 $B_{ij}$ 的根。把所有这些 $B_{ij}(x_i-x_j)$ 的乘积记为 $B$，
+包括所有对角位置所得的因子。它是有界规模整系数多项式。
+实际点若有 $B=0$，某一对的差就属于上述一元多项式的整数根表，按第二节合并。
+这个表的大小有多对数上界。
+
+一般点中，若 $B\ne0$，则所有差均不是常数。反之，无常数差就有 $B\ne0$。
+前者称好分支，其余称坏分支。记坏分支数为 $s$，按对角位置计重数。
+在 $\A$ 中取 $G=B\sum_i c_i b^{\Psi_i}$，考察
+\[
+                  \det(TI-M_G)
+\]
+其中 $M_G$ 是乘以 $G$ 的矩阵。取其 $T^s$ 的系数 $H$。
+在一般点上，$H$ 是全体好分支上 $G$ 的乘积，差一个符号。
+每个因子非零，且由引理 \ref{lem:size} 和 \ref{lem:wr}，
+其重数有多对数上界，因子数也有此界。没有好分支时取空积。
+这证明 $H$ 的高斯赋值界，\eqref{eq:dec} 由引理 \ref{lem:free} 给出。
+
+还需检查特殊点出现额外重合时的情形。
+乘以 $B$ 的矩阵的特征多项式在一般点上被 $T^s$ 整除。
+由于系数环嵌入 $K$，这在系数环上就是恒等式，
+所以每个特殊点上也至少有 $s$ 个对角位置的 $B$ 值为零。
+若多于 $s$ 个，则 $H(\yy)=0$。若恰为 $s$ 个，剩余因子的乘积给出 $H(\yy)$，
+差一个符号。在满足 $B\ne0$ 的指定整数解上，其中一个因子由 \eqref{eq:large} 具有
+至少 $D$ 的重数，其他因子的重数非负。这证明了 \eqref{eq:h}。
+\end{proof}
+
+\section{用行列式将近似等式换成精确等式}
+
+\step{三角坐标变换}
+下面反复使用一个简单操作。若 $\yy=(y_1,\ldots,y_d)$ 的一个模三多项式非零且非常数，
+次数至多为 $a$，取
+\begin{equation}\label{eq:shear}
+        y_d=w,\qquad
+        y_i=v_i+w^{(a+1)^i}\quad(1\le i<d).
+\end{equation}
+各单项式贡献的最高 $w$ 次数互不相同，因而变换后的整体最高 $w$ 次项的系数为非零常数，
+除以它即可首一化。变换及其逆都是整数多项式。
+$d$ 固定时，其次数只把原界变成一个固定次幂，整点坐标位数仍为有界规模量。
+代入前面各精确三角方程时，不影响这些方程各自模三后的首一性。
+
+\begin{lemma}[一次精确降维]\label{lem:det}
+设 $H$ 满足 \eqref{eq:h} 和 \eqref{eq:dec} 中的规模条件，$d\ge1$。
+若 $D$ 超过一个仅依赖当前规模上界的有界规模量，则
+$\ord(H(\yy))\ge D$ 且坐标位数在给定多对数上界内的整数点，
+可由至多 $3^{d-1}$ 个有界规模的非零整系数多项式的零点集之并覆盖。
+\end{lemma}
+\begin{proof}
+先将 $H$ 除以 $3^{\ordG(H)}$。若模三后是非零常数，则没有这样的点。
+否则对模三后的多项式作变换 \eqref{eq:shear}，必要时换一个符号，
+得到一个模三后关于 $w$ 首一、次数 $h\ge1$ 的幂级数。
+这里 $h$ 有多对数上界，因为模三后的次数由 \eqref{eq:dec}
+在 $a=\ordG(H)+1$ 时控制。令 $B_0\ge2$ 为变换后各整数坐标绝对值
+不超过 $3^{B_0}$ 所需的一个有界规模量。
+
+取充分大的有界规模正整数 $m$，写
+\[
+ M=\binom{m+d}{d},\qquad
+ R=\left\lceil 4(m B_0+\log_3 M+1)\right\rceil.
+\]
+可使
+\[
+                   h R^{d-1}<M/2,\qquad R\le D-\ordG(H).
+\]
+事实上 $R\ll_d mB_0$，而 $M\gg_d m^d$，
+可先取 $m$ 为 $hB_0^{d-1}$ 的充分大常数倍，再要求 $D$ 充分大。
+这里 $\ordG(H)$ 仍指归一化之前的值。
+
+按 $v_1,\ldots,v_{d-1}$ 的模三剩余类把点分组。
+在每组上，作一个矩阵，行对应整点，列对应 $d$ 个变换后变量中总次数至多 $m$ 的所有单项式，
+矩阵元是单项式在该点的整数值。
+模 $3^R$ 后，所有列都是至多 $h R^{d-1}$ 个固定列向量的线性组合。
+为证此事，先用上面的模三首一幂级数作除法，同引理 \ref{lem:free}，
+只留下 $w^0,\ldots,w^{h-1}$ 的系数。每个系数模 $3^R$ 后都是 $\boldsymbol v$
+的多项式，将它在该组固定的剩余类代表处展开。
+每个偏移变量的 $R$ 次幂都被 $3^R$ 整除，故只需各自低于 $R$ 次的单项式。
+这一论证不需要整点真的满足幂级数等于零，因为它们已经满足所用模数的同余。
+
+若一组中存在 $M$ 行组成的非零方阵行列式，则其重数至少为
+$R(M-hR^{d-1})$。这是把各列写成上述组合加上 $3^R$ 倍的整列后展开所得。
+另一方面，实绝对值至多为 $M! 3^{mB_0 M}$，其以三为底的对数严格小于 $RM/2$，
+矛盾。因此该矩阵的有理秩小于 $M$。
+选一个最大非零子式，用一列额外列解出一个非零整数核向量，
+其系数位数至多 $O(M(mB_0+\log M))$。
+这就得到一个非零整系数多项式在该组所有点恒为零。以坐标逆变换代回即可。
+空组可以跳过，亦涵盖 $d=1$ 时无需分组的情形。
+\end{proof}
+
+\section{完成归纳}
+
+从 $j=0$、$d=r-1$、恒等坐标变换出发。
+在任一具有 \eqref{eq:tri} 形式且 $d\ge1$ 的分支，应用引理 \ref{lem:base}。
+落在已列出的整数差表中的点由合并步骤处理。
+其余点由引理 \ref{lem:det} 得到一个新的精确整系数方程，只涉及剩余的 $d$ 个变量。
+每个方程单独分支，除掉系数的公因子。
+若模三后是常数，则或者已无整数点，或者所有系数被三整除，后者已被排除。
+否则按 \eqref{eq:shear} 把它变成第 $j+1$ 个精确三角方程，剩余变量减少一个。
+
+当 $d=0$ 时，按倒序求解，至多有各方程次数乘积这么多组可取整数坐标，
+因为模三后的首一项保证每次代入整数都不会得到零多项式。
+总共至多 $r-1$ 次降维，所有次数、整数位数、分支数、需合并的差的个数都有多对数上界。
+各个规模上界从初始数据和固定的 $r$ 推出，不使用 $D$ 的大小去确定它们。
+只在引理 \ref{lem:det} 处需要 $D$ 超过导出的界。
+故可统一选足够大的 $C_r$，使降维所需精度、较小项数的归纳假设和总计数上界全部成立。
+这就证明了定理 \ref{th:gap}，从而也证明了定理 \ref{th:count}。\hfill$\square$
+
+\section{稀疏字在大三次幂模数下的碰撞}
+
+固定 $r$。除了重数的个数，还能把产生大重数所需的位号差限制在同一张很短的表中。
+
+\begin{corollary}[位号差表]\label{co:table}
+存在常数 $C=C(r)$ 和集合 $E_N\subseteq\{1,\ldots,N\}$，$|E_N|\le L^C$，满足如下性质。
+给定至多 $r$ 个不同的位号 $0\le e_i\le N$ 和任意符号 $\sigma_i=\pm1$。
+若非空的和 $\sum_i\sigma_i2^{e_i}$ 被 $3^k$ 整除，$k\ge L^C$，
+则可把这些项分成若干组，每组至少三项，同组的任意两个位号之差的绝对值都属于 $E_N$。
+\end{corollary}
+\begin{proof}
+取整数 $A$ 为定理 \ref{th:gap} 中所有不超过 $r$ 的项数所需重数差的上整与
+$2+\lceil\log_3(2N)\rceil$ 中的最大者。增大 $C$，使 $k\ge (2^r+2)A$。
+区间 $[A,(2^r+2)A)$ 内可取 $2^r+1$ 个长 $A$ 的不交左闭右开小区间。
+子和只有不到 $2^r$ 个非空选择，故有一个小区间 $[t,t+A)$ 不含任何非空子和的重数。
+
+选一个按包含关系极小的非空项组，使其和被 $3^{t+A}$ 整除。
+删去后，剩余的总和仍有这项整除性，故可重复直到分组完毕。
+每组的真非空子和重数都小于 $t$。组内不能只有一项，两项时重数不超过
+$1+\log_3(2N)$，由 $\ord(4^a-1)=1+\ord(a)$ 即得。
+故每组至少有三项并满足定理 \ref{th:gap}。
+按组的大小与符号取有限并，记录所有可能相对位置里的正差就得到 $E_N$。
+这里的表可以同时用于所有 $k\ge L^C$。
+\end{proof}
+
+\step{三个后果}
+对以下各项，常数都可随固定的项数增大。
+\begin{enumerate}
+\item 位号不同、带符号的 $r$ 项和被 $3^k$ 整除时，整个配置的数目至多为
+$N^{\lfloor r/3\rfloor}L^{O_r(1)}$。每组只需独立指定一个起点和表内的差。
+\item 在所有恰有 $h$ 个一、位号至多 $N$ 的整数中，
+模 $3^k$ 后与另一个这样的整数相同的有序异对只有 $O_h(N^{h-1}L^{O_h(1)})$。
+这里对 $2h$ 项取足够大的 $C$。事实上，若两者有 $h-a$ 个公共位，
+差的剩余 $2a$ 项用上一项估计。$a=1$ 不可能，$a\ge2$ 时
+$h-a+\lfloor 2a/3\rfloor\le h-1$。
+\item 可取至少 $(N+1)/(2|E_N|+1)$ 个位号，使从中选取不超过 $h$ 个不同位号所得的
+所有二次幂和模 $3^k$ 两两不同。每次取一个位号后删除它及所有与它相距表内正差的位号即可。
+\end{enumerate}
+
+\section{对二进制禁串问题的意义}
+
+若 $x=205\cdot3^m$，其三进重数恰好是 $m$。
+本稿允许 $m$ 落在很小的重数集合中，也允许 $x$ 的非零位数随 $m$ 增长。
+因此无法从定理 \ref{th:count} 推出 $x$ 一定含 $111$。
+这里更有效的用法是考察许多三进位号，例如对每一层都要改动若干二进制位的余数构造。
+这种构造必须实现一串预定的精确重数，不能只实现孤立的一个。
+续篇《改变一个三进位需要改动多少个二进制位》将用到
+定理 \ref{th:gap} 对\emph{任意系数}的统一性，而不会把隐含常数当作对项数一致的常数。
+\end{document}

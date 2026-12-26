@@ -1,0 +1,151 @@
+\section{对每一个充分大的偶数指数同时作比较}\label{sec:allpowers}
+
+为使比较在每个充分大的偶数指数上成立，可以只要求平方形式，
+同时把位数和模八条件中的常数项也全部处理掉。
+
+\begin{theorem}[逐个偶数指数的合法平方]\label{thm:allpowers}
+令 $m$ 为充分大的正偶数，$W_*=3^{m/2}$，
+$k=\lfloor\log_2 W_*\rfloor$，$X_m=205W_*^2$，$n=n_m$。
+存在绝对常数 $c,c'>0$，使对任一奇数
+$1\le Q\le 2^{c\sqrt{k}/(\log_2 k)^3}$ 和任意 $r\bmod Q$，
+可取至少 $2^{c'\sqrt{k}/(\log_2 k)^2}$ 个正奇数 $W$，同时满足
+\begin{enumerate}
+\item $2^k\le W<2^{k+1}$，$W\equiv W_*\bmod8$，$W\equiv r\bmod Q$。
+\item $Y=205 W^2$ 恰有 $n$ 位，整个二进制串合法，最长重复块长
+$O(k/\log k)$，且 $\log_2\operatorname{rad}(Y)\le n/2+O(1)$。
+\item 定理 \ref{thm:rat} 和推论 \ref{cor:rat-all} 对 $W_*$ 和这些 $W$ 均成立。
+特别地，对任一固定有理函数矩阵、任一固定段数和点集，
+两者的相应联合信息量、切分秩的对数、普通几何谱值及两误差下的最小代价
+分别相差 $o(k)$。所选 $W$ 无须随检验的选择而改变。
+\end{enumerate}
+\end{theorem}
+
+可以取 $Q=205\cdot3^j$、$j\asymp\sqrt k/(\log_2 k)^3$，
+$r=W_*\bmod Q$，从而 $Y\equiv X_m\bmod 8Q$。
+也可再加一层，指定准确的 $v_3(W)=j$。
+在第 3 项的张量比较中，整数误差可使用模 $3^m$ 的完整精度。
+这不要求 $Y\equiv X_m\bmod3^m$。
+
+\begin{proof}
+\proofstep{六组端点和内部系数。}
+置 $z=W_*\bmod8\in\{1,3\}$，$e=n-2k\in\{8,9,10\}$。
+取四个正奇数 $A,F,C,D'$ 如下。
+\[
+\begin{array}{cc|rrrr}
+ z&e&A&F&C&D'\\\hline
+ 1& 8&1&1&1&1\\
+ 1& 9&5&1&1&1\\
+ 1&10&15&1&1&1\\
+ 3&8&261&51&5&21\\
+ 3&9&5&19&5&19\\
+ 3&10&15&51&15&1883
+\end{array}
+\]
+每行都满足 $F\equiv z\bmod8$，$\gcd(C,D')=1$，且
+\[
+    \lfloor\log_2(205 A^2)\rfloor+1=2\lfloor\log_2 A\rfloor+e .
+\]
+关键是每行内的任意两个数 $x,y$（允许重复）都使 $205xy$ 合法，
+且至多三十位。可逐个以整数运算核查，测试方法为
+\begin{small}
+\begin{verbatim}
+from itertools import combinations_with_replacement
+for x,y in combinations_with_replacement((A,F,C,Dp),2):
+    h = 205*x*y
+    assert h < 2**30 and (h & (h>>1) & (h>>2)) == 0
+\end{verbatim}
+\end{small}
+
+\proofstep{内部多项式。}
+设 $k'=k-\lfloor\log_2 A\rfloor$。
+取奇素数 $D\in[\log_2 k,2\log_2 k]$，
+$\beta=\lfloor k'/D\rfloor$，$u=k'-D\beta$，
+$H=\lfloor k/D^4\rfloor$，$L=\lfloor H/1000\rfloor$。
+取
+\begin{equation}\label{eq:all-U}
+  U(X)=V+\sum_{i=1}^{D-1} C\,2^{H(i^2\bmod D)+z_i}X^i+A2^u X^D,
+      \qquad W=U(2^\beta),\qquad 0\le z_i\le H/100,
+\end{equation}
+$z_i$ 为整数，$V$ 是下面构造的 $1\le V<2^{L+1}$ 的奇数。
+对下标和相同的不同无序对，
+$(i^2\bmod D)+(j^2\bmod D)$ 不同。
+这是因为和与平方和决定模 $D$ 的无序对，
+而下标和的整数值还区分了两个端点 $0,D$。
+因此平方中每个无序对基本移位相差至少 $H$（在相同下标和内）。
+额外各位移及系数长度之和远小于 $H/2$，
+所有同一次数的数字均位于长 $O(k/D^3)=o(\beta)$ 的区间中。
+不同次数的项之间也有零隔开。
+
+引理 \ref{lem:rat-sim} 所有额外列子式和引理 \ref{lem:power-carry} 的
+原列子式都可如前保留。最高项只改为 $A2^u$，在特殊化
+$(1+\alpha X)^D$ 时取 $\alpha^D=A2^u$ 即可。
+内部各系数的可选不同值仍有 $\gg H$ 个。
+因此可先固定所有 $z_i$，以后至多要从 $V$ 中排除 $k^{o(1)}$ 个数。
+由最高项的位置和间隔，$W$ 的最高位为 $k$，
+$205W^2$ 的最高部分来自 $205 A^2 2^{2k'}$，
+故位数为 $2k'+2\lfloor\log_2 A\rfloor+e=n$。
+
+\proofstep{用两种互素系数处理任意剩余类。}
+在 $[0,L]$ 范围使用第 \ref{sec:entropy} 节的两层位置表，
+把同一行所有被选位置的系数改为同一个数。
+这里不需要处理表本身的重复块，细节如下。
+置 $b=\lfloor c_0\sqrt L/\log_2 L\rfloor$，$c_0>0$ 充分小。
+选奇素数 $p\asymp\sqrt{L/b}$、$q\asymp\sqrt b$，比例常数充分小，
+置
+\[
+        S_p(i)=2pi+(i^2\bmod p),\qquad
+        a_i=100 b S_p(i),\quad s_j=64 S_q(j),
+                              \qquad 0\le i<p,\quad 0\le j<q .
+\]
+保证所有 $s_j<b$，所有 $a_i+2b\le L-32$。
+$S_p$ 的无序对和两两不同，因模 $2p$ 的部分不会进位，
+继而用模 $p$ 的和与平方和即可确定无序对。$S_q$ 同理。
+
+第零行只放常数 $F$。其余各行在 $\{1,\ldots,q-1\}$ 中任取子集 $J_i$，
+取平移 $-b\le t_i\le b$，系数 $c_i$ 取 $C$ 或 $D'$。令
+\begin{equation}\label{eq:all-V}
+                V=F+\sum_{i=1}^{p-1} c_i
+                              \sum_{j\in J_i}2^{a_i+t_i+s_j}.
+\end{equation}
+所以 $V\equiv F\bmod8$。不同无序行对之间的和至少间隔 $90b$，
+同一行对的不同无序列对的和至少间隔 $64$。
+同一个和的重数为 $1,2,4$ 中的一个。
+确实当行不同时，每个无序列对有一种或两种匹配，
+每个匹配给两种顺序。同行时是一个或两个顺序。
+且系数乘积只依赖无序行对。
+由表中性质，乘 $205$ 后各项只是在原合法串上至多再左移两位。
+因此 $205V^2$ 合法。$205CV$ 和 $205AV$ 也合法，
+因式 \eqref{eq:all-V} 的位置相距至少 $64$。
+结合式 \eqref{eq:all-U} 的分隔，便得 $205W^2$ 合法。
+同样的位置间距还保证自由位置的选择可以由 $V$ 恢复。
+
+将非零行均分成五批（大小相差至多一）。
+一批的 $J_i$ 全自由，取 $t_i=0,c_i=C$。
+其余每两批分别取系数 $C$ 和 $D'$。
+为使模 $Q$ 的调整有效，对系数 $C$ 的两批用引理 \ref{lem:entropy}，
+位置集合为 $\{s_j:1\le j<q\}$，其中的模数取 $Q/\gcd(C,Q)$。
+每批能通过选择平移，使未乘 $C$ 时的支撑大于该模数的一半。
+故两批之和乘 $C$ 后覆盖 $\Z/Q\Z$ 中由 $C$ 生成的子群。
+对 $D'$ 同理。这两个子群之和为整个群。
+这里要求 $Q\le2^{b-6}$，每批所需行数为 $O(\sqrt b\log b)$，
+选 $c_0$ 足够小即可满足。
+不论自由批怎样选择，均能补足式 \eqref{eq:all-U} 中指定的 $W\bmod Q$。
+自由批有 $\gg pq\gg\sqrt L$ 位可选，足以扣除之前的例外，
+而 $\sqrt L\asymp\sqrt k/(\log_2 k)^2$，这给出了所需的数目和模数范围。
+
+最后，$\operatorname{rad}(205W^2)\le205 W$。
+引理 \ref{lem:power-carry} 和引理 \ref{lem:rat-sim} 中都只需
+$D\beta=k-O(D)$ 和系数高度 $O(k/D^3)$（按对数计）。
+故最长重复块的证明及定理 \ref{thm:rat}、推论 \ref{cor:rat-all}
+的证明全部适用。对 $W_*$ 则直接使用 $3^\tau$ 的情形。
+\end{proof}
+
+\noindent\textbf{结论的强度和边界。}
+这一构造对每个充分大的偶数指数都成立，无须先挑出已由低位证实含 $111$ 的指数。
+它没有对 $X_m$ 是否合法作任何假设。若 $X_m$ 恰好合法，
+其他候选仍可由上述构造提供。
+因此仅根据这些线性读数的几何谱主项和平方条件，
+无法把真实乘积同全部合法候选分开。
+同时保留更长的二进前后缀、精确的三进赋值、非线性地混合输入、
+或者比较低于线性主项的差别，都超出了这里的结论。
+

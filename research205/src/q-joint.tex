@@ -1,0 +1,116 @@
+\subsection{再加入首位旋转}\label{sec:qjoint}
+
+\begin{theorem}[更长的两端窗口]\label{thm:qjoint}
+令 $L_0=\log_2 N$，在式 \eqref{eq:joint} 中改取
+\[
+ K=\lfloor1.3525 L_0\rfloor+O(1),\qquad h=\lfloor0.0515 L_0\rfloor+O(1).
+\]
+则同一渐近式成立，且可取公差 $D_0\le N^{0.0005}$ 的任意正奇数等差数列。
+特别地，任意连续 $N$ 个正整数 $m$ 中，实际反例数为
+\begin{equation}\label{eq:joint-final}
+ O(N^{\gamma_{**}}),\qquad
+ \gamma_{**}=1-1.404(1-s)=0.83032157\ldots<0.83033.
+\end{equation}
+\end{theorem}
+\begin{proof}
+仍用 \eqref{eq:twist} 的扭曲平均，频率为 $a\theta$，$\theta=\log_2 9$。
+若在公差 $D_0$ 的等差数列上，用 $i$ 为自变量，
+相应频率为 $aD_0\theta$，初相不影响绝对值。
+下证对 $|a|\le N^{0.05152}$，扭曲平均扣除 $a=0$ 时的主项后
+一致为 $O(N^{-0.02888})$。
+
+\proofstep{短区间中需要保留的长度。}
+对分母 $2^J$ 的频率，先考虑 $1.30 L_0<J\le K-3$。
+在 \eqref{eq:qparameters} 中保留 $L=J+3$ 和 $L=2k+r$，改取
+\[
+ k=\lceil L/2.705\rceil,\quad r=0.705k+O(1),\quad
+ p=3/2,\qquad \eta=0.38045 .
+\]
+这组参数下仍有 \eqref{eq:qmoments}，使用 \texttt{moment32.txt}，
+$n_0=8192,C_{3/2}=4.2696$，相位方框半边长为 $1/5000$，
+核对方法完全相同。$\alpha_1,\delta,\nu,\omega$ 保持不变。
+设 $0\le u\le0.013 k$ 为整数，将 \eqref{eq:qtarget} 中的求和区间缩短至
+$H=R2^{-u}$，可以得到
+\begin{equation}\label{eq:shorter}
+ \sum_{\substack{l\in I'\\l\text{ 奇}}}
+ 2^{-sL}\left|\sum_{y\in A_L}\chi^l(y)\right|
+ \ll\mathfrak L\,2^{-0.05779 k-0.372 u}.
+\end{equation}
+
+为证此式，明确追踪缩短区间时的每一项。把 $\mathbb E_*$ 分母中的 $R$ 换成 $H$，
+而 \eqref{eq:qphase} 中的 $Q,R$ 不变。
+均方 \eqref{eq:qsecond} 按较长区间上界，故右侧多 $2^u$。
+在 $\Phi,\mu_z$ 和引理 \ref{lem:qweighted} 中把 $P$ 换成 $Q/H$，
+$j=k-r+u$。这次 $\tau=1-p(s-\eta)>1/4$，所以第二段的重数分组
+不再有指数损失，两个低段的损失为 $2^{(1-s)b}$。
+尾段长度为 $f=k-t-2j+v>0$，因 $t\le r/2$，
+$k-r/2-2(k-r+u)\ge(0.0575-0.026)k+O(1)$。
+又有 $H(p+1)-s-p\eta<-0.16$，这里 $H(p+1)$ 指 \eqref{eq:qmoments} 的矩指数函数。
+于是其证明末尾的上界改为
+\[
+ \begin{aligned}
+ 0.121 b-0.0793t-0.16 f
+ &\le 0.121 j-0.16(k-2j)+0.0807t\\
+ &\le -0.0014k+0.441u+O(1).
+ \end{aligned}
+\]
+故 \eqref{eq:qraw} 和 \eqref{eq:qmix} 为此各至多多出同一个因子 $2^{0.441u}$，
+其余的斜率和卷积计算不变。由赫尔德不等式代回时还要乘
+$H/R=2^{-u}$，合计关于 $u$ 的因子为
+\[
+ 2^{-u}\,2^{u(1-1/p)}\,2^{0.441u/p}\le2^{-0.372u}.
+\]
+而 $s-\eta-0.705\big(1-s/2+(\omega-s/2)/3\big)>0.05779$，
+即得 \eqref{eq:shorter}。
+
+\proofstep{大分母的扭曲平均。}
+为使 $H\gg2^J/N$，取
+\[
+ u=\left\lfloor\min\big(0.013k,\ \max(0,L_0-2k)\big)\right\rfloor .
+\]
+因为 $k\le L_0/2+O(1)$，所求长度关系成立。
+按到 $-2^J aD_0\theta$ 的圆周距离，以 $H$ 为单位分组，
+如 \eqref{eq:seven} 的证明一样至多损失对数因子。
+若取到 $0.013k$，则
+\[
+ (0.05779+0.372\cdot0.013)k\ge
+ (0.05779+0.372\cdot0.013)\frac{1.30}{2.705} L_0
+ >0.02888 L_0 .
+\]
+否则 $0.05779k+0.372u$ 在容许范围的最小值至少为
+$0.05779 L_0/2-O(1)$，也有严格余量。
+对于 $L_0<J\le1.30L_0$，式 \eqref{eq:large} 中
+将分母层截到 $1.30L_0$，取 $\epsilon=10^{-5}$ 即够。
+该式用到的引理 \ref{lem:spectral} 容许任意奇公差，
+因为它仅使其中的 $c_0$ 乘上一个奇单位。
+
+\proofstep{小分母需要单独取出最近的格点。}
+当 $a=0$，$J\le L_0$ 的非平凡频率仍用 \eqref{eq:gpoint} 求和。
+当 $a\ne0$，对 $0.153L_0\le J\le L_0$，
+同一层的归一化几何和权重之和为 $O(1+L_0)$，
+而 $0.153\delta>0.02888$。
+对 $0\le J<0.153L_0$，将平凡频率记为 $J=0$。
+除最近的一项以外，权重之和为 $O((1+L_0)2^J/N)$。
+最近的格点到目标频率的距离至少为
+\[
+ 2^{-J}\|2^J aD_0\theta\|_{\mathbb T}
+ \gg 2^{-J}(2^J |a|D_0)^{-4.12}
+\]
+由 \cite{WuWang} 定理 1 得到。即使最近的格点分子非奇，
+仍可用此距离作为下界。乘以 \eqref{eq:gpoint} 的系数上界，
+最近一项的指数节省至少为
+\[
+ 1-(5.12-\delta)0.153-4.12(0.05152+0.0005)>0.02888 .
+\]
+至此扭曲平均已证，所有对数因子都可由严格余量吸收。
+
+最后沿用第 \ref{sec:joint} 节的上下夹逼，光滑尺度取 $N^{-0.05151}$，
+截到 $N^{0.05152}$。相对于主项，频率绝对值和只损失
+$N^{(0.05152+0.0515(1-s))/2}$ 的常数倍，
+而 $(0.05152+0.0515(1-s))/2<0.02888$。
+这证明了窗口计数。奇数指数已经排除，取出偶数部分即得 \eqref{eq:joint-final}。
+\end{proof}
+
+该改进仍给通过者留下与上界同阶的数量。
+把 $K$ 增加三位后两个渐近公式相减，便得到 $\asymp N^{\gamma_{**}}$ 个
+通过新窗口、却在接下来三个低位之内已经能确认含有 $111$ 的真实指数。

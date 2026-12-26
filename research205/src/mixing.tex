@@ -1,0 +1,247 @@
+\section{余数趋于均匀所需的精确长度}\label{sec:mixing}
+
+为判断引理 \ref{lem:odd} 中的对数损失能否去掉，本节给出最坏奇模数下的
+两个精确临界常数。它们说明\emph{以计数趋于均匀来保证存在性}的局限。
+对特定的 $3$ 的幂，下面的下界不作断言。
+
+在 $\cS_l$ 中等概率取一个数，模奇数 $Q\ge3$ 的分布记为 $\nu_{l,Q}$，
+均匀分布记为 $U_Q$。置 $b=\lceil\log_2 Q\rceil$。
+记 $\|\nu-U_Q\|_{\mathrm{TV}}=\frac12\sum_r|\nu(r)-1/Q|$。
+取引理 \ref{lem:odd} 中的 $w$，写
+\[
+ P(z)=\lambda^{-1}\operatorname{diag}(w)^{-1} M(z)\operatorname{diag}(w),
+ \qquad P=P(1).
+\]
+$P$ 是随机转移矩阵，平稳行概率 $\pi$ 正比于
+$(\lambda^2+\lambda+1,\lambda+1,1)$。一条边转到状态零就读出零，否则读出一。
+在平稳链中记读出的各位为 $\xi_1,\xi_2,\ldots$，置
+\begin{equation}\label{eq:fouriermaximum}
+ A(t)=\mathbb E\,e\left(t\sum_{j\ge1}2^{-j}\xi_j\right),\qquad
+ a=|A(1)|,\qquad B=\frac1{\log_2(1/a)} .
+\end{equation}
+近似有 $a=0.17866050265\ldots$，$B=0.40246188\ldots$。
+
+\begin{theorem}[两种距离的临界常数]\label{thm:mixing}
+令 $b\to\infty$，固定任意 $\epsilon>0$。
+\begin{enumerate}
+ \item 对所有奇模数一致地，若 $l\ge(B/2+\epsilon)b\log_2 b$，则
+ $\|\nu_{l,Q}-U_Q\|_{\mathrm{TV}}=o(1)$。
+ 若 $l\ge(B+\epsilon)b\log_2 b$，则 $\max_r |Q\nu_{l,Q}(r)-1|=o(1)$。
+ \item 取 $Q=2^b-1,\ l=kb$，$k$ 为正整数。
+ 若 $k\le(B/2-\epsilon)\log_2 b$，则
+ $\|\nu_{l,Q}-U_Q\|_{\mathrm{TV}}=1-o(1)$。
+ 若 $k\le(B-\epsilon)\log_2 b$，则对某个 $\delta=\delta(\epsilon)>0$，
+ \[
+ \max_r Q\nu_{l,Q}(r)\ge\exp(b^\delta),\qquad
+ \min_r Q\nu_{l,Q}(r)\le\exp(-b^\delta).
+ \]
+ \item 对第 2 项的模数，只要 $l\ge2b$，每个剩余类都已有合法代表，
+ 且 $l\ge2b+1$ 时每类至少有 $\#\cS_{l-2b-1}$ 个代表。
+\end{enumerate}
+\end{theorem}
+
+第 3 项立即可证。将目标余数写成 $b$ 位整数，
+按奇偶位号分作两个无相邻一的 $b$ 位整数，它们的和就是原数。
+将这两段直接拼接，两段交界至多两个连续一，且 $2^b\equiv1\bmod Q$。
+再任取高端 $l-2b-1$ 位合法串，留一位零，把它的贡献扣除后再作上述校正即可。
+
+\subsection{最大整数频率}
+
+\begin{lemma}\label{lem:maxfour}
+对任意非零整数 $t$，$|A(t)|\le a$。等号恰在 $|t|$ 是二的幂时成立。
+\end{lemma}
+\begin{proof}
+先由平稳性消去 $t$ 中的二因子。对奇数 $t$ 记
+\[
+ v_j(t)=\pi\prod_{r=1}^j P(e(t/2^r)).
+\]
+行向量 $\ell^1$ 范数单调不增，故 $|A(t)|\le\|v_j(t)\|_1$。
+若 $t\ne\pm1$，令 $j\ge3$ 为第一个使 $t\not\equiv\pm1\bmod2^j$ 的下标。
+取共轭后可设 $t\equiv1+2^{j-1}\bmod2^j$，所以
+\[
+ \|v_{j+1}(t)\|_1=\|v_{j-1}(1)P(-e(2^{-j}))P\|_1 .
+\]
+最后一个相位只给列乘单位复数，故不影响范数。
+
+以下宽松的有理数界已足够，文件 \texttt{mixing\_checks.py} 给出验证。
+\[
+ .17866050<a<.17866051,\quad
+ \|v_7(1)\|_1<.18,\quad \|\pi P(-1)P\|_1<.44 ,
+\]
+\[
+ \|v_{j-1}(1)P(-e(2^{-j}))P\|_1<.14\qquad(3\le j\le13).
+\]
+验证中用整系数三次式夹逼 $\lambda$，用反正切交错级数夹逼圆周率，
+再用指数函数泰勒展开夹逼相位，截断 $A(1)$ 的尾误差至多为
+$2\pi_{\rm circ}2^{-J}$，其中 $\pi_{\rm circ}$ 为圆周率，$J$ 为截断位数。
+
+若 $j\ge14$，将 $v_{j-1}(1)$ 中第八步起的相位全部换成一，
+总误差至多 $.18\cdot 2\pi_{\rm circ} 2^{-7}$。
+$P$ 的各行第一列都至少为 $1/\lambda$，故对坐标和为零的复行向量，
+乘 $P$ 将一范数缩至至多 $(1-1/\lambda)<.46$ 倍。
+因此再将 $v_7(1)P^{j-8}$ 换成 $(v_7(1)\mathbf1)\pi$ 只损失
+$2\cdot.18\cdot.46^6$。把第 $j$ 步的相位换成 $-1$ 后，共得
+\[
+ \|v_{j+1}(t)\|_1
+ \le .18\,\big(.44+2\pi_{\rm circ}(2^{-7}+2^{-14})+2\cdot.46^6\big)<.11 .
+\]
+这证明了严格界。
+\end{proof}
+
+\subsection{按二进制变化的位置分组}
+
+矩阵范数用诱导的 $\ell^\infty$ 范数，$\Pi=\mathbf1\pi$。
+由上述压缩估计，$\|P^l-\Pi\|\le2\cdot.46^l$。
+任意实相位 $u$ 都有 $\|P(e(u))\|=1$。
+以下傅里叶变换取正号，记 $h$ 为模 $Q$ 的频率，
+\[
+ u_i=\{2^i h/Q\},\qquad d_i=\lfloor2u_i\rfloor,\qquad
+ L(h)=\prod_{i=0}^{l-1} P(e(u_i)).
+\]
+均匀合法串的傅里叶系数为
+\begin{equation}\label{eq:boundaryP}
+ \widehat\nu_{l,Q}(h)=\frac{\mathbf e_0^{\mathsf T}L(h)\mathbf w'}
+ {\mathbf e_0^{\mathsf T}P^l\mathbf w'},\qquad
+ \mathbf w'_j=1/w_j.
+\end{equation}
+分母上下都有正常数界。由同一公式，在越来越长的均匀合法串的中间看固定个位置，
+分布趋于平稳链的读出分布。因为均匀合法串反转后同分布，
+平稳链\emph{读出的数位}也具有反转对称性。
+
+记 $i$ 为一次变化，若 $d_i\ne d_{i+1}$。给一个充分大的整数 $R$。
+在任意一段连续数位内，将相邻距离不超过 $6R$ 的变化归为同组，
+取由此得到的极大组。若组内最初和最后的变化位置是 $v,w$，
+且它们分别离该段的左、右端至少 $3R$，称为内组。
+一个内组有如下作用：
+\begin{equation}\label{eq:cluster}
+ \left\|\prod_{i=v-2R}^{w+R}P(e(u_i))\right\|\le a+C\theta^R
+ \qquad(0<\theta<1).
+\end{equation}
+这里 $C,\theta$ 与 $R$、组内变化数和组的长度无关。
+
+为证明这一点，注意从 $v-3R$ 到 $v$ 数位相同，
+从 $w+1$ 到 $w+3R$ 数位也相同。把最左和最右的各 $R$ 个相位换成零，
+总误差 $O(R2^{-R})$，再把这两段 $P^R$ 换成 $\Pi$。
+在中间 $i=v-R,\ldots,w$，将二进小数在 $d_w$ 后的尾巴全换成
+$d_{w+1}$ 的无限重复，全部相位误差之和为 $O(2^{-2R})$。
+这里用到 $u_i=0.d_i d_{i+1}\ldots$。
+若中段长度为 $J$，新相位从左到右正是
+$t/2^J,\ldots,t/2$ 模一，其中 $t$ 为奇整数（最后两位变化），
+并可选 $|t|/2^J\le 2^{-R}$，因为开头至少有 $R$ 个相同数位。
+夹在两个 $\Pi$ 之间的乘积等于平稳期望乘 $\Pi$。
+由反转对称性，该期望与 $A(t)$ 相差 $O(|t|2^{-J})$。
+现在用引理 \ref{lem:maxfour}，即得 \eqref{eq:cluster}。
+各次换元使用范数不超过一的矩阵的望远镜估计。
+
+\begin{proof}[定理 \ref{thm:mixing} 第 1 项的证明]
+取 $p=1$ 或 $2$，令 $k=\lfloor l/b\rfloor$，
+假设 $l\ge(B/p+\epsilon)b\log_2 b$。把前 $kb$ 位分成 $k$ 个长 $b$ 的段。
+对单段 $z$ 记 $m(z)$ 为内组数，$t(z)$ 为段内变化总数。
+不计跨段变化。由 \eqref{eq:cluster}，各内组所占矩阵段互不重叠。
+同时，由引理 \ref{lem:odd} 证明中的三步压缩，所有段的变化总数也给出指数衰减，
+最左端可能损失一次。取这两个界的加权几何平均，先选 $a<\alpha<1$
+充分接近 $a$ 使 $1+p(B/p+\epsilon)\log_2\alpha<0$，
+再取 $R$ 足够大，给三步压缩足够小的固定正权重。于是存在 $c>0$ 使
+\[
+ |\widehat\nu_{l,Q}(h)|\ll\prod_{\text{各段 }z}
+ \alpha^{m(z)}e^{-c\,t(z)} .
+\]
+因为 $Q$ 为奇数，对每一段，$h\ne0$ 给出的数位串两两不同，
+且 $t(z)\ge1$。恰有 $m$ 个内组、$t$ 次变化的串的个数至多
+$b^m C_R^t$。确实，记录各组长度和初始位，每个内组的首个变化至多有
+$b$ 种位置。至多两个接近两端的组可从相应端点向内记录，
+每次组内间隔至多 $6R$，其余选择只有 $C_R^t$ 种。
+
+据此应用赫尔德不等式，得
+\[
+ \sum_{h\ne0}|\widehat\nu_{l,Q}(h)|^p
+ \ll\sum_{t\ge1}(C_R e^{-cpk})^t\sum_{m=0}^t (b\alpha^{pk})^m=o(1).
+\]
+$p=1$ 时用反演，$p=2$ 时用帕塞瓦尔和柯西不等式，得到所需的两个上界。
+\end{proof}
+
+\subsection{最坏模数上的同时下界}
+
+\begin{lemma}[多个频率的近似乘法]\label{lem:riesz}
+令 $Q=2^b-1$，$l=kb$。从 $[4R,b-1-4R]$ 中取整数集 $J$，
+任意两点相距至少 $5R$，其中 $R\ge1$ 为整数。设
+$h=\sum_{j\in J}\sigma_j2^j$，$\sigma_j\in\{-1,1\}$。
+只要 $J\ne\varnothing$ 且 $k|J|\theta^R\le1$，有一致的相对估计
+\begin{equation}\label{eq:relative}
+ \widehat\nu_{l,Q}(h)=
+ \left(\prod_{j\in J} A(\sigma_j)^k\right)
+       \big(1+O(k|J|\theta^R)\big)
+\end{equation}
+对某个绝对常数 $0<\theta<1$ 成立。
+\end{lemma}
+
+\begin{proof}
+单个 $2^j$ 的相位为 $2^{(i+j)\bmod b}/(2^b-1)$。
+在每个长 $b$ 的周期里，最大值出现在 $i+j\equiv b-1\bmod b$，
+其前面连同自身的 $R$ 个相位依次与
+$2^{-R},\ldots,2^{-1}$ 相差总计 $O(2^{-b})$，
+其余所有相位之和为 $O(2^{-R})$。
+每个这样的主段左右再留出 $R$ 个位置，各段连同预留部分两两不交且不跨出全串。
+把每个单频率只保留在自己的主段上，在其他位置换成零，
+对负频率同时取负。全部相位改动的绝对值之和为 $O(k|J|2^{-R})$。
+
+在每个带有预留的段上，若使用上述替换值，则对应矩阵积与
+$A(\sigma_j)\Pi$ 相差 $O(\theta^R)$，由 $P^R$ 的收敛、
+平稳数位反转对称性和尾和界即得。这里 $\theta$ 可增大，始终小于一。
+为得到相对误差，把\emph{原始}的每个带预留的段的矩阵积先除以
+$A(\sigma_j)$，其模固定为 $a>0$。除法后，每个这样的因子是
+$\Pi$ 加误差，其他位置为 $P$ 加误差。
+上述分段估计和全部相位改动量的界说明，所有误差范数之和是 $O(k|J|\theta^R)$。
+展开矩阵积，含有误差的项的范数之和不超过该和取指数再减一。
+无误差项为 $\Pi$，且 \eqref{eq:boundaryP} 的分母与用 $\Pi$ 时相差
+$O(.46^{kb})$，所以得到 \eqref{eq:relative}。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:mixing} 第 2 项的证明]
+记 $\rho=a^k$，取相位 $\omega$ 使 $|\omega|=1$ 且
+$\omega A(1)^k=\rho$，并写 $Z_j(r)=\Re(\omega e(2^j r/Q))$。
+
+先证总变差下界。取 $R=C\lceil\log_2 b\rceil$，$C$ 充分大，按引理条件
+选 $|J|\asymp b/\log b$，令 $Z=\sum_{j\in J}Z_j$。
+在均匀分布下 $\mathbb E Z=0$，$\operatorname{Var}Z\le|J|$，由加性正交性即得。
+在 $\nu_{l,Q}$ 下，把引理用于单频率和两频率的和与差，有
+\[
+ \mathbb E Z=(1+O(b^{-10}))|J|\rho,\qquad
+ \operatorname{Var}Z\le |J|+O(b^{-10}|J|^2).
+\]
+当 $k\le(B/2-\epsilon)\log_2 b$，有 $|J|\rho^2\to\infty$。
+故事件 $Z\ge |J|\rho/2$ 在两种分布下的概率分别趋于零和一，
+证得总变差结论。
+
+为看每一类的相对误差，令 $k\le(B-\epsilon)\log_2 b$，
+设 $\beta=\epsilon/B$，则 $\rho\ge b^{-1+\beta}$。只需考虑 $0<\beta<1$。
+取 $R=\lceil b^{\beta/2}\rceil$，再按引理选取
+\[
+ |J|=\lceil\tau b^{\beta/2}/\rho\rceil ,
+\]
+其中 $\tau>0$ 是充分小的常数。可选到这样多的点，因为它们只需间隔 $5R$。
+取两个非负的三角多项式
+\[
+ F_\pm(r)=\prod_{j\in J}(1\pm Z_j(r)).
+\]
+在均匀分布下两者的均值都为一，因为任何非空有符号子集和都不为零，
+且绝对值小于 $Q$。在 $\nu_{l,Q}$ 下，按子集完全展开，
+每个非空子集再分别对正负号用 \eqref{eq:relative}，得
+\[
+ \mathbb E F_\pm=(1\pm\rho)^{|J|}
+       +O\big(k|J|\theta^R(1+\rho)^{|J|}\big).
+\]
+选择 $\tau$ 使 $3\tau<-\log\theta$，误差便是 $O(\exp(-c b^{\beta/2}))$。
+正号的主项至少为 $\exp(\tau b^{\beta/2}/2)$，
+负号的主项至多为 $\exp(-\tau b^{\beta/2})$。
+因 $F_\pm\ge0$ 且均匀均值为一，$\mathbb E F_\pm$ 必在
+$Q\nu_{l,Q}$ 的最小值和最大值之间。取任意 $0<\delta<\beta/2$ 即证。
+\end{proof}
+
+\noindent\textbf{对本题的含义。}
+定理 \ref{thm:fake} 中的模数条件可以换成
+$l\ge(B+\epsilon)\lceil\log_2 q\rceil\log_2\lceil\log_2 q\rceil$
+（模数有界时直接处理）。
+这严格确定了要求所有奇模数、所有余数的相对误差趋于零时，长度的最佳首项。
+若只求存在一个代表，甚至只问 $3^j$ 这个特殊模数，仍有本质的改进空间。
+

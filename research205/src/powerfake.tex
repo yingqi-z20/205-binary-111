@@ -1,0 +1,299 @@
+\section{合法的五次方和同时满足全部固定幂次的乘法检验}\label{sec:powerfake}
+
+乘数 $205$ 有一个特殊性质。五次幂中的多项式系数若去掉二的幂，
+只可能是 $1,5,15$。对应的三个数是
+\[
+   205=(11001101)_2,\qquad
+   205\cdot5=2^{10}+1,\qquad
+   205\cdot15=3(2^{10}+1).
+\]
+三个都合法。这使得我们可以精确保留 $205$ 倍五次方的形式。
+以下还同时处理平方，给出的乘法结论比只涉及一次乘法的情形强。
+
+\begin{theorem}[平方或五次方，所有固定幂同时成立]\label{thm:powerfake}
+固定 $a=2$ 或 $5$，$N$ 充分大，$w=\lfloor(2/25)\log_2 N\rfloor$。
+有 $\gg N^{21/25}$ 个 $N\le t<2N$，取
+\[
+      m=2at,\qquad W_*=3^{2t},\quad k=\lfloor\log_2 W_*\rfloor,
+         \qquad X_m=205W_*^a,\qquad n=n_m=ak+8 ,
+\]
+使 $X_m$ 最高和最低各 $w$ 位均合法，在位号 $w,w+1,w+2$ 处为 $111$，
+并有以下结论。
+
+给定任意奇数 $Q\le 2^b$ 及任意 $r\bmod Q$，
+可取至少 $2^g$ 个正奇数 $W\equiv r\bmod Q$，
+其中 $c>0$ 为绝对常数，可取的参数如下。
+\[
+ \begin{array}{c|cc}
+ a&b&g\\ \hline
+ 2 & c\sqrt k/(\log_2 k)^3 & c\sqrt k/(\log_2 k)^2\\[2pt]
+ 5 & c k^{1/6}/(\log_2 k)^2 & c k^{1/6}
+ \end{array}
+\]
+这些 $W$ 同时满足
+\begin{enumerate}
+ \item $Y=205W^a$ 恰有 $n$ 位，\emph{全串}合法，最高和最低各 $w$ 位与
+ $X_m$ 相同。并且 $2^k\le W<2^{k+1}$，$Y$ 的最长重复块为 $O(k/\log k)$，
+ $\log_2\operatorname{rad}(Y)\le n/a+O(1)$。
+ \item $W_*$ 与 $W$ 各自满足定理 \ref{thm:power} 和推论 \ref{cor:power-ATG}
+ 的全部结论，公式中的 $k$ 相同。可以同时读取任意有界个固定幂，各行任意固定奇系数，
+ 还可以读取负幂。所构造的整数不必随这些读法而改变。
+\end{enumerate}
+\end{theorem}
+
+取 $Q=205\cdot3^{j+1}$ 可同时要求 $W\equiv W_*\bmod205$ 和
+$v_3(W)=j\asymp b$，所以 $v_3(Y)=aj$。在张量比较中却可以用完整的模数 $3^m$。
+这两种说法的含义不同。前者约束乘数，后者约束表示乘法张量时可加的逐坐标整数误差。
+
+\subsection{用一个特殊多项式证明一般的列独立性}
+
+考虑度数为 $D$ 的多项式 $U(T)$。对给定整数
+$0\le d_i\le b_i$ 及非负整数 $\nu_i$，要用以下列向量，即相应多项式的系数向量：
+\begin{equation}\label{eq:power-cols}
+         T^j U(T)^{\nu_i},\qquad d_i\le j\le b_i,\quad 1\le i\le s.
+\end{equation}
+对于指标集 $S$ 写
+\[
+ \mathcal D(S)=\max_{i\in S}(b_i+D\nu_i)
+      -\min_{i\in S} d_i-D\min_{i\in S}\nu_i
+      -\sum_{i\in S}(b_i-d_i).
+\]
+\begin{lemma}[指定首尾系数]\label{lem:power-cols}
+设对每个 $|S|\ge2$ 都有 $\mathcal D(S)>\binom{|S|-1}{2}$。
+若 $U$ 的常数项、最高项系数指定为任意两个非零有理数，
+则任意一组式 \eqref{eq:power-cols} 中至少有一个最高阶列子式
+作为其他系数的多项式不恒为零。此处阶数取列数。
+\end{lemma}
+\begin{proof}
+在复数域上把 $U$ 特殊化为 $v(1+\alpha T)^D$，
+$v\ne0$ 且可选 $\alpha\ne0$ 使首尾系数符合要求。
+若列有非平凡关系，则对某些非零多项式 $H_i$ 有
+\[
+              G_i=T^{d_i}(1+\alpha T)^{D\nu_i}H_i(T),
+                 \qquad \deg H_i\le b_i-d_i
+\]
+组成的非空线性相关族。取其中极小相关族，指标为 $S$，置 $l=|S|\ge2$。
+删去任一项后，余下各项的普通朗斯基行列式非零，且彼此只差常数倍。
+非零可通过换基使次数各异、比较最高项得到。
+
+用删去次数最大项的表示，行列式的次数至多为
+\[
+           \sum_{i\in S}\deg G_i-\max_{i\in S}\deg G_i-\binom{l-1}{2}.
+\]
+在 $0$ 处用删去 $d_i$ 最小项的表示，零点重数至少为
+$\sum d_i-\min d_i-\binom{l-1}{2}$。
+在 $-1/\alpha$ 处用删去 $\nu_i$ 最小项的表示，重数至少为
+$D(\sum\nu_i-\min\nu_i)-\binom{l-1}{2}$。
+这是因为各行导数的阶之和为 $\binom{l-1}{2}$。
+两处下界之和至多为次数上界。代入 $\deg G_i=d_i+D\nu_i+\deg H_i$，
+并把 $\deg H_i$ 增大至 $b_i-d_i$，得到
+$\mathcal D(S)\le\binom{l-1}{2}$，矛盾。
+\end{proof}
+
+注意这里的特殊化只证非零，绝不要求 $205(1+\alpha T)^{aD}$ 的系数合法。
+接下来可将各自由系数限制为整二次幂。
+
+\subsection{从多项式列的独立性到整数的短关系}
+
+取奇素数 $D\in[\log_2 k,2\log_2 k]$，令
+\[
+           \beta=\lfloor k/D\rfloor,\quad B_0=2^\beta,\quad
+              u=k-D\beta,\qquad l=\lfloor\log_2 D\rfloor .
+\]
+对 $U$ 要求式 \eqref{eq:power-cols} 在引理 \ref{lem:power-cols}
+的假设下均为独立列，只检查
+\begin{equation}\label{eq:power-range}
+          s\le l,\quad 0\le d_i\le b_i\le D^2,\quad 0\le\nu_i\le l .
+\end{equation}
+\begin{lemma}[消去进位]\label{lem:power-carry}
+设这样的整数多项式 $U$ 的每个系数绝对值至多为 $2^{O(k/D^3)}$，
+并且 $W=U(B_0)$ 恰有 $k+1$ 位。则对式 \eqref{eq:power-span}
+中的任意一组关系，有一个 $|S|\ge2$ 满足
+\[
+                          \mathcal L(S)\le C\beta
+\]
+其中 $C$ 只依赖式 \eqref{eq:power-span} 的固定参数上界。
+\end{lemma}
+\begin{proof}
+将 $2^{e_i}h_i$ 先取绝对值作 $B_0$ 进制展开，再给所有数字加上原符号，
+写成 $K_i(B_0)$，各 $K_i$ 的系数绝对值小于 $B_0$，支撑在
+\[
+ d_i=\lfloor e_i/\beta\rfloor,\quad\ldots,\quad
+                         b_i=\lfloor(e_i+L_i)/\beta\rfloor .
+\]
+把每个上端 $b_i$ 再增大一，作为一组加长区间。
+假设对每个 $|S|\ge2$ 都有 $\mathcal L(S)> C\beta$。
+取 $C$ 足够大，则原区间和加长区间都满足列独立条件。
+确实，把对应的 $\mathcal D(S)$ 乘以 $\beta$ 后，
+与 $\mathcal L(S)$ 的差为 $O_s(\beta)+O(D\max_i\nu_i)$，
+因为 $D\beta=k-u$，且 $D=o(\beta)$。范围 \eqref{eq:power-range}
+对充分大的 $k$ 也成立。
+
+原整数关系给出
+\begin{equation}\label{eq:power-carry}
+              \sum_i U(T)^{\nu_i}K_i(T)=(B_0-T)C(T),\qquad C\in\Z[T].
+\end{equation}
+用包括左边所有可能次数的行，原列阵记为 $M$，行数为 $O(D)$。
+矩阵元的绝对值至多为 $2^{O(k/D^3)}$。
+左边各系数的绝对值至多为 $B_0\,2^{O(k/D^3)}$，
+故由低到高递推，$C$ 的系数绝对值也至多为 $2^{O(k/D^3)}$。
+$TC$ 的度数仍在行范围内。
+
+$M$ 列满秩。用任一满秩方形行子阵，将其余每一行用所选各行表示，
+清分母就给出由子式组成的左核基，所有系数绝对值至多为
+$2^{O(k/D^2+D\log D)}=2^{o(\beta)}$。
+用任一这样的行关系作用于 $TC$ 的系数向量，
+由式 \eqref{eq:power-carry} 得其值被 $B_0$ 整除，
+绝对值又小于 $B_0$，故为零。对 $C$ 也为零。
+所以存在有理多项式 $A_i,A'_i$，各支撑在原区间内，使
+\[
+        C=\sum_i U^{\nu_i} A_i,\qquad TC=\sum_i U^{\nu_i} A'_i.
+\]
+两式相减（第一式先乘 $T$），加长后的列独立性给出
+$A'_i=TA_i$。再用式 \eqref{eq:power-carry} 和原列独立性，
+得到 $K_i=B_0 A_i-A'_i=(B_0-T)A_i$。
+这意味着各 $2^{e_i}h_i=0$，矛盾。
+\end{proof}
+
+
+\subsection{留出足够多的合法系数}
+
+令
+\[
+ H=\lfloor k/D^{a+2}\rfloor,\quad L=\lfloor H/1000\rfloor,\qquad
+    s_i=\sum_{r=2}^a (i^r\bmod D)(aD)^{r-2}\quad(0\le i\le D).
+\]
+设
+\begin{equation}\label{eq:power-U}
+   U(T)=V+\sum_{i=1}^{D-1}2^{H s_i+z_i}T^i+2^uT^D,
+             \qquad 0\le z_i\le\lfloor H/100\rfloor,\quad 1\le V<2^{L+1}.
+\end{equation}
+$z_i$ 均为整数。因 $s_i=O(D^{a-1})$，系数符合引理 \ref{lem:power-carry}。
+首尾的 $s_0,s_D$ 都为零，内部均为正。
+
+\proofstep{同一次数的不同多重集相互分离。}
+对总和相同的两组 $a$ 个下标，若其 $s_i$ 的和也相同，
+则在模 $D$ 下前 $a$ 个幂和全都相同。
+第一次用了下标总和，其余次幂由基数为 $aD$ 的无进位编码给出。
+因素数 $D>a$，由牛顿恒等式，模 $D$ 的下标多重集相同。
+只有端点 $0,D$ 会被混淆，而原始下标和又确定了其中 $D$ 的个数。
+所以多重集相同。这证明不同多重集的基本位移 $H\sum s_i$ 相距至少 $H$。
+
+计算 $205U^a$ 时，同次幂中每份多重集的项除去基本位移后，
+另用的移位至多为 $aH/100+au$，其系数是 $205$ 乘相应多项式系数再乘 $V^j$，
+$j$ 为零下标的重数。全部占用的位号小于 $H/3$。
+而每个 $205U^a$ 的系数总位数为 $O(k/D^3)=o(\beta)$，
+所以不同次数代入 $B_0$ 后也相互分离。
+
+\proofstep{利用剩余的自由选择保证列独立。}
+对每组满足 \eqref{eq:power-range} 和引理 \ref{lem:power-cols} 的区间，
+将 $U$ 的最高项固定为 $2^u$，常数项先专门取一。
+该引理保证有一个指定的最高阶列子式是内部 $D-1$ 个系数的非零多项式。
+次数至多为 $l^2(D^2+1)$，因为列数至多 $l(D^2+1)$，每列次数至多 $l$。
+所需的多项式个数至多 $2^{O((\log D)^2)}$。
+让每个 $z_i$ 在各自的可选范围中独立均匀变化，即各系数有 $\gg H$ 个值。
+非零多项式消失的概率至多为总次数除以最小取值数，
+由逐变量看最高项系数并归纳即可得出。
+因 $2^{O((\log D)^2)}=k^{o(1)}$，而 $H=k^{1-o(1)}$，
+可同时选定全部 $z_i$，使这些子式在 $V=1$ 处都非零。
+
+现在把常数项放回变量 $V$。同一批子式是次数至多 $l^2(D^2+1)$ 的非零多项式。
+所以合计至多要排除 $k^{o(1)}$ 个 $V$。这一步的顺序很重要，
+因为要满足的 $V\bmod Q$ 取决于已经固定的内部系数。
+
+\proofstep{平方所需的常数项。}
+$a=2$ 时按定理 \ref{thm:entropy} 的两层位置表，在位号 $0$ 至 $L$
+内选择正奇数 $V$，使 $205V^2$ 与 $205V$ 均合法，最低 $w+1$ 位为一后补高位零。
+该位置表的相邻一相距至少十六，除了位号零之外其他一的位号都远大于 $\log k$。
+按该定理的构造，将最高位号取为 $L$，可以指定
+$\log_2 Q\le c_1\sqrt L/\log_2 L$ 的任意奇模数的任意剩余类，
+并有 $2^{\Omega(\sqrt L)}$ 种选择。
+这里 $L\asymp k/(\log k)^4$。各多重集的系数只需 $205V^2,410V,205,410$，
+都已满足条件。
+
+\proofstep{五次方所需的常数项。}
+$a=5$ 时取奇素数 $p\asymp(L\log_2 L)^{1/6}$。
+以 $0\le i<p$ 为下标，取严格递增的位置表
+\[
+          A_i=i(5p)^4+\sum_{r=2}^{5}(i^r\bmod p)(5p)^{r-2}.
+\]
+其五项和按多重集互不相同，仍由无进位及牛顿恒等式得到。
+置 $b'=\lfloor c_2 L^{1/6}/(\log_2 L)^{5/6}\rfloor$，$c_2$ 充分小，
+取
+\[
+     V=\sum_{i=0}^{p-1}2^{20 b'A_i+\xi_i},
+           \qquad \xi_0=0,\quad 0\le\xi_i<b'\ (i>0).
+\]
+各指数均小于 $L$，因 $A_{p-1}=O(p^5)$。
+五个指数的和在不同多重集间相距至少 $15b'$，对更少的指数也可用零补齐得到同样性质。
+且除零外的所有指数都远大于 $\log k$。
+由引理 \ref{lem:jitter}，因 $p-1\ge C b'\log_2 b'$，
+可选取 $V$ 的模 $Q$ 剩余类为任意预定值，只须 $\log_2 Q\le b'$。
+这样的 $V$ 有 $(1+o(1))(b')^{p-1}/Q$ 个，至少为
+$2^{\Omega(p\log b')}$。现在 $L\asymp k/(\log k)^7$，
+故 $b'\gg k^{1/6}/(\log k)^2$ 且 $p\log b'\gg k^{1/6}$。
+
+把 $V^j$ 进一步展开时，每个非零项的重数恰是某个五项多重集的多项式系数，
+因为先选零下标出现的位置，再在这些位置上选 $V$ 中的项。
+五的整数分拆给出重数 $1,5,10,20,30,60,120$。
+本节开头已经核对，乘 $205$ 后每一种都合法。
+不同内层多重集相隔的距离还大于这些系数的位数。
+这证明式 \eqref{eq:power-U} 给出的 $205W^5$ 合法。
+
+以上两种情形中，选所需的 $V\bmod Q$ 可使 $W=U(B_0)\equiv r\bmod Q$。
+排除先前列子式的有限例外后仍有定理所需数量。$W$ 的最低 $w+1$ 位只有最低位为一，
+最高一在位号 $k$，与后续非零位之间相距 $\gg\beta$。
+所以 $Y$ 的位数及两个窗口与 $205\cdot 2^{ak}+205$ 一样。
+所有 $W$ 都满足式 \eqref{eq:power-span}。
+因此第 \ref{sec:power} 节的结论均同时成立。
+
+\subsection{重复块和真实指数}
+
+\begin{proof}[定理 \ref{thm:powerfake} 的其余断言]
+$\operatorname{rad}(Y)\le205W$ 给根基界。
+假设长为 $\ell$ 的块在 $Y$ 中出现两次，位移为 $d>0$，较高一次的上端为 $i$。
+如定理 \ref{thm:rep}，有
+\[
+              (2^d-1)\,205W^a=2^i A+R,\qquad
+                     0<|R|<2^{i-\ell},\quad i\le n .
+\]
+为说明 $\ell=O(\beta)$，若不然取 $\ell/\beta\to\infty$ 的子列。
+此时 $A\ne0$，且 $0\le\log_2|A|\le ak+d-i+O(1)$。
+若 $d=O(\beta)$，把左边合为一个 $W^a$ 项，
+系数位数 $O(\beta)$。否则沿子列取 $d/\beta\to\infty$，将其分开。
+对两项右边，$\mathcal L\ge\ell-O(1)$。
+对同时含左右两边项的子族，若含 $A$ 则可用
+$\max(e_i+\nu_i k+L_i)\ge i+L_A$，最小移位在仅含左边高项、
+不含 $R$ 时至多为 $d$，其余通常为零。
+若只有右边的 $R$，则最大端点至少 $ak$，最小移位为零。
+具体地，取 $L_R=i-\ell$，左边低项和高项的 $L_i$ 取常数，
+合并时取 $d+O(1)$，于是混合子族均有
+$\mathcal L\ge\ell-O(1)$，合并时为 $\ell-O(\beta)$。
+这里仅取 $A$ 和一个左边项的情况用了 $i\ge d+\ell$。
+分开的两项左边自身还给 $\mathcal L\ge d-O(1)$。
+这与引理 \ref{lem:power-carry} 矛盾。因此最长重复块为 $O(k/\log k)$。
+
+最后构造真实指数。令 $W_*=9^t$。
+要求 $W_*\equiv1+z2^{w-v_2(a)}\bmod 2^{w-v_2(a)+3}$，
+其中 $z$ 是满足
+\[
+                   205(a/2^{v_2(a)})z\equiv7\bmod8
+\]
+的奇数。由式 \eqref{eq:order}，这是 $t$ 模 $2^{w-v_2(a)}$ 的一类。
+二项展开即得 $X_m\equiv205+7\cdot2^w\bmod 2^{w+3}$。
+再要求 $\{t\log_2 9\}<2^{-w-10}$。
+按定理 \ref{thm:square} 证明首步的同一估计，所需 $t$ 有
+$\gg N2^{-2w}$ 个。这里旋转步长只多了一个固定因子，
+主项量级不变，非零频率总贡献仍是 $O(2^{10w})$。
+故 $205\le X_m/2^{ak}<205+2^{8-w}$，最高 $w$ 位也满足要求。
+\end{proof}
+
+\noindent\textbf{这一比较能排除的论证。}
+即使把同一输入乘以若干幂的结果放进一个联合张量，
+再对全部固定平面布局使用普通谱值，或在完整模数下作两误差比较，
+其线性主项仍只由式 \eqref{eq:power-r} 中的窗口和幂次决定。
+在 $m=10t$ 时可精确保留 $205$ 倍五次方这一性质。
+这里的五次方构造没有同时保证 $W$ 为平方，
+平方构造也没有保证其底数为五次方。
+若同时要求同一候选是 $205$ 倍十次方，结论不适用。
+

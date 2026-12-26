@@ -1,0 +1,288 @@
+\section{用高斯和变换同时控制碰撞的两端}\label{sec:dualphase}
+
+这一节给出更强的真实指数估计。除了基础的特征理论、
+初等约数界与本笔记前文证明的估计外，不使用外部深定理。
+尤其不需要首位旋转的无理度估计，也不需要 ATG。
+
+\begin{theorem}[越过 $0.83$ 的计数界]\label{thm:dualphase}
+设 $K=\lfloor 1.40875\log_2 N\rfloor+O(1)$。
+在任意由 $N$ 个正整数组成、公差为正奇数的等差数列 $I$ 中，一致有
+\begin{equation}\label{eq:dualphase}
+             \sum_{t\in I}g_K(t)=Np_K(1+O(N^{-0.00005})).
+\end{equation}
+所以在任意连续 $N$ 个正整数 $m$ 中，
+$205\cdot3^m$ 避开 $111$ 的个数为
+\[
+ O(N^{\gamma_0}),\qquad
+ \gamma_0=1-1.40875(1-s)=0.82974752\ldots<0.82975 .
+\]
+这个上界同样允许指数的公差具有有界的二进赋值，常数可以依赖这个界。
+在 \eqref{eq:dualphase} 中加入最低 $K$ 位合法但最低 $K+3$ 位不合法的条件，
+计数仍有 $\asymp N^{\gamma_0}$ 个。
+\end{theorem}
+
+以下保留第 \ref{sec:quadratic} 节的 $\chi,\mathcal A,\mathcal B,\mathcal C$ 和
+\eqref{eq:qphase} 中的记号。令 $L=2k+r$，
+$Q=2^k,\ R=2^r,\ M=2^{\lfloor r/2\rfloor}$，本节取
+\[
+ r=0.8175 k+O(1),\qquad p=3/2,\qquad \eta=0.38045,\qquad \xi=1-s .
+\]
+例如可取 $k=\lceil L/2.8175\rceil$。一切长为 $R$ 的整数区间 $I'$ 都允许。
+写 $\lesssim$ 表示对于每个固定的 $\epsilon>0$ 可在右边乘上 $O_\epsilon(Q^\epsilon)$。
+用 $G_b$ 表示 \eqref{eq:qmoments} 中的矩阵范数上界。以下要证
+\begin{equation}\label{eq:dualgo}
+ \mathbb E_* |F(Z) S_a(h)|\ \lesssim\ Q^{\eta+\xi/3}R^{s/2}.
+\end{equation}
+要点是对中段的和作一次变换。变换后，固定高段的频率 $z$，
+中段的平方平均可以通过两个计数估计。
+其一保留两个新频率的低位，其二保留它们的高位。
+第二个估计先把相位相近写成乘积同余，再用一次极短的傅里叶展开，
+把带初相的区间条件换成以零为中心的条件。这样才能使用约数界。
+
+\subsection{一个带短区间的乘积同余}
+
+\begin{lemma}\label{lem:hyperbola}
+若 $E\mid M$，置 $P=M/E,\ q=QR/E$。设 $C$ 是任何奇数。
+取两个任意位置的整数区间 $\mathcal L$、$\mathcal V$，长度分别为
+$O(P)$、$O(QM)$。则
+\[
+ \#\{(u,l,v): |u|\le Q/E,\ u\text{ 为奇数},\ l\in\mathcal L,\ v\in\mathcal V,\
+               uv\equiv Cl\bmod q\}\ \lesssim\ Q/E .
+\]
+\end{lemma}
+\begin{proof}
+$\mathcal V$ 的长度为 $O(q/P)$，按模 $q$ 计入重数。
+可用 $O(1)$ 个与式 \eqref{eq:qchar} 前的 $\Phi$ 同形的非负多项式上界，
+每个频率为 $i/q$，$|i|<P$，系数绝对值 $O(1/P)$。
+代入 $v\equiv Cl/u\bmod q$。
+零频率给出 $O(Q/E)$。若 $P=1$，到此已毕。
+其余每个 $i$ 在对 $l$ 求和后，需要估计
+\[
+       \sum_{\substack{|u|\le Q/E\\u\ {\rm odd}}}
+                \min(P,\|i C\bar u/q\|_{\mathbb T}^{-1}),
+         \qquad u\bar u\equiv1\bmod q .
+\]
+对 $q/P\le T\le q$，若 $\|i C\bar u/q\|_{\mathbb T}\le T/q$，
+则有 $0<|v'|\le T$，$uv'\equiv iC\bmod q$，因 $0<|i|<q$ 且 $C$ 为单位。
+非零整数 $uv'$ 至多有 $O(1+QT/(Eq))$ 种可能，
+每种的有符号分解数为 $O_\epsilon(Q^\epsilon)$。
+这个约数界直接把大素数上的 $a+1$ 用 $p^{\epsilon' a}$ 上界，
+有限个小素数上另取常数即可，因为乘积的绝对值是 $Q^{O(1)}$。
+又 $QT/(Eq)\ge Q/M\ge1$。从 $T=q/P$ 开始按二倍分组，
+所求的和 $\lesssim Q/E$。加回 $O(P)$ 个系数即得结论。
+\end{proof}
+
+\subsection{把中段变换到另一组频率}
+
+以下固定奇数 $z\bmod Q$，取最小非负代表。对于每个奇数 $h\in I'$，
+取 $a=a(z,h)$ 为 $Ch/z\bmod Q$ 的最小非负代表。暂不限制 $a$ 的合法性。
+设
+\[
+ \Omega_z=\frac1R\sum_{\substack{h\in I'\\h\ {\rm odd}}}|S_{a(z,h)}(h)|^2,\qquad
+ f_z(w)=\frac{U_z w}{QR}+\frac{V_z w^2}{2R},
+ \quad U_z\equiv C/z\bmod QR,\quad V_z\equiv-C/z^2\bmod 2R .
+\]
+则有
+\begin{equation}\label{eq:dualenergy}
+ \Omega_z\ll\frac1R\sum_{0\le w,w'<R}G_r(w)G_r(w')\,
+       1_{\|f_z(w)-f_z(w')\|_{\mathbb T}\le1/(2R)} .
+\end{equation}
+
+\begin{proof}
+取 $q_0=Q^2R$，$\psi=\chi^h$，$\tau(\bar\psi)=\sum_{u\bmod q_0}\bar\psi(u)e(u/q_0)$。
+本原性给出 $|\tau(\bar\psi)|=\sqrt{q_0}$。
+具体地，插入任意单位频率 $y$ 时，该和为 $\psi(y)\tau(\bar\psi)$。
+非单位频率时用乘法平移 $u\mapsto u(1+q_0/2)$ 得零，
+再对所有频率用帕塞瓦尔等式即得模长。
+由式 \eqref{eq:qphase}，
+\[
+ \chi^h(a) S_a(h)=
+  \frac1Q\sum_{b\in\mathcal B}\sum_{c\bmod Q}
+          \psi(a+Qb+QRc)e(-zc/Q).
+\]
+插入上述高斯和公式。对 $c$ 求和将频率限制为 $z+Qw+QRj$，
+$0\le w<R$，$0\le j<Q$。
+$\bar\psi$ 在增加 $QRj$ 后的比值为 $e(-h Cj/(Qz))=e(-aj/Q)$，
+恰好消去加性项。故
+\[
+ \chi^h(a) S_a(h)=\frac{Q}{\tau(\bar\psi)}
+ \sum_{w=0}^{R-1}\bar\psi(z+Qw)\, e\left(\frac{a(z+Qw)}{Q^2R}\right)
+               \sum_{b\in\mathcal B} e\left(\frac{(w+z/Q)b}R\right).
+\]
+最内和的模 $\ll G_r(w)$。去掉无关于 $w$ 的相位后，
+$\bar\psi$ 给出 $e(-h f_z(w))$。将另一个相位
+$e((a/Q)(w/R))$ 按指数级数拆开。
+由三角不等式在 $h$ 的二范数中分别处理每项，去掉因子 $(a/Q)^j$，
+保留在 $w$ 权重中的 $(w/R)^j$ 不超过一，外面的绝对系数总和为 $\exp(2\pi)$。
+每项再将 $h$ 扩到全体整数，用式 \eqref{eq:qcollision} 前的非负上界和傅里叶支撑。
+平方后即得 \eqref{eq:dualenergy}，其中 $|Q/\tau(\bar\psi)|^2=1/R$。
+\end{proof}
+
+\subsection{一对频率的高位和低位接力}
+
+令 $\theta_z=(C/z\bmod (Q/2))/(Q/2)$，取最小非负代表。令 $D_z$ 为
+$\{\theta_z i\}$ 在任意长 $4M$ 的整数区间中落入任意长 $2/M$ 的弧内的最大次数。
+以下 $\mathbf E_z$ 表示除以 $Q$ 的求和，仅对奇数 $z$ 求和。
+有
+\begin{equation}\label{eq:dualtail}
+ \mathbf E_z D_z\ll1,\qquad
+ \mathbf E_z G_k(z)^p\,1_{D_z\ge D}\ \lesssim\
+               Q^{p\eta} D^{-2\tau},\quad \tau=1-p(s-\eta)>1/4 .
+\end{equation}
+证明同式 \eqref{eq:qcollision} 后的有理重构，只是此时的变量为 $z$。
+具体地，若 $D$ 大，则存在 $q'\ll M/D$，
+$|q'(C/z\bmod(Q/2))-bQ/2|\ll Q/(MD)$。
+设 $h'=v_2(q')$。给定最低 $k-1-2h'-2\log_2 D+O(1)$ 位，
+即可确定其余直到位数 $k-1-h'$ 的各位。
+在总权重中，一个被低位确定的连续 $a$ 位段至多留下
+$O_\epsilon(Q^\epsilon 2^{-\tau a})$ 的比例，这里比例以 $Q^{p\eta}$ 作归一化，
+按式 \eqref{eq:qmoments} 分段即可。对 $h'$ 求和得第二式。
+无权情形直接得到 $O(D^{-2})$，故第一式成立。
+
+\begin{lemma}[两种投影]\label{lem:projection}
+存在与 $h$ 无关的非负数 $B_z$，使
+\begin{equation}\label{eq:dualproject}
+        \mathbf E_z B_z\lesssim1,\qquad
+        \Omega_z\lesssim R^s (D_z B_z)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在式 \eqref{eq:dualenergy} 中，对角线由式 \eqref{eq:qmoments} 处理。
+不妨 $w>w'$，令 $w-w'=El$，$E=2^v$，$l$ 为正奇数。
+与式 \eqref{eq:qcollision} 及其第一步相同，给定差以后，
+$w\bmod(R/E)$ 只有有界个可能，且 $\|\theta_z l\|_{\mathbb T}\le 1/E$。
+
+若 $E\ge M$，则 $l<R/E\le2M$，所以 $l$ 至多有 $D_z$ 种。
+对每种差，出现在 \eqref{eq:dualenergy} 右边和式中的权重总和，
+在乘 $1/R$ 以前，至多为
+\[
+      O_\epsilon(Q^\epsilon (R/E)^{2s}E^{1+s}).
+\]
+因为低位用平凡界，在高 $\log_2 E$ 位上对 $w,w'$ 用柯西不等式和二次矩。
+所以这些 $E$ 的总贡献 $\lesssim R^s D_z$。
+
+以下设 $E<M$，写 $J=R/M$，$w=x+My,\ w'=x'+My'$。
+用 $\sum'$ 仅对当前 $E$ 满足 \eqref{eq:dualenergy} 中条件的频率对求和。
+由分段及柯西不等式，
+\begin{equation}\label{eq:dualcs}
+ \sum' G_r(w)G_r(w')\le
+ \left(\sum' G_{\log_2 M}(x)^2 G_{\log_2 M}(x')^2\right)^{1/2}
+ \left(\sum' G_{\log_2 J}(y)^2 G_{\log_2 J}(y')^2\right)^{1/2}.
+\end{equation}
+
+\proofstep{第一个因子逐个 $z$ 控制。}
+固定 $x,x'$，则 $x\equiv x'\bmod E$。
+按第 \ref{sec:qsecond} 节第三步对 $M/E$ 取模，
+至多 $D_z$ 个差可以出现，每个差至多有 $O(E)$ 种补法。
+对共同的低 $v$ 位用四次矩，其余位用二次矩，
+第一个因子的平方至多为
+\[
+ \lesssim ED_z E^{1+2.5202}(M/E)^{2+2s}
+       =D_z M^{2+2s} E^{2.5202-2s}.
+\]
+
+\proofstep{第二个因子先对 $z$ 平均。}
+从相位相近的条件，存在整数 $u$ 满足
+\[
+ |u|\le Q/(2E),\qquad u\equiv Cl/z-(QC/2)l(w+w')/z^2 \pmod{QR/E}.
+\]
+$u$ 为奇数。因 $4R\mid Q$，乘以 $z+Q(w+w')/2$ 后得到
+\[
+              u\big(z+Q(w+w')/2\big)\equiv Cl\bmod QR/E .
+\]
+固定 $y,y'$。此时 $l$ 属于一个长 $O(M/E)$ 的区间，
+而 $v'=z+Q(w+w')/2$ 属于长 $O(QM)$ 的区间，位置可能很远。
+给定 $u,l,v'$ 后，$w+w'$ 的奇偶性由 $El$ 确定，所以 $v'\bmod Q$ 确定 $z$，
+其余两数由和与差确定。引理 \ref{lem:hyperbola} 因而给出
+$\lesssim Q/E$ 个三元组 $(z,w,w')$。
+令 $B_{z,E}$ 为式 \eqref{eq:dualcs} 中第二个因子的平方乘 $E J^{-2-2s}$。
+对 $y,y'$ 用二次矩，得到 $\mathbf E_z B_{z,E}\lesssim1$。
+
+\proofstep{合并。}
+式 \eqref{eq:dualcs} 除以 $R$ 之后至多为
+\[
+  \lesssim R^s(D_z B_{z,E})^{1/2}
+                E^{-(1+2s-2.5202)/2}.
+\]
+最后的指数严格为负。这正是高位估计中的 $1/E$ 起作用的地方。
+取 $B_z=1+D_z+\sum_{E<M} B_{z,E}$，其中 $E$ 遍历二的幂。
+由式 \eqref{eq:dualtail} 及之前对大 $E$ 的估计得证。
+\end{proof}
+
+\subsection{同时使用变换前后的均方}
+
+置
+\[
+ d_z=\frac1R\sum_{\substack{h\in I'\\ h\ {\rm odd}}}
+                  1_{\mathcal A}(a(z,h)),\quad
+ A_z=\frac1R\sum_{\substack{h\in I'\\ h\ {\rm odd}}}
+               1_{\mathcal A}(a(z,h))|S_{a(z,h)}(h)|^2 .
+\]
+由变换前的均方 \eqref{eq:qsecond}，
+$\mathbf E_z A_z\lesssim Q^{-\xi}R^s$。
+这一步利用固定 $h$ 时 $a\leftrightarrow z$ 为双射。该均方证明只要求 $r<k$。
+还需要
+\begin{equation}\label{eq:dualdensity}
+ \mathbf E_z G_k(z)^p\,(Q^\xi d_z)^{3/4}\, D_z^{1/4}
+                \lesssim Q^{p\eta}.
+\end{equation}
+
+\begin{proof}[式 \eqref{eq:dualdensity} 的证明]
+令 $j=k-r$。对固定 $z$，$h$ 决定 $a$，其最低 $r$ 位两两不同，
+所以 $Q^\xi d_z\ll 2^{\xi j}$。
+另由引理 \ref{lem:qweighted} 前的非负上界有
+\[
+         Q^\xi d_z\le\widehat\mu_z(1)\ll 1+W_z,
+ \qquad \mathbf E_z G_k(z)^p W_z\lesssim Q^{p\eta-0.079}.
+\]
+这里 $W_z$ 是式 \eqref{eq:qchar} 中 $t=0$、$l\ne0$ 的项之和，
+仅限制一个有界低端时也可用 $t=O(1)$。
+为核对第二式，沿用引理 \ref{lem:qweighted} 的两段加尾段论证。
+$p=3/2$ 时 $\tau>1/4$，两个低段损失至多 $2^{(1-s)b}$。
+由 $H(p+1)-s-p\eta<-0.16$，尾段节省至少 $0.16(k-2j)-O(1)$ 比特。
+因 $0.121j-0.16(k-2j)\le-0.079k+O(1)$，即得所需估计。
+
+在 $D_z\le Q^{0.1}$ 部分，常数一的贡献用式 \eqref{eq:dualtail} 即得。
+$W_z^{3/4}$ 的贡献用赫尔德不等式，相对损失至多
+$Q^{0.025-0.079\cdot3/4+o(1)}$。
+在 $D_z> Q^{0.1}$ 的部分，用 $Q^\xi d_z\ll 2^{\xi j}$
+及式 \eqref{eq:dualtail} 按 $D_z$ 的二倍区间求和。
+相对损失至多
+\[
+ Q^{\,0.1825\,\xi\cdot3/4-0.1(2\tau-1/4)+o(1)}=o(1).
+\]
+两式中的严格余量也吸收了有界取整误差。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:dualphase} 的证明]
+对每个 $z$，先对 $h$ 作柯西不等式，所得的均方既可用 $A_z$ 也可用 $\Omega_z$，
+故
+\[
+ \begin{aligned}
+ \mathbb E_* |F(Z) S_a(h)|
+  &\ll Q^\xi \mathbf E_z G_k(z) d_z^{1/2} A_z^{1/6}\Omega_z^{1/3}\\
+  &\lesssim Q^\xi R^{s/3}
+   (\mathbf E_z A_z)^{1/6}(\mathbf E_z B_z)^{1/6}
+   \left(\mathbf E_z G_k(z)^{3/2}d_z^{3/4}D_z^{1/4}\right)^{2/3}.
+ \end{aligned}
+\]
+第二行用的是引理 \ref{lem:projection} 及指数 $6,6,3/2$ 的赫尔德不等式。
+代入式 \eqref{eq:dualdensity} 与变换前的均方即得式 \eqref{eq:dualgo}。
+
+按式 \eqref{eq:qphase} 前后的归一化，对任意长 $R$ 的整数区间 $I'$ 得到
+\begin{align}
+ \sum_{\substack{h\in I'\\h\ {\rm odd}}}
+       2^{-sL}\left|\sum_{y\in A_L}\chi^h(y)\right|
+ &\lesssim Q^{\eta+\xi/3-s} R^{1-s/2}
+   \ll 2^{-0.00025 k}.
+ \label{eq:dualshort}
+\end{align}
+最后一步先取足够小的 $\epsilon$，因为
+$s-\eta-\xi/3-0.8175(1-s/2)>0.00026$。
+现在 $2^J/N\ll R$ 对 $\log_2 N<J\le K-3$，这里 $L=J+3$。
+用式 \eqref{eq:seven} 证明中的分层及几何和估计，
+大分母各层合计相对误差 $\ll (1+\log N)^2 N^{-0.00025/2.8175}$。
+小分母估计仍然成立，故得式 \eqref{eq:dualphase}。
+再将 $K$ 增加三位取差，两种计数的主项比例趋于 $(\lambda/2)^3<1$。
+取出偶数指数、公差含固定次数的二因子时的处理，均与定理 \ref{thm:seven} 相同。
+\end{proof}

@@ -1,0 +1,254 @@
+\section{真实二项展开中，进位必须传递多少信息}\label{sec:bincarry}
+
+本节仍对每个 $m$ 单独分析。将二项展开在第 $i$ 项之前切开，定义
+\[
+ D_i=\sum_{j<i}205\binom mj2^j,\qquad
+ T_i=\sum_{j\ge i}205\binom mj2^{j-i},\qquad
+ X_m=D_i+2^i T_i .
+\]
+于是 $T_i$ 包含整个后半段，内部的相加进位已经完成。
+置 $v_i=v_2(T_i)$，$k_i=i+v_i$。在位号 $k_i$ 开始的 $r$ 位正好是
+\begin{equation}\label{eq:bincarry}
+ \left\lfloor X_m/2^{k_i}\right\rfloor
+       \equiv U_i+C_i\pmod{2^r},\qquad
+ U_i=(T_i/2^{v_i})\bmod2^r,\quad
+ C_i=\left\lfloor D_i/2^{k_i}\right\rfloor\bmod2^r .
+\end{equation}
+$U_i$ 为奇数，$C_i$ 就是低下去的所有项向这个窗口送来的进位。
+允许 $i=0$，取空和为零。
+
+
+\begin{theorem}[后半段的奇数部分]\label{thm:bincarry}
+令 $m$ 充分大，取
+\[
+       r=\lfloor2^{-30}\log_2 m\rfloor,\quad
+       q=\lfloor(\log_2 m)/2\rfloor,\quad
+       Z_i=(i\bmod 2^q,\ n_i,\ v_i),\quad n_i=v_2\binom mi .
+\]
+令 $I$ 在 $0,\ldots,m$ 中均匀，$U$ 为独立均匀的模 $2^r$ 奇数。
+有绝对隐含常数使
+\begin{equation}\label{eq:tail-TV}
+           d_{\rm TV}\big((Z_I,U_I),(Z_I,U)\big)\ll 2^{-40r}.
+\end{equation}
+可以把 $T_i$ 换成 $\sum_{h=0}^{m-i} w_h \binom m{i+h}$，
+其中 $w_0$ 为奇数，$w_h\in 2^h\Z$，不要求系数为正。
+若这个和为零，令其赋值为 $+\infty$，奇数部分约定为一。
+\end{theorem}
+
+\subsection{分式展开}
+从 $T_i$ 提去 $205\binom mi$，得到有理数
+\[
+ G_i=\sum_{h=0}^{m-i}2^h\frac{\binom{m-i}{h}}{\binom{i+h}{h}}
+     =\sum_{h=0}^{m-i}2^h
+                 \prod_{l=1}^h\frac{m-i-l+1}{i+l}.
+\]
+在二进意义下，$G_i$ 还是常数加上一列简单分式。
+\begin{lemma}\label{lem:bin-fraction}
+若 $0\le i\le m$，在 $\Q_2$ 中有
+\begin{equation}\label{eq:bin-fraction}
+ G_i=\frac13+\sum_{j=1}^\infty \frac{A_j}{i+j},\qquad
+ A_j=(-1)^{j-1}2^j j\binom{m+j}{j}3^m,\qquad v_2(A_j)\ge j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对每个 $h\ge0$，部分分式恒等式为
+\[
+ 2^h\prod_{l=1}^h\frac{m-X-l+1}{X+l}
+   =(-2)^h+\sum_{j=1}^h\frac{(-1)^{j-1}2^h j
+                 \binom{m+j}{j}\binom m{h-j}}{X+j}.
+\]
+在无穷远和各个可能的一阶极点处分别比较即得。代入 $X=i$，
+对所有 $h$ 求和。左边 $h>m-i$ 时为零。
+右边每个分式赋值至少为 $h-\log_2(i+h)$，所以在二进处可任意换序。
+常数项和为 $1/3$，其余用 $\sum_{b=0}^m2^b\binom mb=3^m$ 即得。
+\end{proof}
+
+
+对一般的 $w_h$，将同一部分分式恒等式乘 $w_h/2^h$ 后对 $0\le h\le m$ 求和，
+得到
+\begin{equation}\label{eq:bin-general}
+         \frac{\sum_{h=0}^{m-i}w_h\binom m{i+h}}{\binom mi}
+             = C+\sum_{j=1}^{m}\frac{B_j}{i+j},\qquad
+  C=\sum_{h=0}^m(-1)^h w_h,\qquad v_2(B_j)\ge j.
+\end{equation}
+$C$ 为奇数。后面的论证同时适用于这个有限和及式 \eqref{eq:bin-fraction} 的无穷和。
+
+\subsection{在零点与极点之外保持相对精度}
+
+\begin{lemma}\label{lem:tail-local}
+设 $G(i)=C+\sum_{j\ge1}B_j/(i+j)$，其中 $v_2(C)=0$，
+$v_2(B_j)\ge j$，允许 $B_j=0$。取整数 $q>r\ge1$，
+$q\le\log_2 m$，令 $h=q-r$，$J=\lceil 8(1+\log_2 m)^2\rceil$。
+除去至多 $2J\,2^r$ 个模 $2^q$ 的剩余类后，
+对 $0\le i\le m$，$G(i)$ 非零，且
+\[
+     -h\le v_2(G(i))\le h^2,\qquad
+          \big(v_2(G(i)),u(G(i))\bmod 2^r\big)
+                    \text{ 只取决于 }i\bmod2^q .
+\]
+\end{lemma}
+\begin{proof}
+置 $H(X)=C+\sum_{1\le j\le J} B_j/(X+j)$。
+以 $\prod_{j\le J}(X+j)$ 通分，分子次数为 $J$。
+在代数闭包中取全部分子根和分母根 $\alpha$，
+排除 $v_2(i-\alpha)\ge h$ 的下标。
+对于每个 $\alpha$ 这至多排除了一个模 $2^h$ 的剩余类，
+因为满足条件的两个整数之差被 $2^h$ 整除。
+于是排除量符合要求。未排除时 $H(i)$ 非零；
+若 $i'\equiv i\bmod 2^q$，每个线性因子的值之比都属于
+$1+2^r\mathcal O$，其中 $\mathcal O$ 为代数闭包的赋值环。
+相乘相除得 $H(i')/H(i)\in1+2^r\Z_2$。
+这里只须控制相对精度，不必先给 $v_2(H(i))$ 指定一个小常数上界。
+
+\proofstep{证明截断确实足够长。}
+记 $s_j=v_2(i+j)<h$，选
+\[
+     \mathcal J=\{1\le j\le J:\ j\le s_j(s_j+1)/2\},\qquad
+     P(X)=\prod_{l\in\mathcal J}(X+l),\quad d=|\mathcal J|.
+\]
+在 $\mathcal J$ 中，每种正赋值 $s$ 至多出现一次，
+因为两处同样的赋值会使下标之差至少为 $2^{s+1}>s(s+1)/2$。
+故 $d<h$。
+
+$P(X)H(X)$ 在 $X=i$ 处对 $(X-i)^d$ 的泰勒系数是一个二进单位。
+事实上 $CP(X)$ 给出 $C$。$\mathcal J$ 内的分式乘 $P$ 后次数小于 $d$。
+其他分式按带余除法只须计算
+$(-1)^d B_jP(-j)/(i+j)^{d+1}$，其赋值至少为
+\[
+    j-s_j-\sum_{l\in\mathcal J}\max(0,s_j-s_l)
+                     \ge j-s_j-s_j(s_j-1)/2\ge1 ,
+\]
+因 $v_2(l-j)\ge\min(s_l,s_j)$。这也包括 $d=0$。
+
+另一方面，$P H$ 的所有分子分母根到 $i$ 的差的赋值都小于 $h$。
+将各一次因子在 $i$ 处除以常数项，用几何级数展开分母，
+正规化后的 $d$ 次系数的赋值至少为 $-dh$。
+结合刚证的单位系数，有
+\[
+               v_2(H(i))\le v_2(P(i)H(i))\le dh\le h^2 .
+\]
+下界直接由 $s_j<h$ 给出。
+对 $j>J$，$j-\log_2(m+j)>h^2+r$，
+所以尾和既不改变赋值，也不改变模 $2^r$ 的奇数部分。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:bincarry} 的证明]
+由引理 \ref{lem:tail-local}，除去概率
+$O(J2^{r-q})$ 的下标后，$G(i)$ 的赋值与模 $2^r$ 的奇数部分均由
+$i\bmod 2^q$ 决定。在这些类中，把
+$(i\bmod2^q,n_i)$ 添上由这两项确定的 $v_i$，
+再把 $\binom mi$ 的奇数部分乘对应的固定单位。
+这给出所需标签和奇数部分，独立均匀奇数经该映射仍独立均匀。
+全变差不增加。被排除的类对全变差的贡献至多为其总概率。
+在定理 \ref{thm:binomial} 中有
+$\kappa(\log_2 m-q)\ge 2^{-24}\log_2 m\ge64r$，
+故所需偏差至多 $O((1+\log_2 m)2^{-61r}+J2^{r-q})=O(2^{-40r})$。
+\end{proof}
+
+\subsection{反例所需的进位信息和矩阵秩}
+
+下面令 $s=\log_2\lambda$，$1-s=0.120853578\ldots$。
+把与式 \eqref{eq:bincarry} 对应的两个值分别作为行和列，
+在每个非空组 $Z_i=z$ 中记计数矩阵和总数为
+\[
+            M_z(x,y)=\#\{i:Z_i=z,\ U_i=x,\ C_i=y\},
+                  \qquad N_z=\sum_{x,y}M_z(x,y).
+\]
+$x$ 取模 $2^r$ 的奇数，$y$ 取全部剩余类。
+矩阵的逐项绝对值之和记为 $\|\cdot\|_1$。
+这里的误差与前文的弗罗贝尼乌斯范数不同。
+
+\begin{theorem}[对每个可能反例的约束]\label{thm:bin-rank}
+设 $m$ 充分大且 $X_m$ 合法。则有下列结论。
+\begin{enumerate}
+ \item 对任意固定 $\eta>0$，即使看过全部数据后，
+ 为每个 $z$ 各指定一个至多 $2^{(1-s-\eta)r}$ 元的集合 $\mathcal P_z$，也必有
+ \[
+   \Pr\big(C_I\in\mathcal P_{Z_I}\big)
+                          \ll 2^{-\eta r}+2^{-40r}.
+ \]
+
+ \item 在合计包含 $(1-o(1))(m+1)$ 个下标的组中，对每组均有
+ \[
+        I(U_I;C_I\mid Z_I=z)\ge (1-s-o(1))r .
+ \]
+ 这里 $I(\cdot\,;\cdot)$ 是以比特计的互信息。
+ \item 对任意固定 $0\le\epsilon<1$，在上述各组中，
+ 即使作下列两种扰动，矩阵的秩仍有下界
+ \begin{equation}\label{eq:bin-rank}
+ \begin{split}
+     M_z&=V+3^m G+L,\quad
+        G\ \text{为整数矩阵},\quad H V\ \text{为整数矩阵},\\
+     \|L\|_1&\le\epsilon N_z,\qquad
+        1\le H\le 2^{m/2^{r}},\quad H\in\Z,\\
+     &\hspace{15mm}\operatorname{rank}_{\Q} V
+                   \ \gg_\epsilon\ 2^{(1-s)r}.
+ \end{split}
+ \end{equation}
+ 若不加 $3^m G$，则不必要求 $V$ 有理，实数和复数下界相同。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+合法性给出
+\[
+                (U_i+C_i)\bmod2^r\in\cS_r .
+\]
+所以每列的允许行集合至多有 $\#\cS_r\ll2^{sr}$ 个位置。
+第一项中，组内所有允许列能涉及的行数至多为 $O(2^{(1-\eta)r})$。
+在定理 \ref{thm:bincarry} 的独立均匀分布下，概率至多为 $O(2^{-\eta r})$，
+故按联合分布的偏差相加得第一项。
+
+令 $D=2^{r-1}$。由定理 \ref{thm:bincarry}，
+除了总概率为 $o(1)$ 的组，其余各组中，$U_I$ 的条件分布到均匀分布的
+全变差均为 $o(1)$。例如可取偏差至多 $2^{-20r}$ 的组。
+于是 $H(U_I\mid Z_I=z)\ge r-1-o(r)$，
+因为可将此分布与均匀分布耦合到仅有 $o(1)$ 的概率不相等；
+先说明是否相等，再在不等时给出具体值，所需条件熵为 $o(r)$。
+另一方面，给出 $C_I$ 后条件熵至多 $\log_2\#\cS_r=sr+O(1)$。
+这给出第二项。
+
+\proofstep{允许任意实误差。}
+令 $P=M_z/N_z$，设实或复矩阵 $B$ 满足 $\|P-B\|_1\le\epsilon$。
+记 $\delta_0=1-\epsilon$，各行、列的绝对值和为 $a_i,b_j$，总和至多为二。
+删去 $a_i>8/(\delta_0D)$ 的行，它们至多 $\delta_0D/4$ 行，
+在 $P$ 中的质量至多 $\delta_0/4+o(1)$。
+故在未删去的行与允许位置的交集 $\Omega$ 上有
+$\sum_\Omega |B_{ij}|\ge\delta_0/2$。
+令 $B'_{ij}=B_{ij}/\sqrt{a_i b_j}$，整行或整列为零时补零。
+算子范数至多为一，对双线性型直接以 $|B_{ij}|$ 为权作柯西不等式即可。
+所以
+\[
+ \delta_0^2/4\le
+       \sum_{\Omega}|B'_{ij}|^2\sum_{\Omega} a_i b_j
+       \le \operatorname{rank}(B)\frac{16\#\cS_r}{\delta_0 D}.
+\]
+这已经证明无整除项时的结论。
+
+\proofstep{再加上完整的三进误差。}
+取 $B=(V+3^mG)/N_z$。
+刚证的秩下界使整数矩阵 $H(V+3^mG)$ 有一个非零的 $d$ 阶子式，
+$d\gg_\epsilon 2^{(1-s)r}$，从该阶数中可取 $d\asymp_\epsilon 2^{(1-s)r}$。
+所有矩阵元的绝对值均至多为 $2H(m+1)$，故子式的绝对值至多为
+$d!(2H(m+1))^d=2^{o(m)}<3^m$。
+这个子式模 $3^m$ 非零，故 $HV$ 的同一子式非零。这就证明第三项。
+\end{proof}
+
+\noindent\textbf{常数的限制。}
+只看每列的允许行和行边缘均匀这两条信息，
+$1-s$ 不能提高。事实上对每个奇数行 $x$，
+均匀选择一列 $y$ 使 $(x+y)\bmod2^r$ 合法的概率是 $\#\cS_r/2^r$。
+独立选 $O(r2^r/\#\cS_r)$ 列，以正概率覆盖全部行，
+由对行取并可见。每行任选一个容许列，把质量 $1/D$ 放在该处。
+所得分布的秩至多为列数，互信息也至多为列数的对数。
+这只是抽象的联合分布，未必来自二项进位。
+
+\noindent\textbf{尚缺的一步。}
+式 \eqref{eq:bin-rank} 是对反例的必要条件，没有给实际 $M_z$ 提供上界。
+若能在总概率有正下界的组中，独立地把进位限制在
+$2^{(1-s-\eta)r}$ 种可选值内，或给出相应的低秩逼近，
+便可排除全部充分大的指数。只知道 $T_i$ 的奇数部分均匀并不足以这样做。
+$C_i$ 与 $T_i$ 确实来自同一行二项式系数，不能假设它们独立。
+
+
+

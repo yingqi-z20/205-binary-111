@@ -1,0 +1,17 @@
+path weights
+degree 9 intervals 3 max-depth 2
+degree 27 intervals 4 max-depth 2
+degree 63 intervals 5 max-depth 3
+D
+degree 10 intervals 1 max-depth 0
+degree 20 intervals 1 max-depth 0
+degree 30 intervals 1 max-depth 0
+cleared difference
+degree 38 intervals 8 max-depth 4
+degree 76 intervals 6 max-depth 3
+degree 114 intervals 6 max-depth 3
+restricted tree
+degree 206 intervals 4 max-depth 2
+degree 412 intervals 4 max-depth 2
+degree 618 intervals 4 max-depth 2
+OK

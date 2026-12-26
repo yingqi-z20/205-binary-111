@@ -1,0 +1,404 @@
+\section{仅有整除误差时的精确次数}\label{sec:sep}
+
+若实误差恰好为零，问题可以完全化成标量插值。先对任意节点集给出精确答案，
+再对本题求出它随首个禁串位置和沿途各位变化的规律。
+以下只在本节用 $q$ 表示模数 $2^q$ 的指数。
+
+\subsection{张量问题与标量问题的等价}
+
+设 $A$ 为非空有限整数集，$x\in\Z$，$q\ge1$。记 $D_q(A,x)$ 为满足
+\begin{equation}\label{eq:separator}
+ f\in\Q[z],\qquad f(x)\in1+2^q\Z,\qquad f(A)\subset 2^q\Z
+\end{equation}
+的多项式的最小次数。若 $x\in A$ 就取 $+\infty$，若 $A$ 为空则取 $0$。
+当 $x\notin A$，在 $A$ 上取零的乘积多项式除以它在 $x$ 的值即给出
+$D_q(A,x)\le |A|$。任一 $P\in\Q[z]$，$P(x)\ne0$，只要有
+\begin{equation}\label{eq:adv}
+ \min_{a\in A}v_2(P(a))-v_2(P(x))\ge q ,
+\end{equation}
+就得到同次数的 \eqref{eq:separator}。确实，将 $P$ 除以 $P(x)$，
+所得各取值的分母均为奇数。取它们的一个正奇公倍数，再乘以其模 $2^q$ 的逆元，
+用这两个数的乘积作缩放即可。约定 $v_2(0)=+\infty$。
+
+\begin{theorem}[精确次数界]\label{thm:equiv}
+在定义 \ref{def:bridge} 中，以任意有限集合 $A$ 代替 $\cC_m(M)$，
+以 $x$ 代替 $X_m$，要求所有 $L$ 为零。仍让 $r\to\infty$，$0<\eta<w(Y)$。
+对次数上限 $d$，若 $\log(d+1)=o(r)$，则有如下充要条件。
+\begin{enumerate}
+ \item 只要无穷多次有 $d<D_q(A,x)$，所要求的构造就不存在。
+ 这一方向甚至无需 $b/q\to0$ 或对 $Z_y$ 预先限制分母。
+ \item 若最终 $d\ge D_q(A,x)$，则有构造，所有 $Z_y$ 均为零。
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[最优插值]\label{lem:ordering}
+设 $x\notin A$，$0\le d<|A|$。按如下规则选点 $a_0,\ldots,a_d$。
+令 $P_i(z)=\prod_{j<i}(z-a_j)$，令 $a_i$ 取到
+$e_i(A)=\min_{a\in A}v_2(P_i(a))$。那么
+\begin{equation}\label{eq:emax}
+ \max_{\substack{\deg P\le d,\ P\in\Q[z]\\P(x)\ne0}}
+ \left(\min_{a\in A}v_2(P(a))-v_2(P(x))\right)
+ =\max_{0\le i\le d}\big(e_i(A)-v_2(P_i(x))\big)=:E .
+\end{equation}
+在这 $d+1$ 个点上的拉格朗日插值权重 $w_i$ 都有 $v_2(w_i)\ge-E$。
+\end{lemma}
+\begin{proof}
+这是 Bhargava 的 $P$-排序方法 \cite{Bhargava} 在素数 $2$ 处的应用，证明如下。
+记 $\Z_{(2)}$ 为奇分母有理数环。基 $2^{-e_i(A)}P_i$ 在所有节点上取值于
+$\Z_{(2)}$，在所选各点的取值矩阵是三角阵，对角为单位。
+因此凡在这 $d+1$ 个点上取值于 $\Z_{(2)}$ 的至多 $d$ 次有理多项式，
+在此基下系数都属于 $\Z_{(2)}$，并且在整个 $A$ 上都取值于这个环。
+代入 $x$，所得赋值至少为 $-E$。将任意 $P$ 的最小取值赋值先缩放为零，
+就得到上界，各个 $P_i$ 又给出等号。对每个拉格朗日基多项式用同一论证，
+即得权重界。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:equiv} 的证明]
+当 $x\in A$ 时直接用在 $x$ 处的两式。否则若 $d<D_q$，则 $d<|A|$，
+引理给出 $E\le q-1$。逐坐标按上述权重插值，得到
+\[
+ Y^{\otimes r}=\sum_{i=0}^d w_i Z_{a_i}
+          +G_*+\sum_{i=0}^d w_i G_{a_i}.
+\]
+全部误差之和的坐标都属于 $2\Z_{(2)}$。取奇数 $c$ 清除这些坐标的分母，
+则 $Z'=c\sum w_i Z_{a_i}$ 自动为整数张量，且 $Y^{\otimes r}-Z'$ 的坐标均为偶数。
+保留 $Z'$ 的线性组合表示，用 $b'=0,q'=1,L'=0$ 应用 \eqref{eq:atg}，
+与代价缺口矛盾。反向只需取 $T_m(z)=f(z)Y^{\otimes r}$，
+其中 $f$ 满足 \eqref{eq:separator}。
+\end{proof}
+
+\subsection{精确的树递推}
+
+沿用上述排序，$e_i(A)$ 也等于所有首一 $i$ 次有理多项式在 $A$ 上的
+最小赋值的最大可能值。确实，若最小赋值为 $u$，把多项式除以 $2^u$，
+则在引理的基下，最高项系数 $2^{e_i(A)-u}$ 属于 $\Z_{(2)}$。
+而 $P_i$ 达到该界。这证明 $e_i$ 与平局的选择无关。
+当 $i\ge|A|$，定义 $e_i(A)=+\infty$，也对应取遍所有节点作根。
+由乘上一个首一整数线性因子，$e_i$ 单调不减。
+
+把 $A$ 按奇偶分成两个子树，将各组的最低位删掉得到 $B_0,B_1$。
+则整个有限值序列 $e_i(A)$ 正是两列
+\[
+ \big(j+e_j(B_b)\big)_{0\le j<|B_b|}\qquad (b=0,1)
+\]
+的从小到大归并。因为已在某组取了 $j$ 个点时，
+下一点若仍在该组，另外一组的所有因子赋值均为零，
+本组每个因子先贡献一，再按子树排序。这也适用于没有大小上界的整数集。
+
+\begin{theorem}[按首次分歧位置计算]\label{thm:dp}
+设 $x\notin A$，按 $k=v_2(x-a)$ 将节点分组为 $A_k$。
+删去 $A_k$ 中各数共同的最低 $k+1$ 位，所得集合记为 $B_k$。
+从最大非空组开始，依次向低位递推
+\begin{equation}\label{eq:dp}
+ S_k=q+\sum_{l>k}(l-k)d_l,\qquad
+ d_k=\min\{j\ge0:j+e_j(B_k)\ge S_k\}.
+\end{equation}
+空组取 $d_k=0$。则 $D_q(A,x)=\sum_k d_k$。
+\end{theorem}
+\begin{proof}
+由 \eqref{eq:emax}，在最小次数处可以取一个完全由节点作根的乘积来满足
+\eqref{eq:adv}，次数为 $|A|$ 的情形也如此。设各组分别放 $j_l$ 个根。
+对 $a\in A_k$，每个第 $l$ 组根贡献的赋值差，在 $l<k$ 时为零，
+$l>k$ 时为 $-(l-k)$。当 $l=k$，贡献为一加上删去共同位后的差的赋值。
+本组可同时达到的最小贡献的最大值正好是 $j_k+e_{j_k}(B_k)$，
+而组内选哪些根对其他组毫无影响。故递推给出可行解。
+反过来，从高到低归纳，任何可行解都有 $j_k\ge d_k$，
+因为更高组多放根只会增加此处所需的贡献。
+\end{proof}
+
+\subsection{合法树上的分支权重}
+
+仍从低位向上读，状态 $i\in\{0,1,2\}$ 记录刚读过的连续一的个数。
+记 $i\to j$ 为一次合法转移。令
+\begin{equation}\label{eq:resist}
+ \frac1{R_i}=\sum_{i\to j}\frac1{1+R_j},\qquad
+ \Lambda_i=1+\frac1{R_i}.
+\end{equation}
+正解唯一。$R_0$ 是 $2X^3+4X^2-2X-5=0$ 的唯一正根，
+$R_2=1+R_0$，$R_1=(1+R_0)(2+R_0)/(3+2R_0)$。
+近似有
+\[
+ (R_0,R_1,R_2)=(1.07816,1.24060,2.07816),\qquad
+ (\Lambda_0,\Lambda_1,\Lambda_2)=(1.92750,1.80606,1.48119).
+\]
+令 $\mathcal T_i$ 为从状态 $i$ 开始合法的所有非负整数，读至高位后补无限个零。
+称 $B\subset\mathcal T_i$ 覆盖深度 $l$，若每一条从 $i$ 出发的合法 $l$ 步路径
+都出现在 $B$ 的低 $l$ 位中。
+
+\begin{lemma}[排序规模]\label{lem:energy}
+对所有状态和 $j\ge1$，
+\begin{equation}\label{eq:eest}
+ R_i j-O(\log(2+j))\le e_j(\mathcal T_i)\le R_i j .
+\end{equation}
+若 $B$ 覆盖深度 $l$，则 $e_j(B)\ge e_j(\mathcal T_i)$，
+并有以下两种上界。
+\begin{enumerate}
+ \item 当 $l\ge C\log(2+j)$ 时，$e_j(B)= e_j(\mathcal T_i)$，$C$ 为绝对常数。
+ \item 当 $n$ 充分大，$j\le n^{-40}\lambda^l$ 时，
+ $e_j(B)\le (R_i+O(n^{-2}))j$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+在无限树上，从 $i$ 到 $t$ 的转移给概率 $R_i/(1+R_t)$。
+由 \eqref{eq:resist} 它们之和为一，至多连续两步就有一次真正分支。
+任意固定路径与随机路径共同起始段的期望长度是 $R_i$。
+的确，第一步匹配后继续匹配的公式是
+$R_i=(R_i/(1+R_t))(1+R_t)$，反复展开，余项指数衰减。
+赋值即为共同段长度，故对 $j$ 个固定根求和取平均，
+总有一个取样点的赋值和至多为 $R_i j$。随机路径几乎必然不同于所有根，
+在全部分歧位置之后截断为普通整数不改变该和，故得上界。
+
+为得下界，把 $j$ 个根依此概率逐层分配，每个节点的两个子节点人数取整，
+误差小于一且总数不变。到达任一节点时，实际人数与 $j$ 乘以到达概率相差 $O(1)$，
+因为沿途的误差经过每两次转移至少缩小一个固定比例。
+取深度 $C'\log(2+j)$ 使所有路径之后的期望余项乘以 $j$ 至多一，
+再任意合法延伸为整数。对每个取样点，把各层与它匹配的根数相加，
+即得 \eqref{eq:eest} 的下界。此处允许重根，首一多项式的刻画仍然适用。
+
+缩小集合不会减小 $e_j$。说明第 1 项时，在无限树先贪心选 $j+1$ 个根。
+每个子树内这仍是贪心排序。若有两个子节点 $t,u$，总人数 $J$，
+其中 $J_t>0$，则取到 $t$ 的最后一点时，归并规则给出
+\[
+ J_t-1\le (1+R_u)(J-J_t).
+\]
+故 $J_t-1\le c(J-1)$，其中 $c=\max_u (1+R_u)/(2+R_u)<1$。
+每两层必有一次这样的缩减，所以深度 $C\log(2+j)$ 后这些根两两分离。
+在 $B$ 中取有相同前缀的代表，相互之间的差的赋值都不变。
+任意 $j+1$ 个 $B$ 中不同节点的范德蒙德行列式
+赋值至少为 $\sum_{a=0}^j e_a(B)$，因为将列基换为上述归一的首一多项式后，
+行列式在 $\Z_{(2)}$ 中。配对代表的行列式赋值恰为
+$\sum_{a=0}^j e_a(\mathcal T_i)$，这是无限树贪心点对之差的赋值之和。
+结合逐项单调性即得等号。
+
+为证第 2 项，先随机走 $a=\lceil 10\log_2 n\rceil$ 步，
+再在剩余 $l-a$ 步中均匀选择一个合法延伸，最后在 $B$ 中取代表。
+这里 $j\ge1$ 保证 $l>a$。前 $a$ 步中，每两步至少有一步的路径概率至多 $0.60$，
+由 \eqref{eq:resist} 直接核对，故沿任一固定路径到达第 $a$ 层的概率为 $O(n^{-3})$。
+均匀延伸时再匹配 $b$ 位的概率为 $O(\lambda^{-b})$，
+由 \eqref{eq:trib} 及三个初态计数可比即得。
+对任意 $j$ 个根，与其中某个匹配全部 $l$ 位的概率至多
+$O(j\lambda^{a-l})=O(n^{-20})$。将匹配长度截在 $l$，
+其和的期望至多为 $j(R_i+O(n^{-3}))$。
+在没有匹配全长的事件上取条件期望即可，此时截断没有影响。
+\end{proof}
+
+\subsection{首个禁串与总次数}
+
+设 $x$ 是一个 $n$ 位整数，$x\equiv5\bmod8$，且 $x$ 不合法。
+从最低位第 $0$ 位读起，在第 $K$ 位首次读成 $111$。
+记 $i_k$ 为读第 $k$ 位\emph{之前}的状态，则 $i_3=1$，$K\ge4$，$i_K=2$。
+记 $D$ 为任意正奇数，并令
+\[
+ A=\{y\in[2^{n-1},2^n)\cap\Z:y\text{ 合法},\ y\equiv x\bmod 8D\},
+\]\[
+ H=(1+\log_2 D)\log_2(2+\log_2 D),\qquad
+ W(j)=\prod_{k=4}^{j}\Lambda_{i_k}\quad(3\le j\le K).
+\]
+空积取一。$W$ 按照实际路径计算。
+
+\begin{theorem}[路径公式与边界修正]\label{thm:pathdegree}
+设 $H=o(n)$。
+\begin{enumerate}
+ \item 若 $K+\log_2 q+H=o(n)$，则 $D_q(A,x)$ 最终完全由 $q$ 和读到禁串为止
+ 的路径决定，与奇模数、位数和其余高位无关。并且一致地有
+ \begin{equation}\label{eq:pathdegree}
+ \frac{q}{R_1}W(K)\ \le\ D_q(A,x)\
+ \le \frac{q}{R_1}W(K)\left(1+O\!\left(\frac{\log(2+q)}q\right)\right).
+ \end{equation}
+ \item 对任意 $K$ 和 $q$，令
+ \[
+ B_*=\min\left\{\lambda^{n-3},\ qW(K),\
+        \min_{3\le j\le K}\big(q+\lambda^{n-j}\big)W(j)\right\}.
+ \]
+ 则
+ \begin{equation}\label{eq:bc}
+ \log_2 D_q(A,x)=\log_2 B_*+O(H+\log_2 n).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+式 \eqref{eq:bc} 中的最小值不宜直接丢弃。
+例如大量连续的零使 $W$ 每步乘 $\Lambda_0>\lambda$，但节点数始终只有 $O(\lambda^n)$。
+
+\begin{proof}
+用定理 \ref{thm:dp}，补空组至 $K$，只需 $3\le k\le K$。
+设 $T_k=\sum_{l\ge k}d_l$，则
+\[
+ S_K=q,\quad T_{K+1}=0,\qquad
+ T_k=T_{k+1}+d_k,\qquad S_{k-1}=S_k+T_k,\qquad D_q(A,x)=T_3 .
+\]
+在 $k<K$，若与 $x$ 不同的那一步合法且通向状态 $t_k$，置 $c_k=1/(1+R_{t_k})$，
+否则置 $c_k=0$。在 $k=K$ 只能改读零，$c_K=1/(1+R_0)=1/R_2$。
+于是
+\begin{equation}\label{eq:flow}
+ \frac1{R_{i_k}}=c_k+\frac1{1+R_{i_{k+1}}}\quad(k<K).
+\end{equation}
+非零 $c_k$ 对应的子树 $B_k\subseteq\mathcal T_{t_k}$。
+取 $h=\lceil C_0 H\rceil$，$C_0$ 为充分大的绝对常数。
+若 $l_k=n-k-1-h\ge0$，则该子树覆盖深度 $l_k$。
+确实，剩下的 $h$ 位足以留出两侧的零和最高位一，
+并用引理 \ref{lem:odd} 调整奇模数的余数。模数有界时同样可增大 $C_0$，
+例如用第 \ref{sec:atg} 节的分隔幂方法。
+
+\proofstep{无条件上界。}
+引理 \ref{lem:energy} 的下界和 \eqref{eq:dp} 给出
+\begin{equation}\label{eq:nearflow}
+ d_k=c_k S_k+\epsilon_k,\qquad \epsilon_k\le C_1\log(2+S_k).
+\end{equation}
+确实，只须试取向上取整的 $c_kS_k+C_1\log(2+S_k)$，
+超过组大小时直接取遍全组即可。若 $c_k=0$，则 $d_k=0$。
+由 \eqref{eq:flow}，差 $E_k=T_k-S_k/R_{i_k}$ 满足
+\[
+ E_K=\epsilon_K,\qquad
+ E_k=E_{k+1}/\Lambda_{i_{k+1}}+\epsilon_k .
+\]
+由于 $S_k\ge S_{k+1}$ 且 $\min\Lambda_i>1$，
+有 $E_k\le C_2\log(2+S_k)$。特别地，
+\[
+ S_{k-1}\le\Lambda_{i_k} S_k+C_2\log(2+S_k).
+\]
+从任一层 $j$ 开始，以上界等式递推得到一列更大的值。
+该列每步至少乘 $\min\Lambda_i$，故各步相对附加量的和为
+$O(\log(2+S_j)/S_j)$。由 $\prod(1+x_i)\le\exp(\sum x_i)$ 得
+$T_3\ll S_jW(j)$。再用 $S_K=q$、$d_l\le |A_l|\ll\lambda^{n-l}$，
+得 $S_j\ll q+\lambda^{n-j}$。结合 $T_3\le |A|$，即有 $T_3\ll B_*$。
+
+\proofstep{远离高端时。}
+注意 $d_k\le S_k$，$T_{k+1}\le S_k$，故 $S_{k-1}\le3S_k$。
+在第 1 项的假设下，$\log(2+S_k)=o(n)$，$l_k\sim n$，一致地成立。
+所以每个有分支的组直至 $S_k$ 项的排序值都与无限树相同。
+这证明递推独立于其余数据，又由引理 \ref{lem:energy} 的上界有
+$d_k\ge c_k S_k$，故 $E_k\ge0$。
+这样 $S_{k-1}\ge\Lambda_{i_k}S_k$，上段的逐步误差估计从 $S_K=q$ 起用，
+最后在 $T_3=S_3/R_1+E_3$ 处同样估计，得 \eqref{eq:pathdegree}。
+
+\proofstep{任意位置的下界。}
+设 $J_0=\min(K,n-1-h)$。在 $3\le k\le J_0$ 中取最小的
+$J$ 使 $S_J> n^{-40}\lambda^{l_J}$。若没有，置 $J=J_0$。
+所有 $3\le k<J$ 满足
+\[
+ d_k\ge (1-C_3 n^{-2})c_k S_k .
+\]
+当 $c_k>0$，这是对 $d_k\le S_k$ 用引理 \ref{lem:energy} 第 2 项和
+\eqref{eq:dp}，当 $c_k=0$ 则显然。
+
+若 $J\ge4$，在 $J-1,J-2$ 中有一个 $b\ge3$ 满足 $c_b>0$，
+因为强制读零后即进入状态零，且 $i_3=1$。
+故 $T_b\gg S_b\ge S_J$。以 $S'_b=c S_J,T'_b=S'_b/R_{i_b}$ 为初值，
+$c>0$ 取充分小，使初值逐项不超过实际值。
+对 $k=b-1,\ldots,3$ 依次按
+$S'_k=S'_{k+1}+T'_{k+1}$，$T'_k=T'_{k+1}+c_k S'_k$ 递推。
+由 \eqref{eq:flow} 始终有 $T'_k=S'_k/R_{i_k}$，所以 $T'_3\asymp S_J W(J)$。
+各步均为非负线性变换，实际递推每步至多在下界中损失一个
+$1-C_3 n^{-2}$ 的因子。因此 $T_3\gg S_JW(J)$。
+
+若 $J$ 由严格不等式选出，$S_J\ge q$ 且
+$S_J> n^{-40}\lambda^{n-J-1-h}$，
+故此下界至少是 $B_*\,2^{-O(H+\log n)}$。
+若没有达到严格不等式，则 $K-J\le h$，用 $S_J\ge q$ 和
+$W(K)\le W(J)(\max_i\Lambda_i)^h$ 即可。
+最后，$J=3$ 时因 $J_0\ge4$ 只能是严格不等式情形，且 $c_3>0$。
+若 $d_3\le n^{-40}\lambda^{l_3}$，再用引理 \ref{lem:energy} 第 2 项得
+$d_3\gg S_3\gg n^{-40}\lambda^{l_3}$。
+若超过该阈值，下界直接成立。结合 $B_*\le\lambda^{n-3}$ 即得 \eqref{eq:bc}。
+\end{proof}
+
+\subsection{真实指数的次数分布}
+
+以上权重的平均增长率可以在真实序列中测到。该结果在 $q\asymp n$ 时给出
+超二次的次数障碍。它假设实误差为零，不能由此推出两误差模型的相同结论。
+
+记 $a_i=\log_2\Lambda_i$，$C_j=\sum_{i=0}^{j-1}a_i$（$1\le j\le3$），令
+\begin{equation}\label{eq:meanvariance}
+ \mu=\frac{\sum_{j=1}^3\lambda^{-j}C_j}{\sum_{j=1}^3 j\lambda^{-j}},\qquad
+ V=\frac{\sum_{j=1}^3\lambda^{-j}(C_j-\mu j)^2}{\sum_{j=1}^3 j\lambda^{-j}} .
+\end{equation}
+近似为 $\mu=0.88247529\ldots$，$V=0.0094600\ldots$。
+有 $V>0$ 且 $\mu>s$。事实上，从状态零出发，到下一个零的距离为 $j$ 的
+分支概率正好是 $2^{-C_j}$，因为 \eqref{eq:resist} 给的转移概率沿此段相乘会消去
+首尾的 $R_0$。因此 $\sum 2^{-C_j}=1$，且 $2^{-C_1}\ne\lambda^{-1}$。
+用对数的严格凹性，
+$\sum \lambda^{-j}\log_2(2^{-C_j}/\lambda^{-j})<0$，
+即得 $\mu>s$。$C_j/j$ 不恒定，故 $V>0$。
+
+\begin{theorem}[首个禁串已知时的中心极限定理]\label{thm:clt}
+取 $N\le t<2N$，$x=X_{2t}$，考虑以下两组条件中的任意一组。
+\begin{enumerate}
+ \item $K=\lfloor(11/8)\log_2 N\rfloor$，在第 $K$ 位首次读成 $111$。
+ \item $K=\lfloor1.362\log_2 N\rfloor$，在第 $K$ 位首次读成 $111$，
+ 且最高 $1+\lfloor0.018\log_2 N\rfloor$ 位合法。
+\end{enumerate}
+对应的指数个数分别为 $\asymp N^{1-(11/8)(1-s)}$ 和 $\asymp N^\gamma$。
+在相应集合中均匀抽取 $t$，允许 $q=q_t\ge1$ 和奇模数 $D=D_t$
+任意依赖 $t$，只需 $\log q+H=o(N)$ 一致成立。用上节的 $A$，则
+\begin{equation}\label{eq:clt}
+ \frac{\log_2(D_q(A,x)/q)-\mu K}{\sqrt{VK}}\ 
+ \xrightarrow{\ \mathrm{d}\ }\ \mathcal N(0,1).
+\end{equation}
+特别地，在第一组中除去占比趋零的例外后，
+$D_q(A,x)=qN^{(11/8)\mu+o(1)}$，$(11/8)\mu=1.2134035\ldots$。
+第二组的指数常数为 $1.362\mu=1.2019313\ldots$。
+\end{theorem}
+\begin{proof}
+\proofstep{把计数估计用于任意固定个位置。}
+在最低 $K$ 位合法的条件中再指定至多 $b$ 个任意位置处的状态，
+$b$ 是任意固定常数。对于每一组指定，式 \eqref{eq:low} 的主项换成
+在一整个周期上的相应概率乘 $N$，误差为 $O_b(N^{1-\delta'}p_K)$，
+其中 $\delta'>0$ 可取充分小的绝对常数。
+式 \eqref{eq:joint} 也如此修改主项，误差为 $O_b(N^{1-\delta'}p_Kp'_h)$。
+这些结论同样适用于 $K+1$，且不要求修改后的主项非零。
+
+为核对此推广，在 $F_k$ 的相应位置插入状态投影矩阵。
+逐步使用 \eqref{eq:matrix} 的范数估计时，每个投影在有限族范数下
+只损失一个固定因子，故 \eqref{eq:add} 的常数至多乘 $C^b$。
+截断处的状态分组仍然决定所有高位补法，且补法数上界不变。
+加性正交性仍适用，引理 \ref{lem:fourth} 至 \ref{lem:spectral} 中的
+乘法特征估计仍用原来的 $2^{ks}$ 或 $p_K$ 归一化。
+引理 \ref{lem:interval} 无需改变。于是式 \eqref{eq:large} 和
+\eqref{eq:twist} 的非主项证明逐字适用。
+所用各指数不等式都有严格余量，高位夹逼的相对宽度也是 $O(N^{-0.00002})$，
+这就给出所述幂次误差。
+
+用最低 $K$ 位合法减去最低 $K+1$ 位合法，得到首次失败的指示函数。
+周期概率为 $p_K-p_{K+1}\sim(1-\lambda/2)p_K$，因为原始计数矩阵本原。
+第二组再乘首位窗口长度 $p'_h$。这证明数量级，且在两组中，
+任意 $b$ 个状态的联合分布与如下分布逐项只差 $O_b(N^{-\delta'})$：
+从状态一出发，均匀选取一条长 $K-3$、以状态二结束的合法路径。
+确实，周期内模八余五的低位均匀分布，下一位被指定为一。
+
+\proofstep{均匀路径的极限。}
+令 $Z=\sum_{k=4}^K a_{i_k}$。对上述均匀路径，考虑长度变量 $z$
+和给 $Z$ 赋权的参数 $u$。所有路径的权重和的生成函数为
+\[
+ z e^{u a_2}+
+ \frac{\big(z e^{u a_0}+z^2 e^{u(a_2+a_0)}\big)z^2 e^{u(a_1+a_2)}}
+ {1-\sum_{j=1}^3 z^j e^{u C_j}} .
+\]
+分子依次记录首次遇零和最后的两个一，中间为任意次回到零；
+首项为全程没有零的情况。在 $u=0$，分母有唯一模最小的单根
+$z=\lambda^{-1}$，分子在此非零。对复数 $u$ 充分接近零，这个根解析地变成
+$\zeta(u)$，另两根的模仍与其分开。减去相应简单极点，
+在固定的稍大圆周上用柯西估计，得长度 $L=K-3$ 的系数为
+\[
+ A(u)\zeta(u)^{-L}(1+O(\rho^L)),\qquad 0<\rho<1,\quad A(0)>0 ,
+\]
+其中 $A$ 解析，估计在小邻域上一致。对
+$\sum_j\zeta(u)^j e^{u C_j}=1$ 微分两次，得 $-\log\zeta$ 的前两阶导数
+在零处分别为 $\mu,V$。除以零参数下的系数，
+将 $u$ 换为 $v/\sqrt{VL}$，再乘 $e^{-u\mu L}$，
+所得矩母函数在 $v=0$ 的一个复邻域内一致趋向 $e^{v^2/2}$。
+故每个固定阶矩均收敛到相应的正态矩。
+
+\proofstep{回到真实指数。}
+将 $(Z-\mu K)^b$ 完全展开，只含 $O_b(K^b)$ 个有界的状态乘积项。
+第一步所证的一致误差使两种抽样的该阶矩相差 $O_b(K^b N^{-\delta'})=o(1)$。
+中心化改用 $K$ 代替 $L$ 只差常数。标准正态分布由矩确定
+（其矩母函数处处有限），故真实指数上的标准化变量也依分布收敛。
+由 \eqref{eq:pathdegree}，$\log_2(D_q/q)=Z+O(1)$，一致地得到 \eqref{eq:clt}。
+\end{proof}
+
+取 $q\asymp n$、$\log n=o(r)$ 和第一组指数。
+定理 \ref{thm:equiv} 说明，在相对比例趋于一的这组实例上，
+只允许整除误差的构造需要 $n^{2.2134035\ldots+o(1)}$ 次，且这一量级确实可达到。
+这里的比例以满足第一组条件的 $t$ 为分母。这些实例都已经含有 $111$，
+定理没有假设存在任何反例。它衡量的是这类证书在已知真例上的表达能力。
+

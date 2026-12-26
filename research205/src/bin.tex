@@ -1,0 +1,82 @@
+\input{preamble}
+\def\binonly{1}
+\hypersetup{pdftitle={每一行二项式系数的奇数部分及 205 乘三的幂的进位约束}}
+\fancyhead[L]{\small\color{graytext}二项式系数与进位}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{问题与结果}{bin-open}
+\noindent{\color{teal}\bfseries 研究稿\quad 2026 年 12 月}\par
+\vspace{14pt}
+\noindent{\color{ink}\fontsize{22}{30}\selectfont\bfseries
+每一行二项式系数的奇数部分及进位约束}\par
+\vspace{7pt}
+\noindent{\large\color{graytext}从单行分布到 $205\cdot3^m$ 中互不重叠的二进制窗口}\par
+\vspace{9pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{7pt}
+\noindent\textbf{原问题。}
+对每个正整数 $m$，$X_m=205\cdot3^m$ 是否必含连续三个 $1$？
+称不含 $111$ 的二进制串合法。奇数 $m$ 时 $X_m\equiv7\bmod8$。
+\textbf{本文没有解决一般偶数情形。}
+本文给出逐个指数都适用的必要条件。证明不依赖算术张量几何，
+也不使用关于 $m\le2^{40}$ 的计算断言。
+
+\medskip
+\noindent\textbf{为什么只看二项式系数不够。}
+写 $X_m=205\sum_{i=0}^m\binom mi2^i$。第 \ref{sec:five} 节先讨论
+$205(1+2^h)^a$ 的系数分开写入不同数位块的情形。
+当 $h$ 足够大时，整个数合法等价于 $a=1,2,5$。
+然而对 $h=1$，不同项占用的数位大量重叠。
+即使几乎每项都含有 $111$，进位仍能改变这些位。
+
+\medskip
+\noindent\textbf{三项主要结果。}
+\begin{enumerate}
+ \item 对每一行单独取均匀下标 $i$，$\binom mi$ 的奇数部分在模 $2^r$ 的奇数中
+ 近乎均匀，甚至允许同时给出赋值和下标的一半低位。
+ 此处 $r=\lfloor 2^{-30}\log_2 m\rfloor$ 仍随行号增长。
+ 定理 \ref{thm:binomial} 给出绝对误差界。
+ \item 先让第 $i$ 项及其后所有项真正相加，除去二的幂，仍有类似分布。
+ 在适当选择的一批不重叠窗口内，这些奇数部分都是同一个近乎均匀奇数的
+ 不同倍数。见定理 \ref{thm:bincarry} 和 \ref{thm:binblock}。
+ \item 若 $X_m$ 合法，则只看固定个数的真实低端进位，就能把这个共同奇数
+ 压缩到 $O_\eta(r^\eta)$ 个候选，$\eta>0$ 可任取，窗口数依赖于它。
+ 推论 \ref{cor:binmulti} 还给出同时容许实误差和 $3^m$ 整除误差的秩下界。
+ 在平移任意的模型下，用固定个窗口无法把候选数压到常数，
+ 见定理 \ref{thm:binmulti}。
+\end{enumerate}
+
+\noindent\textbf{还需要什么。}
+所需的进位信息与可用的标签在第 \ref{sec:bininfo} 节精确定义。
+我们并未给真实的低端进位推出不相容的上界。
+上述各常数只为证明正幂节省而选，生效的指数很大。
+此为独立研究稿，未经同行评议。
+
+\medskip
+\noindent\textbf{记号。}
+$\cS_r$ 是所有合法的 $r$ 位串的整数值，允许前补零。
+按开头为 $0,10,110$ 分类，$s_r=\#\cS_r$ 满足
+$s_r=s_{r-1}+s_{r-2}+s_{r-3}$（$r\ge3$），初值为 $1,2,4$。
+故 $\#\cS_r\asymp2^{sr}$，其中 $s=\log_2\lambda=0.87914642\ldots$，
+$\lambda$ 是 $x^3=x^2+x+1$ 的正根。
+记 $v_2$ 为二进赋值，$v_2(0)=+\infty$。
+正整数 $a$ 的奇数部分不改变 $9-1$ 的赋值，每次平方多一个因子二，因此
+\begin{equation}\label{eq:order}
+                  v_2(9^a-1)=3+v_2(a).
+\end{equation}
+所以 $9^t$ 模 $2^j$ 在一个周期内恰好遍历模八为一的全部数（$j\ge3$）。
+
+\clearpage\input{five}
+\clearpage\input{binomial}
+\clearpage\input{bincarry}
+\clearpage\input{binblock}
+\clearpage\input{bininfo}
+\clearpage\input{binmultiscale}
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+G. Barat and P. J. Grabner.
+\href{https://www.math.tugraz.at/~grabner/Publications/Binomial.pdf}{\emph{Distribution of binomial coefficients and digital functions}}.
+定理 7 和推论 8，取遍前若干行的素因子去除后的分布。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,247 @@
+\section{把一个乘积按列读出}\label{sec:columns}
+
+下面给出一条对每个乘积而非平均意义成立的限制。
+取 $X=X_m$，$n=n_m$，二进位记为 $a_i$，在 $[0,n)$ 外补零。
+固定 $1\le l<n$，置 $B=2^l$，$D=\lfloor(n-1)/l\rfloor$。
+将位串每 $l$ 位一行排成矩阵，从低位开始。列多项式为
+\[
+ C_r(Z)=\sum_{i=0}^D a_{il+r} Z^i,\qquad 0\le r<l .
+\]
+对 $j=0,\ldots,l$，把 $2^j X$ 的标准 $B$ 进制表示看作多项式
+$P_j(Z)$，于是 $P_j(B)=2^j X$。选择 $0\le j<l$ 就是在低端补不足一行的零，
+从而改变分块对齐方式。注意 $P_l=ZP_0$。
+若 $X$ 合法，$P_j$ 的每个系数都在 $\mathcal S_l$ 中。
+
+\begin{theorem}[列的互素性与分块多项式的不可约性]\label{thm:columns}
+存在绝对有效常数 $A_0,A_1$。对充分大的 $n$ 和每个
+$A_0\log_2 n\le l<n$，有以下结论。
+\begin{enumerate}
+ \item $C_0(Z),\ldots,C_{l-1}(Z)$ 在 $\Q[Z]$ 上的最大公因式为一。
+ \item 至少有一种对齐 $0\le j<l$ 满足
+ \begin{equation}\label{eq:column-derivative}
+ v_3(P'_j(B))\log_2 3\le D\log_2(D+1).
+ \end{equation}
+ 在此对齐下，$P_j$ 有一个 $\Q$ 上的不可约因子，其次数至少为
+ \[
+           \deg P_j-1-O(D\log(2D)/l).
+ \]
+ 特别地，$l/\log n\to\infty$ 且 $l=o(n)$ 时，该因子占全部次数的比例趋于一。
+ \item 若 $l\ge A_1\sqrt n\log_2 n$，可以选到 $P_j$ 在 $\Q$ 上不可约。
+ \end{enumerate}
+\end{theorem}
+
+第一项禁止各列同时具有某种代数重复。例如各行均取非负整数，
+若连续排列的等长大段以相同方式重复，末尾恰在一行结束，
+且每大段包含整数行，就会使所有列同时被相应的等比和多项式整除。
+定理也适用于各列商互不相同、不组成简单周期的情形。
+不可约性结论没有假设早已知道哪些位出现 $111$，也没有用到 Vojta 不等式。
+
+\subsection{先排除列的公因式}
+用到 Matveev 的对数线性形式下界，在 \cite{BK} 的定理 2.1 中取有理数版本。
+以下是所需的弱形式。若 $u,v$ 为正整数，$|a|,|b|\ll n$ 为整数，
+$(u/v)2^a3^b\ne1$，则
+\begin{equation}\label{eq:matveev}
+ \log_2|(u/v)2^a3^b-1|
+        \ge -C(1+\log_2\max(u,v))\log_2(2n)
+\end{equation}
+其中 $C$ 有效，允许依赖指数上界中的绝对常数。
+
+\begin{proof}[定理 \ref{thm:columns} 第 1 项]
+若所有列有非常数公因式，则可取一个首一的不可约整系数公因式 $F$，
+因为每条非零列的最高系数为一。置 $d=\deg F$。
+每个根的模至多二，因为在模大于二处首项严格大于所有低次项绝对值之和。
+又 $P_0=\sum_r2^r C_r$，所以 $F(B)\mid X$。
+于是 $F(B)=u3^h$，$u\mid205$ 为正数，$0\le h\le m$。
+在 $B\ge4D$ 时，由各根的上界有
+\[
+ 0<\left|\frac{u3^h}{2^{ld}}-1\right|
+       \le (1+2/B)^d-1\ll D/B .
+\]
+严格不等号因 $u3^h$ 为奇数。式 \eqref{eq:matveev} 给出矛盾，
+只要长度下界中的常数足够大。
+\end{proof}
+
+\subsection{通过进位控制导数}
+\begin{proof}[式 \eqref{eq:column-derivative}]
+所有 $Z^i C_r$（$0\le i<D,\ 0\le r<l$）在次数小于 $2D$ 的多项式空间中
+张成整个空间。事实上，选次数为 $D$ 的列 $C$（最高位所在列即可）。
+在 $\Q[Z]/(C)$ 中，各列生成单位理想，且各乘子的次数均可取为小于 $D$。
+任意目标先在商中表示，剩下的差为 $C$ 乘以次数小于 $D$ 的多项式。
+
+选 $2D$ 个这样的移位列作一组基，把系数向量写成方阵。
+行列式 $\Delta$ 是非零整数。每个向量有至多 $D+1$ 个一，其余为零，
+由阿达马不等式得
+\[
+                        1\le|\Delta|\le (D+1)^D .
+\]
+用伴随矩阵将常数多项式 $\Delta$ 表为这些移位列的整数线性组合。
+代入 $B$ 得
+\begin{equation}\label{eq:small-column}
+     \min_r v_3(C_r(B))\log_2 3\le D\log_2(D+1),
+\end{equation}
+其中零的赋值取正无穷。
+
+将 $2^j X$ 再乘二时，从每行最高位传出的恰是原列 $l-1-j$。
+比较多项式而不立刻代入 $B$，得
+\[
+ 2P_j(Z)-P_{j+1}(Z)=(B-Z)C_{l-1-j}(Z),\qquad 0\le j<l .
+\]
+求导后代入 $B$，得到
+$P'_{j+1}(B)-2P'_j(B)=C_{l-1-j}(B)$。
+若 $0\le j<l$ 的导数全都违反式 \eqref{eq:column-derivative}，
+则 $P'_l(B)=P_0(B)+B P_0'(B)$ 也违反它，
+因为 $m\log_2 3>D\log_2(D+1)$（取 $A_0$ 充分大）。
+这与式 \eqref{eq:small-column} 矛盾。
+\end{proof}
+
+\subsection{大因子与可能多出的一次因子}
+\begin{proof}[定理 \ref{thm:columns} 的其余部分]
+选取式 \eqref{eq:column-derivative} 中的 $j$，
+写 $P=P_j$，$U=D\log_2(D+1)$。
+将 $P$ 分解为正整数内容与各本原不可约整系数因子的乘积，重因子重复列出，
+各因子首项系数取正。选使 $v_3(F(B))$ 最大的不可约因子 $F$，写 $P=F G$。
+由乘积求导公式，$P'(B)$ 的每一项都被 $3^{m-v_3(F(B))}$ 整除。
+又 $P(B)=2^j\cdot205\cdot3^m$，所以
+\begin{equation}\label{eq:small-G}
+ v_3(G(B))\log_2 3\le U,\qquad 1\le G(B)\le205\cdot 2^{j+U}.
+\end{equation}
+
+$P$ 的所有复根 $\alpha$ 都有 $\Re\alpha\le\sqrt B+2$。
+否则将根方程除以 $\alpha^{\deg P-1}$ 后，
+头两项之和的实部至少为 $\Re\alpha$，而其余项的绝对值之和至多
+$(B-1)/(|\alpha|-1)<\sqrt B$，矛盾。因此对次数为 $d$、首项系数为 $a$
+的任一整系数因子 $G$（含内容）有
+\[
+            G(B)\ge a(B-\sqrt B-2)^d.
+\]
+与式 \eqref{eq:small-G} 比较，使用 $j<l$，
+得到 $d\le1+O((U+1)/l)$。这证明第 2 项。
+
+再设 $l\ge A_1\sqrt n\log_2 n$，此时 $l$ 可以保证大于
+$(U+1)\log_2(2n)$ 的任意预定常数倍，只需取 $A_1$ 足够大。
+所以 $d\le1$。若 $d=1$，写 $G=aZ+b$。
+因 $P(0)\ne0$（$X$ 为奇数且 $j<l$），有 $b\ne0$。
+上面两式给出 $1\le a\ll2^U$。
+另一方面，$2^j\mid G(B)$ 未必成立，但由 $G(B)\gg B$、
+$G(B)$ 的奇数部分至多为 $205\cdot 2^U$，知道
+\[
+               2^{v_2(G(B))}\gg B\,2^{-U}.
+\]
+该幂整除 $2^j$ 从而整除 $B$，故也整除 $b$。特别地
+$|b|\gg B\,2^{-U}$，且 $a/|b|<1/2$。
+
+从常数项向上逐个比较 $P=(aZ+b)F$ 的系数，
+$|F_i|\le B/|b|+(a/|b|)|F_{i-1}|$，$F_{-1}=0$，
+故所有 $|F_i|\ll2^U$。令 $d'=\deg F\ge1$，$A$ 为 $F$ 的首项系数。
+于是存在 $u\mid205$、$0\le e\le j$、$0\le h\le m$ 使
+\[
+ 0<\left|\frac{u}{A}2^{e-ld'}3^h-1\right|
+      =\left|\frac{F(B)}{A B^{d'}}-1\right|\ll 2^U/B .
+\]
+非零因为 $v_2(F(B))\le j<l$。式 \eqref{eq:matveev} 与
+$1\le A\ll 2^U$ 迫使 $l\ll(U+1)\log_2(2n)$，矛盾。
+故 $G$ 是常数，$P$ 在 $\Q$ 上不可约。
+\end{proof}
+
+\subsection{从一个对齐扩展到一串对齐}
+
+\begin{theorem}[相邻对齐和正比例块长]\label{thm:columnrun}
+\begin{enumerate}
+\item 在定理 \ref{thm:columns} 第 3 项中，把绝对常数 $A_1$ 取得足够大，
+可以找到连续至少
+\[
+                \gg \frac{l}{(D+1)\log_2(2D+2)}
+\]
+个 $j$，使相应的 $P_j$ 全部在 $\Q$ 上不可约。
+\item 固定 $\epsilon>0$。充分大的 $n$ 时，对\emph{所有}
+$\epsilon n\le l<n$ 和\emph{所有} $0\le j<l$，
+$P_j$ 在 $\Q$ 上不可约。最高一块可只有一位。
+\end{enumerate}
+\end{theorem}
+
+第一项仍是有效的，第二项用子空间定理。
+这里先记录对数线性形式下界中的一个细节。
+若 $1\le U\le n$，$\log_2\max(u,v)\le U$，
+则式 \eqref{eq:matveev} 右边可以换为
+\begin{equation}\label{eq:feldman}
+                  -C U\log_2(2+n/U).
+\end{equation}
+用 \cite{Feldman} 定理 2.1，取有理数 $2,3,u/v$，最后一个系数取一。
+前两项对数高度参数取充分大的常数，最后一项取 $O(U)$，
+该定理允许 $B'\asymp 3+n/U$。对实对数的下界转成与一的距离只损失常数。
+$u=v$ 时也可直接对前两项用式 \eqref{eq:matveev}。
+
+\begin{proof}[证明第 1 项]
+令 $g=\lfloor c l/((D+1)\log_2(2D+2))\rfloor$，$c>0$ 是待选的足够小的常数。
+取 $A_1$ 充分大就有 $g\ge2$。置
+\[
+ U=(D+2)\big(\log_2(D+3)+2g\big).
+\]
+参数可以保证
+\begin{equation}\label{eq:runparam}
+ U\log_2(2+n/U)\le c_0 l
+\end{equation}
+中 $c_0$ 为任意预定的小常数。
+事实上 $D+1\asymp n/l$，
+可先取 $c$ 很小，再用 $l\ge A_1\sqrt n\log_2 n$
+使 $(D+2)\log_2(D+3)\le c l/\log_2(2D+2)$。
+从而 $U\asymp c l/\log_2(2D+2)$，代入即得。
+下文只用 $U\ge g$ 和式 \eqref{eq:runparam}。
+
+称 $v_3(P'_j(B))\log_2 3>U$ 的对齐为坏。把 $P_j$ 延长定义到
+$0\le j\le 2l$，有 $P_{j+l}=ZP_j$，因此坏的性质以 $l$ 为周期，
+因为 $v_3(P_j(B))=m$ 且 $B$ 为三进单位。
+若没有连续 $g$ 个好对齐，在模 $l$ 的圆周上，相继坏对齐的距离都不超过 $g$。
+从一个 $0\le i_0<l$ 的坏对齐出发，走一圈到 $i_0+l$。
+对每对相继坏对齐 $i,i+v$，$1\le v\le g$，定义
+\[
+             2^v P_i-P_{i+v}=(B-Z) H_i.
+\]
+这里 $H_i$ 的系数为每块向上溢出的 $v$ 位，
+都在 $[0,2^v)$，次数至多 $D+2$。
+求导知 $v_3(H_i(B))\log_2 3>U$。
+把各式乘适当的二次幂后相加，消去中间项，得到
+\[
+ P_{i_0}=\sum_{i}2^{i_0+l-i-v}H_i .
+\]
+这是因为左端消去后为 $(B-Z)P_{i_0}$。
+
+这些 $H_i$ 的最大公因式必为常数。否则取其非常数本原不可约因子 $F$，
+首项系数 $a$ 为正，故 $a<2^g$，所有根的模至多 $1+2^g$。
+由上式 $F(B)\mid2^{i_0} X$，设 $d=\deg F$，
+则对某个 $u\mid205$、$0\le e\le i_0<l$、$0\le h\le m$，
+\[
+   0<\left|\frac{u}{a}2^{e-ld}3^h-1\right|
+    =\left|\frac{F(B)}{a B^d}-1\right|\ll (D+2)2^g/B .
+\]
+式 \eqref{eq:feldman} 与 \eqref{eq:runparam} 使之不可能。
+另一方面，若最大公因式为一，照式 \eqref{eq:small-column} 的行列式证明，
+把最大非零次数记作 $d'\le D+2$，行范数至多为 $2^g\sqrt{d'+1}$，就有
+\[
+ \min_i v_3(H_i(B))\log_2 3
+        \le d'\big(\log_2(d'+1)+2g\big)\le U
+\]
+（$d'=0$ 时直接用某个非零常数 $<2^g$ 代替第一处上界）。
+这也矛盾。因此有连续至少 $g$ 个好对齐，若跨越零点，可保留较长的半段。
+
+对每个好对齐，重用定理 \ref{thm:columns} 最后一段的因子论证，
+将那里的 $U$ 换成这里的 $U$，将式 \eqref{eq:matveev} 换成
+\eqref{eq:feldman}（允许将 $U$ 增加绝对常数）。
+式 \eqref{eq:runparam} 就足以排除一次因子，得证。
+\end{proof}
+
+\begin{proof}[证明第 2 项]
+若有失败序列，取子列使 $d=\deg P_j$ 恒定。令 $k_i=il-j$，$1\le i\le d$。
+则 $1\le k_1<\cdots<k_d<n$。
+再取子列使各 $k_i/n$ 收敛，极限两两不同，允许端点。
+用定理 \ref{thm:cuts} 的 $z_i$，恒有
+\[
+           B P'_j(B)=2^j X\left(d-\sum_{i=1}^{d} z_i\right).
+\]
+这是逐个切口统计在其上方的块的贡献。
+式 \eqref{eq:weight} 在三进处对括号内一次式给出
+$\log_2|d-\sum_i z_i|_3=n+o(n)$，从而 $v_3(P'_j(B))=o(n)$。
+再用式 \eqref{eq:small-G} 后的论证，此时 $U=o(n)$。
+排除一次因子时，式 \eqref{eq:feldman} 已足够，因为
+$(U+1)\log_2(2+n/(U+1))=o(n)$。这与 $l\ge\epsilon n$ 矛盾。
+\end{proof}

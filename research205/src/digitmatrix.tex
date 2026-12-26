@@ -1,0 +1,171 @@
+\section{将位置表的两两和分成任意行列}\label{sec:digitmatrix}
+
+为应用第 \ref{sec:digitprice} 节，先构造一系列整数，其平方的二进制数位
+对任意下标位切分都满足式 \eqref{eq:digitfull}。这里不要求下标切分由连续段给出。
+本节证明所需的矩阵估计，下一节再把这些矩阵装入同一个合法平方。
+
+取充分大的二次幂 $N$（即二的整数次幂），
+$P\subseteq[0,N)\cap\Z$，$|P|\asymp\sqrt N$，
+且任意一个整数至多有两个来自 $P$ 的无序二项和表示，允许两项相同。
+取 $K$ 为二的幂，$K\asymp\log_2 N$，令 $H=64 K$，并设
+\[
+  V_0=\sum_{p\in P}2^{H p+16\xi_p},\qquad 0\le\xi_p<K,\quad \xi_p\in\Z .
+\]
+对 $0\le z<2N$，考察整数
+\begin{equation}\label{eq:dm-payload}
+                             2^{Hz}\,410V_0^2 .
+\end{equation}
+注意平方之前移位的是 $16\xi_p$，每个无序对 $p,p'$ 的贡献为
+$410$ 或 $820$，在位号 $H(p+p'+z)+16(\xi_p+\xi_{p'})$ 开始。
+若两份正好重叠且是不同下标的对，$820+820=1640$ 仍然合法。
+为避免 $410+820$，本节附加一个条件：
+\[
+           2p=q+r,\quad p,q,r\in P\quad\Longrightarrow\quad p=q=r .
+\]
+不同的起始位号相距至少十六，故式 \eqref{eq:dm-payload} 全串合法。
+其二进制重量在 $cN$ 和 $CN$ 之间。上界由无序对数目给出，
+下界用每一位置最多重合两份。所有非零位都位于 $[0,4HN)$。
+
+在 $[0,4HN)$ 内把位号写成 $Hs+t$，$0\le t<H$。
+固定 $t$，将 $s$ 的 $\log_2(4N)$ 位任意分成行列两组，
+得到 $R\times C$ 的零一矩阵，$RC=4N$。
+记 $\Theta=\max(R,C)$。对矩阵用记号
+\[
+            \mathcal E(F)=\operatorname{tr}((FF^*)^2).
+\]
+
+\begin{theorem}[同一批平移适应所有切分]\label{thm:digitmatrix}
+设 $J$ 为整数，$8\log_2 N\le J\le 32\log_2 N$。
+可取一组 $\xi_p$ 和一组 $z_1,\ldots,z_J\in[0,N)\cap\Z$，
+使对每一种行列切分，在所有 $1\le u<v\le J$ 中除去 $o(J^2)$ 对以外，
+$z=z_u+z_v$ 时式 \eqref{eq:dm-payload} 有下述性质。
+它的全部 $H$ 个矩阵可分别用实矩阵 $F_t$ 替代，总的弗罗贝尼乌斯误差平方为 $o(N)$，
+并且
+\[
+                  \max_t\mathcal E(F_t)\le N^{1+o(1)}\Theta .
+\]
+所有小量一致。允许除去的对随切分而不同。
+\end{theorem}
+
+\subsection{将每个无序对的贡献中心化}
+
+先令 $\xi_p$ 独立均匀。对 $0\le a\le 2K-2$，定义
+\[
+ \begin{split}
+     f_a(x,y)&=\mathbf1_{\{x+y=a\}}-\alpha_a(x)-\alpha_a(y)+\beta_a ,\\
+     \alpha_a(x)&=\Pr(x+\xi=a),\qquad
+       \beta_a=\Pr(\xi+\xi'=a),
+ \end{split}
+\]
+其中 $\xi,\xi'$ 独立均匀。因 $\alpha_a,\beta_a\le1/K$，
+$f_a$ 与原指示函数之差至多为 $3/K$，
+而对其中任一变量单独求均值都得零。
+把行列的值嵌入实际位号，令 $\mathcal R,\mathcal C$ 为只在所属下标位上取一的整数集，
+故 $s=r+c$ 是无进位和且表示唯一。定义
+\begin{equation}\label{eq:dm-F}
+       F^{(a)}_{r,c}(z)=
+          \sum_{\substack{p<p',\ p,p'\in P\\p+p'+z=r+c}} f_a(\xi_p,\xi_{p'}).
+\end{equation}
+若 $t=16a+b$，$b$ 为 $820$ 的某个非零位号，取 $F_t=F^{(a)}$；
+其他 $t$ 取零矩阵。
+
+这次替代的总平方误差，期望为 $O(N/K+\sqrt N)$，且误差量与切分、$z$ 无关。
+确实，不同下标的每个无序对先送出一份 $820$，
+暂不合并恰好碰撞的两份。中心化前后的各格之差至多 $6/K$，
+共有 $4NH$ 格，平方和 $O(N/K)$。
+忽略 $p=p'$ 的项另损失 $O(\sqrt N)$。
+最后对两个有相同 $p+p'$ 的不同无序对，其所用的四个下标互异，
+平移 $\xi_p+\xi_{p'}$ 相同的概率至多 $1/K$。
+每次碰撞只改变常数个格子，每格至多有两份贡献。取期望后这部分也是 $O(N/K)$。
+将三种误差相加用平方和不等式就得到断言。
+
+\subsection{四边形计数}
+
+令 $z$ 为两个独立均匀的 $[0,N)$ 整数之和，与 $\xi_p$ 独立。
+以下估计对任意切分及 $a$ 均成立：
+\begin{equation}\label{eq:dm-trace}
+     \mathbb E_{\xi,z}\mathcal E(F^{(a)}(z))\ll N\Theta .
+\end{equation}
+先展开迹，四个格子为矩形的四个角。行或列相同的项至多
+$RC(R+C)$ 个，各项有界。
+对其他项，给每个格子选一个式 \eqref{eq:dm-F} 中的无序对。
+四条边互异，因为同一无序对只能出现在同一格。
+若某个端点只用一次，先平均该端点的 $\xi_p$，期望为零。
+故只须考虑每个端点度数至少为二的四边简单图，
+该图只能是一个四边形。
+
+四个角的位号满足对角和相等。于是同一对角线的两条边没有公共端点。
+否则两条边共有的端点和另两条边共有的端点两倍相等，矛盾。
+所以适当标记后四个等式为
+\[
+ \begin{array}{ll}
+        r+c=p_1+p_2+z,&r+c'=p_1+p_4+z,\\
+        r'+c=p_3+p_2+z,&r'+c'=p_3+p_4+z .
+ \end{array}
+\]
+因此 $p_1-p_3=r-r'$，$p_2-p_4=c-c'$。
+任一组这样选好的位置至多有一个 $z$，选中概率至多 $1/N$。
+
+对有限整数集 $A$ 写 $D_A(d)=\#\{(x,y)\in A^2:x-y=d\}$。
+由二项和表示次数有界，
+\[
+     \sum_d D_P(d)^2
+       =\#\{(x,y,u,v)\in P^4:x+v=y+u\}
+                        \le4|P|^2\ll N .
+\]
+而 $\sum D_{\mathcal R}^2\le R^3$，$\sum D_{\mathcal C}^2\le C^3$。
+从而非退化矩形的总贡献至多为
+\[
+     \frac{O(1)}{N}
+       \left(\sum_d D_P(d)D_{\mathcal R}(d)\right)
+       \left(\sum_d D_P(d)D_{\mathcal C}(d)\right)
+       \ll (RC)^{3/2}\ll N\Theta .
+\]
+这证明式 \eqref{eq:dm-trace}，没有使用行列下标连续。
+
+\subsection{使所有切分同时成立}
+
+需要从期望得到同一组 $\xi_p$。下述简单的布尔多项式矩估计便足够。
+若 $B$ 是独立均匀符号 $\pm1$ 上非负的多项式，次数至多为 $D$，
+则对整数 $b\ge2$ 有
+\begin{equation}\label{eq:dm-hyper}
+                \|B\|_{2b}\le(2b-1)^{D/2}\,3^D\|B\|_1 .
+\end{equation}
+先证一般实多项式的 $\|B\|_{2b}\le(2b-1)^{D/2}\|B\|_2$。
+对单个符号，
+\[
+ \tfrac12\big((x+y)^{2b}+(x-y)^{2b}\big)
+                \le(x^2+(2b-1)y^2)^b .
+\]
+按偶次项比较，有 $\binom{2b}{2j}/\binom bj\le(2b-1)^j$，
+逐项相除即可。把 $B$ 写成 $X+\sigma Y$，$\sigma$ 为最后一个符号，
+则 $\|B\|_{2b}^2\le\|X\|_{2b}^2+(2b-1)\|Y\|_{2b}^2$，
+对变量个数归纳，因 $Y$ 次数低一即得结果。
+再用 $\|B\|_2\le\|B\|_1^{1/3}\|B\|_4^{2/3}$ 得式 \eqref{eq:dm-hyper}。
+
+对固定的切分与 $a$，将
+$B(\xi)=\mathbb E_z\mathcal E(F^{(a)}(z))$
+写成每个 $\xi_p$ 的 $\log_2 K$ 个符号位的多项式。
+四个格子合计至多涉及八个 $\xi_p$，所以次数至多 $8\log_2 K$。
+取 $b=\lceil 8\log_2 N\rceil$，由式 \eqref{eq:dm-hyper} 和马尔可夫不等式，
+除概率至多 $2^{-2b}$ 外，
+\[
+                 B(\xi)\le 2^{O((\log\log N)^2)}N\Theta .
+\]
+切分共 $4N$ 种，加上所有 $a$ 也只是 $O(NK)$ 种测试。
+第一个小节中的平方误差超过 $N/\sqrt K$ 的概率又为 $o(1)$，
+故存在一组 $\xi_p$ 使这一误差不超过 $N/\sqrt K$ 且全部上述矩界同时成立。
+
+选好 $\xi_p$ 后，令 $z_1,\ldots,z_J$ 独立均匀。
+每一对和 $z$ 都服从已用的分布。对每个固定的切分，
+将上式右边乘以 $K^{110}$ 作门槛，任一对有某个 $a$ 超过门槛的概率至多 $K^{-100}$。
+把完全图的边分为至多 $2J$ 批，每批无公共端点，逐边贪心着色即可。
+一批内各对独立，因此该批至少有
+$\lceil J/\log_2 K\rceil$ 个超出门槛的对的概率至多
+\[
+                2^J K^{-100 J/\log_2 K}=2^{-99J}.
+\]
+对所有切分和批次取并仍为 $o(1)$。
+所以可选定平移，使每个切分至多有 $O(J^2/\log K)=o(J^2)$ 个坏对。
+门槛仍为 $N^{1+o(1)}\Theta$，证明了定理 \ref{thm:digitmatrix}。
+

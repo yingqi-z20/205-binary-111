@@ -1,0 +1,84 @@
+\input{preamble}
+\hypersetup{pdftitle={两种算术误差下的分拆秩与几何秩}}
+\fancyhead[L]{\small\color{graytext}两种误差下的张量比较}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{主要结果}{boxopening}
+\noindent{\color{teal}\bfseries 研究札记\enspace / \enspace 2026 年 12 月}\par
+\vspace{13pt}
+\noindent{\color{ink}\fontsize{22}{29}\selectfont\bfseries
+两种算术误差下的分拆秩与几何秩}\par
+\vspace{6pt}
+\noindent{\large\color{graytext}从有限网格上的多线性方程到 $205\cdot3^m$ 的二进制禁串}\par
+\vspace{6pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\vspace{5pt}
+
+\noindent\textbf{问题。}
+受 OpenAI 的算术张量几何 \cite{ATG} 启发，考虑逐坐标整除误差和
+弗罗贝尼乌斯范数意义下的小误差能在多大程度上降低张量的表示代价。
+本文给出一种直接在单份张量上计数的方法。下界无需假定模数是素数幂，
+也无需假定公分母和模数同底。对数均以二为底。
+
+\medskip
+\noindent\textbf{对角目标。}
+固定阶数 $k\ge2$，令 $D_N=\sum_{j=1}^N e_j^{\otimes k}$。
+若 $aD_N=Z+G+L$，其中 $a$ 是不被 $M\ge2$ 整除的整数，
+$G$ 逐项被 $M$ 整除，$HZ$ 为整数张量，
+$\|L\|_F\le\epsilon\sqrt N$，$0\le\epsilon\le\epsilon_0<1$，则
+\[
+ \operatorname{pr}_{\C} Z
+       \ \gg_{k,\epsilon_0}\ \frac{N}{1+\log H/\log(M/\epsilon)} .
+\]
+误差为零时右边取 $N$，常数为一。
+固定 $a=1$，只给公分母的位数上限时，分拆秩的界在常数倍内可以达到。
+若要求每个位置分别线性计算，我们还给出平面导线代价的匹配首项。
+
+\medskip
+\noindent\textbf{两条一般结果。}
+定理 \ref{thm:boxrank} 用收缩后零纤维的余维给出模表示的下界。
+其中一个要点是逐次选择输出坐标，可以将整数输出记录数的指数控制在余维内。
+定理 \ref{thm:robust} 用所有展平矩阵的奇异值四次矩控制复分拆秩。
+即使每项采用不同的切分，允许大系数之间任意抵消，结论依然成立。
+
+\medskip
+\noindent\textbf{对禁串问题的含义。}
+称二进制表示中不含连续三个一的数为合法数。
+第 \ref{sec:rankuse} 节给出一个应用。
+若想通过比较真实幂和同位数的合法数来排除所有反例，
+在指定的多项式次数、误差和分母范围内，所需的代价缺口不可能成立。
+我们没有证明每个正整数 $m$ 都使 $205\cdot3^m$ 的二进制表示含有 $111$，
+也没有找到反例。本文为研究推导，未经同行评议或形式化验证。
+
+\vfill
+\noindent\textbf{阅读次序。}
+第 \ref{sec:boxrank} 节和第 \ref{sec:robust} 节可分别阅读。
+第 \ref{sec:fullprice} 节将二者结合。只看具体障碍可径读
+定理 \ref{thm:fullprice}、推论 \ref{cor:full-wire} 和定理 \ref{thm:rankuse}。
+\clearpage\input{boxrank}
+\clearpage\input{robust}
+\clearpage\input{fullprice}
+\input{wireprice}
+\clearpage\input{rankuse}
+\bigskip
+\phantomsection
+\pdfbookmark[1]{文献与核查入口}{boxbib}
+\begin{thebibliography}{9}
+\small
+\input{boxbib}
+\bibitem{ChenYeNew}
+Q. Chen and K. Ye.
+\href{https://arxiv.org/abs/2605.04859}{\emph{Geometry of multilinear varieties over infinite fields and its applications}}.
+定理 1.5(a)，无限完美域上的分拆秩比较。
+
+\bibitem{VC}
+P. Vrana and M. Christandl.
+\href{https://arxiv.org/abs/1603.03964}{\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}}.
+定理 1，共享指标的渐近次秩与最小割。
+
+\bibitem{ATG}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}.
+2026 年 12 月 11 日。两种误差和几何定价的背景。
+本札记的证明不以该预印本的比较定理为前提。
+\end{thebibliography}
+\end{document}

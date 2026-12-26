@@ -1,0 +1,176 @@
+\section{合法串上的多项式相位反演}\label{sec:weyl}
+
+在完整的模 $X_m$ 检验中，一次项和二次以上的项有本质差异。
+本节先证明一个不要求模数为三的幂、也不要求系数为有理数的估计。
+记 $\|u\|_{\mathbb T}$ 为到最近整数的距离。
+
+\begin{theorem}[多项式相位的大系数判据]\label{thm:weyl}
+对固定 $d\ge2$，存在常数 $C=C_d$。
+给定实多项式 $P(y)=\sum_{i=0}^d\alpha_i y^i$ 和 $0<\rho\le1$，若
+\begin{equation}\label{eq:weyl-average}
+           \left|\frac1{\#\cS_n}\sum_{y\in\cS_n}e(P(y))\right|\ge\rho ,
+\end{equation}
+则有同一个正整数 $q\le(2/\rho)^C$ 使
+\begin{equation}\label{eq:weyl-inverse}
+                \|q\alpha_i\|_{\mathbb T}
+                      \le (2/\rho)^C\,2^{-in}\qquad(2\le i\le d).
+\end{equation}
+\end{theorem}
+
+这里 $i=1$ 不能一般地加入。例如在合法串的中部读一个比特时，
+对应的连续圆周变量通常有固定大小的非零傅里叶系数。
+更直接地，取一个长为 $n/2$ 的低段，所有小数部分都落在 $[0,6/7]$，
+故必有某个固定范围内的非零频率有固定正下界，
+这可在第 \ref{sec:monotone} 节的 $G$ 上直接看出。
+这些相位为 $a y/2^{\lfloor n/2\rfloor}$，不可能满足一次项版
+式 \eqref{eq:weyl-inverse}。
+
+\subsection{固定其余位后做差}
+
+\begin{proof}[最高次项的证明]
+取整数 $t=\lceil A_d \log_2(2/\rho)\rceil$，其中 $A_d$ 足够大，
+$K=10dt$。以下遇到 $n\le C'_d t$ 时，取足够大的 $C$，
+定理直接成立，故假设 $n$ 比这些固定倍数都大。
+
+在 $n$ 位中放一串连续小段。第一段长 $K$，其后为 $d-1$ 段长 $t$ 的小段，
+相邻两段之间留两位。第一段的起点为 $w$，其余起点为 $w_1,\ldots,w_{d-1}$，
+位号从最低位零开始。固定各段以外的数字，使条件平均的模仍至少为 $\rho$，
+这样的选择总是存在。写
+\[
+             y=C_0+2^w Y+\sum_{j=1}^{d-1}2^{w_j} Z_j .
+\]
+由于有两位间隔，不存在同时涉及两段的三连位。
+所以 $Y,Z_1,\ldots,Z_{d-1}$ 条件独立，各自在满足给定边界的合法串上均匀分布。
+每个 $Z_j$ 的取值数至少为 $\#\cS_{t-2}$，只需首尾填零。
+$Y$ 的取值数同理至少为 $\#\cS_{K-2}$。
+
+依次对 $Z_j$ 作柯西不等式，如第 \ref{sec:cubes} 节，
+取出独立副本 $Z'_j$，并在最后对 $Y$ 的平均取绝对值。
+$d-1$ 次差分后，关于 $Y$ 最高只剩一次，故有
+\begin{equation}\label{eq:weyl-diff}
+   \rho^{2^{d-1}}\le
+       \mathbb E_{\mathbf Z,\mathbf Z'}
+                  \left|\mathbb E_Y e\big(\beta\,2^u h Y\big)\right|,
+ \qquad
+ \beta=d!\alpha_d,\quad u=w+\sum_j w_j,\quad h=\prod_j(Z_j-Z'_j).
+\end{equation}
+差分中关于 $Y$ 的系数来自各个变量恰用一次的项，
+与其他所有系数无关。
+
+写 $\rho_1=\rho^{2^{d-1}}$。
+$h=0$ 的概率至多为 $(d-1)/\#\cS_{t-2}$，
+每个非零 $h$ 的概率至多为 $1/\#\cS_{t-2}$，
+只需固定除了第一个 $Z_j$ 以外的所有变量。
+当 $A_d$ 足够大时，至少有
+\[
+                  (\rho_1/4)\#\cS_{t-2}\ge2^{st/2}
+\]
+个不同的非零 $h$ 使式 \eqref{eq:weyl-diff} 中的内层模至少为 $\rho_1/2$。
+它们都满足 $|h|<2^{(d-1)t}$。
+
+\proofstep{只可能落入少数几个网格。}
+对任意给定的边界，若 $|\mathbb E_Y e(\gamma Y)|\ge\rho_1/2$，
+则 $\{\gamma\}$ 的头 $K$ 位只有 $O(1+\log(1/\rho_1))$ 次相邻变化。
+事实上，第 \ref{sec:local} 节中三个矩阵一组的范数估计
+不依赖于初末向量。从低到高，起始状态由下面两位决定，
+顶端允许的状态由上面两位决定，用标准基向量和这些状态的示性向量收缩即可。
+归一化使用刚才给出的 $\#\cS_{K-2}$ 下界。
+
+给定 $0<\epsilon<1/2$，至多 $\epsilon K$ 次变化的头 $K$ 位
+不超过 $2^{1+K H_2(\epsilon)}$ 种，其中
+$H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$。
+因 $K=10dt$，先把 $\epsilon$ 选得足够小，再增大 $A_d$，
+可能的头 $K$ 位总数严格小于 $2^{st/2}$。
+故有两个不同的 $h$ 使 $\{\beta 2^u h\}$ 的头 $K$ 位相同。
+取差得某个 $1\le b_u\le 2^{(d-1)t+1}$，使
+\begin{equation}\label{eq:weyl-pair}
+                      \|b_u 2^u\beta\|_{\mathbb T}\le 2^{-K}.
+\end{equation}
+
+\subsection*{滑动全部小段，使分母相容}
+将整串小段连同中间的间隔一起逐位移动。
+每个位置都可以重新选择外面的位，式 \eqref{eq:weyl-pair}
+却只涉及位置之和 $u$。于是 $u$ 遍历一条公差 $d$ 的等差数列，
+最小值 $u_-=O_d(t)$，最大值 $u_+=dn-O_d(t)$。
+对每个 $u$ 取分母不超过 $B=2^{(d-1)t+1}$ 的有理数 $r_u$，
+使 $\|2^u\beta-r_u\|_{\mathbb T}\le 2^{-K}$。
+那么
+\[
+             \|r_{u+d}-2^d r_u\|_{\mathbb T}\le(2^d+1)2^{-K}<B^{-2}.
+\]
+左端若非零至少为 $B^{-2}$，所以相邻两个有理数必完全相容。
+记真实误差的居中代表为 $e_u$。
+又因 $(2^d+1)2^{-K}<1$，必有 $e_{u+d}=2^d e_u$，
+从而 $|e_{u_-}|\le2^{-K-(u_+-u_-)}$。
+取 $q=d!\,2^{u_-}\operatorname{den}(r_{u_-})$，其中 $\operatorname{den}$ 表示既约分母，
+得到
+\[
+                   q\le 2^{O_d(t)},\qquad
+                   \|q\alpha_d\|_{\mathbb T}\le2^{-dn+O_d(t)} .
+\]
+这证明了最高次项的结论。只在同一组小段内比较过两个值 $h$，
+无需把不同位置的所有分母相乘。
+\end{proof}
+
+\subsection{从最高次逐次下降}
+\begin{proof}[定理 \ref{thm:weyl} 的证明]
+若 $d=2$ 已证。一般地，写
+$\alpha_d=p/q+\beta'$，其中 $q$ 和 $2^{dn}|\beta'|$
+都不超过 $(2/\rho)^{O_d(1)}$。
+在整数 $y$ 上，$e(py^d/q)$ 为 $q$ 周期函数，可以展成线性相位，
+傅里叶系数绝对值之和至多为 $\sqrt q$。
+另一方面，$e(\beta' y^d)$ 在 $0\le y<2^n$ 上等于
+\[
+          g(y/2^n),\qquad
+          g(z)=e\big(2^{dn}\beta'\min(z,2-z)^d\big)
+             \quad(0\le z\le2),
+\]
+将 $g$ 以二为周期延拓。
+它连续、分段光滑，且 $|g'|\le 2\pi d\,2^{dn}|\beta'|$。
+对导数用帕塞瓦尔等式，再用 $\sum_{j\ne0}j^{-2}<\infty$
+和柯西不等式，得 $g$ 的傅里叶系数绝对值之和
+为 $(2/\rho)^{O_d(1)}$。绝对收敛的傅里叶级数逐点等于该函数。
+
+因此原相位可以写成若干低一次的相位之和，系数绝对值之和至多为
+$(2/\rho)^{O_d(1)}$，各相位中除一次项外，剩下各次的系数都没有改变。
+至少一项的平均模不小于 $(\rho/2)^{O_d(1)}$。
+应用归纳假设，再把所得分母与 $q$ 相乘，便得同时的式 \eqref{eq:weyl-inverse}。
+\end{proof}
+
+\begin{corollary}[任意整数模数的衰减]\label{cor:weyl}
+假设 $\alpha_2,\ldots,\alpha_d$ 都是有理数，最小正公分母为 $Q$，
+一次项和常数项任意。存在仅依赖 $d$ 的 $c_d>0$ 使式 \eqref{eq:weyl-average}
+的左端至多为
+\begin{equation}\label{eq:weyl-decay}
+                  2\left(\min\{Q,2^{2n}/Q\}\right)^{-c_d}.
+\end{equation}
+如果最高次系数的既约分母为 $q_d$，则还可以单独用
+$2(\min\{q_d,2^{dn}/q_d\})^{-c_d}$ 作上界，低次系数允许为实数。
+\end{corollary}
+\begin{proof}
+将平均模代入 $\rho$。若为零无须证明。
+在式 \eqref{eq:weyl-inverse} 中，若有某个 $q\alpha_i$ 不是整数，
+则其到最近整数的距离至少为 $1/Q$，因而
+$(2/\rho)^C\ge2^{2n}/Q$。若全是整数，则 $(2/\rho)^C\ge Q$。
+只用最高次项时将 $2n$ 换成 $dn$ 即得。
+\end{proof}
+
+例如 $Q$ 在 $2^{\epsilon n}$ 和 $2^{(2-\epsilon)n}$ 之间时，
+式 \eqref{eq:weyl-decay} 指数衰减。对 $y=A+2^b v$ 的替换，若 $Q$ 为奇数，
+各非线性项的最小公分母不变。这是因为各非线性系数的变换矩阵为三角矩阵，
+对角元是二的幂，故模 $Q$ 可逆。
+这个性质对于限制最高、最低数位和附加任意线性相位特别有用。
+
+\begin{remark}
+上述反演也适用于别的数字集，只要具有本证明中的两条性质。
+第一，可以在任意一小串相隔固定长度的位置块上，
+固定其余位后得到独立的各块，每个长 $t$ 的块有指数多个等概率取值。
+第二，对每个可实现的固定边界，长 $K$ 的块上
+线性相位的平均模至多为 $C\exp(-cD)$，
+这里 $D$ 是频率头 $K$ 位的变化数。
+取固定基数时也可把变化数换为坏的相邻数码对个数，
+只需坏数码对很少的频率前缀总数为 $2^{o(K)}$，
+具体要求是坏对比例趋零时前缀数的指数增长率也趋零。
+本节只在二进制禁串 $111$ 上使用此结论。
+有关带数位限制的外尔和的其他模型，参见 \cite{WeylDigital}。
+\end{remark}

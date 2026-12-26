@@ -1,0 +1,161 @@
+\section{多线性收缩的几何秩与整除误差}\label{sec:boxrank}
+
+下面的方法同时使用三种信息，即有理分拆秩、逐坐标的同余和收缩后的实数大小。
+关键是把整个多线性方程改成少量逐次选择的标量方程。
+即使输出维数比秩大很多，也只需记录和秩一样多的整数。
+以下对数均取二为底。
+
+令 $k=d+1\ge2$。一个 $k$ 阶张量 $T$ 可以看成收缩前 $d$ 组变量的向量值映射
+\[
+ T(x_1,\ldots,x_d)\in\C^{n_k},\qquad x_i\in\C^{n_i},\quad
+                   n=\sum_{i=1}^d n_i .
+\]
+这里用双线性配对，不作复共轭。记
+\[
+       c(T)=\operatorname{codim}_{\C^n}
+           \{(x_1,\ldots,x_d):T(x_1,\ldots,x_d)=0\}.
+\]
+称它为几何秩，下文总在复数域上计算，除非另有说明。
+分拆秩 $\operatorname{pr}_{K_0}$ 则指在域 $K_0$ 上表示为若干个
+跨某一非平凡二分的外积之和所需的最少项数，二分可随项改变。
+两个概念间的经典不等式是
+\begin{equation}\label{eq:grpr}
+ c(T)\le\operatorname{pr}_{\C} T\le (2^d-1)c(T).
+\end{equation}
+左边对每一项选取不含最后一组变量的因子并令其为零，使用维数定理即可。
+右边用 Kazhdan、Lampert 与 Polishchuk \cite{KLP} 定理 A.1。
+对有理张量，另记 $C_k'$ 为
+$\operatorname{pr}_{\Q}T\le C_k'\operatorname{pr}_{\C}T$
+的一个常数，它存在是因弱零点定理与 Chen、Ye \cite{ChenYeNew} 定理 1.5(a)。
+下一个主不等式本身完全不使用这两条比较。
+
+\begin{theorem}[收缩与取整]\label{thm:boxrank}
+给定正整数 $H,M$，允许 $M=1$。设 $HZ$ 是整数张量且 $T-Z$ 逐坐标属于
+$M\Z$。若 $c=c(T)\ge1$，$R=\operatorname{pr}_{\Q}Z$，则有
+\begin{equation}\label{eq:boxrank}
+ \boxed{\qquad
+    d R\log(HM)\ \ge\
+       c\log\frac{M\sqrt c}{\|T\|_F}-C_k c .
+ \qquad}
+\end{equation}
+$C_k$ 只依赖阶数，特别是与各组输入、输出的维数无关。
+\end{theorem}
+
+\subsection{在足够多的长方体上同时满足两类条件}
+
+先给一个有限概率空间的事实。设 $X$ 有有限分布，被分成至多 $A$ 种颜色，
+$Y$ 与之独立。设关于 $(X,Y)$ 的某一事件 $E$ 的概率至少为 $\delta>0$。
+独立同分布地另取 $X'$。则以至少 $\delta^4/(16A)$ 的概率，
+$X,X'$ 同色且
+\begin{equation}\label{eq:goodpair}
+    \mathbb P_Y\{(X,Y),(X',Y)\text{ 均属于 } E\}\ge\delta^2/2 .
+\end{equation}
+事实上，先按原概率选颜色，再从该色条件分布独立取两次。
+用两次柯西不等式，或对给定颜色及 $Y$ 的条件概率取平方，
+左边随机量的期望至少为 $\delta^2$。故达到 $\delta^2/2$ 的概率至少为 $\delta^2/2$。
+总质量小于 $\delta^2/(4A)$ 的各颜色合计不足或等于 $\delta^2/4$。
+在其余颜色上改回独立取样，同色对的概率至少还保留 $\delta^2/(4A)$ 倍，即得结论。
+
+\begin{lemma}[全部顶点留在好集合内]\label{lem:goodcorners}
+令 $X_i$ 是相互独立的有限支撑整数向量，$1\le i\le d$。
+设 $E$ 在乘积分布中概率至少为 $1/2$。令 $A$ 为整数 $k$ 阶张量，
+$\operatorname{pr}_{\Q} A\le R$，$K\ge1$ 是整数。
+每组独立取一份副本 $X_i'$，记 $U_i=X_i-X_i'$。则以至少
+$b_k K^{-R}$ 的概率，下列两件事同时成立，其中 $b_k>0$ 只依赖 $k$。
+\begin{enumerate}
+ \item 任意将部分或全部 $X_i$ 换为 $X_i'$，结果仍在 $E$ 内。
+ \item $A(U_1,\ldots,U_d)\in K\Z^{n_k}$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+取有理分拆分解。对每一项选取不含最后一组变量的那一半，
+把它视为一个多线性型，按所含变量的最大组号分到 $1,\ldots,d$。
+设分到第 $i$ 组的有 $r_i$ 个，则 $\sum_i r_i\le R$。
+
+依次选取 $X_i,X_i'$。此前已经选定的各对差向量还各记着一个
+模 $K$ 的整数提升 $\widetilde U_j$。
+将这些提升代入本组 $r_i$ 个型，得到关于第 $i$ 组的有理齐次线性方程。
+其共同整数解构成秩至少为 $n_i-r_i$ 的饱和子格，
+由整数初等因子定理，它的基可扩充为整格的一组基。
+故模 $K$ 后的像在 $(\Z/K\Z)^{n_i}$ 中指数至多为 $K^{r_i}$。
+用这个像的陪集给可能的 $X_i$ 着色。
+同色便可选 $\widetilde U_i\equiv U_i\bmod K$，使本组各型在有理数上严格为零。
+
+将剩余变量中能同时延续前面所有顶点的集合用作新事件，应用
+\eqref{eq:goodpair}。每步只将相对密度下限由 $\delta$ 降至 $\delta^2/2$，
+而所取对的概率至少是一个只依赖 $k$ 的正常数乘 $K^{-r_i}$。
+最后一步剩余变量为空，正密度即表示所有顶点均成立。
+对各步概率相乘即得下界。在提升上每个分拆项的所选因子都是零，
+所以 $A(\widetilde U_1,\ldots,\widetilde U_d)=0$。
+因 $A$ 本身是整数张量，回到原差向量后第二项成立。
+这里从未对有理分拆的单独一项取模。
+\end{proof}
+
+\subsection{自适应地记录整数输出}
+
+\begin{lemma}[只记录余维个整数]\label{lem:adaptiveint}
+令 $P:\C^n\to\C^l$ 为次数至多 $d\ge1$ 的多项式映射，
+每个非空纤维的余维至少为 $c\ge1$。
+给定每个坐标各有 $B$ 个取值的笛卡儿积 $\mathcal B$，其中的点满足
+\[
+              P(x)\in\Z^l,\qquad \|P(x)\|_2\le D\sqrt c
+\]
+的个数至多为
+\begin{equation}\label{eq:adaptivecount}
+       \big(Cd(1+D)\big)^c B^{n-c}.
+\end{equation}
+$C$ 是绝对常数，特别地不包含输出坐标数 $l$。
+\end{lemma}
+
+\begin{proof}
+使用仿射代数集次数的两个基本性质。不可约簇 $V$ 上一个非常数多项式
+的任一非空等值集，所有不可约分支都降一维，次数之和至多为
+$\deg V$ 乘多项式的次数。这由主理想定理和射影闭包上的贝祖不等式
+\cite{BezoutGrid} 得出。并且
+$|V\cap\mathcal B|\le(\deg V) B^{\dim V}$。
+后者按维数归纳，零维情形显然，否则取一个在 $V$ 上非常数的坐标，
+对它的 $B$ 个可能值应用前一性质及归纳假设。
+
+从整个 $\C^n$ 开始。在每个当前的不可约簇上，只要还没降满 $c$ 维，
+必有 $P$ 的一个分量非常数，否则该簇就在某个纤维中。
+按固定规则选一个这样的分量，记录它取的整数值并切成相应的等值集。
+在新得到的每个不可约分支上继续。每条路径上所选分量互不重复，
+因为此前的分量已经是常数。因此所记录的 $c$ 个整数有平方和至多 $D^2c$。
+
+固定一条整数记录，\emph{不固定分量的编号}。
+沿着它继续所有相应的不可约分支，第 $j$ 步后次数总和至多为 $d^j$。
+这一步同时容许不同分支使用不同的分量。末端的网格点总数至多为
+$d^c B^{n-c}$。整数记录数至多为
+\[
+ \exp(c)\left(\sum_{a\in\Z}\exp(-a^2/(1+D)^2)\right)^c
+       \le (C(1+D))^c .
+\]
+两者相乘即证。特别是不用为所选分量的编号再付出 $\binom lc$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:boxrank} 的证明]
+$T$ 的每个非空纤维余维均至少为 $c$。事实上固定前 $d-1$ 组变量，
+关于余下的一组的方程是线性的，有解时的解空间维数等于齐次解空间维数。
+按此线性映射的秩分层，用纤维维数定理即可。也可在每个非零的秩阶子式上
+直接解出主元，余下变量自由，非零右边还可能附加相容性条件。
+
+取正整数 $B$，将前 $d$ 组变量的每一坐标独立均匀取自
+$\{-B,\ldots,B\}$。因各坐标均值为零，方差不超过 $B^2$，有
+\[
+ \mathbb E\|T(X_1,\ldots,X_d)\|_2^2\le B^{2d}\|T\|_F^2 .
+\]
+以收缩所得范数不超过 $2B^d\|T\|_F$ 为好事件。
+对 $A=HZ$、$K=HM$ 使用引理 \ref{lem:goodcorners}。
+由多线性展开和 $T-Z\in M\Z^{\rm format}$，以至少 $b_k(HM)^{-R}$ 的概率，
+\[
+ \frac{T(U_1,\ldots,U_d)}M\in\Z^{n_k},\qquad
+ \left\|\frac{T(U_1,\ldots,U_d)}M\right\|_2
+               \le 2^{d+1}B^d\|T\|_F/M .
+\]
+令 $B=\lfloor(M\sqrt c/\|T\|_F)^{1/d}\rfloor$。若 $B<1$，结论平凡。
+否则右边至多为 $2^{d+1}\sqrt c$。
+固定任意一组 $X_i'$ 后，将引理 \ref{lem:adaptiveint} 用于平移后的网格。
+只对无条件独立的 $X_i$ 计数，再对 $X_i'$ 平均，可知上式概率至多为
+$(C_k''/(2B+1))^c$。结合两界、取对数并注意 $c\ge1$，得到式 \eqref{eq:boxrank}。
+\end{proof}

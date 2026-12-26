@@ -1,0 +1,7 @@
+bits=6 d=5 state=0 letters=44 edges=8026 extra=990 terms=7945740 T=1712304
+bits=6 d=5 state=1 letters=37 edges=4242 extra=703 terms=2982126 T=749398
+bits=6 d=5 state=2 letters=24 edges=1504 extra=300 terms=451200 T=98280
+state=0 ordered=59220 ratios=1712304 max<=1321501/10^6
+state=1 ordered=30691 ratios=749398 max<=1321411/10^6
+state=2 ordered=10466 ratios=98280 max<=1321421/10^6
+Six-bit inequality verified.

@@ -1,0 +1,396 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=21pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor,fancyhdr,needspace}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{153148}
+\definecolor{pine}{HTML}{00675B}
+\definecolor{muted}{HTML}{4D6677}
+\hypersetup{colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,
+ pdftitle={改变一个三进位需要改动多少个二进制位},pdfauthor={205 问题研究笔记}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus .6pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},beforeskip=13pt,afterskip=7pt},
+ subsection={format=\raggedright\large\bfseries\color{pine},beforeskip=10pt,afterskip=4pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{}{\color{navy}\bfseries}{\enspace}{0pt}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}205 问题\enspace /\enspace 三进逼近与数位}
+\fancyhead[R]{\small\color{muted}改变一位的代价}
+\fancyfoot[L]{\small\color{muted}研究笔记\enspace $\cdot$\enspace 2026 年 12 月}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\nu_3}
+\renewcommand{\refname}{参考文献}
+\newcommand{\xx}{\boldsymbol x}
+\newcommand{\yy}{\boldsymbol y}
+\newcommand{\zz}{\boldsymbol z}
+\newcommand{\ordG}{\nu_{\mathrm G}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\overline{\mathbb Q}_3}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\lb}{\log_2}
+\newcommand{\wt}{\operatorname{wt}_{\pm}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\val}[1]{[#1]_2}
+\newcommand{\obs}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bbin}{\operatorname{bin}}
+\newcommand{\ep}{\mathrm e}
+\begin{document}
+\begin{center}
+{\fontsize{18.5}{27}\selectfont\bfseries\color{navy}改变一个三进位需要改动多少个二进制位}\par
+\vspace{4pt}
+{\large\color{pine}任意代表、可重叠改动和项数增长时的三进重数}
+\end{center}
+
+希望对每个模 $3^k$ 的余数选择一个二进制不含 $111$ 的代表时，
+一种想法是让三进位的每次变更只影响很少的二进制位。
+本文给出这种方法的统一限制。即使完全取消二进制禁串条件，限制仍然成立。
+
+\section{代表系统的逐项限制}
+
+固定 $A\ge0$。设 $k\to\infty$，代表允许使用的二进制位数为 $n\le k(\lb k)^A$。
+对整数 $z\ne0$，以 $\wt(z)$ 表示写成若干个 $\pm 2^e$ 之和所需的最少项数，
+其中 $e\ge0$。这是比通常的二进制重量更宽松的度量。例如 $2^{100}-1$ 的有符号重量只有二。
+记 $\ord$ 为 $3$ 的重数，$\ord(0)=+\infty$。
+
+\begin{theorem}[几乎每个三进位都要付出的代价]\label{th:main}
+任取 $0<\epsilon<1$。存在集合 $T_k\subseteq\{0,\ldots,k-1\}$，
+$|T_k|=k-o(k)$，使以下结论对所有 $t\in T_k$ 同时成立。
+\begin{enumerate}
+\item 任意整数 $z$ 若 $0<|z|<2^n$，$\ord(z)=t$，就有
+\[
+                             \wt(z)>(\lb k)^{1-\epsilon}.
+\]
+\item 若 $x,y$ 是任意两个 $n$ 位以内的非负整数，它们模 $3^k$ 的三进制表示
+从低位起第一次不同的位号为 $t$，则补齐前导零后
+\[
+           \Ham\big(\bbin(x),\bbin(y)\big)
+                   \ \ge\ \wt(x-y)>(\lb k)^{1-\epsilon}.
+\]
+\item 在两字的逐位差中，取值为常数 $1$ 或 $-1$ 的极大连续段至少有
+$\tfrac12(\lb k)^{1-\epsilon}$ 段。
+\end{enumerate}
+$T_k$ 可只依赖 $A,\epsilon,k$，且对每个固定 $B>0$ 有 $k-|T_k|=o(k/(\lb k)^B)$。
+\end{theorem}
+
+这里的位号从零开始。特别地，只改变一个三进位、保留其余三进位不动时，
+不管原输入是什么，也不管两次如何从所有同余代表中挑选，改动量下界都相同。
+这就排除了让每个三进位只控制常数个二进制位的构造。即使各位控制的区域可以任意重叠，
+结论仍适用。第 \textup{3} 项也排除了只作常数次整段同向翻转的办法。
+
+证明的关键是允许带符号二次幂的项数随字长增长。
+前篇《稀疏二进制和的三进重数只有多对数种》在固定项数时给出更精确的估计，
+其中的常数依赖项数。本文只在固定的小分支数上用到前篇的估计，
+对大分支数另用一个初等行列式界。完全不用前篇时也能得到定理 \ref{th:main} 中
+将 $1-\epsilon$ 换成任意 $0<\gamma<\log_3 2$ 的版本。
+
+\section{重数集合的定量界}
+
+取 $N\ge2$，$L=2+\lceil\lb N\rceil$，整数 $d\ge1$。
+给定一个非空有限表 $\cc\subset\Q_3^\times$，$|\cc|=M$，表内元素可以随 $N$ 改变。
+令 $\obs$ 表示下列和的所有有限重数
+\[
+             \sum_{i=1}^s c_i 2^{e_i},\qquad
+       1\le s\le d,\quad c_i\in\cc,\quad e_i\in\{0,\ldots,N\}.
+\]
+允许位号重复。固定整数 $K\ge1$，记
+\[
+                  p=p_K=\frac{\log(2K+1)}{\log(K+1)}>1.
+\]
+\begin{theorem}[增长项数]\label{th:count}
+有常数 $C_K$，使每段包含 $N$ 个连续整数的区间 $I$ 都满足
+\begin{equation}\label{eq:count}
+             |\obs\cap I|
+              \ \le\ N(dML)^{C_K}\,
+                   2^{-(\lb N)/d^{p_K}} .
+\end{equation}
+$K=1$ 时只需本文内的初等论证。取任意固定的大 $K$，指数 $p_K$ 可任意接近一。
+\end{theorem}
+
+\begin{proof}[由定理 \ref{th:count} 推出定理 \ref{th:main}]
+若 $0<|z|<2^n$ 且 $\wt(z)=s$，最短表示中没有两项位号相同，
+否则可相消或合并。设最高位号为 $E$，则
+\[
+         |z|\ge2^E-\sum_{i=1}^{s-1}2^{E-i}=2^{E-s+1},
+\]
+所以 $E<n+s$。取 $d=\lfloor(\lb k)^{1-\epsilon}\rfloor$，
+$N=\lceil k(\lb k)^A\rceil+d$，$\cc=\{-1,1\}$，$I=[0,N)\cap\Z$。
+固定足够大的 $K$ 使 $(1-\epsilon)p_K<1$。
+于是 $(\lb N)/d^{p_K}$ 至少是 $\lb k$ 的某个固定正次幂，
+压过 \eqref{eq:count} 中所有多对数因子。
+从 $0,\ldots,k-1$ 中删去 $\obs$ 内的位号，即得第 \textup{1} 项和例外集估计。
+第 \textup{2} 项由 $\ord(x-y)=t$ 及逐位作差立即得到。
+每段同向改动 $[a,b)$ 对应 $\pm(2^b-2^a)$，故也有第 \textup{3} 项。
+只取 $K=1$ 时，$1/p_1=\log_3 2$，同理得到所述初等版本。
+\end{proof}
+
+\section{一次合并要记录多少个相对位号}
+
+给定 $a\ge2$ 个固定非零三进系数 $c_i$，
+写 $S_J=\sum_{i\in J} c_i 2^{e_i}$，$S=S_{[a]}$。
+本节要求各真非空子和非零，并且
+\begin{equation}\label{eq:gap}
+       \ord(S)\ge D+\max_{\varnothing\ne J\subsetneq[a]}\ord(S_J),\qquad D>0.
+\end{equation}
+只计相对位置，即所有 $e_i-e_1$ 的组合。各 $e_i$ 均在 $[0,N]$ 内。
+
+\begin{lemma}[任意项数的初等界]\label{lem:cell}
+满足 \eqref{eq:gap} 的相对位置数至多为
+\begin{equation}\label{eq:crude}
+       \big(C a^C\max(1,N/D)\big)^{a-1}
+\end{equation}
+其中 $C$ 为绝对常数。该界不依赖给定系数的高度。
+\end{lemma}
+\begin{proof}
+若 $D<10a\lb(2a)$，对各差直接用 $2N+1$ 种选择就够了。
+否则令 $w=\lfloor D/(4a)\rfloor$。
+按 $e_i-e_1$，$2\le i\le a$，把 $[-N,N]$ 划成每段至多 $w$ 个整数的小段。
+指定各差所在段，共有不超过 $(C a\max(1,N/D))^{a-1}$ 种方式。
+把每段左端对应的二次幂吸收到系数中，再消去 $2^{e_1}$，
+变量成为 $2^{u_i}$，$0\le u_i<w$，其中 $u_1=0$。
+
+在同一段组合中，以所有可能的 $(2^{u_1},\ldots,2^{u_a})$ 为行。
+这些行的有理秩小于 $a$。
+事实上，把系数的最低重数归一化为零，取一个单位系数所在列，用相应线性组合替换它，
+则行列式只乘以一个三进单位。新列每项重数至少为 $D$。
+但原整数行列式的绝对值至多 $a!2^{aw}<3^D$，故只能为零。
+
+于是有一个非平凡整数关系 $\sum b_i2^{u_i}=0$ 在整组上成立。
+在任何一行中，取绝对值最大的项与次大项，两者之比介于一和 $a-1$ 之间。
+指定这两个下标后，$u_i-u_j$ 只可能取至多 $2+\lb a$ 个整数值。
+因此全组可按一对下标及其确切差值分成至多 $a^2(2+\lb a)$ 类。
+在每一类内，将对应两项合成一项，保留其中一个指数。若仅余一项即已完成。
+否则新系数非零，且合并后的真子和也是原真子和。重数差仍至少为 $D$，
+归一化后的指数仍在 $[0,w)$ 内。
+故可重复同一秩论证，至多 $a-1$ 次后得到所有相对位置。
+这给出 \eqref{eq:crude}。
+\end{proof}
+
+\step{固定小项数的加强}
+若 $2\le a\le K$，前篇的定理 1 给出一个只依赖 $K$ 的整数 $b_K$，使
+\begin{equation}\label{eq:small}
+       D\ge L^{b_K}\quad\Longrightarrow\quad
+       \text{相对位置数}\le L^{b_K}.
+\end{equation}
+可约定 $b_K\ge1$。$K=1$ 时不用 \eqref{eq:small}，可取 $b_1=1$。
+这里 $c_i$ 允许是先前合并出来的整组读数，这正是需要系数一致性的原因。
+
+\section{子和的分层}
+
+固定 $t\in\obs\cap I$ 和给出它的一组项。我们先构造一棵树，然后从树中截取一个足以描述
+$t$ 的部分。最终记录的信息量将严格小于直接写出 $t$ 在 $I$ 中的位置所需的信息量。
+
+\step{按重数递归分组}
+可先丢弃部分项，使总和重数仍为 $t$，每个真非空子和的重数都严格小于 $t$。
+事实上若有真子和重数恰为 $t$ 就保留它，若严格大于 $t$ 就保留其补和。
+用所得项作树根所含的项。
+
+对任一节点 $U$，记所含项之和的重数为 $t_U$。
+递归保持该节点的每个真非空子和重数都小于 $t_U$。
+单项就是叶子。对非叶节点，令 $s_U$ 是其所有真非空子和的最大重数。
+把该节点的项分为若干组，使每组重数至少为 $s_U$ 且按包含关系极小。
+可先选一个达到 $s_U$ 的真子集，再在其中选极小组，删去后在剩余项中继续。
+因 $t_U>s_U$，每次剩余和仍被 $3^{s_U}$ 整除，即重数至少为 $s_U$。
+至少有两组，每组为真子集，所以每组重数恰为 $s_U$。这些组就是子节点。
+各子节点有同样的递归性质。所有出现的重数都是有限整数。
+
+\step{略去重数增幅过小的节点}
+记 $\delta_U=t-t_U$，对非叶节点再记 $W_U=t-s_U\ge1$。
+在原树上保留全部叶子，以及满足
+\begin{equation}\label{eq:retain}
+           t_U-s_U\ge W_U/(d+1)
+\end{equation}
+的非叶节点。根一定保留。把每个其余节点略去，让其子节点直接接到上面最近的保留节点。
+此后所说的父子均指这棵新树。若 $J$ 是 $U$ 的子节点，则
+\begin{equation}\label{eq:parent}
+                    W_U\le \delta_J\le \ep W_U,\qquad \ep=\exp(1).
+\end{equation}
+这里把 $\ep$ 记为自然对数的底。原树中每走一步，下一个节点的 $\delta$ 就等于
+上一个节点的 $W$。被略去的节点满足 $W<(1+1/d)\delta$，
+而一条路径经过的节点不超过 $d$ 个，故有 \eqref{eq:parent}。
+此外，对新树的非叶节点 $U$，其任意一部分子节点的和仍是原来该节点的真子和
+（取非空、非全部），重数至多为 $s_U$。
+当已知各子节点内部的指数相对位置时，把其第一项的二次幂提出，所得系数非零且已知。
+于是跨子节点的合并符合 \eqref{eq:gap}，可取 $D=W_U/(d+1)$。
+
+\step{尺度标记与截断}
+置 $m=\lceil\lb N\rceil$，$V=2^m$，给非叶节点标上
+\[
+                h_U=\max\{0,\lfloor\lb(V/W_U)\rfloor\}.
+\]
+从根向下这些标记不增。若 $h_U>0$，
+则 $V2^{-h_U-1}<W_U\le V2^{-h_U}$。
+当 $h_U=0$ 时仍有 $W_U>V/2$，允许 $W_U$ 远大于 $V$。
+设
+\begin{equation}\label{eq:H}
+               H=m-\lceil\lb(4(d+1)L^{b_K})\rceil .
+\end{equation}
+若 $H\le0$，增大 \eqref{eq:count} 中的常数即可由平凡界 $N$ 得证。
+以下设 $H\ge1$。
+
+若所有标记都小于 $H$，保留整棵新树。否则在 $h_U\ge H$ 的节点中取一个最深的，
+从它的任一子节点开始只保留这个子树。把所选树的根记为 $U_0$。
+给每个节点 $J$ 指定一个入口数 $g_J$，通常是父节点的 $h$，对 $U_0$ 则置 $g_{U_0}=H$。
+有以下两点。
+\begin{enumerate}
+\item 树内每个非叶节点的 $h_U<H$，故 $W_U/(d+1)\ge L^{b_K}$。
+当一个节点的子节点数不超过 $K$ 时，可以使用 \eqref{eq:small}。
+\item 若已知 $t_J$ 及 $g_J$，则 $t$ 至多有 $4 V 2^{-g_J}$ 种选择。
+$g_J>0$ 时由 \eqref{eq:parent} 有 $0\le t-t_J\le\ep V2^{-g_J}$。
+这也包括截取子树的根，若未截取则 $t=t_{U_0}$。
+$g_J=0$ 时用 $t\in I$ 即可。
+\end{enumerate}
+
+\section{计数证明}
+
+\step{记录一个子树}
+在每个节点给其子节点任意排好顺序，以第一片叶子的指数为基准。
+一个子树只需记录各叶子的系数及全部指数的相对位置，即可恢复顶点重数，
+因为平移指数不改变重数。
+
+具体地，取
+\[
+                B=\lceil C'_K\lb(2dML)\rceil
+\]
+为充分大的整数。给子树顶点 $J$ 定义记录长度的上界 $C_J$。
+叶子取 $C_J=B$。若 $U$ 的子节点数为 $a\ge2$，取
+\begin{equation}\label{eq:cost}
+       C_U=\sum_{J\text{ 为子节点}} C_J
+            +(a-1)\big(B+\mathbf1_{a>K}h_U\big).
+\end{equation}
+先按前序记录节点类型、子节点数和非叶节点的标记，叶子另记系数下标，
+再按后序记录各个合并所需的相对位号选择。结构和标记所需的每节点开销为
+$O(\log(2dML))$ 位。
+对 $a\le K$ 的合并，由 \eqref{eq:small}，只需 $O_K(\log L)$ 位。
+对 $a>K$ 的合并，因 $N/D\le 2(d+1)2^{h_U}$，引理 \ref{lem:cell}
+给出的位数至多为
+\[
+                    (a-1)\big(h_U+O(\log(2d))\big).
+\]
+使用引理时以 $D=V2^{-h_U-1}/(d+1)$ 作为统一下界即可，
+所以解码时无须预知真实的 $W_U$。这里的记录是有限集合的计数方法，
+可按字典序列出允许的相对位置，不要求能有效访问任意三进常数。
+取大 $C'_K$ 后这些位数都包含在 \eqref{eq:cost} 中。
+
+\step{选择最省的一个子树}
+写 $G=\max_J (g_J-C_J)$，$G'=\max(G,B)$。
+下面证明
+\begin{equation}\label{eq:gain}
+                     G\ge H/d^p-5B .
+\end{equation}
+设 $D_J=C_J+(G'+B)/2$，以 $l_J$ 表示 $J$ 下的叶子数。我们断言
+\begin{equation}\label{eq:potential}
+                 D_J\le \frac{G'+3B}{2}\,l_J^p .
+\end{equation}
+叶子恰好取等。若 $a\le K$，由 $G'\ge B$ 得 $D_U\le\sum D_J$，故归纳成立。
+若 $a>K$，由 $h_U\le G'+\min C_J$，得到
+\[
+                D_U\le\sum D_J+(a-1)\min D_J .
+\]
+对任意正数 $l_1,\ldots,l_a$ 有
+\begin{equation}\label{eq:power}
+       \sum_j l_j^p+(a-1)(\min_j l_j)^p\le\left(\sum_j l_j\right)^p
+                           \qquad(a\ge K+1).
+\end{equation}
+除以最小值的 $p$ 次幂后，右侧减去第一项之和在每个变量上单调增加，
+故只需 $a^p\ge2a-1$。在 $a=K+1$ 取等，其后由 $x^p$ 的凸性及 $1^p=1$ 即得。
+于是 \eqref{eq:potential} 对所有节点成立。
+
+用在根上，有 $H\le C_{U_0}+G'\le (G'+3B)d^p$。
+另一方面取任一叶子得到 $G\ge-B$，故 $G'\le G+2B$。这就证明了 \eqref{eq:gain}。
+
+\step{只写一次重数}
+取达到 $G$ 的节点 $J$。先记 $g_J$，再写下该子树，
+最后记录 $t$ 在候选表中的下标。最后一项由第四节第二点至多需要 $m-g_J+2$ 位。
+总位数不超过
+\[
+             m-G+O(\log(2m))
+                     \le m-\frac{m}{d^p}+O_K(\log(2dML)).
+\]
+使用固定长度的节点头部即可从前序记录读出整棵子树，再按标记确定后序位数，
+所以无需额外指定被截掉的树或节点在其中的位置。
+即使将长度不超过上界的全部二进制字都计入，也只增加常数因子。
+因 $N\le V<2N$，得到 \eqref{eq:count}。定理 \ref{th:count} 证毕。\hfill$\square$
+
+\section{可以排除哪些逐位构造}
+
+设任意映射
+\[
+       F:\{0,1,2\}^k\longrightarrow\{0,1\}^n,\qquad
+       \val{F(a)}\equiv\sum_{t=0}^{k-1}a_t 3^t\pmod{3^k},
+\]
+其中 $[w]_2$ 是二进制字 $w$ 的值。可要求输出全部合法，也可不要求。
+固定 $0<\epsilon<1$，以下仍假设 $n\le k(\lb k)^A$。
+由定理 \ref{th:main}，对任意 $a$ 及每个 $t\in T_k$，
+把 $a_t$ 改成另外两个值中的任一个时，至少有 $(\lb k)^{1-\epsilon}$ 个输出位改变。
+
+\begin{corollary}[输入依赖与读位次数]\label{co:depend}
+若第 $i$ 个输出位只依赖 $r_i$ 个输入位，则
+\[
+             \sum_{i=1}^n r_i \ge (k-o(k))(\lb k)^{1-\epsilon}.
+\]
+若用单独的自适应算法查询输入位并给出每个输出位，
+则在\emph{每个}输入点，所有算法的查询次数之和也有上述下界。
+允许随机算法时，若在每个输入点上每个输出位的出错概率至多为 $\eta<1/2$，
+期望查询次数之和至少为上述界的 $1-2\eta$ 倍。
+\end{corollary}
+\begin{proof}
+对每个 $t\in T_k$ 选定一次只改变 $a_t$ 的操作，
+统计 $(t,i)$ 中使输出位 $i$ 改变的有序对。
+确定性算法若在 $a$ 上不查询 $t$，则在两个输入上轨迹相同。
+随机算法对两个输入用同一份随机数，同时答对的概率至少为 $1-2\eta$，
+这个事件上必查询 $t$。对所有有序对求和即可。
+\end{proof}
+这里分别计算各输出位的查询，未限制一次读入后任意共享中间结果的程序。
+
+\begin{corollary}[多项式次数]
+即使将输入限制为 $\{0,1\}^k$，若第 $i$ 个输出位有实多项式表示，次数为 $d_i$，
+那么
+\[
+                         \sum_{i=1}^n d_i\ge(k-o(k))(\lb k)^{1-\epsilon}.
+\]
+\end{corollary}
+\begin{proof}
+把第 $i$ 位变成取值 $\pm1$ 的函数，按均匀输入的正交基
+$\chi_S(a)=(-1)^{\sum_{t\in S}a_t}$ 展开，记系数为 $\widehat f_i(S)$。
+精确的次数界使 $|S|>d_i$ 的项为零。
+把翻转第 $t$ 位前后的差平方再除以四，就得到输出是否改变的指示函数。
+对所有 $t$ 的改变概率求和，正交性给出
+$\sum_S |S|\widehat f_i(S)^2\le d_i$。再对 $i$ 求和即可。
+\end{proof}
+
+\step{成段改动}
+定理 \ref{th:main} 的第三项允许进一步推广。固定一个整数 $P\ge1$。
+若逐位差可以分成 $r$ 段非零贡献，每段是周期至多 $P$ 的
+$\{-1,0,1\}$ 字的一段，其他位为零，则令 $Q$ 为 $1,\ldots,P$ 的最小公倍数。
+乘以 $2^Q-1$ 后，每段在内部相消，只留下两端至多 $2Q$ 个带符号项。
+新的重数是 $t+\ord(2^Q-1)$。把例外集作这个固定平移，并给位号上限增加 $Q$，
+即可得几乎每个 $t$ 都需要 $r\ge (\lb k)^{1-\epsilon}/(2Q)$。
+这里各段甚至可以按整数加法叠加，只要每段单独具有所述周期性。
+
+\step{哪些位号仍可能很便宜}
+例如 $2^{3^j}+1$ 的重数为 $j+1$，只需两个非零位。
+所以不能把例外集随意删掉。
+对于 $205\cdot3^m$，要排除的是一个给定乘积的完整二进制字。
+本稿限制的是同时实现大量三进位号所需的改动数，
+没有推出每个乘积的二进制中必有 $111$，也没有否定所有余数都能有线性长度的合法代表。
+\end{document}

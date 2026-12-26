@@ -1,0 +1,196 @@
+\section{合法平方也能达到数位张量的最大代价}\label{sec:digitsquare}
+
+\begin{theorem}[同时满足乘法与数位条件]\label{thm:digitsquare}
+在定理 \ref{thm:powerfake} 的平方情形中，沿用同一组真实指数
+$m=4t$、位长 $n=2k+8$ 和两端各 $w$ 位。
+将该定理中模数与个数的参数改为
+\[
+                b=\frac{c\sqrt k}{(\log_2 k)^5},\qquad
+                g=\frac{c\sqrt k}{(\log_2 k)^4}
+\]
+其中 $c>0$ 是足够小的绝对常数。
+则可让该定理的全部结论与下列结论\emph{同时}对每个选出的 $Y=205W^2$ 成立。
+\begin{enumerate}
+\item 数位张量 $\mathcal B(Y)$ 在每一种下标位切分上满足式 \eqref{eq:digitfull}，
+包括任意交错的切分。
+\item 任意固定直线布局、任意分配下标位，允许定理 \ref{thm:digitprice} 的两种误差
+和任意 $2^{o(l)}$ 个求和项，最优代价为 $W_*+o(l)$，
+其中 $l=\lceil\log_2 n\rceil$。
+特别地可以同时用 $M=3^m$、$H\le2^{m^{1+o(1)}}$ 和任意固定相对误差 $\epsilon<1$。
+\end{enumerate}
+\end{theorem}
+
+第 2 项给出与同样格式的一切张量相比都不能再提高的主项。
+不需要知道未知的真实数位张量是否达到这一主项。
+因为任何真实数的代价都不超过 $W_*$，
+所以无法用严格低于这个上界的直线代价来刻画全部合法平方，
+即使先要求平方满足定理 \ref{thm:powerfake} 中那些算术条件。
+这里并未保持 $3^m\mid Y$，$3^m$ 是在比较张量的表示时用的模数。
+
+\subsection{两层位置表和调整余数的部分}
+
+沿用式 \eqref{eq:power-U} 的 $a=2$、$L\asymp k/(\log_2 k)^4$。
+只需另造常数项 $V$，上面的各系数和引理 \ref{lem:power-carry} 不变。
+下文的 $N$ 是位置表的尺度，与定理 \ref{thm:powerfake} 中取指数区间的参数分开使用。
+取
+\[
+ J=\lceil 10\log_2 L\rceil,\quad
+ K=2^{\lceil\log_2\log_2 L\rceil},\qquad H=64K .
+\]
+这里 $H$ 仅用于位号间隔，和误差分母无关。
+用第 \ref{sec:entropy} 节的 $S_p(i)=2pi+(i^2\bmod p)$。
+选素数 $p_0\in[J+2,2J+4]$，令 $a_i=S_{p_0}(i)$，$0\le i\le J+1$。
+选最大的二的整数次幂 $N$ 使
+\[
+       B=8HN,\qquad B(a_{J+1}+1)\le L .
+\]
+于是
+$N\asymp L/(\log L)^3\asymp k/(\log k)^7$，
+$8\log_2 N\le J\le32\log_2 N$。为满足 $V$ 的大小条件，拟取
+\begin{equation}\label{eq:ds-V}
+               V=1+\sum_{\nu=1}^J 2^{Ba_\nu+H z_\nu} V_0
+                               +2^{Ba_{J+1}} V_1 .
+\end{equation}
+$V_0$ 负责给出高秩矩阵，$V_1$ 负责在固定它们之后调整模数。
+
+令 $F=\lfloor c_1\sqrt N/(H\log_2 N)\rfloor$，$D_0=100F$。
+选两奇素数 $p\asymp\sqrt{N/F}$、$q\asymp\sqrt F$，
+使 $D_0 S_p(p-1)<N/2$，$S_q(q-1)<F$。
+将行号分成
+\[
+ I_0=\{1,\dots,\lfloor p/2\rfloor\},\qquad
+ I_1=\{\lfloor p/2\rfloor+1,\dots,p-1\}.
+\]
+对 $I_0$，取上一节的集合
+\[
+             P=\{D_0 S_p(i)+S_q(j):i\in I_0,\ 0\le j<q\}.
+\]
+两项之和先确定无序行对，再确定无序列对，行列匹配至多两种。
+若行列都重复则匹配唯一，因此 $2p'=p''+p'''$ 确实只能三者相同。
+有 $|P|\asymp\sqrt N$。由定理 \ref{thm:digitmatrix} 选定 $V_0,z_\nu$。
+
+对 $I_1$，用下式决定 $V_1$：
+\[
+ V_1=\sum_{i\in I_1}\sum_{j=1}^{q-1}
+           \epsilon_{ij}\,2^{H D_0 S_p(i)+w_i+H S_q(j)},\quad
+       \epsilon_{ij}\in\{0,1\},\quad w_i\in[-HF,HF]\cap\Z .
+\]
+取 $\mathcal D=\{H S_q(j):1\le j<q\}$，
+在引理 \ref{lem:entropy} 中用 $HF$ 代替该引理的 $L$。
+因
+\[
+ \frac{p}{(HF/(q-1))\log_2(HF)}
+              \asymp\frac{\sqrt N}{HF\log N}\asymp1/c_1 ,
+\]
+取 $c_1$ 充分小，可保留三分之一的行自由，其余分为两批选好 $w_i$，
+实现不超过 $2^{HF-6}$ 的任意奇模数 $Q$ 的任意剩余类。
+$Q$ 和所需余数均是事先给定的。保留的行上可固定 $w_i=0$，
+其比特仍可任意取值。因为模 $Q$ 下 $2^{Ba_{J+1}}$ 可逆，
+可使式 \eqref{eq:ds-V} 的值落到所需的任何一类。
+不同选择给出不同的整数，所以同一类内有 $2^{\Omega(\sqrt N)}$ 种选择。
+注意 $HF\asymp\sqrt N/\log N$，这比定理要求的 $b$ 大，
+$\sqrt N$ 也比所需的 $g$ 大。依照第 \ref{sec:powerfake} 节排除 $k^{o(1)}$
+个使子式为零的例外，不影响数量结论。
+
+\subsection{核对所有相加的进位}
+
+每个 $V_0$ 或 $V_1$ 使用的位号均小于 $HN$，
+给 $V_0$ 添上 $Hz_\nu$ 后仍小于 $2HN$。
+因此式 \eqref{eq:ds-V} 小于 $2^L$ 且为奇数，
+除最低位外所有位置均远大于 $w=O(\log k)$。
+各个一之间至少隔十六位，故 $205V$ 合法。
+平方后，无序的外部下标对 $a_i+a_{i'}$ 由所在的 $B$ 位区间唯一确定，
+各份都只用该区间前 $4HN$ 位，且这些区间的起点是二的幂 $B$ 的倍数。
+涉及外部下标零的项只用到 $205$ 或 $410V_0,410V_1$，不会产生禁串。
+
+若两个内部因子为 $V_0$，它们是同一个 $V_0$ 的平移。
+来自同一外部下标时使用 $205V_0^2$，来自不同下标时使用 $410V_0^2$，
+和上一节一样均合法。$V_1^2$ 的不同无序行对之间相距至少
+$H D_0-6HF$。同一行对中不同无序列对的位移相差至少 $H$，
+而同一无序列对最多只有两种匹配。
+因此乘 $205$ 后各处是 $205,410,820$ 的分离移位，也合法。
+最后看 $410 V_0 V_1$。行号来自两个不交的区间，所以无序行对还确定哪个行号属于 $V_0$。
+同一行对和同一列对仍然最多两种匹配，$V_1$ 的额外位移 $w_i$ 是固定的。
+$V_0$ 中的两种额外位移相同则合成 $820$，不同则相距至少十六，
+不会与相邻列对重叠，因为额外位移不超过 $16K=H/4$。
+这就证明 $205V^2$ 合法。其余各项如式 \eqref{eq:power-U} 的证明所核对，
+故得到的 $Y=205W^2$ 满足定理 \ref{thm:powerfake} 要求的全部条件。
+
+\subsection{误差可以接近整个张量的范数}
+
+在 $Y$ 内，$205V^2$ 与其余项不重叠，仍在原位。
+对每个 $1\le u<v\le J$，$[B(a_u+a_v),B(a_u+a_v)+4HN)$
+内正是式 \eqref{eq:dm-payload}，$z=z_u+z_v$。
+每个这样的区间有 $\asymp N$ 个一，一共 $\asymp J^2N$ 个一。
+区间外的平方部分至多另有 $O(JN)$ 个一，
+因为外部下标对只有 $O(J)$ 个未计，且 $V_0,V_1$ 各自只有 $O(\sqrt N)$ 个一。
+第 \ref{sec:powerfake} 节中次数为 $D=O(\log k)$ 的多项式 $U$
+除常数项外还有 $D$ 个单独的二次幂，
+它们参与的乘积至多再贡献 $O(DJ\sqrt N+D^2)$ 个一。
+所以这些区间以外的范数平方只占 $o(1)$。
+
+任取 $\mathcal B(Y)$ 的一个切分。
+固定每个区间的高位号，固定低 $\log_2 H$ 个下标位，
+其余 $\log_2(4N)$ 个连续位置就是第 \ref{sec:digitmatrix} 节的行列下标。
+这是因为 $4HN$ 和 $B$ 都是二的幂，且 $4HN$ 整除 $B$。
+每次固定只取原展平中的子矩阵，不会增加秩。
+设剩余的行列数为 $R,C$，则
+\[
+           \log_2\min(R,C)\ge\min(|A|,l-|A|)-O(\log\log k).
+\]
+固定的是同一批位置，它们取的值可随区间和小位号变化。
+
+把坏对的区间和区间外的部分一概置零。
+其余区间在各个低位号 $t$ 上换成定理 \ref{thm:digitmatrix} 中的 $F_t$。
+再置零那些 $\|F_t\|_F^2<N/K^2$ 的矩阵，
+每个区间额外损失的范数平方至多 $HN/K^2=o(N)$。
+这样得到的张量 $B'$ 与 $\mathcal B(Y)$ 之差的范数为 $o(J\sqrt N)$，
+相对误差为 $o(1)$。
+
+若 $Z$ 距 $\mathcal B(Y)$ 的相对误差至多为固定 $\epsilon<1$，
+它距 $B'$ 的相对误差至多为 $\epsilon'=(1+\epsilon)/2<1$（$k$ 充分大）。
+各子矩阵在坐标上不交，故至少有一个未置零的矩阵 $F$ 满足
+相应子矩阵 $Z_0$ 到 $F$ 的距离至多 $\epsilon'\|F\|_F$。
+设 $\Pi$ 为到 $Z_0$ 列空间的正交投影，则
+\[
+      (1-\epsilon'^2)\|F\|_F^2
+             \le\operatorname{tr}(\Pi FF^*)
+             \le \sqrt{\operatorname{rank}(Z_0)\mathcal E(F)}.
+\]
+由 $\|F\|_F^2\ge N/K^2$ 以及第四矩估计，
+\[
+       \operatorname{rank}(Z_A)\ge \operatorname{rank}(Z_0)
+             \ge \frac{(1-\epsilon'^2)^2 (N/K^2)^2}{N^{1+o(1)}\max(R,C)}
+             = \min(R,C)\, 2^{-o(l)}.
+\]
+所以式 \eqref{eq:digitfull} 成立。代入定理 \ref{thm:digitprice}
+即得定理 \ref{thm:digitsquare}。
+
+\subsection{与进位奇偶性的关系}
+
+对 $0\le i<2^l$，把 $\binom mi$ 在 $i>m$ 时定义为零，
+仍记 $D_i=\sum_{j<i}205\binom mj2^j$。有
+\[
+       \left\lfloor D_i/2^i\right\rfloor\bmod 2
+             =\mathcal B(X_m)_i\ \mathbin{\oplus}\ 
+                                      \left(\binom mi\bmod 2\right).
+\]
+这是未调整切口位号时的进位最低位。
+在 $\mathbb F_2[T]$ 中展开 $(1+T)^m=\prod_{h:m_h=1}(1+T^{2^h})$，
+可见第二项等于所有满足 $m_h=0$ 的位置上 $1-i_h$ 的乘积。
+所以把数位 $x$ 换成 $(-1)^x$ 以后，
+两个张量只差逐坐标乘上一个常数张量减去两倍的秩一张量。
+任意展平上的精确秩和固定相对误差的近似秩彼此至多相差两倍，
+因为这个操作自逆、保持范数，并且把每个秩一项变成至多两项。
+在两误差比较中，这种变换也保持分母和整除性。
+
+还可在零一表示上使用本节的平方。对定理 \ref{thm:digitsquare}
+选用的真实指数，$v_2(m)\ge w-O(1)$，见定理 \ref{thm:powerfake} 的最后一步。
+上述二项式奇偶性张量中至多 $2^{l-w+O(1)}$ 个一，
+比 $\mathcal B(Y)$ 的重量 $\asymp J^2N$ 低一个幂次。
+因此对每个这样的 $Y$，
+$\mathcal B(Y)_i\mathbin{\oplus}(\binom mi\bmod2)$
+仍满足式 \eqref{eq:digitfull} 和定理 \ref{thm:digitprice} 的结论。
+这是用同一个奇偶性掩码构造的比较对象。
+只有 $Y=X_m$ 时，前述等式才直接说明它是原二项展开的真实进位。
+

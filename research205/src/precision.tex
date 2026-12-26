@@ -1,0 +1,337 @@
+
+\section{高精度下从近似判别回到精确判别}\label{sec:precise}
+
+实误差允许 \(O(n)\) 次构造做到约 \(2^{-n}\) 的精度，而零误差会强制超多项式次数。
+本节从另一侧逼近这一变化。所得定理与 $m$ 的特殊乘法结构无关。
+常数可以依赖固定的奇数 $D$。
+
+\begin{theorem}[高精度判别的分界]\label{thm:precise}
+给定 $n$ 位整数 $x\equiv5\bmod8$，令 $\mathcal A$ 是所有与它模 $8D$
+同余的 $n$ 位合法整数。设 $d\ge1$，
+\[
+ n\ge C_D\log_2(d+2),\qquad
+ b(t)=(1,t,\ldots,t^d)^{\mathsf T},\qquad
+ E=d\log_2(d+2)+\log_2 n .
+\]
+对于任意整数 $M\ge2$，下列两件事恰有一件成立。
+\begin{enumerate}
+ \item 存在至多 $d$ 次的有理系数多项式 $f$，使
+ \[
+ f(x)\in1+M\Z,\qquad f(y)\in M\Z\quad(y\in\mathcal A).
+ \]
+ \item 存在整数 $a_*,a_y$，满足
+ \begin{equation}\label{eq:short-obstruction}
+   M\nmid a_*,\qquad a_*b(x)+\sum_{y\in\mathcal A}a_y b(y)=0,\qquad
+   |a_*|+\sum_y|a_y|\le 2^{C_D E}.
+ \end{equation}
+ 非零项数至多为 $(nd)^{O_D(1)}$。
+\end{enumerate}
+常数 $C_D$ 可取得对上述一切参数一致。选项 2 的关键是绝对值之和的上界，
+即使 $M$ 任意大也有效。
+\end{theorem}
+
+若 $x$ 本身合法，可将目标和同值的候选看作不同的标号。
+选项 2 对二者直接取系数 $1,-1$。以下论证包含这种情形。
+两个选项不能同时成立，只需将关系作用到 $f$ 上。
+暂将存在性的证明留到本节后半部。
+
+\begin{corollary}[对角目标]\label{cor:precise}
+在定理 \ref{thm:precise} 的参数下，设 $N=2^r$，
+$\log(nd)+\log(2+\log(HM))=o(r)$，
+每一 $Z_y$ 的项数 $J=2^{o(r)}$，每项的代价有第 \ref{sec:scalar} 节所述固定正缺口。
+则式 \eqref{eq:scalar-system} 中至多 $d$ 次的构造，
+只要 $\epsilon<2^{-C'_D E}$，就一定能改成同一次数上界的精确标量判别，
+并可取全部 $Z_y=0$。此断言对给定的渐近序列从某项起成立。
+\end{corollary}
+\begin{proof}
+若存在式 \eqref{eq:short-obstruction}，只保留其支撑上的候选，
+用定理 \ref{thm:scalar}。随机标量 $g$ 的每个样本都满足
+\[
+ 1\le |a_*|_M \le |a_*|\,|g(b(x))-1|_M+
+                  \sum_y |a_y|\,|g(b(y))|_M .
+\]
+取概率二范数得到 $1\le 2^{C_D E}(1+o(1))\epsilon$，矛盾。
+故必有选项 1，取 $T(t)=f(t)D_N$。
+\end{proof}
+
+\noindent\textbf{对本题的后果。}
+固定 $D$，取真实偶数指数和 $M=3^m$。
+若 $d\le 2^{(1/B-\delta)n/\log_2 n}$，固定 $\delta>0$，
+由定理 \ref{thm:manyvar} 证明中的完整剩余系和定理 \ref{thm:localglobal}
+知选项 1 不成立。故对每个足够大的偶数 $m$，在上述对角模型中，
+要求 $\epsilon\le2^{-T}$，$T/\log n\to\infty$，就必须有
+\begin{equation}\label{eq:precise-degree}
+ d\gg_{D,\delta}\min\left\{2^{(1/B-\delta)n/\log_2 n},\
+       \frac{T}{\log_2(2+T)}\right\}.
+\end{equation}
+例如取 $T=n^a$、$a>1$ 固定，得到 $d\gg n^a/\log n$。
+在定理 \ref{thm:threshold} 的同一批真例上，
+推论 \ref{cor:radix-short} 的构造给出 $d=O(n^a)$，只差一个对数因子。
+以上结论都没有把同余条件强加到全部三进位上，它是对两处整除误差的要求。
+
+\subsection{平均控制各素数幂上最重的剩余类}
+仍记 $S_l(c)=\{z\in\cS_l:z\equiv c\bmod D\}$。
+在该集上等概率选 $z$，记
+$\kappa_l(q)=\max_a\mathbb P(z\equiv a\bmod q)$，省略对 $c$ 的依赖。
+与第 \ref{sec:mixing} 节不同，以下在各模数上只需一个带权总和。
+
+\begin{lemma}\label{lem:sieve-height}
+若 $l\ge C_D+4\log_2(2Q)$、$Q\ge2$，则
+\begin{equation}\label{eq:sieve-height}
+ \sum_{p^j\le Q,\ j\ge1}\log p\,\kappa_l(p^j)\ll_D\log(2Q),\qquad
+ \kappa_l(q)\ll_D\min(q,2^l)^{-s}\quad(q\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+由固定长度的余数校正，$|S_l(c)|\asymp_D \lambda^l$。
+固定 $\lfloor\log_2\min(q,2^l)\rfloor$ 位以上的前缀后，
+剩余区间内同一模 $q$ 类最多一项，所以第二式成立。它已经足以处理 $p=2$。
+处理奇素数时，可去掉模 $D$ 限制，至多损失常数因子。
+
+把模数 $p^j$ 按区间 $(U/2,U]$ 分组，$U$ 取二的幂。
+设 $h=2\log_2 U$，在低 $h$ 位和随后的 $h$ 位切开，
+去掉两个接缝限制。三个独立均匀合法串合并的总数与原数目之比有绝对常数界。
+设 $F(t)=\lambda^{-h}\sum_{z\in\cS_h}e(tz)$。
+对 $q=p^j$，用傅里叶反演并对最高段取绝对值界，得
+\[
+ \kappa_l(q)\ll_D \frac1q
+  \left(1+\sum_{v=1}^j\ \sum_{\substack{1\le a<p^v\\p\nmid a}}
+            |F(a/p^v)F(2^h a/p^v)|\right).
+\]
+这里先将放宽后的计数作傅里叶反演，对本组中的所有 $v$ 使用同一 $h$。
+对这一组的所有 $q$ 求和时，约分后相同的分母 $p^v$ 至多来自同一个 $q$，
+因为 $p\ge3$。所有不同约分频率在圆周上的间距至少为 $U^{-2}$，
+乘 $2^h$ 模一在这组频率上为置换。
+
+这里所需的大筛估计可直接验证。以这些频率为中心，作长 $2^{-h}$ 的不交区间。
+对每个区间 $I$ 的中心 $t$，
+\[
+ |F(t)|^2\le 2^h\int_I |F|^2 +2\int_I |FF'|.
+\]
+求和后用柯西不等式和帕塞瓦尔，
+$\|F'\|_2\le 2\pi 2^h\|F\|_2$，故总和为 $O(2^h\lambda^{-h})$。
+再对两段的乘积用柯西不等式，
+本组全部非零频率的带权贡献为 $O_D((\log U)U^{1-2s})$。
+因 $s>1/2$，对各组求和有界。零频率贡献
+$\ll_D\sum_{p^j\le Q}(\log p)/p^j\ll_D\log(2Q)$，
+最后一步用引理 \ref{lem:round} 证明中的切比雪夫估计。
+\end{proof}
+
+
+\begin{lemma}[只看一个给定整数的因子]\label{lem:gcd-height}
+设 $d$ 充分大，$l\ge C_D+4\log_2(2d^{10})$。若 $A$ 是本原整系数多项式，
+次数 $a$ 在 $1$ 至 $4d$ 之间，$K\ge1$ 为整数且 $\log K\le d^6$，则
+\begin{equation}\label{eq:gcd-height}
+ \mathbb E_{z\in S_l(c)}\log\gcd(A(z),K)\le C'_D a\log d .
+\end{equation}
+即使 $A(z)=0$ 也取 $\gcd(0,K)=K$。
+\end{lemma}
+\begin{proof}
+在 $\overline{\Q}_p$ 中写 $A(t)=a_0\prod_i(t-\alpha_i)$，
+赋值归一化为 $v_p(p)=1$。
+因本原性，对每个整数 $z$ 都有
+\[
+ v_p(A(z))=\sum_{i=1}^{a}\max(0,v_p(z-\alpha_i)).
+\]
+实际上，多项式系数绝对值的最大值对乘法相容。
+将因子各自除以绝对值最大的系数后，乘法相容性就是剩余域上的非零多项式之积非零。
+因此 $v_p(a_0)+\sum_i\min(0,v_p(\alpha_i))=0$，
+而 $v_p(\alpha_i)<0$ 时 $v_p(z-\alpha_i)=v_p(\alpha_i)$，故上式成立。
+
+令 $h_p=\lfloor\log_p d^{10}\rfloor$，允许其为零。
+对固定根，事件 $v_p(z-\alpha_i)>j-1$ 至多占据一个模 $p^j$ 类，
+因为两个这样的整数之差的赋值为整数且大于 $j-1$。
+这也解释了为何对分数赋值要取严格不等式。
+于是
+\[
+ \mathbb E\min(v_p(A(z)),v_p(K))
+ \le a\sum_{j=1}^{h_p}\kappa_l(p^j)
+     +a\,v_p(K)\kappa_l(p^{h_p+1}).
+\]
+第一项乘 $\log p$ 求和用引理 \ref{lem:sieve-height}。
+第二项的和 $\ll_D a d^{-10s}\log K=o(a)$。得证。
+\end{proof}
+
+\subsection{近整数图像先落在有理曲线上}
+
+\begin{lemma}[对数长度窗口内的刚性]\label{lem:precise-rigidity}
+固定 $D$。存在常数 $A_D,B_D>0$，令
+$l=\lceil A_D\log_2(d+2)\rceil$。
+设 $S$ 是 $[-32\cdot2^l,32\cdot2^l]$ 中的整数集，包含 $S_l(c)$。
+若次数至多 $d$ 的实多项式 $P$ 在 $S$ 上距整数至多
+$2^{-B_D d\log_2(d+2)}$，则相应的最近整数恰好是某个次数至多 $d$
+的有理多项式 $Q_0$ 在 $S$ 上的值。此外 $Q_0$ 的系数有不超过
+$2^{B'_D d\log_2(d+2)}$ 的公分母，$B'_D$ 只依赖 $D$。
+\end{lemma}
+\begin{proof}
+先取 $A_D$ 充分大，使引理 \ref{lem:gcd-height} 成立，
+并满足下文实绝对值比较所需的条件。随后固定这个常数，让 $d$ 充分大。
+设 $X=2^l$，记最近整数为 $u_z$，最大误差为 $\epsilon$。
+可将 $P$ 的每个幂基系数减去一个整数，使绝对值不超过 $1/2$，
+$u_z$ 也随之减去同一个整系数多项式的值。
+这样全部 $|u_z|, |P(z)|\le 2^{O(dl)}$。
+
+\proofstep{第一步，消去两个变量中的一个。}
+令 $h=4d$。将 $z\in S_l(c)$ 对应的行写为
+\[
+ (1,z,\ldots,z^h,\ u_z,u_z z,\ldots,u_z z^h).
+\]
+将 $u_z$ 换成 $P(z)$ 后，矩阵秩至多为 $h+d+1$。
+任一个 $2h+2$ 阶子式按列展开为无误差部分及误差部分，
+非零项必须至少含有 $h+1-d$ 个误差列。
+故该整数子式的绝对值至多为
+\[
+ 2^{O(d^2l)}\epsilon^{h+1-d}<1 ,
+\]
+只需 $B_D$ 充分大。因而存在整系数多项式 $F,G$，次数至多 $h$，使
+$F(z)u_z=G(z)$ 在整个 $S_l(c)$ 上成立，且 $F$ 非零。
+具体地，取一个最大非零子式，再加入一个非主列，用子式解齐次关系，
+得到系数绝对值至多 $2^{O(d^2l)}$。只有后半组系数全零时才会出现 $F=0$，
+而前半组列在多于 $h$ 个不同节点上线性无关。
+
+\proofstep{第二步，排除非常数分母。}
+约分为 $G/F=U/V$，其中 $U,V$ 是互素的有理多项式，
+共同缩放为整体本原的整系数对。若 $G=0$ 直接取 $(U,V)=(0,1)$。
+在集合 $S_l(c)$ 中，除去 $F$ 的至多 $4d$ 个零点，
+有 $u_z=U(z)/V(z)$，故 $V(z)\mid U(z)$。
+约分后的系数绝对值不超过 $2^{O(d^3l)}$。
+为说明此界，由高斯引理可取整系数公因式相除，
+所得首项系数不大于原首项系数的绝对值，
+所有根的绝对值至多为一加原系数最大绝对值，再展开根的乘积即可。
+
+若 $V$ 次数 $a>0$，令 $V_0$ 是其本原部分。
+整数 $K=|\operatorname{Res}(V_0,U)|$ 非零，$\log K=O(d^4l)\le d^6$。
+这是西尔维斯特矩阵的行列式界。
+由该矩阵的伴随矩阵给出的整系数贝祖等式，
+上述非例外点都满足 $V_0(z)\mid K$。
+对于 $V_0$ 的任一复根 $\gamma$，$|z-\gamma|\le\sqrt X$ 的整数至多为
+$2\sqrt X+2$ 个。去掉这些点及例外点合计只占
+$O_D(dX^{1/2-s})=o(1)$ 的比例。
+所余点满足 $|V_0(z)|\ge X^{a/2}$，于是
+\[
+ (1-o(1))\,\frac{a}{2}\log X
+ \le\mathbb E\log\gcd(V_0(z),K)\le C'_D a\log d .
+\]
+右边由引理 \ref{lem:gcd-height} 给出，常数不依赖 $A_D$。
+预先取 $A_D>4C'_D$ 即得矛盾。
+
+\proofstep{第三步，控制常数分母和次数。}
+现在 $V$ 是常数。令 $b=|V|$，$Q_0=U/V$。
+若 $U$ 也是常数，必有 $b=1$。
+否则 $U$ 的内容与 $b$ 互素，将其本原部分代入引理 \ref{lem:gcd-height}，
+取 $K=b$。在非例外点其值被 $b$ 整除，故
+$(1-o(1))\log b\ll_D d\log d$。
+在非例外点 $|P-Q_0|\le\epsilon$，且两者次数至多 $4d$。
+若 $j=\deg Q_0>d$，在任意 $j+1$ 个非例外点上作拉格朗日插值，
+比较首项系数，得 $1/b\le(j+1)\epsilon$，矛盾。
+这里不同整数的差的绝对值至少为一。
+再在任意 $d+1$ 个非例外点上插值，可知整个 $S$ 上
+$|P-Q_0|\le(d+1)(64X)^d\epsilon$。
+选 $B_D$ 充分大，这个上界加 $\epsilon$ 严格小于 $1/b$，
+所以每个 $u_z=Q_0(z)$，包括一切例外点和额外点。
+加回初始的整系数多项式即得结论。
+
+剩余的有限个小 $d$ 可通过放大 $B_D,B'_D$ 处理。
+确实，固定 $d,l$ 时可取 $d+1$ 个基准点，
+以它们上的最近整数作插值，分母整除非零的范德蒙德行列式。
+在所有点上的外推损失为有限常数，令误差充分小即可。
+\end{proof}
+
+上面两步中，先出现了 $O(d^4l)$ 位的结式，
+最后只需 $O_D(d\log d)$ 位精度。
+关键在于结式只用来限制可取的素因子，
+式 \eqref{eq:gcd-height} 控制的是落在这些素因子上的平均对数。
+
+
+\subsection{在整串上保留短整数关系及其模信息}
+
+\begin{proof}[定理 \ref{thm:precise} 的证明]
+若选项 1 不成立，由定理 \ref{thm:localglobal} 中的初等局部论证，
+存在 $p^q\parallel M$ 和至多 $d+1$ 个候选 $y_i$，
+使 $p^{q-1} b(x)$ 可用这些 $b(y_i)$ 作 $\Z_{(p)}$ 线性组合。
+清除与 $p$ 互素的分母，已得一条目标系数不被 $M$ 整除的整数关系，
+但尚无大小控制。
+
+\proofstep{只需移动一个窗口。}
+令 $l$ 如引理 \ref{lem:precise-rigidity}，$t=n-6\ge l$，
+$A=2^{n-1}+5$。对 $0\le j\le t-l$，令
+\[
+ S^{(j)}=\{A+16\cdot 2^j z:\ z\in S_l(c_j)\},\qquad
+ A+16\cdot2^j c_j\equiv x\bmod D .
+\]
+这些候选高端是 $10$，低端是 $0101$，所以都合法。
+相邻两层交集含有全部 $A+16\cdot2^{j+1}z$，
+$z\in S_{l-1}(c_{j+1})$，故有至少 $d+1$ 个不同点。
+取所有层，加上 $y_i$ 及目标标号，记此集合为 $\mathcal U$。
+其大小至多为 $n(d+2)^{O_D(1)}$。
+
+设次数至多 $d$ 的多项式在 $\mathcal U$ 上距整数至多
+$\delta=2^{-C''_D d\log_2(d+2)}$。逐层用引理 \ref{lem:precise-rigidity}，
+相邻层给出的有理多项式在交集上一致，故按原变量看是同一个多项式 $Q$。
+由第零层，其系数分母至多为 $16^d 2^{B'_D d\log_2(d+2)}$，
+因为 $z=(y-A)/16$。在最后一层任取 $d+1$ 个点，
+其间距至少 $16\cdot2^{t-l}$。
+所以向整个 $n$ 位区间外推的拉格朗日系数绝对值之和
+至多为 $(d+1)(2^{l+2})^d$。
+取 $C''_D$ 充分大，外推误差加 $\delta$ 小于上述公分母的倒数，
+于是最近整数在 $y_i$ 及目标标号上也等于 $Q$ 的值。
+
+\proofstep{从实生成到整数生成。}
+令 $\mathcal V$ 为 $\mathcal U$ 上所有实矩关系的空间，
+$\mathcal L=\mathcal V\cap\Z^{\mathcal U}$。
+与推论 \ref{cor:shortbasis} 的证明一样，
+上一段说明对偶格中非零向量的长度至少为 $\delta$。
+引理 \ref{lem:dual} 给出 $\mathcal V$ 的一组实基 $v_i\in\mathcal L$，
+各自的一范数至多为 $C|\mathcal U|^{3/2}/\delta$。
+将开头的整数关系写为 $\sum_i t_i v_i$。
+若哪个 $v_i$ 的目标系数不被 $M$ 整除，取它即可。
+否则减去 $\sum_i\operatorname{round}(t_i)v_i$，
+所得的整数关系仍有目标系数不被 $M$ 整除，
+其一范数至多为 $C|\mathcal U|^{5/2}/\delta$。
+这就是式 \eqref{eq:short-obstruction}。
+\end{proof}
+
+\begin{corollary}[同时恢复二进插值]\label{cor:dyadichigh}
+在定理 \ref{thm:precise} 的条件下，再假设
+$\log_2(d+2)\log_2\log_2(d+4)\le c_D n$，其中 $c_D>0$ 足够小。
+则存在 $(nd)^{O_D(1)}$ 个候选点 $y$ 和系数 $a_y\in 2^{-B}\Z$，满足
+\[
+ b(x)=\sum_y a_y b(y),\qquad
+ B=O_D(d),\qquad \sum_y|a_y|\le 2^{O_D(E)} .
+\]
+若放宽为 $B=O_D(E)$，可以将最后一个上界换成 $2^{O_D(d)}$。
+\end{corollary}
+\begin{proof}
+先构造分母受控的解。用上文的 $A,t$，设 $z_*=(x-A)/16$ 为半整数或整数。
+写 $z=c_0+D u$，其中 $c_0$ 取模 $D$ 的整数代表，
+$u_*=(z_*-c_0)/D$ 也是半整数或整数。
+在 $S_t(c_0)$ 的低 $h=\lceil\log_\lambda(d+1)\rceil+O_D(1)$ 位
+就可找出 $d+1$ 个不同整数，拉格朗日系数的分母二进指数为 $O_D(d)$，
+因为引理 \ref{lem:dyadic} 的计数仍适用，而分子至多多出 $d$ 位分母。
+当 $p>2^h$ 是素数时，这同一组节点对 $z_*$ 给出的系数分母与 $p$ 互素。
+对每个 $2<p\le2^h$ 的素数，取最小的 $k\ge1$ 使 $p^k>d$，
+则 $\log(Dp^k)=O_D(\log(d+2))$。
+由定理 \ref{thm:mixing} 或引理 \ref{lem:odd}，
+$u$ 有模 $p^k$ 的完整剩余系。引理 \ref{lem:complete} 也适用于
+$\Z_{(p)}$ 中的目标 $u_*$，因为逐次取模 $p^j$ 的证明不变。
+由引理 \ref{lem:dyadic} 的贝祖组合得到上述分母指数为 $B=O_D(d)$ 的解。
+所用节点数是 $d$ 的多项式量级。
+
+把这些节点加入上述各层形成的集合。另以所有层的最高层作实插值，
+用引理 \ref{lem:two-bounds} 证明的实分布论证，
+可使实系数的绝对值之和至多为 $2^{O_D(d)}$。
+具体地，在该层自由变量的最高 $h$ 位选不同前缀，留三位零，再用低位校正模 $D$，
+归一化后的目标在 $[-4,4]$ 中，照式 \eqref{eq:remez} 的证明即可。
+用前述短整数基在候选上展开两解之差，
+将展开系数舍入到 $2^{-B}\Z$，一范数至多增加 $2^{O_D(E)-B}$。
+将 $B$ 提高到足够大的 $O_D(E)$ 还可使增加量小于一。
+\end{proof}
+
+\noindent\textbf{适用范围。}
+推论 \ref{cor:dyadichigh} 的结论也能直接用于一般平面共享指标乘积。
+对 $M=3^m$，若网格分母原为 $H$ 且 $\log H=o(m)$，
+可将插值等式乘以 $2^B$ 再乘以小于 $3^m$ 的正整数使目标系数模 $3^m$ 为一。
+这样不增加 $Z$ 的分母，实误差至多放大 $2^{O_D(E+n)}$。
+当 $T/(E+n)\to\infty$ 时，定理 \ref{thm:threeerror} 给出矛盾。
+对角情形的推论 \ref{cor:precise} 还可容许更大的分母，也不需要多损失这 $n$ 位。
+

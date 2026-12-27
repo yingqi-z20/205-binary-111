@@ -1,6 +1,6 @@
 # 复核指南
 
-本页记录首次公开时的检查。文献核查版本另附[检索记录与新增复算](priority/METHOD.md#checks)，包括 94 个剩余类的重算和三进根的独立小例子。
+本页记录首次公开时的检查。v0.3.0 的[补充推导与复算边界](priority/followup/CHECKS.md)列出 P10–P16 的检查。v0.2.0 另附[检索记录与新增复算](priority/METHOD.md#checks)，包括 94 个剩余类的重算和三进根的独立小例子。
 
 [返回综述](README.md) · [区间筛选的数学依据](205/hilo.md) · [总稿的核查范围](research205/README.md) · [续研的核查范围](research205-next/README.md)
 
@@ -12,9 +12,12 @@
 
 ```sh
 python3 -B verify.py
+python3 -B priority/verify.py
+python3 -B priority/check_examples.py
+python3 -B priority/followup/verify.py
 ```
 
-[入口脚本](verify.py)核对首页的四个二进制例子，逐个检查 1 至 204 的见证，运行[重复块计算](205/blocks.py)，再检查下列内容。
+后三行分别核对首轮表、首轮例子以及第二轮 70 项映射和两项分类。[入口脚本](verify.py)核对首页的四个二进制例子，逐个检查 1 至 204 的见证，运行[重复块计算](205/blocks.py)，再检查下列内容。
 
 - 在缩小的参数下，逐项核算 $2^{20}$ 个偶数指数的高位筛选和各层计数。
 - 核对 16 份批次日志的参数、分段、首轮计数、极端样本及汇总值。最后一轮应为 `no512 = 0`。

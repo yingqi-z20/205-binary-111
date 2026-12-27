@@ -2,6 +2,8 @@
 
 [公开声明](../PRIORITY.md) · [文献对照](SOURCES.md) · [专题](NOTES.md) · [总稿](MAIN.md) · [续研](NEXT.md)
 
+> 本页的清单和统计保留首轮口径。原有 70 条待查项的最新状态见[第二轮复查](followup/README.md)。
+
 本次审查对象是[首版公开的材料](https://github.com/yingqi-z20/205-binary-111/tree/b5c86ef44d88c1a24db5638b3b8f2d224c2b85a6)。检索于 2026 年 12 月 26 日进行，按 UTC 记日。首版公开时间取自 [GitHub 发布记录](https://api.github.com/repos/yingqi-z20/205-binary-111/releases/498794532) 的 `published_at` 字段。检索覆盖当日，比较先后时以 19:48:26 UTC 为界。同日而缺乏时刻的来源不可强排先后。未把草稿日期、文件时间或本地提交时间当作公开证明。
 
 ## 审查单位

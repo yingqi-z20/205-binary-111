@@ -1,0 +1,275 @@
+group	seq	channel	query
+A05	1	search_query	"first" hitting time multiplication by three 3^m no three consecutive ones binary expansions 3^n Stoneham 1/3^n missing block
+A05	2	search_query	Stoneham numbers binary period 1/3^k every word powers of 2 modulo 3^k full repetend
+A08	1	search_query	205 3^m exponent eventually periodic binary digits 111 exclusion preperiod period 30
+A08	2	search_query	sparse exponents powers of two ternary "periodic" Thaler Audric digits exceptional exponents no 2
+A09	1	search_query	"repeated blocks" "exceptional exponents" binary ternary powers 111 complementary subwords 205 323
+A09	2	search_query	exponents avoid digital patterns powers of two ternary repeated substring block complementary power of three Ullberg
+A10	1	search_query	"205" "powers of three" binary exponents union three arithmetic progressions positions 111 sparse gaps
+A10	2	search_query	"exceptional exponents" "blocks" signed powers sums geometric progressions avoiding digits powers two ternary
+A11	1	search_query	power missing digits restricted exponents two distinct digits base 512 1024 2048 4096 205*3^n no 111
+A11	2	search_query	"two digits" exponents ternary powers sparse alphabets Erdős exponent representations powers of three
+A16	1	search_query	Bugeaud binary representation of powers of three subword complexity explicit linear lower bound 2026 long repeated blocks S-units
+A16	2	search_query	"binary expansion of powers of three" subword length explicit bound periods Bugeaud Stephan digits 2026
+A17	1	search_query	digit polynomials Newman polynomials 0 1 number of irreducible factors bounds F(2) Cohn Murty factorization prime powers binary
+A17	2	search_query	cyclotomic factors digit polynomials "Zsigmondy" primitive divisor special exceptions polynomial 2^n-1
+A18	1	search_query	"carry rigidity" binary 3^d legal 111 46 carry collisions Erdős powers ternary incoming carries unbounded s
+A18	2	search_query	"block collisions" "incoming carries" powers of two 2026 general alphabet binary ternary 3
+A22	1	search_query	Furstenberg x2 x3 finite invariant sets 1/8 avoid 7/8 orbit finite all x hitting interval 115 509 binary 111
+A22	2	search_query	"Furstenberg" "finite" survivor sets quantitative times 2 times 3 exceptional orbits denominator explicit classification quantitative 2026
+A25	1	search_query	sum of digits powers of three Fuchs 2026 lower bound consecutive powers near quadratic digits transitions 111 every word binary
+A25	2	search_query	binary digits of powers Fuchs digit pattern occurrences sum across 3^n exponent 2026 Liu new bound
+A27	1	search_query	"odd part" factorials Catalan binomial modulo powers of 2 distribution uniform 2-adic factorial function
+A27	2	search_query	"last nonzero" factorial digits automatic sequences residues central binomial coefficients prime powers Sobolewski
+A30	1	search_query	binary digits "affine" first leading bits powers 3^2^n lacunary orbits fixed block 111 205 log2 3 Mahler Z-numbers
+A30	2	search_query	"powers" leading digits "3^2^n" lacunary point multiplication by 2 avoids interval orbits logarithms Irrational subshift
+A32	1	search_query	powers of linear recurrence exponentiation 3^Fibonacci binary digits occurrences 111 recurrence sequence powers exceptional exponents lower bound
+A32	2	search_query	"linear recurrence" exponents digits of powers 2-adic analytic lacunary sequence restricted digits block digit changes Fibonacci exponents
+A35	1	search_query	"powers of two" ternary exceptional exponents many simultaneous shifts clustering entropy Abram Lagarias intersections translates
+A35	2	search_query	exceptional exponents ternary digits log neighbors fixed versus variable gaps Fibonacci simultaneous affine Yu 2026
+A40	1	search_query	Hilbert cubes independent subset sums digits powers IID probability random sum exponents restricted binary powers of three exponents
+A40	2	search_query	"powers of two" "Hilbert cubes" exceptional ternary exponents digit restrictions exponential sums binary independent
+A41	1	search_query	two source extractor modular multiplication over powers of two Bourgain exponential sum missing digits product binary carry entropy arbitrary sets
+A41	2	search_query	exponent sums sets Bourgain sum product Z/p^n multiplication binary digits extractor missing digits
+A51	1	search_query	long suffix digits of powers uniform trailing blocks 205 9^n binary log_2 N candidate lower bound forbidden word
+A51	2	search_query	distribution low digits of powers of two modulo 3^k missing digits intervals lower bounds counting ternary
+A58	1	search_query	odd part "exceptional exponents" "powers of two" multiples 2^j 3^j ternary counting infinite union missing digits
+A58	2	search_query	"0.87753" "205" ternary exponents powers of 3 binary forbidden substring 111
+A62	1	search_query	arbitrary prescribed binary digits powers of 3 Shparlinski discrete logarithm exponential digits leading trailing simultaneous bit positions
+A62	2	search_query	"prescribed digits" exponential sequences powers modulo powers of two arbitrary positions uniform distribution digits
+A78	1	search_query	weighted additive energy Cantor set Young inequality missing digits with carry bound additive triples Cladek Tao Dyatlov Zahl
+A78	2	search_query	"additive energy" consecutive binary ones constrained words Cantor digits 111 1.327 Young inequality restricted digits 2026
+M03	1	search_query	"205" "binomial coefficients" "0,1,2,5" 111 binary eight coefficients powers digits 2-adic
+M03	2	search_query	patterns of binomial coefficients with missing digits Pascal triangle 2-adic expansion no three consecutive ones entire rows arithmetic functions
+M04	1	search_query	Barat Grabner binomial coefficients distribution "row" p-free parts conditional valuation unit parts equidistribution fixed row Pascal 2^n
+M04	2	search_query	Row distribution modulo prime powers Pascal triangle unit parts binomial coefficients modulo 2 powers Mauduit Drmota
+M06	1	search_query	fixed row Pascal odd units distinct odd parts truncated binomial sums odd residues 2-adic modulo 2^r correlations windows
+M06	2	search_query	Pascal triangle powers 2 odd part one row many different unit multipliers Granville modulo prime powers
+M10	1	search_query	exponential sums Bernoulli products powers of two binary differencing multilinear phase independent increments rank inverse Littlewood Offord
+M10	2	search_query	multilinear exponential sums biased tensor disjoint monomials polynomials on boolean cube matchings large bias
+M11	1	search_query	inverse theorem real multilinear phases boolean cube large bias exponential sums common denominator low rank remove variables coefficient norm
+M11	2	search_query	inverse Littlewood Offord multilinear forms Nguyen Vu concentration biased polynomials Boolean cube degree exponential phase common denominator
+M16	1	search_query	"irreducibility" "digits" "Cohn" base expansion integer prime power consecutive alignments blocks polynomials irreducible Murty Bonciocat
+M16	2	search_query	"irreducibility" "prime power" base B representations digit polynomial coefficients factors number roots
+M19	1	search_query	typical polynomial values restricted digits squarefree radical squarefull abc conjecture digits blocks thin set Vojta large prime powers
+M19	2	search_query	"squarefree" "restricted digits" polynomial values digital restrictions squarefree power-free values missing digits geometric sieve Poonen
+M21	1	search_query	smooth numbers short intervals small radical products consecutive integers polynomial arithmetical progression abc conjecture smooth neighbors
+M21	2	search_query	digits with bounded carries numeration systems redundant expansions S units abc low radical integer representations
+M24	1	search_query	restricted digits Bohr sets S units simultaneous approximation equidistribution integer digits missing digits frequencies Erdős Mauduit Sarkozy Fourier
+M24	2	search_query	Bohr sets Fourier digital sets missing digits simultaneous diophantine approximation arithmetic frequencies restricted digits
+M25	1	search_query	S units sumsets powers greatest common divisor subspace theorem approximation almost S-units multiple scales digits quantitative cancellation Evertse Zannier
+M25	2	search_query	"missing digits" "S-units" residues Fourier large sieve sum powers subspace theorem
+M26	1	search_query	Weyl sums automatic sequences restricted digits polynomials incomplete missing digit Cantor set inverse theorem simultaneous denominator phase decay
+M26	2	search_query	quantitative Weyl inequality polynomial exponential sums missing digits Cantor measure fractal polynomial Diophantine approximations inverse theorem
+M28	1	search_query	random walk ax+b mod odd q mixing time cutoff Mersenne Chung Diaconis Graham sharp total variation gaussian profile Hildebrand Eberhard Varju
+M28	2	search_query	Mersenne primes mixing time "Chung-Diaconis-Graham" critical cutoff profile smooth moduli multiplicative Fourier
+M29	1	search_query	optimal mixing random walk modulo odd integer Fourier transform minimax Mersenne max Fourier coefficient digital Cantor sets 0.11265
+M29	2	search_query	Fourier dimension positivity Cantor set minimal maximum Fourier coefficient doubling invariant measure missing digit "0.11121"
+M30	1	search_query	"p-adic" "Sard" theorem quantitative critical values polynomial Yomdin nonarchimedean quantitative arithmetic implicit function p-adic polynomial congruences
+M30	2	search_query	p-adic quantitative Sard estimates approximate critical values polynomial functions modulo powers p-adic coarea rational functions
+M31	1	search_query	"squares" "missing digits" restricted digits binary base 2 runs distribution Hanna Jelinek squares with digits missing binary subshift
+M31	2	search_query	squares with three consecutive ones missing digital restrictions 205 square binary missing 111 in short intervals squares counting 2026
+M33	1	search_query	integer multiplication windows digit distribution patterns Hall matching fixed multiplier input bits digit near-uniform multiplication universal hashing Dietzfelbinger
+M33	2	search_query	"multiplication" "bit" input output subsets multiplier multiply shift hashing almost universal selected bits entropy lower bound communication complexity
+M41	1	search_query	"positive definite" polynomial of sums finite grid representations functional equations tensor rank p-adic anisotropic forms additive complexity separated variables
+M41	2	search_query	polynomial method restricted sumsets real zeros positive homogeneous polynomial slice rank grid Combinatorial Nullstellensatz additive variables sums exponent lower bound
+M43	1	search_query	"balanced" "multiplication" multi partition communication complexity rectangle lower bounds DNNF branching programs integer multiplication different partitions
+M43	2	search_query	lower bounds integer multiplication rectangle covers automatic sequences discrepancy read-once branching programs balanced partitions middle bit
+M44	1	search_query	powers of integers multiplication constant regular inductive invariant orbit forbidden pattern regular language set binary representation separable Presburger semilinear invariants
+M44	2	search_query	"regular invariants" multiplication automatic transition systems invariant synthesis power sequences forward closure regular separability binary digit sequences
+M46	1	search_query	length matrix algebra generated invertible matrices span products same length Wielandt equality Paz bound word avoidance automata invertible controlled words
+M46	2	search_query	weighted automata words span invertible matrices specified length constrained products quantum Wielandt primitive space
+M50	1	search_query	interpolation degree sparse sets Cantor inverse Vandermonde entries Lebesgue constants norming measure polynomials integer coefficients restricted set Remez exponential loss
+M50	2	search_query	"arithmetic tensor geometry" interpolation polynomial degree integer denominators two errors analytic precision sparse support
+M51	1	search_query	"P-orderings" fixed divisors polynomial closure p-adic integer-valued polynomial degree characteristic function finite sets ultrametric Bhargava Lagrange interpolation
+M51	2	search_query	"P-orderings" Bhargava generalized factorials tree recursion distribution p-adic precision fixed divisor polynomials local fields
+M53	1	search_query	"sparse polynomials" p-adic roots fewnomials integer valued polynomial sparse exponents valuation bounds Newton polygon Strassmann Lenstra
+M53	2	search_query	fewnomials p-adic interpolation covering residue precision p-adic Vandermonde exponential sums roots number monomials degree
+M55	1	search_query	p-adic polynomial vanishing all residue classes except one lower bound roots per residue disk Mahler polynomial characteristic function Chevalley warning Ax Katz
+M55	2	search_query	integer-valued polynomial separating p-adic balls characteristic function exact degree polynomial congruence Mahler expansion fixed divisors roots residue
+M56	1	search_query	p-adic polynomials covering all residues modulo p^n distinct roots multiplicities p-adic valuation tree minimum number roots interpolation polynomial functions residue classes
+M56	2	search_query	roots multiplicities Bhargava factorials polynomial valuation tree fixed divisor minimal degree local fields p-adic
+M59	1	search_query	p-adic arithmetic circuits additive complexity number of slopes Newton polygon distinct valuations s additive gates degree upper bounds Rojas Koiran tropical circuits products
+M59	2	search_query	p-adic root valuations additive complexity polynomial circuits upper bound distinct Newton polygon edges exponential s reused gates Wronskian
+M62	1	search_query	sparse integer polynomials high multiplicity 1 low coefficients Prouhet Tarry Escott Borwein ErdéIyi dual bounded coefficients integer polynomial order vanishing roots
+M62	2	search_query	finite difference interpolation small L1 high order vanishing integer coefficients lower degree precision term count
+M65	1	search_query	"arithmetic tensor geometry" modular error geometric spectrum finite modulus support entropic lower bound two errors sharing information projections
+M65	2	search_query	entropic uncertainty support projections finite sets arithmetic tensor geometry small doubling OpenAI comparison modulo loss 2026
+M68	1	search_query	arithmetic tensor geometry entropy linear images rational function matrices adelic window powers joint fibers entropy subspace theorem p-adic digits multiplicative projections
+M68	2	search_query	min entropy rational functions windows power of three subspace theorem integer kernels entropy linear algebraic entropy transfer
+M71	1	search_query	"squares with restricted digits" arithmetic progression distribution residues fixed digits square root congruences missing digit 111 binary powers
+M71	2	search_query	"squares with missing digits" "binary" squares digit pattern prescribed missing digit powers congruences square set digital restrictions
+M73	1	search_query	"arithmetic tensor geometry" diagonal tensor conductor cost denominator precision approximation sharp tradeoff arbitrary modulus partition rank
+M73	2	search_query	"simultaneous adelic comparison" threshold cost error term entropy geometric spectrum 2026 tensors common denominator
+M75	1	search_query	geometric rank integer grid count boxes polynomial zero sets universal bound dimension partition rank modulus additive analytic rank 2026
+M75	2	search_query	Schmidt rank singularities geometric rank multilinear contractions over integers counting small integer solutions Birch lemma analytic rank rational matrix
+M76	1	search_query	approximate partition rank lower bound complex tensor fourth moments flattenings robust diagonal slice rank Frobenius norm arbitrary bipartition analytic rank
+M76	2	search_query	approximate tensor subrank geometric rank stable rank partition rank G-stable rank flattening Schatten diagonal low rank error antislice 2026
+M77	1	search_query	"partition rank" "diagonal tensor" approximate Frobenius norm mixed error modulus lower bound integer 2026 approximate slice rank
+M77	2	search_query	approximate subrank of tensors Frobenius norm diagonal border partition rank real error integer denominator arithmetic tensor geometry
+M80	1	search_query	Sidon sets sums arbitrary partitions rank monochromatic rectangles shifted Hankel partial sum communication lower bound digit convolution Behrend random shifts
+M80	2	search_query	additive combinatorics induced matchings matrix rank sumsets every balanced partition communication complexity triangle free sets
+M83	1	search_query	tree tensor networks variable edges summands partition rank varying bipartitions hierarchical Tucker low rank Frobenius error approximation lower bound tree flattening tensor
+M83	2	search_query	"arithmetic tensor geometry" tree conductor cuts tensor arithmetic errors modulo comparison real simulation
+M93	1	search_query	distribution digits restricted 2-adic powers 111 1.41 log N arbitrary steps two moving windows power saving exponential sum two-adic isometry powers
+M93	2	search_query	powers arithmetic progression missing binary digits 205 3^n 0.829597 uniform moving windows low digits 3-adic logarithms residues
+B02	1	search_query	"p-adic" projections Lq dimension self-similar measures projections p-adic integers rationally independent Furstenberg slicing Hochman separated
+B02	2	search_query	"p-adic" "Furstenberg slicing" intersections self-similar sets 2-adic binary digits algebraic directions Corso Shmerkin 2026
+B04	1	search_query	"odd part" exceptional exponents powers of two three proportion multiple shifts same sparse exponent avoid 111 in binary powers 2026
+B04	2	search_query	ternary missing digits simultaneous exceptional exponents affine shifts moving multiples infinite Cantor powers 2
+B06	1	search_query	"relative entropy" projection dimension inverse theorem convolution rational directions Cantor sets powers of two sparse multiplier p-adic digits Hochman inverse
+B06	2	search_query	p-adic missing digits intersection of many dilates sparse binary rational multiplier entropy slicing relative conditional entropy
+B07	1	search_query	"simultaneous" "affine" ternary powers two exceptional many exponents subpolynomial Lagarias shifts translated Cantor sets zero dimension
+B07	2	search_query	infinitely many distinct dilates of multiplicative translates Cantor missing digits Abram Lagarias exceptional set dimension zero 2026
+B08	1	search_query	Fuchs binary 3^n long constant digit runs new blocks digit changes long blocks total length simultaneous approximation lower bound 2026 Liu
+B08	2	search_query	subspace theorem simultaneous p-adic approximation long patterns zero blocks powers head tail log changes totals disjoint binary expansion
+B09	1	search_query	digit changes powers of three total occurrences patterns digits new bound 2026 Fuchs Luca Senge numeric arbitrary coefficient sum of digits prime powers
+B09	2	search_query	"powers" "binary digits" fixed pattern near quadratic joint total occurrences Fuchs 2026 lower bound uniform start interval exponential sequences
+B11	1	search_query	"linear context-free" inductive invariant closure powers multiplication by odd integer languages regular growth words monotone multiplication
+B11	2	search_query	regular separability linear context-free languages decidability invariant automata reachability powers of integers multiplication boundedness preserving
+B12	1	search_query	"visibly pushdown" reachability invariant integer multiplication inductive invariants regular separability bounded stack turns positive powers
+B12	2	search_query	"visibly pushdown languages" separability regular words binary digit transducers induction multiplication by integer
+B14	1	search_query	context-free languages containing powers of 3 binary numbers invariant closed multiplicative odd integer language growth density arithmetic combinatorics bounded defects
+B14	2	search_query	"context-free" integer sets binary powers of two growth bounded language exponentially many forbidden subwords multiplication
+B15	1	search_query	multiple context-free grammars pumping lemma rational transductions growth semilinearity parallel rewriting finite copying transductions multiple output digits multiplication
+B15	2	search_query	multiple context free numerical representations multiplication integer divisibility p-adic transducer compression preserving powers of three
+B17	1	search_query	"distinct valuations" sums of powers S-unit linear recurrence p-adic sparse binary sums number logarithmic valuations powers of two exponent vectors
+B17	2	search_query	p-adic valuation sparse exponential sums polylogarithmic many valuations S-unit equations quantitative exceptional differences Schlickewei Evertse
+B19	1	search_query	subset sums Mersenne powers of two fixed nonadjacent positions complete residue system linear length Mersenne numbers sparse positions
+B19	2	search_query	restricted digits powers of 2 subset sums modulo odd integers Mersenne product all residues fixed set no adjacent ones completeness
+B20	1	search_query	"two trees" disjoint leaves opposite order forward reverse prefix suffix branching alphabet avoid words disjoint subtrees hard-core combinatorics
+B20	2	search_query	hat guessing game opposite directions prefix suffix disjoint branching trees b-1 children bidirectional prediction guessing words directed graphs
+xfL	1	literature_search_query	quantitative Furstenberg finite orbit avoiding interval multiplication by two and three effective result ×2 ×3 rational orbits denominators
+xfL	2	literature_search_query	topological Furstenberg x2 x3 times explicit finite set quantitative Baker Barka Green
+xaL	1	literature_search_query	powers 2 modulo 3^n binary expansion reciprocals powers 3 Stoneham numbers repetend digit counts theorem
+xaL	2	literature_search_query	arithmetic digital expansions reciprocal powers odd primes length primitive root binary Stoneham
+xbL	1	literature_search_query	digits of perfect squares avoiding digits 111 binary block squares missing restricted digits counting prescribed residues
+xbL	2	literature_search_query	squares missing digits large bases squares in Cantor set lacking ternary digits
+xcL	1	literature_search_query	p-orderings factorials trees Bhargava integer-valued polynomial ring interpolation finite subsets degree explicit generalized factorial
+xcL	2	literature_search_query	sparse polynomials p-adic roots Lenstra distinct valuations ultrametric fewnomial
+xdL	1	literature_search_query	Weyl estimates restricted digits fractal polynomial equidistribution inverse theorem Cantor set missing digital expansion
+xdL	2	literature_search_query	mixing time mod times 2 random additions cutoff Fourier missing digits random walk Hildebrand entropy Varju
+xeL	1	literature_search_query	On multilinear forms bias rank lower bound Boolean cube exponential sum inverse Littlewood Offord probability approximating monomials common denominator
+xeL	2	literature_search_query	robust partition rank lower bound tensor Frobenius normal diagonal geometric rank singular locus
+xwL	1	literature_search_query	Paz length spanning exact length quantum Wielandt injectivity matrix algebra invertible linear combination Kraus bound products of exact same length
+xwL	2	literature_search_query	binary integer multiplication balanced partitions rectangle partitions DNNF branching programs lower bound
+xgL	1	literature_search_query	regular separability visibly pushdown languages finite automata multiplication powers context free languages growth gap bounded languages numeration powers
+xgL	2	literature_search_query	linear inductive invariants orbit problem semilinear porous Monniaux regular invariant
+xhL	1	literature_search_query	p-adic self-similar measures Lq dimensions exponential separation projections Furstenberg intersection p-adic integers Cantor sets
+xhL	2	literature_search_query	ternary missing digits ×2 multiplicative translates intersections lagarias Abram dimension bound zero
+xtL	1	literature_search_query	arithmetic tensor geometry denominator conductor precision sharing information approximate tensor network rank lower bounds real and modular errors
+xtL	2	literature_search_query	Geometric rank multilinear ideals codimension analytic rank selected flattenings Frobenius lower bound partition rank
+xiL	1	literature_search_query	Irreducibility coefficients digit polynomials Cohn prime power Bonciocat Eneström Kakeya irreducibility prime value number of irreducible factors
+xiL	2	literature_search_query	unit part binomial coefficients Pascal triangle distribution modulo powers number of nonzero digits valuation fixed row
+xkL	1	literature_search_query	automatic sequences p-adic valuation of exponential polynomials two powers sparse sums polylogarithmic valuations small height subspace theorem
+xkL	2	literature_search_query	Mersenne product modulus powers of two subset sum fixed positions additive basis complete residue system restricted digits
+xjL	1	literature_search_query	growth context free language integer powers Ginsburg Spanier bounded polynomial growth pumping multiple context free language
+xjL	2	literature_search_query	intersecting subtrees rooted complete b-ary trees reverse ordering branching prefix suffix reverse trees disjoint predicting hat guessing games
+ev1	1	search_query	"115" "509" Furstenberg semigroup "7/8" 2 3 exceptional points circle holes binary 111 orbit 5256
+ev1	2	search_query	simultaneous binary digits "111" infinitely multiplication by 3 or 9 missing patterns "Furstenberg" finite orbit classification
+ev2	1	search_query	"quantitative" "Furstenberg" "orbits" 2 3 denominators finite ×2 ×3 circle quantitative Furstenberg theorem rigid sets Baker Yu 2026
+ev2	2	search_query	Furstenberg 2 3 quantitative invariant set disjoint arc 7/8 Konyagin Bourgain Lindenstrauss circle finite
+ev3	1	search_query	"205" "binom" 111 二项式 二进制 连续三个 1 八个系数 勒让德组合数 第五次方
+ev3	2	search_query	"205" "binomial" coefficients "111" binary positions no three consecutive ones 2-adic 5th powers 0 1 2 5 restricted digits
+ev4	1	search_query	"odd parts of binomial coefficients" modulo 8 Granville statistics residues fixed rows 21 128
+ev4	2	search_query	"binomial coefficients" odd parts Pascal row residue set odd parts distribution mod 2^k unit part
+ev5	1	search_query	"205" "3^m" "111" 仿射递推 最高 23 位 二进制 幂
+ev5	2	search_query	"binary" "leading digits" 3^(2^n) contain consecutive ones base2 logarithms "23" interval avoidance translated doubling map holes
+ev6	1	search_query	doubling map survivor set holes shifts subshift finite rational orbits Sidorov Glendinning disjoint union holes uniform interval avoidance shifts Markov partitions
+ev6	2	search_query	"times 2" "times 3" holes open system finite orbit invariant set Markov partition avoiding subintervals ×2 circle 111
+ev7	1	search_query	"205" "3^m" 111 二进制 互补 周期 30 位 指数 323 299 25 子串
+ev7	2	search_query	"205" "3^m" 111 binary "435" "299" exponent periodic subwords complements 2-adic no three consecutive ones
+ev8	1	search_query	"additive energy" "missing digits" carries dense subsets powers of two forbidden substrings restricted digits 17/6 1.327 fractal energy
+ev8	2	search_query	"additive energy" Ahlfors regular Cladek Tao improvement power saving explicit dependence Cantor digits carry expanded 2026
+ev9	1	search_query	Bugeaud "binary representation" 3^n linear "factor complexity" p-adic interpolation Laurent effective power exponent linear subword bound 2026 205
+ev9	2	search_query	"On the binary representation of powers of 3" proof explicit factor complexity 2026 extending Stephan n/50 full powers coefficient
+ev10	1	search_query	Nilsson rational approximation "arithmetic tensor geometry" rank-constrained lifts arithmetic matrix approximation Frobenius partition rank nearest matrices
+ev10	2	search_query	"partition rank" approximate rank diagonal tensor geometric rank modular perturbations error stable rank learning 2026 Chen Ye
+ev11	1	search_query	"weighted" "additive energy" fractal uncertainty principle digits Cantor set carrying improved exponent 1.327 17/6 entropy Clay Shakan Shmerkin regular sets
+ev11	2	search_query	"additive energy" digit sets sums restricted digits base 2 Maynard Leng Cantor L4 2026 missing digits
+ev12	1	search_query	"binomial coefficients" "odd part" "equidistribution" positions modulo powers of 2 Pascal rows unit distribution prime p power row fixed 2026 site:arxiv.org OR site:aixiv.online
+ev12	2	search_query	"odd part" "binomial" "row" 2-adic uniformity digital distribution rows site:mathoverflow.net OR site:zenodo.org
+ev13	1	search_query	"nonadjacent" "subset sums" "Mersenne" residues restricted binary 4^d sparse powers Chinese remainder
+ev13	2	search_query	"non-consecutive" "Mersenne" numbers subset sums powers of 2 modular residue covering all classes non-adjacent digits logarithmic length
+ev14	1	search_query	"205" "111" 二进制 禁串 正指数 等差数列 "4096" 512 两个数字 排除 乘3
+ev14	2	search_query	"205" "111" binary restricted exponent 3^m arithmetic progression positions blocks digit alphabets 512 4096
+ev15	1	search_query	"digits" "205" "111" exponent powers of three base 3 2 alternating first exponent 1/3^k no three consecutive ones least exponent
+ev15	2	search_query	"Furstenberg" "7/8" "2^a" 3^b fraction orbit "189" avoid interval denominators
+ev16	1	search_query	"205" "111" "3^m" "1.327" "Young" no three consecutive ones additive energy 2^n
+ev16	2	search_query	"111" "17/6" additive energy subshift Tribonacci binary hypercontractivity digit sets counting carry Young inequality
+fk1	1	search_query	"Furstenberg" quantitative "2^a3^b" Baker Borda Fish effective dense orbits times 2 times 3 2026 multiples
+fk1	2	search_query	times 2 times 3 orbits effective classification rational avoid arc invariant set finite "Furstenberg" doubled tripled survivor circle binary no 111
+fk2	1	search_query	"powers of" "prescribed" digits exponential periods powers two modulo primes binary Shparlinski distribution powers digit structure full blocks inversive sequences modulo 2^n
+fk2	2	search_query	Korobov exponential sums powers modulo power 2^n binary sequences prescribed bits low digits discrepancy short intervals exponential generator
+fk3	1	search_query	"Weyl sums" missing digits restricted digital expansions Cantor set Fourier decay polynomial phases digital restrictions missing digits Shparlinski Maynard 2026 Sarnak
+fk3	2	search_query	Cantor measure Fourier decay nonlinear pushforward polynomial fractal missing digits real numbers effective Shmerkin Kaufman
+fk4	1	search_query	"P-orderings" integer-valued functions polynomial characteristic residues finite Bhargava regular basis theorem Vandermonde tree Johnson Amini interpolation p-adic
+fk4	2	search_query	integer valued polynomials characteristic ball Mahler expansions minimal degree p-adic approximation locally constant characteristic residues
+fk5	1	search_query	"univariate" "p-adic" "additive complexity" polynomial Newton polygon root valuations counterexample Rojas Koiran tropical circuit reuse
+fk5	2	search_query	"p-adic" Newton polygon "roots" "sparse polynomials" Lenstra p-adic Descartes valuations polynomials fewnomials root counting arbitrary powers
+fk6	1	search_query	"Sard" nonarchimedean Yomdin Gromov quantitative critical values p-adic polynomial bound Lipschitz Cluckers Pila Wilkie
+fk6	2	search_query	"arithmetic tensor geometry" rational windows "entropy" conductor arithmetic linear maps count projections rank inputs two errors theorem A B OpenAI term
+fk7	1	search_query	"tensor" "partition rank" "flattenings" fourth moment analytic rank tensor stability Frobenius approximation "geometric rank" 2026
+fk7	2	search_query	"Geometric rank" "partition rank" codimension 2^d-1 Chen Ye Kazhdan polynomial bounds rank diagonal projection
+fk8	1	search_query	"hat guessing" directed complete graph two ordered sets prefix suffix multiple guesses permutation reversed two strategies adversarial hat game no correct predictions
+fk8	2	search_query	"branching" reverse tree prefix suffix disjoint (b-1)-ary trees (b-1) complete trees intersection digit prediction finite words
+fk9	1	search_query	"context-free" "bounded" polynomial growth dichotomy Ginsburg Spanier context free slender language number theory exponential functions subword growth
+fk9	2	search_query	"regular separability" visibly pushdown languages regular separability CFL decidability Löding moment inverse automata 2026
+fk10	1	search_query	"invariants" powers regular inductive sets linear dynamical systems regular model checking exact reachability semilinear affine powers automata regular separability Fijalkow Fijalkov
+fk10	2	search_query	"linear context-free" "multiplication" "powers of" natural numbers set automatic pumping lemma closure multiplying by constant
+fk11	1	search_query	"p-adic" linear forms lower bound powers two subset sums 3-adic valuation few terms p-adic Schlickewei quantitative subspace theorem
+fk11	2	search_query	sparse exponential sums high p adic valuation number distinct valuations powers exponents linear forms 2 terms 3-adic functions
+fk12	1	search_query	"subset sums" powers of two "all residues" modulo prime exponential sets powers primitive roots completeness additive combinatorics Erdős residue class binary digits weighted
+fk12	2	search_query	distribution integers with missing digits residues all moduli covering additive basis shortest multiple restricted digits arbitrary odd q
+fk13	1	search_query	"affine" "ternary" simultaneous missing digit power two Fibonacci bound Yi Yu Yu exponents integers Cantor intersections 2026
+fk13	2	search_query	"powers of three" "digit changes" 2026 averaged Fuchs other papers improve near quadratic arxiv aixiv Terry Tao
+fk14	1	search_query	"context-free grammars" "multiple" pumping lemma multiple context-free languages Kanazawa Seki semilinear grammars constant growth
+fk14	2	search_query	"disjoint" opposite thick trees avoidance subsets binary structured trees combinatorial cubes directed graph hat guessing multiple colors deterministic
+fk15	1	search_query	"rectangles" "balanced" binary multiplication lower bound DNNF integer multiplication known rectangle bound circuit complexity Wegener Sauerhoff multiparty BDD
+fk15	2	search_query	"multi-partition" "multiplication" rectangle communication lower bound partitions balanced multiplication integer product middle bit
+fk16	1	search_query	"shifts" "sum" matrix minors additive combinatorics Sidon graph Hankel rank all partitions communication random shifts rectangle indexing tri-colored sum-free
+fk16	2	search_query	"tree" "partition rank" tensor variable partition lower bound width edge cuts tensor network graph wires min cut SLOCC asymptotic rank
+sp1	1	search_query	"additive energy" "missing digit" carry finite type Dyatlov Cladek Tao subset additive energy Cantor sets improvement additive energy of regular measures
+sp1	2	search_query	"additive energy" "tribonacci" forbid consecutive ones digit sets Z/2^n subsets Young fractal digital Cantor sets 17/6
+sp2	1	search_query	"2^n-1" all residues subset sums non consecutive digits mod product of Mersenne numbers digit sets binary restricted representations modular sparse integers
+sp2	2	search_query	nonadjacent form representations mod Mersenne fixed support digits subset sums restrictions binary odd modulus powers Hamming weight all residues
+sp3	1	search_query	"Furstenberg" quantitative density orbit multiplying by 2 and 3 effective denominators Baker Lindenstrauss Wang circle katok 2026
+sp3	2	search_query	"avoiding" "7/8" ×2 ×3 multiplicative semigroup binary no three ones survivor orbit 115 rationals 509
+sp4	1	search_query	"binomial coefficients" "binary" consecutive ones forbid across first 8 binomial coefficients avoid pattern modulo powers coefficient 205 no 111 2-adic polynomial images
+sp4	2	search_query	"binary" "binomial coefficients" Cantor digits Z_2 Pascal forbidden substrings 3 consecutive ones Carlitz Granville
+sp5	1	search_query	"leading digits" lacunary "powers of 3" affine recurrence B^n proportional binary powers 3 missing 111 powers double exponential orbits missing digits for all translations
+sp5	2	search_query	doubling map orbit all translates hole size survivor set only rational points finite union holes invariant expanding map detailed classification survivor
+sp6	1	search_query	"powers of three" binary "111" 205 exceptions Melfi odd exponents eventually periodic prefix complement weight blocks alphabet 9 10 11 12
+sp6	2	search_query	"205" "111" 正整数 三的幂 乘 3 二进制 无三个连续的 1 指数 周期 奇数部分 两个数字 低位 二项式
+sp7	1	search_query	near squares all digits allowed "squares" missing digits sparse digits binary digital constraints restricted squares powers of two prescribed digits Mauduit
+sp7	2	search_query	perfect squares with restricted digits integers in the Cantor set missing digits Green squares 2026
+sp8	1	search_query	"Sard" "Arithmetic tensor geometry" p-adic critical-value bound rational functions differential Yomdin p-adic rank
+sp8	2	search_query	rank arithmetic approximation Nilsson Gao decomposition modular diagonal tensor approximation adelic tensor geometry arithmetic p-adic coefficients
+sp9	1	search_query	"inverse theorem" Weyl missing digit Cantor sets polynomial exponential sums digital sets fractal measures additive combinatorics
+sp9	2	search_query	arxiv restricted digits polynomial sums 2026 digits primes fractal automatic sequences Shparlinski Thuswaldner Weyl moments
+sp10	1	search_query	"pumping" "linear context-free" simultaneous pumping unbounded middle visibly pushdown language factor density languages bounded gaps regular
+sp10	2	search_query	hat guessing game disjoint codes forward and backward trees alphabet b avoid prediction left right prefix suffix hat game oriented path shift ternary
+sp11	1	search_query	Furstenberg 2 3 circle quantitative finite visits arxiv Pons Kuca 2026 infinite affine exponent powers missing digits numbers Lagarias Iuzhakov
+sp11	2	search_query	site:github.com/ppadfoot/lagarias-zero-dimension "Section 13" 3-adic beta integer multipliers ternary carry theorem full manuscript pdf
+sp12	1	search_query	arxiv lower bound "multi-partition" rectangle cover "integer multiplication" balanced rectangles BDD circuit multiplication bits product
+sp12	2	search_query	arxiv automatic sequences multiplication constant nonregular language powers inductive invariants Semilinear porous separability dynamical linear systems binary expansions
+ax1	1	search_query	"Joint capacity of linear readings" polynomial window increments general rational functions adelic comparison OpenAI lower bound readouts
+ax1	2	search_query	"Simultaneous adelic comparison" "Joint capacity" OpenAI geometry rational functions window increments December 14 2026
+ax2	1	search_query	"p-adic" quantitative Sard lemma critical values non archimedean fields differential functions p-adic Yomdin bound rational function critical values Jacobian
+ax2	2	search_query	"p-adic" "critical values" polynomial modulo p^n stationary phase derivative valuations Cluckers quantitative Sard
+ax3	1	search_query	"integer-valued polynomials" Newton basis P-orderings normalized falling factorial Zp p-adic Bhargava regular basis finite subset interpolation example
+ax3	2	search_query	Granville binomial coefficients modulo prime powers Theorem 1 University binomial congruence Lucas modulo odd part factor carry
+ax4	1	search_query	"Sidon sets" additive representations matrix all bipartitions flattenings shifts Rudin coding theory integer squares different positions sums
+ax4	2	search_query	arxiv additive combinatorics Sidon set bounded representations B2[2] constructions sums repeated elements
+ax5	1	search_query	"partition rank" "diagonal" arithmetic matrix Nilsson Gao lower bound precision common denominator tensor geometry December 2026
+ax5	2	search_query	site:arxiv.org "rank-constrained" simultaneous adelic approximation tensor Nilsson common denominator low rank
+ax6	1	search_query	"two-source" extractors products mod powers of two distribution min-entropy bits exponential sums two sources arbitrary entropy rectangles
+ax6	2	search_query	full entropy no forbidden word Markov multiplication two independent sources Bourgain sum product mod 2^n high bits extraction min-entropy
+ax7	1	search_query	"Sard" "p-adic" "critical values" nonarchimedean Sard theorem fields positive characteristic manifolds strict differentiability
+ax7	2	search_query	arxiv "critical values" p-adic definable functions nonarchimedean Sard stratification Cluckers Halupczok t stratification
+ax8	1	search_query	context-free pumping lemma multiple context free language pumping lemma Ogden strong multiple-context-free language pumping counterexamples parallel pumping Kanazawa 2014
+ax8	2	search_query	word pumping lemma tuple grammar well nested multiple context free languages pumping constant arxiv
+ax9	1	search_query	forward reverse prefix suffix disjoint full branching b-1 ary trees Hausdorff dimension word decidable games digit prediction two way predictors trees combinatorial hat guessing
+ax9	2	search_query	avoid predictors two players prefix suffix finite word simultaneous disjoint trees reverse direction missing digits Cantor sets intersections tree Furstenberg full branching
+ax10	1	search_query	"shift" overlapping blocks "powers of three" subword complexity Bugeaud effective linear threshold length 205 interpolation determinant repetitions
+ax10	2	search_query	"admissible" 205 times powers of three forbidden 111 binary 8 coefficients power 509 115 binary strings period 30 OEIS 中国 205 三个1

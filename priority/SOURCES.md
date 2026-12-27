@@ -2,6 +2,8 @@
 
 [声明](../PRIORITY.md) · [检索方法](METHOD.md) · [83 篇专题](NOTES.md) · [总稿](MAIN.md) · [续研](NEXT.md)
 
+> 首轮 S3 的定性覆盖已补充核实，见[专题 16 的推导](followup/CHECKS.md#a16-proof)。原有 70 条待查项的最新状态见[第二轮复查](followup/README.md)。
+
 下列编号供各表引用。同组文献按所回答的问题归类。标出定理、例号或原文段落的条目比对了相应陈述。只读到摘要的条目标明“摘要”，其作用是界定相邻工作的范围，不能用来排除正文中一切更强结果。首版[参考文献](../research205/src/bibliography.tex)另列技术依赖。
 
 <a id="digits"></a>
